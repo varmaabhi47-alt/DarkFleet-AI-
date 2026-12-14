@@ -130,10 +130,11 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli prepare-sentinel1-snap \\\
   --output-geotiff data/processed/scene_sigma0.tif \\\
   --graph data/processed/scene_preprocess.xml \\\
   --map-projection EPSG:32631 \\\
-  --polarizations VV,VH
+  --polarizations VV,VH \\\
+  --dem-name "Copernicus 30m Global DEM"
 ```
 
-The generated chain applies orbit information, removes thermal noise and GRD border noise, calibrates Sigma0 in linear units, terrain-corrects, and writes GeoTIFF. Run the generated graph with the SNAP Graph Processing Tool (GPT), supplying the same manifest path and the same projection value:
+The generated chain applies orbit information, removes thermal noise and GRD border noise, calibrates Sigma0 in linear units, terrain-corrects with a configurable DEM (default Copernicus 30m Global DEM), and writes GeoTIFF. Confirm the selected DEM is available in your SNAP installation and suitable for the scene. Run the generated graph with the SNAP Graph Processing Tool (GPT), supplying the same manifest path and the same projection value:
 
 ```bash
 gpt data/processed/scene_preprocess.xml \\\
