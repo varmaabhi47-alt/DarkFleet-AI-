@@ -228,6 +228,29 @@ This initializes an untrained Faster R-CNN MobileNetV3-FPN model; it does not do
 
 The report contains train and validation losses only. Validation loss is not AP, precision, recall or detection accuracy. The test split is not used. This optional pipeline is experimental and intended for non-commercial research only.
 
+### Run inference and evaluate ship boxes
+
+After training, export the matching polarization's validation or test COCO file. Run inference on validation first:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco \
+  --dataset-root data/ossdd --split val --polarization VH \
+  --output data/processed/ossdd_val_vh.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli infer-ossdd-detector \
+  --dataset-root data/ossdd \
+  --coco data/processed/ossdd_val_vh.json \
+  --checkpoint data/models/ossdd_vh_frcnn.pt \
+  --output data/processed/ossdd_val_vh_predictions.json \
+  --batch-size 2 --device auto
+PYTHONPATH=src python -m darkfleet.sanctions.cli evaluate-ossdd-detector \
+  --predictions data/processed/ossdd_val_vh_predictions.json \
+  --annotations data/processed/ossdd_val_vh.json \
+  --score-threshold 0.5 --iou-threshold 0.5 \
+  --output data/processed/ossdd_val_vh_metrics.json
+```
+
+Inference is restricted to validation or test exports and writes candidate boxes in image-pixel coordinates. Evaluation reports 101-point interpolated AP at IoU 0.50 (AP50), plus precision, recall and F1 at the selected confidence threshold. These are chip-level dataset metrics, not geospatial vessel positions. Do not use validation results as final generalization claims. Once model choices are frozen, run inference/evaluation on the untouched official test split exactly once and preserve the test report.
+
 The dataset offers a ZIP archive and WebDataset shards. The full corpus is sizeable; begin with a small split/shard subset. The command does not download data automatically, so storage and download remain under your control.
 
 ## Repository layout
