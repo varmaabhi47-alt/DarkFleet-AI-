@@ -52,7 +52,7 @@ class Sentinel1PipelineTests(unittest.TestCase):
             (root/"ais.jsonl").write_text("{}\\n")
             work=root/"work"; work.mkdir(); (work/"keep").write_text("x")
             with self.assertRaises(FileExistsError):
-                run_sentinel1_scene_pipeline(root/"manifest.safe",root/"ais.jsonl",work,map_projection="EPSG:32643")
+                run_sentinel1_scene_pipeline(safe/"manifest.safe",root/"ais.jsonl",work,map_projection="EPSG:32643")
 
 
 if __name__ == "__main__": unittest.main()
