@@ -78,3 +78,14 @@ sources:
     includes_vessel_designations: false
     status: evaluation_required_not_connected
     legal_note: "Published Free plan documents 500 credits/month, 1 request/second, up to 7 days of history, and no live data. Commercial use is subject to each underlying source license and attribution requirements. Do not infer global coverage or live access."
+
+  - id: copernicus_sentinel1_grd_catalogue
+    authority: European Union Copernicus Data Space Ecosystem
+    jurisdiction: global
+    list_name: Sentinel-1 Ground Range Detected (GRD) STAC catalogue
+    format: stac_api
+    url: https://stac.opensearch.dataspace.copernicus.eu/v1/search
+    landing_page: https://documentation.dataspace.copernicus.eu/APIs/STAC.html
+    includes_vessel_designations: false
+    status: metadata_discovery_integrated
+    legal_note: "Catalogue metadata discovery only. Sentinel-1 SAR imagery is not downloaded or processed by this adapter. Preserve product identifiers, acquisition times, footprints, asset references and retrieval time. A catalogue scene is not a vessel detection; image access may require separate authentication and processing."
