@@ -43,6 +43,7 @@ jobs:
         env:
           GFW_API_TOKEN: ${{ secrets.GFW_API_TOKEN }}
           GEE_SERVICE_ACCOUNT_JSON: ${{ secrets.GEE_SERVICE_ACCOUNT_JSON }}
+          GEE_SERVICE_ACCOUNT_KEY: ${{ secrets.GEE_SERVICE_ACCOUNT_KEY }}
           GEE_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GEE_SERVICE_ACCOUNT_EMAIL }}
           GEE_PROJECT_ID: ${{ secrets.GEE_PROJECT_ID }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
