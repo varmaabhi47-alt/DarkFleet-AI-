@@ -1,0 +1,58 @@
+# Official-source registry. "planned" means no validated parser is integrated yet.
+# Keep jurisdictional scope distinct: not every consolidated list directly designates ships.
+
+sources:
+  - id: ofac_sdn
+    authority: US Department of the Treasury - Office of Foreign Assets Control
+    jurisdiction: US
+    list_name: Specially Designated Nationals and Blocked Persons List
+    format: csv
+    url: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
+    landing_page: https://ofac.treasury.gov/sanctions-list-service
+    includes_vessel_designations: true
+    status: initial_csv_adapter
+    legal_note: "The SDN list includes designated vessels as well as individuals, entities, and groups."
+
+  - id: ofac_non_sdn_consolidated
+    authority: US Department of the Treasury - Office of Foreign Assets Control
+    jurisdiction: US
+    list_name: Consolidated Non-SDN Sanctions List
+    format: xml
+    url: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/CONS_ENHANCED.XML
+    landing_page: https://ofac.treasury.gov/sanctions-list-service
+    includes_vessel_designations: source_dependent
+    status: planned
+    legal_note: "Separate non-SDN lists; do not merge their legal effects with the SDN list."
+
+  - id: uk_sanctions_list
+    authority: UK Foreign, Commonwealth & Development Office
+    jurisdiction: GB
+    list_name: UK Sanctions List
+    format: csv
+    url: https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv
+    landing_page: https://www.gov.uk/government/publications/the-uk-sanctions-list
+    includes_vessel_designations: true
+    status: planned
+    legal_note: "The UK Sanctions List is the current UK source for designations, including specified ships."
+
+  - id: eu_consolidated_financial_sanctions
+    authority: European Commission
+    jurisdiction: EU
+    list_name: Consolidated Financial Sanctions List
+    format: xml_or_csv
+    url: https://webgate.ec.europa.eu/fsd/fsf#!/files
+    landing_page: https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions
+    includes_vessel_designations: not_assumed
+    status: planned
+    legal_note: "Financial sanctions list; a record must not automatically be treated as a vessel designation."
+
+  - id: un_sc_consolidated
+    authority: United Nations Security Council
+    jurisdiction: UN
+    list_name: UN Security Council Consolidated List
+    format: xml
+    url: https://scsanctions.un.org/resources/xml/en/consolidated.xml
+    landing_page: https://www.un.org/securitycouncil/content/un-sc-consolidated-list
+    includes_vessel_designations: not_assumed
+    status: planned
+    legal_note: "Primarily individuals and entities; preserve subject type and applicable committee/regime."
