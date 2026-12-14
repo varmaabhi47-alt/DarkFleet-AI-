@@ -49,6 +49,7 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           GFW_DAYS: "7"
           GEE_MAX_CHIPS: "10"
+          LLM_MAX_BRIEFS: "10"
         run: python scripts/daily_intel.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
