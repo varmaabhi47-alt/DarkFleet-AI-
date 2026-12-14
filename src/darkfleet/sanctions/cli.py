@@ -18,6 +18,7 @@ from .eu_xml import iter_eu_financial_sanctions_xml
 from darkfleet.identity_history import build_vessel_history
 from darkfleet.identity_graph import build_relationship_graph
 from darkfleet.observations import validate_observations
+from darkfleet.ais import normalize_ais_observations, detect_ais_track_anomalies
 
 
 def download_text(url: str) -> str:
@@ -143,6 +144,12 @@ def main(argv: list[str] | None = None) -> int:
     eu.add_argument("--url", default="https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw")
     eu.add_argument("--output", type=Path, default=Path("data/processed/eu_financial_sanctions.jsonl"))
 
+    ais = sub.add_parser("process-ais-jsonl", help="Normalize decoded AIS JSONL and screen reporting gaps/position jumps")
+    ais.add_argument("--input", type=Path, required=True)
+    ais.add_argument("--output", type=Path, default=Path("data/processed/ais_screening.json"))
+    ais.add_argument("--gap-hours", type=float, default=6.0)
+    ais.add_argument("--max-speed-knots", type=float, default=60.0)
+
     validate = sub.add_parser("validate-observations", help="Validate source provenance, timestamps and IMO identifiers in observation JSONL")
     validate.add_argument("--input", type=Path, required=True)
     validate.add_argument("--output", type=Path, default=Path("data/processed/observation_validation.json"))
@@ -166,6 +173,24 @@ def main(argv: list[str] | None = None) -> int:
             count = ingest_un_xml(args.url, args.output)
         elif args.command == "ingest-eu-xml":
             count = ingest_eu_xml(args.url, args.output)
+        elif args.command == "process-ais-jsonl":
+            records = []
+            with args.input.open("r", encoding="utf-8") as handle:
+                for line_number, line in enumerate(handle, 1):
+                    if line.strip():
+                        try:
+                            records.append(json.loads(line))
+                        except json.JSONDecodeError as exc:
+                            raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
+            normalized = normalize_ais_observations(records)
+            screening = detect_ais_track_anomalies(
+                normalized["observations"], gap_hours=args.gap_hours,
+                max_speed_knots=args.max_speed_knots,
+            )
+            result = {"normalization": normalized, "track_screening": screening}
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = normalized["summary"]["accepted_count"]
         elif args.command == "validate-observations":
             observations = []
             with args.input.open("r", encoding="utf-8") as handle:
@@ -210,7 +235,11 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         print(f"ERROR: ingestion failed: {exc}", file=sys.stderr)
         return 1
-    if args.command == "validate-observations":
+    if args.command == "process-ais-jsonl":
+        rejected_count = result["normalization"]["summary"]["rejected_count"]
+        anomaly_count = result["track_screening"]["summary"]["anomaly_count"]
+        print(f"Processed {count} AIS observations; rejected {rejected_count}; flagged {anomaly_count} anomalies into {args.output}")
+    elif args.command == "validate-observations":
         rejected_count = result["summary"]["rejected_count"]
         print(f"Validated {count} observations; rejected {rejected_count} into {args.output}")
     elif args.command == "build-relationship-graph":
