@@ -39,13 +39,15 @@ class AIBriefTests(unittest.TestCase):
         seen={}
         def opener(req,timeout=0):
             seen["url"]=req.full_url
+            seen["key"]=req.get_header("X-goog-api-key")
             seen["body"]=json.loads(req.data.decode())
             return Response()
         result=generate_brief({"name":"VESSEL B"},api_key="test-key",
             api_url="https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             model="gemini-flash",opener=opener)
         self.assertEqual(result["provider"],"gemini")
-        self.assertIn("key=test-key",seen["url"])
+        self.assertNotIn("key=",seen["url"])
+        self.assertEqual(seen["key"],"test-key")
         self.assertIn("contents",seen["body"])
         self.assertIn(DISCLAIMER,result["brief"])
 
