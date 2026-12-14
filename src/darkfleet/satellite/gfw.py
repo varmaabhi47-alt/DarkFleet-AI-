@@ -73,7 +73,7 @@ def _request(url: str, token: str, *, method: str = "GET", body: dict | None = N
 
 def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | None = None,
                         now: datetime | None = None, opener: Callable = urllib.request.urlopen) -> dict[str, Any]:
-    token = token or os.getenv("GFW_API_TOKEN")
+    token = os.getenv("GFW_API_TOKEN") if token is None else token
     if not token:
         return {"status":"skipped_missing_credentials","source":"Global Fishing Watch API v3",
                 "records":[],"error":{"reason":"GFW_API_TOKEN is not configured"}}
