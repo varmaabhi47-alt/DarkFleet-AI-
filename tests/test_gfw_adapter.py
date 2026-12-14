@@ -65,4 +65,18 @@ class GFWTests(unittest.TestCase):
         self.assertEqual(result["status"],"partial")
         self.assertTrue(all(page.get("truncated") for page in result["pages"]))
 
+
+    def test_429_uses_bounded_exponential_backoff(self):
+        from unittest.mock import patch
+        attempts={"count":0}
+        def opener(req,timeout=0):
+            attempts["count"]+=1
+            raise urllib.error.HTTPError(req.full_url,429,"Too Many Requests",{},io.BytesIO(b"rate limited"))
+        with patch("darkfleet.satellite.gfw.time.sleep") as sleep:
+            result=fetch_sar_unmatched([1,2,3,4],token="test-token",opener=opener)
+        self.assertEqual(attempts["count"],3)
+        self.assertEqual(sleep.call_count,2)
+        self.assertEqual(result["status"],"error")
+        self.assertEqual(result["error"]["http_status"],429)
+
 if __name__=="__main__": unittest.main()
