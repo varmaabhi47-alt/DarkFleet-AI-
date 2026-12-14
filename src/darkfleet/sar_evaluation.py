@@ -126,7 +126,7 @@ def evaluate_sar_candidates(predictions_path, annotations_path, *, scene_id: str
         "recall": recall,
         "f1": f1,
         "mean_localization_error_m": sum(errors)/len(errors) if errors else None,
-        "median_localization_error_m": sorted(errors)[len(errors)//2] if errors else None,
+        "median_localization_error_m": (sorted(errors)[len(errors)//2] if len(errors) % 2 else (sorted(errors)[len(errors)//2 - 1] + sorted(errors)[len(errors)//2]) / 2) if errors else None,
         "max_match_distance_m": max_distance_m,
         "surveyed_area_km2": surveyed_area_km2,
         "false_alarms_per_km2": fp/surveyed_area_km2 if surveyed_area_km2 is not None else None,
