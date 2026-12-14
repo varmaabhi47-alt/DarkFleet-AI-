@@ -40,6 +40,23 @@ PYTHONPATH=src python -m darkfleet.ossdd_experiment \
 
 The output directory must not already exist. The four exports preserve each complete official train/validation split (up to the exporter ceiling). The experiment first verifies full VV/VH pairing, then deterministically selects the same first 500 normalized chip keys in each polarization for a bounded pilot. Increase --max-images only after estimating memory and runtime. No test manifest is read. CPU execution is supported but may be slow; CUDA is used when available with device=auto.
 
+## Validation-only model selection and baseline comparison
+
+After training, run each best checkpoint on its matching validation manifest only. Repeat the commands with a new output directory if changing thresholds; outputs are intentionally not overwritten.
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli infer-ossdd-detector --dataset-root data/ossdd --coco data/processed/ossdd_val_vv.json --checkpoint data/experiments/vv-vh-001/VV/best.pt --output data/experiments/vv-vh-001/VV/val_predictions.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli infer-ossdd-detector --dataset-root data/ossdd --coco data/processed/ossdd_val_vh.json --checkpoint data/experiments/vv-vh-001/VH/best.pt --output data/experiments/vv-vh-001/VH/val_predictions.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli evaluate-ossdd-detector --predictions data/experiments/vv-vh-001/VV/val_predictions.json --annotations data/processed/ossdd_val_vv.json --score-threshold 0.5 --output data/experiments/vv-vh-001/VV/val_metrics.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli evaluate-ossdd-detector --predictions data/experiments/vv-vh-001/VH/val_predictions.json --annotations data/processed/ossdd_val_vh.json --score-threshold 0.5 --output data/experiments/vv-vh-001/VH/val_metrics.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli run-ossdd-cfar --dataset-root data/ossdd --annotations data/processed/ossdd_val_vv.json --output data/experiments/vv-vh-001/VV/val_cfar.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli run-ossdd-cfar --dataset-root data/ossdd --annotations data/processed/ossdd_val_vh.json --output data/experiments/vv-vh-001/VH/val_cfar.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli compare-ossdd-cfar-model --annotations data/processed/ossdd_val_vv.json --model-predictions data/experiments/vv-vh-001/VV/val_predictions.json --cfar-predictions data/experiments/vv-vh-001/VV/val_cfar.json --output data/experiments/vv-vh-001/VV/val_model_vs_cfar.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli compare-ossdd-cfar-model --annotations data/processed/ossdd_val_vh.json --model-predictions data/experiments/vv-vh-001/VH/val_predictions.json --cfar-predictions data/experiments/vv-vh-001/VH/val_cfar.json --output data/experiments/vv-vh-001/VH/val_model_vs_cfar.json
+```
+
+Use validation AP50 plus precision, recall, F1 and false candidates per chip to compare VV and VH. Tune the model score threshold and CA-CFAR settings on validation only, record the chosen values, and freeze them before touching the official test split. The CFAR-versus-model helper uses center-distance matching, so treat it as a separate candidate-level comparison rather than equating it to detector AP50.
+
 ## Artifacts
 
 Each polarization directory contains:
