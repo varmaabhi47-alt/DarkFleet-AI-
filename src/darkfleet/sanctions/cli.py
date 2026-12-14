@@ -16,6 +16,7 @@ from .ofac_xml import iter_ofac_sdn_xml
 from .un_xml import iter_un_consolidated_xml
 from .eu_xml import iter_eu_financial_sanctions_xml
 from darkfleet.identity_history import build_vessel_history
+from darkfleet.identity_graph import build_relationship_graph
 
 
 def download_text(url: str) -> str:
@@ -141,6 +142,10 @@ def main(argv: list[str] | None = None) -> int:
     eu.add_argument("--url", default="https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw")
     eu.add_argument("--output", type=Path, default=Path("data/processed/eu_financial_sanctions.jsonl"))
 
+    graph = sub.add_parser("build-relationship-graph", help="Build a source-backed vessel/company relationship graph from observation JSONL")
+    graph.add_argument("--input", type=Path, required=True)
+    graph.add_argument("--output", type=Path, default=Path("data/processed/relationship_graph.json"))
+
     history = sub.add_parser("build-vessel-history", help="Build source-backed vessel history from observation JSONL")
     history.add_argument("--input", type=Path, required=True,
                          help="JSONL observations with imo, observed_at, source_id and source_url")
@@ -156,6 +161,19 @@ def main(argv: list[str] | None = None) -> int:
             count = ingest_un_xml(args.url, args.output)
         elif args.command == "ingest-eu-xml":
             count = ingest_eu_xml(args.url, args.output)
+        elif args.command == "build-relationship-graph":
+            observations = []
+            with args.input.open("r", encoding="utf-8") as handle:
+                for line_number, line in enumerate(handle, 1):
+                    if line.strip():
+                        try:
+                            observations.append(json.loads(line))
+                        except json.JSONDecodeError as exc:
+                            raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
+            result = build_relationship_graph(observations)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            count = result["summary"]["edge_count"]
         elif args.command == "build-vessel-history":
             observations = []
             with args.input.open("r", encoding="utf-8") as handle:
@@ -174,7 +192,9 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         print(f"ERROR: ingestion failed: {exc}", file=sys.stderr)
         return 1
-    if args.command == "build-vessel-history":
+    if args.command == "build-relationship-graph":
+        print(f"Built {count} source-backed relationship edges into {args.output}")
+    elif args.command == "build-vessel-history":
         print(f"Processed {count} source-backed observations into {args.output}")
     else:
         print(f"Ingested {count} source records into {args.output}")
