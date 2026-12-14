@@ -34,6 +34,7 @@ class EuXmlTests(unittest.TestCase):
         self.assertEqual(p["subject"]["authority_subject_type"], "Individual")
         self.assertEqual(p["subject"]["raw_subject_type"], "P")
         self.assertEqual(p["subject"]["eu_reference_number"], "EU.TEST.1")
+        self.assertEqual(p["subject"]["name"], "SYNTHETIC PERSON")
         self.assertEqual(p["source_generation_date"], "2026-12-14T00:00:00")
 
     def test_entity_and_regulation_are_preserved(self):
