@@ -33,6 +33,8 @@ class OssddInferenceEvaluationTests(unittest.TestCase):
     def test_rejects_test_validation_mismatch(self):
         with tempfile.TemporaryDirectory() as tmp:
             p,a=self.fixture(Path(tmp),split="test")
+            prediction=json.loads(p.read_text()); prediction["info"]["split"]="val"
+            p.write_text(json.dumps(prediction))
             with self.assertRaisesRegex(ValueError,"split labels"):
                 evaluate_ossdd_predictions(p,a)
 
