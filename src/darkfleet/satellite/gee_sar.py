@@ -18,8 +18,8 @@ class GEEError(RuntimeError):
 
 def _safe_error(exc: Exception) -> str:
     message=str(exc)
-    message=re.sub(r"(?i)(access[_-]?token|api[_-]?key|token|key)=([^&\\s]+)",r"\\1=[REDACTED]",message)
-    message=re.sub(r"https?://[^\\s]+\\?[^\\s]+","[redacted URL]",message)
+    message=re.sub(r"(?i)(access[_-]?token|api[_-]?key|token|key)=([^&\s]+)",r"\1=[REDACTED]",message)
+    message=re.sub(r"https?://[^\s]+\?[^\s]+","[redacted URL]",message)
     return f"{type(exc).__name__}: {message}"
 
 def _credentials(ee: Any, project: str) -> None:
