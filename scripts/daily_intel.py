@@ -45,7 +45,12 @@ def main()->int:
     for region in config.get("regions",[]):
         label=region["name"]
         try:
-            result=fetch_all(region["bbox"],int(os.getenv("GFW_DAYS","7")))
+            result=fetch_all(
+                region["bbox"],
+                int(os.getenv("GFW_DAYS","7")),
+                page_size=int(os.getenv("GFW_EVENTS_PAGE_SIZE","500")),
+                max_pages=int(os.getenv("GFW_EVENTS_MAX_PAGES","10")),
+            )
             for row in result.get("records",[]):
                 row["query_region"]=label
                 gfw_results.append(row)
