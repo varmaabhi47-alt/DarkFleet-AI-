@@ -78,7 +78,17 @@ def inspect_ossdd_dataset(dataset_root, *, split: str = "all", polarization: str
                 raise ValueError(f"Selected chip count exceeds --max-chips={max_chips}; choose a split or raise the limit")
             width = height = 700 if row_split == "train" else 512
             image_path = root / f"Chip_{polarization}" / f"Chip_{polarization}_{filename}"
-            annotation_path = root / "Metadata_aabb" / f"Metadata_aabb_{Path(filename).stem}.txt"
+            annotation_dir = root / "Metadata_aabb"
+            annotation_candidates = [
+                annotation_dir / f"Metadata_aabb_{Path(filename).stem}.txt",
+                annotation_dir / f"Metadata_aabb_{filename}.txt",
+            ]
+            existing_annotations = [path for path in annotation_candidates if path.is_file()]
+            if len(existing_annotations) != 1:
+                if not existing_annotations:
+                    raise ValueError(f"Missing AABB annotation for {filename}; checked stem and full-filename conventions")
+                raise ValueError(f"Ambiguous AABB annotation files for {filename}")
+            annotation_path = existing_annotations[0]
             if not image_path.is_file():
                 raise ValueError(f"Missing {polarization} chip: {image_path}")
             if not annotation_path.is_file():
@@ -112,4 +122,68 @@ def inspect_ossdd_dataset(dataset_root, *, split: str = "all", polarization: str
             "Non-commercial terms apply to annotations/metadata/code; imagery has separate Copernicus terms.",
             "Keep the official train/val/test split intact; do not randomly repartition chips."
         ],
+    }
+
+
+
+def build_ossdd_coco(dataset_root, *, split: str = "all", polarization: str = "VV",
+                     max_chips: int = 5000) -> dict:
+    """Convert validated OSSDD pixel-space AABBs into a COCO detection JSON object."""
+    manifest = inspect_ossdd_dataset(
+        dataset_root, split=split, polarization=polarization, max_chips=max_chips
+    )
+    images, annotations = [], []
+    annotation_id = 1
+    for image_id, record in enumerate(manifest["records"], 1):
+        images.append({
+            "id": image_id,
+            "file_name": record["image_path"],
+            "width": record["width"],
+            "height": record["height"],
+            "license": 1,
+            "split": record["split"],
+        })
+        for box in record["boxes"]:
+            width = box["xmax"] - box["xmin"]
+            height = box["ymax"] - box["ymin"]
+            annotations.append({
+                "id": annotation_id,
+                "image_id": image_id,
+                "category_id": 1,
+                "bbox": [box["xmin"], box["ymin"], width, height],
+                "area": width * height,
+                "iscrowd": 0,
+                "source_object_index": box["index"],
+            })
+            annotation_id += 1
+    return {
+        "info": {
+            "description": "OSSDD Sentinel-1 SAR ship detection; converted from author-provided AABB pixel annotations",
+            "version": "1.0",
+            "year": 2026,
+            "contributor": "DarkFleet AI research prototype",
+            "license": "CC-BY-NC-SA-4.0 for dataset annotations/metadata/code; imagery subject to Copernicus Sentinel Data Terms",
+            "source": manifest["dataset_repository"],
+            "usage_scope": "non-commercial research prototype",
+            "polarization": polarization,
+            "split_filter": split,
+            "coordinate_system": "top-left-origin image pixels",
+            "attribution": "Contains modified Copernicus Sentinel data, processed and annotated by the OSSDD dataset authors.",
+        },
+        "licenses": [{
+            "id": 1,
+            "name": "CC-BY-NC-SA-4.0 (annotations/metadata/code; imagery terms separate)",
+            "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        }],
+        "categories": [{"id": 1, "name": "ship", "supercategory": "vessel"}],
+        "images": images,
+        "annotations": annotations,
+        "darkfleet_validation": {
+            "dataset_chip_count": manifest["inspected_chip_count"],
+            "ship_box_count": manifest["inspected_box_count"],
+            "split": split,
+            "polarization": polarization,
+            "not_georeferenced": True,
+            "not_model_evaluation": True,
+        },
     }
