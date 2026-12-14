@@ -29,6 +29,7 @@ from darkfleet.sar_execute import run_sentinel1_snap_graph
 from darkfleet.sar_qa import inspect_sentinel1_raster
 from darkfleet.sar_cfar import detect_sentinel1_cfar
 from darkfleet.sar_evaluation import evaluate_sar_candidates
+from darkfleet.sar_benchmark import evaluate_sar_benchmark
 
 
 def download_text(url: str) -> str:
@@ -207,6 +208,12 @@ def main(argv: list[str] | None = None) -> int:
     sareval.add_argument("--surveyed-area-km2", type=float, help="Optional documented exhaustively surveyed area; enables false alarms/km2")
     sareval.add_argument("--output", type=Path, default=Path("data/processed/sar_evaluation.json"))
 
+    sarbench = sub.add_parser("benchmark-sentinel1-cfar", help="Aggregate scene-separated labelled SAR candidate evaluations")
+    sarbench.add_argument("--manifest", type=Path, required=True, help="JSON manifest listing predictions, annotations and scene split")
+    sarbench.add_argument("--split", default="test", help="Only evaluate scenes assigned to this split (default: test)")
+    sarbench.add_argument("--max-distance-m", type=float, default=100.0, help="Default point-match tolerance in metres")
+    sarbench.add_argument("--output", type=Path, default=Path("data/processed/sar_benchmark.json"))
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -305,6 +312,14 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["summary"]["true_positive_matches"]
+        elif args.command == "benchmark-sentinel1-cfar":
+            result = evaluate_sar_benchmark(
+                args.manifest, required_split=args.split,
+                default_max_distance_m=args.max_distance_m,
+            )
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = result["scene_count"]
         elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
