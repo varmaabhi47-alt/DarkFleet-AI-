@@ -98,9 +98,9 @@ class NormalizeTests(unittest.TestCase):
 
     def test_uk_csv_ingestion_accepts_current_type_of_entity_header(self):
         csv_text = (
-            "Report Date: 14-Dec-2026\\n"
-            "Unique ID,Type of entity,Name 1,IMO number,Regime Name\\n"
-            "UKTEST-NEW-003,Ship,SYNTHETIC CURRENT-SCHEMA SHIP,7654321,Test Regime\\n"
+            "Report Date: 14-Dec-2026\n"
+            "Unique ID,Type of entity,Name 1,IMO number,Regime Name\n"
+            "UKTEST-NEW-003,Ship,SYNTHETIC CURRENT-SCHEMA SHIP,7654321,Test Regime\n"
         )
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "uk.jsonl"
