@@ -1,6 +1,14 @@
 name: DarkFleet Daily Maritime Intelligence
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "src/**"
+      - "config/**"
+      - "pyproject.toml"
+      - ".github/workflows/daily-intel.yml"
   schedule:
     - cron: "30 6 * * *"
   workflow_dispatch:
