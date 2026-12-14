@@ -55,7 +55,10 @@ jobs:
           LLM_API_URL: ${{ vars.LLM_API_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           GFW_DAYS: "7"
+          GFW_EVENTS_PAGE_SIZE: "500"
+          GFW_EVENTS_MAX_PAGES: "4"
           GEE_MAX_CHIPS: "4"
+          LLM_BRIEF_WORKERS: "5"
           LLM_MAX_BRIEFS: "10"
         run: |
           timeout --signal=TERM --kill-after=15s 8m python scripts/daily_intel.py || {
