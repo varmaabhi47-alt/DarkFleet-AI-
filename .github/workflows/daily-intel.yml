@@ -39,7 +39,7 @@ jobs:
           python-version: "3.11"
           cache: pip
       - name: Install project
-        run: python -m pip install --upgrade pip && python -m pip install -e .
+        run: python -m pip install --disable-pip-version-check -e .
       - name: Install optional Earth Engine client only when configured
         if: ${{ (env.GEE_SERVICE_ACCOUNT_JSON != '' || (env.GEE_SERVICE_ACCOUNT_EMAIL != '' && env.GEE_SERVICE_ACCOUNT_KEY != '')) && env.GEE_PROJECT_ID != '' }}
         continue-on-error: true
@@ -55,7 +55,7 @@ jobs:
           LLM_API_URL: ${{ vars.LLM_API_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           GFW_DAYS: "7"
-          GEE_MAX_CHIPS: "10"
+          GEE_MAX_CHIPS: "4"
           LLM_MAX_BRIEFS: "10"
         run: |
           timeout --signal=TERM --kill-after=15s 8m python scripts/daily_intel.py || {
