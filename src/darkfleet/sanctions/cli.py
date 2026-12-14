@@ -355,11 +355,9 @@ def main(argv: list[str] | None = None) -> int:
             result = inspect_ossdd_dataset(args.dataset_root, split=args.split,
                                            polarization=args.polarization, max_chips=args.max_chips)
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["inspected_chip_count"]
-        elif args.command == "inspect-ossdd":
-        print(f"Inspected {count} OSSDD research chips and {result['inspected_box_count']} pixel-space ship boxes; manifest {args.output}")
-    elif args.command == "compare-sentinel1-ais":
+        elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
@@ -509,6 +507,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Benchmarked {count} {args.split} scenes: micro precision {metrics['precision']:.3f}, recall {metrics['recall']:.3f}, F1 {metrics['f1']:.3f}; report {args.output}")
     elif args.command == "sweep-sentinel1-cfar":
         print(f"Completed {count} CFAR configurations across {result['scene_count']} {args.split} scenes; top configuration {result['best_configuration_by_micro_f1']}; report {result['report_path']}")
+    elif args.command == "inspect-ossdd":
+        print(f"Inspected {count} OSSDD research chips and {result['inspected_box_count']} pixel-space ship boxes; manifest {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
