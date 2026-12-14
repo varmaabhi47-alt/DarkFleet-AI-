@@ -59,6 +59,17 @@ def run_ossdd_inference(dataset_root,coco_path,checkpoint_path,output_path,*,bat
     checkpoint=torch.load(checkpoint_path,map_location=selected,weights_only=True)
     if checkpoint.get("model")!="fasterrcnn_mobilenet_v3_large_fpn" or checkpoint.get("num_classes")!=2:
         raise ValueError("Unsupported or incompatible DarkFleet checkpoint")
+    if checkpoint.get("checkpoint_schema_version") != "1.0":
+        raise ValueError("Checkpoint is missing the supported DarkFleet metadata schema")
+    manifest_polarization=(doc.get("darkfleet_validation") or {}).get("polarization")
+    checkpoint_polarization=(checkpoint.get("dataset") or {}).get("train_polarization")
+    if manifest_polarization not in ("VV","VH") or checkpoint_polarization not in ("VV","VH"):
+        raise ValueError("Inference requires explicit VV/VH polarization metadata in both checkpoint and COCO manifest")
+    if manifest_polarization != checkpoint_polarization:
+        raise ValueError(f"Polarization mismatch: checkpoint={checkpoint_polarization}, inference_manifest={manifest_polarization}")
+    expected_normalization="per-chip 1st-99th percentile amplitude scaling to [0,1], repeated to 3 channels"
+    if checkpoint.get("normalization") != expected_normalization:
+        raise ValueError("Checkpoint preprocessing metadata is incompatible with this inference implementation")
     model=fasterrcnn_mobilenet_v3_large_fpn(weights=None,weights_backbone=None,num_classes=2,min_size=512,max_size=700)
     model.load_state_dict(checkpoint["state_dict"])
     model.roi_heads.detections_per_img = max_detections
@@ -98,7 +109,11 @@ def run_ossdd_inference(dataset_root,coco_path,checkpoint_path,output_path,*,bat
     result={"info":{"model":checkpoint["model"],"polarization":checkpoint.get("polarization"),
         "checkpoint":str(checkpoint_path),"split":split,"coordinate_system":"top-left-origin image pixels",
         "not_georeferenced":True,"score_floor":score_floor,"max_detections_per_image":max_detections,
-        "normalization":checkpoint.get("normalization")},
+        "normalization":checkpoint.get("normalization"),
+        "checkpoint_schema_version":checkpoint.get("checkpoint_schema_version"),
+        "checkpoint_seed":checkpoint.get("seed"),
+        "checkpoint_dataset":checkpoint.get("dataset"),
+        "reproducibility":checkpoint.get("reproducibility")},
         "predictions":predictions,"image_count":len(doc["images"]),
         "interpretation":"Candidate boxes only. Pixel coordinates are not geographic positions and detections are not proof of vessel identity or wrongdoing."}
     # Keep the strongest bounded number per image, retaining scores for AP ranking.
