@@ -1,0 +1,56 @@
+# Controlled OSSDD VV-versus-VH training experiment
+
+This workflow is for DarkFleet's non-commercial research prototype. It trains two independent Faster R-CNN MobileNetV3-FPN models using the same seed, optimizer settings, epoch count and paired train/validation chips. It does not accept a test manifest.
+
+## Required inputs
+
+Export four COCO manifests from the same OSSDD release and split definitions:
+
+- VV train (split=train, polarization=VV)
+- VV validation (split=val, polarization=VV)
+- VH train (split=train, polarization=VH)
+- VH validation (split=val, polarization=VH)
+
+VV and VH manifests must contain paired chip filenames (the terminal _VV / _VH suffix is ignored), matching dimensions and identical pixel-space annotation geometry. The workflow rejects mismatched pairing, wrong polarization, wrong split and test manifests.
+
+## Run
+
+Install the optional ML dependencies in an environment with compatible PyTorch and torchvision wheels:
+
+```bash
+pip install -e '.[sar-ml]'
+PYTHONPATH=src python -m darkfleet.ossdd_experiment \
+  --dataset-root data/ossdd \
+  --vv-train data/processed/ossdd_train_vv.json \
+  --vv-val data/processed/ossdd_val_vv.json \
+  --vh-train data/processed/ossdd_train_vh.json \
+  --vh-val data/processed/ossdd_val_vh.json \
+  --output-dir data/experiments/vv-vh-001 \
+  --epochs 5 --batch-size 2 --max-images 500 --seed 42 --device auto
+```
+
+The output directory must not already exist. Start with a small bounded subset to estimate memory and runtime before increasing max-images or epochs. CPU execution is supported but may be slow; CUDA is used when available with device=auto.
+
+## Artifacts
+
+Each polarization directory contains:
+
+- epoch_NNN.pt: checkpoint after each epoch
+- best.pt: checkpoint selected by minimum validation loss (earliest epoch wins ties)
+- last.pt: final-epoch checkpoint
+- training_curves.csv: per-epoch train and validation losses
+- report.json: configuration, best epoch, validation loss and checkpoint paths
+
+The experiment root contains experiment_report.json with paired-sample checks and both runs. Checkpoints include architecture, preprocessing, polarization, seed, epoch and SHA-256 hashes of the train and validation manifests.
+
+## Scientific safeguards
+
+- Only train and validation manifests are accepted; no test path or test manifest is an argument.
+- VV and VH must have paired chip membership, dimensions and annotation geometry.
+- Both runs use the same seed and hyperparameters; each run resets its random seeds.
+- Best checkpoints are selected independently by validation loss. Validation loss is an optimization diagnostic, not AP, precision, recall or detection accuracy.
+- After training, run inference and the pixel-space AP/threshold evaluator on the validation split to choose score thresholds and compare detection quality.
+- Freeze the chosen polarization/model and all thresholds before evaluating the untouched official test split once. Preserve the test report and do not use it for tuning.
+- Report per-chip and aggregate results, and avoid treating OSSDD chip results as global maritime detection performance.
+
+The OSSDD annotation/metadata terms and Sentinel imagery terms are distinct. This remains a non-commercial research prototype; see SAR data licensing (sar_data_licensing.md).
