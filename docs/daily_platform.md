@@ -27,9 +27,9 @@ Before adding the token, confirm GFW eligibility: its current terms require an o
 | Name | Type | Required | Purpose |
 |---|---|---:|---|
 | `GFW_API_TOKEN` | Secret | Yes for primary feed | Personal GFW API access token |
-| `GEE_SERVICE_ACCOUNT_JSON` | Secret | Optional | Entire service-account JSON key, stored only in Actions |
+| `GEE_SERVICE_ACCOUNT_JSON` | Secret | Optional | Preferred: entire service-account JSON key, stored only in Actions |\n| `GEE_SERVICE_ACCOUNT_KEY` | Secret | Optional alternative | Private-key PEM used with `GEE_SERVICE_ACCOUNT_EMAIL` |
 | `GEE_PROJECT_ID` | Secret or variable | Optional | Google Cloud project registered for Earth Engine |
-| `GEE_SERVICE_ACCOUNT_EMAIL` | Secret or variable | Optional | Only needed if the JSON omits `client_email` |
+| `GEE_SERVICE_ACCOUNT_EMAIL` | Secret or variable | Optional | Used with `GEE_SERVICE_ACCOUNT_KEY`, or as fallback if the JSON omits `client_email` |
 | `LLM_API_KEY` | Secret | Optional | API key for an OpenAI-compatible or Gemini REST endpoint |
 
 Only the ten highest research-priority vessel candidates receive API-backed briefs by default (configurable with `LLM_MAX_BRIEFS`, capped at 50). With no API key, summaries use deterministic local templates. Use only an endpoint whose free-tier terms you have verified; a user-supplied third-party API key may have its own billing terms.\n\nOptional repository **Variables**:
