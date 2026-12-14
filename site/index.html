@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#24364e;--muted:#91a5bf;--text:#e8f0fa;--cyan:#61d3d1;--amber:#f5bd62;--red:#ff8585}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b192b,#07101d 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-h1{margin:0;font-size:22px;letter-spacing:.08em}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+h1{margin:0;font-size:22px;letter-spacing:.08em}header p{margin:4px 0 0;color:var(--muted);font-size:13px}.gfw-attribution{color:var(--cyan);font-size:12px}
 main{max-width:1500px;margin:auto;padding:18px clamp(12px,3vw,36px) 40px}
 .health{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);font-size:12px}.pill.ok{color:#9be0c2;border-color:#285844}.pill.warn{color:var(--amber);border-color:#68502c}.pill.bad{color:var(--red);border-color:#6a3434}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.metric,.panel{background:rgba(16,29,48,.92);border:1px solid var(--line);border-radius:14px;padding:14px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:25px;display:block;margin-top:5px}
@@ -22,7 +22,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 </style>
 </head>
 <body>
-<header><div><h1>DARKFLEET <span style="color:var(--cyan)">/</span> INTELLIGENCE</h1><p>Maritime sanctions-risk research · evidence-first · human review required</p></div><div class="health" id="health"><span class="pill">Loading pipeline…</span></div></header>
+<header><div><h1>DARKFLEET <span style="color:var(--cyan)">/</span> INTELLIGENCE</h1><p>Maritime sanctions-risk research · evidence-first · human review required</p></div><a class="gfw-attribution" href="https://globalfishingwatch.org" target="_blank" rel="noopener">Powered by Global Fishing Watch</a><div class="health" id="health"><span class="pill">Loading pipeline…</span></div></header>
 <main>
 <section class="grid">
 <div class="metric"><small>GFW records</small><strong id="m-events">—</strong></div>
@@ -61,7 +61,11 @@ function render(){
  const events=report.events||[],cells=events.filter(x=>x.record_type==='sar_unmatched_grid_cell'),vessels=report.flagged_vessels||[],chips=report.sar_verifications||[];
  $('m-events').textContent=events.length;$('m-vessels').textContent=vessels.length;$('m-sar').textContent=cells.length;$('m-chips').textContent=chips.length;
  const status=report.pipeline_status||{};$('health').replaceChildren(pill('Pipeline',status.overall||'unknown',status.overall));
- $('source-health').replaceChildren(...Object.entries(status.sources||{}).map(([k,v])=>pill(k+(typeof v==='object'&&v.latency_seconds!=null?' · '+v.latency_seconds+'s':''),typeof v==='object'?v.status:v)));
+ $('source-health').replaceChildren(...Object.entries(status.sources||{}).map(([k,v])=>{
+  let label=k+(typeof v==='object'&&v.latency_seconds!=null?' · '+v.latency_seconds+'s':'');
+  if(k==='gfw'&&v.rate_limit){const values=Object.values(v.rate_limit).map(x=>x.sar?.['x-ratelimit-daily-remaining-requests']??x.events?.['x-ratelimit-daily-remaining-requests']).filter(x=>x!=null);if(values.length)label+=' · '+values[values.length-1]+' daily requests left'}
+  return pill(label,typeof v==='object'?v.status:v)
+ }));
  $('generated').textContent='Generated: '+(report.generated_at||'not available')+' · '+(status.completed_at||'completion time unavailable');
  const chipFor=e=>chips.find(c=>c.event?.id&&e.id&&c.event.id===e.id)||chips.find(c=>{
   const a=c.event||{},p=a.position||{};
