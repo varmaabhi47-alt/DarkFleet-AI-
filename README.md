@@ -142,7 +142,21 @@ gpt data/processed/scene_preprocess.xml \\\
   -PmapProjection=EPSG:32631
 ```
 
-The example EPSG code is illustrative only; choose the appropriate projected CRS for the scene's location. The map projection is explicit because a global service must not silently use one UTM zone for every scene. The graph uses the SNAP GPT XML workflow model documented by ESA. A graph file is not evidence that SNAP ran successfully; inspect SNAP logs and output metadata before downstream inference. No vessel detection is performed by this step.
+The example EPSG code is illustrative only; choose the appropriate projected CRS for the scene's location.
+
+Execute the prepared graph on a machine where ESA SNAP/S1TBX is installed and `gpt` is on PATH. This command is bounded by a timeout, does not overwrite existing outputs or logs, captures stdout/stderr, and accepts success only when a non-empty TIFF-signature-validated output exists:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli run-sentinel1-snap \\\
+  --manifest data/imagery/scene.SAFE/manifest.safe \\\
+  --graph data/processed/scene_preprocess.xml \\\
+  --output-geotiff data/processed/scene_sigma0.tif \\\
+  --log data/processed/scene_snap.log \\\
+  --map-projection EPSG:32631 \\\
+  --timeout-seconds 7200
+```
+
+A successful process exit and TIFF signature are technical checks only; they do not establish radiometric quality, geolocation accuracy, or a vessel detection. The map projection is explicit because a global service must not silently use one UTM zone for every scene. The graph uses the SNAP GPT XML workflow model documented by ESA. A graph file is not evidence that SNAP ran successfully; inspect SNAP logs and output metadata before downstream inference. No vessel detection is performed by this step.
 
 Acquire one exact product by passing its STAC item ID (product name) to the OData resolver. Set `CDSE_ACCESS_TOKEN` privately in your environment first; do not paste it into chat, source code, or command arguments:
 
