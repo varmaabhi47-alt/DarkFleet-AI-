@@ -25,13 +25,13 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: original-artifact
 
-      - name: Isolate and verify original VV/VH best and last checkpoints
+      - name: Isolate and verify every original VV/VH checkpoint
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p recovered/VV recovered/VH
           for polarization in VV VH; do
-            for checkpoint in best last; do
+            for checkpoint in best last epoch_001 epoch_002 epoch_003 epoch_004 epoch_005; do
               source_file="$(find original-artifact -type f -path "*/${polarization}/${checkpoint}.pt" -print -quit)"
               if [ -z "$source_file" ]; then
                 echo "Missing original ${polarization}/${checkpoint}.pt" >&2
@@ -43,7 +43,7 @@ jobs:
             done
           done
 
-      - name: Preserve VV best checkpoint separately
+      - name: Preserve original VV best checkpoint separately
         uses: actions/upload-artifact@v4
         with:
           name: recovered-original-VV-best
@@ -51,7 +51,7 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      - name: Preserve VV last checkpoint separately
+      - name: Preserve original VV last checkpoint separately
         uses: actions/upload-artifact@v4
         with:
           name: recovered-original-VV-last
@@ -59,7 +59,47 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      - name: Preserve VH best checkpoint separately
+      - name: Preserve original VV epoch_001 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VV-epoch-001
+          path: recovered/VV/epoch_001.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VV epoch_002 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VV-epoch-002
+          path: recovered/VV/epoch_002.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VV epoch_003 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VV-epoch-003
+          path: recovered/VV/epoch_003.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VV epoch_004 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VV-epoch-004
+          path: recovered/VV/epoch_004.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VV epoch_005 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VV-epoch-005
+          path: recovered/VV/epoch_005.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VH best checkpoint separately
         uses: actions/upload-artifact@v4
         with:
           name: recovered-original-VH-best
@@ -67,10 +107,51 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
-      - name: Preserve VH last checkpoint separately
+      - name: Preserve original VH last checkpoint separately
         uses: actions/upload-artifact@v4
         with:
           name: recovered-original-VH-last
           path: recovered/VH/last.pt
           if-no-files-found: error
           retention-days: 90
+
+      - name: Preserve original VH epoch_001 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VH-epoch-001
+          path: recovered/VH/epoch_001.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VH epoch_002 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VH-epoch-002
+          path: recovered/VH/epoch_002.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VH epoch_003 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VH-epoch-003
+          path: recovered/VH/epoch_003.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VH epoch_004 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VH-epoch-004
+          path: recovered/VH/epoch_004.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve original VH epoch_005 checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VH-epoch-005
+          path: recovered/VH/epoch_005.pt
+          if-no-files-found: error
+          retention-days: 90
+
