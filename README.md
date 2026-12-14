@@ -263,7 +263,7 @@ src/darkfleet/ais.py              decoded AIS normalization and track screening
 src/darkfleet/track_store.py     persistent SQLite AIS observation store
 src/darkfleet/investigation.py   auditable AIS and sanctions investigation reports
 src/darkfleet/satellite.py       Sentinel-1 GRD catalogue metadata discovery
-src/darkfleet/satellite_match.py AIS/scene footprint and acquisition-time joins\nsrc/darkfleet/satellite_download.py authenticated Sentinel-1 product acquisition\nsrc/darkfleet/sar_preprocess.py SNAP graph generation\nsrc/darkfleet/sar_execute.py bounded SNAP GPT execution and output checks
+src/darkfleet/satellite_match.py AIS/scene footprint and acquisition-time joins\nsrc/darkfleet/satellite_download.py authenticated Sentinel-1 product acquisition\nsrc/darkfleet/safe_archive.py bounded SAFE ZIP extraction\nsrc/darkfleet/sar_provenance.py hash-backed scene provenance\nsrc/darkfleet/sar_preprocess.py SNAP graph generation\nsrc/darkfleet/sar_execute.py bounded SNAP GPT execution and output checks
 src/darkfleet/sar_evaluation.py single-scene SAR candidate/label evaluation
 config/sources.yaml        official source registry
 tests/                     synthetic unit tests
@@ -394,6 +394,25 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli associate-sar-candidates-ais \
 The preferred option is `--manifest`: DarkFleet reads `acquisitionPeriod/startTime` from the SAFE manifest and normalizes it to UTC. Alternatively, use `--scene-acquired-at` with a timezone-aware timestamp copied from authoritative product metadata. These options are mutually exclusive. The command records nearby MMSIs, distances, AIS timestamps and source provenance. Its distance and time windows are research parameters, not universal vessel-matching tolerances.
 
 A candidate without a nearby AIS report is labelled only as having no match in the supplied AIS data and time window. It is **not** labelled a dark vessel. Missing reports can result from AIS coverage, sampling, timing, geolocation uncertainty, or an incomplete feed. A nearby report is also not proof that the SAR bright target is that vessel. The association output is an evidence-review aid, not a vessel classifier or legal finding.
+
+### Safely extract a downloaded SAFE archive
+
+After downloading a Sentinel-1 product ZIP, use the bounded extractor rather than an unrestricted unzip command:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli extract-sentinel1-safe \
+  --archive data/imagery/S1_PRODUCT.zip \
+  --output-dir data/imagery/extracted \
+  --max-uncompressed-bytes 21474836480 \
+  --max-files 100000 \
+  --report data/processed/safe_extraction.json
+```
+
+The extractor refuses path traversal, absolute paths, symlinks, encrypted entries, duplicate paths, excessive file counts, excessive expanded size and suspicious compression ratios. It requires exactly one `manifest.safe` inside a `.SAFE` directory, never overwrites a non-empty destination, and removes partial files after failure. Defaults cap expanded content at 20 GiB and 100,000 files; increase only after checking available disk space. The report records the source archive SHA-256. Structural validation does not prove the product is authentic or scientifically suitable.
+
+### Reproducible scene provenance
+
+The end-to-end `run-sentinel1-scene-pipeline` now writes `scene_provenance.json` alongside `pipeline_report.json`. It records the SAFE manifest, acquisition timestamp, manifest/graph/raster SHA-256 hashes, requested GPT executable, resolved executable path, CRS, polarizations, DEM and processing chain. The current execution wrapper does not reliably expose a SNAP release string, so the provenance records that version as unknown rather than guessing. Hashes establish file identity, not scientific quality or correct calibration.
 
 ### Run the complete local single-scene workflow
 
