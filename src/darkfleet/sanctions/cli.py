@@ -28,6 +28,7 @@ from darkfleet.sar_preprocess import write_sentinel1_grd_graph
 from darkfleet.sar_execute import run_sentinel1_snap_graph
 from darkfleet.sar_qa import inspect_sentinel1_raster
 from darkfleet.sar_cfar import detect_sentinel1_cfar
+from darkfleet.sar_evaluation import evaluate_sar_candidates
 
 
 def download_text(url: str) -> str:
@@ -196,6 +197,16 @@ def main(argv: list[str] | None = None) -> int:
     cfar.add_argument("--max-candidates", type=int, default=100000)
     cfar.add_argument("--min-cluster-pixels", type=int, default=1)
 
+    sareval = sub.add_parser("evaluate-sentinel1-cfar", help="Evaluate one scene's GeoJSON candidates against labelled vessel-centre points")
+    sareval.add_argument("--predictions", type=Path, required=True, help="CFAR candidate GeoJSON FeatureCollection")
+    sareval.add_argument("--annotations", type=Path, required=True, help="Ground-truth vessel-centre GeoJSON FeatureCollection")
+    sareval.add_argument("--scene-id", required=True, help="Exact acquisition scene ID; keep scenes separated across dataset splits")
+    sareval.add_argument("--annotation-source", required=True, help="Dataset/annotation source name or URL")
+    sareval.add_argument("--annotation-license", required=True, help="License or terms applicable to the annotations")
+    sareval.add_argument("--max-distance-m", type=float, default=100.0, help="Maximum point-match distance in metres")
+    sareval.add_argument("--surveyed-area-km2", type=float, help="Optional documented exhaustively surveyed area; enables false alarms/km2")
+    sareval.add_argument("--output", type=Path, default=Path("data/processed/sar_evaluation.json"))
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -285,6 +296,15 @@ def main(argv: list[str] | None = None) -> int:
                 min_cluster_pixels=args.min_cluster_pixels,
             )
             count = result["cluster_count"]
+        elif args.command == "evaluate-sentinel1-cfar":
+            result = evaluate_sar_candidates(
+                args.predictions, args.annotations, scene_id=args.scene_id,
+                annotation_source=args.annotation_source, annotation_license=args.annotation_license,
+                max_distance_m=args.max_distance_m, surveyed_area_km2=args.surveyed_area_km2,
+            )
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = result["summary"]["true_positive_matches"]
         elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
@@ -427,6 +447,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Inspected GeoTIFF metadata ({count} bands); pixel data and scientific quality not validated; report {args.output}")
     elif args.command == "detect-sentinel1-cfar":
         print(f"CA-CFAR produced {count} experimental bright-target clusters; not confirmed vessels; GeoJSON {args.output}")
+    elif args.command == "evaluate-sentinel1-cfar":
+        metrics = result["summary"]
+        print(f"Evaluated scene {args.scene_id}: precision {metrics['precision']:.3f}, recall {metrics['recall']:.3f}, F1 {metrics['f1']:.3f}; report {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
