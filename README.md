@@ -17,9 +17,9 @@ DarkFleet AI is a research and compliance-support project that combines official
 
 ## Current status
 
-**Milestone 1 — sanctions data foundation (in progress).** The UK Sanctions List CSV adapter and OFAC SDN XML adapter are implemented; other jurisdiction-specific parsers remain planned.
+**Milestone 1 — sanctions data foundation (in progress).** UK Sanctions List CSV, OFAC SDN XML, and UN Security Council Consolidated List XML adapters are implemented. EU and additional national adapters remain planned.
 
-The first implementation provides a source registry, a UK-specific CSV adapter, an OFAC SDN XML parser, and a generic headered-CSV utility. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
+The implementation provides a source registry, UK-specific CSV and OFAC/UN XML parsers, and a generic headered-CSV utility. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
 
 ### Planned source coverage
 
@@ -57,7 +57,7 @@ python -m darkfleet.sanctions.cli ingest-csv \
   --output data/processed/ofac_sdn.jsonl
 ```
 
-The UK adapter preserves source columns and records provenance, including the authority's subject type, designation reference, regime, IMO number and ship attributes when present. The OFAC adapter streams the official SDN XML and retains source subject types, aliases, programs, typed identifiers and vessel attributes when supplied. It does not infer that every listed entity is a ship. Run OFAC ingestion with `PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-ofac-xml`. The generic `ingest-csv` command is for headered CSV files only; do not use it on OFAC's legacy headerless relational CSV files.
+The UK adapter preserves source columns and records provenance, including the authority's subject type, designation reference, regime, IMO number and ship attributes when present. The OFAC adapter streams the official SDN XML and retains source subject types, aliases, programs, typed identifiers and vessel attributes when supplied. It does not infer that every listed entity is a ship. Run OFAC ingestion with `PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-ofac-xml`. The UN adapter preserves the authority's Individual/Entity classification, reference number, aliases, addresses, document metadata and committee/regime data. UN entries are not labelled as vessel designations. Run it with `PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-un-xml`. The generic `ingest-csv` command is for headered CSV files only; do not use it on OFAC's legacy headerless relational CSV files.
 
 ## Design principles
 
@@ -80,6 +80,12 @@ OFAC SDN XML:
 
 ```bash
 PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-ofac-xml
+```
+
+UN Security Council Consolidated List XML:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-un-xml
 ```
 
 The default output is `data/processed/uk_sanctions_list.jsonl`. Override it with `--output PATH` or the source URL with `--url URL`.
