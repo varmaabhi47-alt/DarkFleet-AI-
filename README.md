@@ -173,6 +173,24 @@ The downloader resolves an exact product name to one OData UUID, requires a bear
 
 This creates spatial/temporal overlap candidates only. It does not confirm a vessel is visible in the SAR pixels, and it does not classify any vessel as dark or suspicious. The next stage must acquire the scene, run a separately validated SAR detector, and compare actual image detections with AIS positions. The xView3 fourth-place reference code is a research baseline, not a ready-to-run dependency: its published environment pins Python 3.9, PyTorch 1.10/CUDA 10.2 and older geospatial packages, and the repository does not include a ready-to-use trained checkpoint. We will port only the necessary preprocessing/inference pieces after checking dataset terms and obtaining a reproducible checkpoint; no model output is claimed at this stage. Sentinel-1 SAR is useful when optical imagery is obstructed by cloud or darkness, but detections still require image processing and independent review. The xView3 challenge provides a relevant Sentinel-1 ship-detection benchmark and the DIUx-xView fourth-place reference implementation is Apache-2.0 licensed; dataset and model-weight terms must be checked separately before redistribution or commercial reuse.
 
+### Research-only OSSDD prototype dataset
+
+For the first labelled SAR experiment, DarkFleet selects OSSDD. It provides Sentinel-1 VV/VH image chips, AABB/RBB labels and official train/validation/test splits. The annotations, metadata and accompanying code are labelled CC-BY-NC-SA-4.0, so this workflow is **non-commercial research only**. Underlying Sentinel-1 imagery has separate Copernicus terms. Review the current dataset card and preserve attribution/ShareAlike obligations.
+
+Dataset: https://huggingface.co/datasets/sylviaHoch/OpenSARShip-Ship-Detection-Dataset
+
+After extracting the dataset so the root contains `metadata.csv`, `Chip_VV/` (or `Chip_VH/`) and `Metadata_aabb/`, run:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli inspect-ossdd \
+  --dataset-root data/ossdd --split val --polarization VV \
+  --max-chips 5000 --output data/processed/ossdd_val_manifest.json
+```
+
+The command checks metadata rows, expected chip and annotation files, declared AABB counts and in-bounds pixel coordinates. It records the official split and emits an auditable manifest. Training chips are documented as 700×700 and validation/test chips as 512×512. It deliberately keeps labels in pixel coordinates: the published chip metadata does not provide a per-chip WGS84 transform, so converting centres to map coordinates would be fabricated. This is not model training or an accuracy benchmark. Keep the official split intact.
+
+The dataset offers a ZIP archive and WebDataset shards. The full corpus is sizeable; begin with a small split/shard subset. The command does not download data automatically, so storage and download remain under your control.
+
 ## Repository layout
 
 ```text
