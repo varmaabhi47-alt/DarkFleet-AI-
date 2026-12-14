@@ -59,25 +59,26 @@ def infer_sentinel1_scene(input_raster, checkpoint_path, output_path, *,
         for top in range(0,height,step):
             for left in range(0,width,step):
                 w=min(tile_size,width-left); h=min(tile_size,height-top)
-                if w<tile_size or h<tile_size:
-                    left=max(0,width-tile_size); top=max(0,height-tile_size); w=h=tile_size
+                if w<tile_size:
+                    left=max(0,width-tile_size); w=tile_size
+                if h<tile_size:
+                    top=max(0,height-tile_size); h=tile_size
                 win=Window(left,top,w,h)
                 if not any(x.col_off==win.col_off and x.row_off==win.row_off for x in windows): windows.append(win)
         if len(windows)>max_tiles: raise ValueError(f"Scene requires {len(windows)} tiles, above max_tiles={max_tiles}; crop area of interest")
         candidates=[]
         for start in range(0,len(windows),batch_size):
-            batch_windows=windows[start:start+batch_size]; tensors=[]; arrays=[]
+            batch_windows=windows[start:start+batch_size]; tensors=[]
             for win in batch_windows:
                 masked=ds.read(1,window=win,masked=True).astype("float32")
                 raw=np.asarray(masked.data,dtype=np.float32)
                 valid=(~np.ma.getmaskarray(masked)) & np.isfinite(raw)
                 vals=raw[valid]
-                if not vals.size: arrays.append(None); tensors.append(None); continue
+                if not vals.size: tensors.append(None); continue
                 lo,hi=np.percentile(vals,[1,99])
                 if not np.isfinite(lo) or hi<=lo: hi=lo+1.0
                 scaled=np.zeros(raw.shape,dtype=np.float32)
                 scaled[valid]=np.clip((raw[valid]-lo)/(hi-lo),0,1)
-                arrays.append(valid)
                 tensors.append(torch.from_numpy(scaled.copy()).unsqueeze(0).repeat(3,1,1))
             valid_pairs=[(i,t) for i,t in enumerate(tensors) if t is not None]
             if not valid_pairs: continue
