@@ -34,6 +34,7 @@ from darkfleet.sar_parameter_sweep import run_sar_parameter_sweep
 from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 from darkfleet.ossdd_training import train_ossdd_detector
 from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predictions
+from darkfleet.ossdd_georeference import georeference_ossdd_predictions
 from darkfleet.ossdd_comparison import run_ossdd_cfar_baseline, compare_ossdd_cfar_and_model
 from darkfleet.ossdd_webdataset import materialize_ossdd_webdataset
 from darkfleet.sar_vessel_intel import associate_cfar_candidates_with_ais
@@ -316,6 +317,11 @@ def main(argv: list[str] | None = None) -> int:
     inferml.add_argument("--score-floor", type=float, default=0.001)
     inferml.add_argument("--max-detections", type=int, default=300)
 
+    georefml = sub.add_parser("georeference-ossdd-predictions", help="Convert pixel-space detections to WGS84 only when GeoTIFF georeferencing exists")
+    georefml.add_argument("--dataset-root", type=Path, required=True)
+    georefml.add_argument("--predictions", type=Path, required=True)
+    georefml.add_argument("--output", type=Path, required=True)
+
     evalml = sub.add_parser("evaluate-ossdd-detector", help="Calculate pixel-space AP50 and threshold metrics against OSSDD annotations")
     evalml.add_argument("--predictions", type=Path, required=True)
     evalml.add_argument("--annotations", type=Path, required=True)
@@ -522,6 +528,9 @@ def main(argv: list[str] | None = None) -> int:
                 score_floor=args.score_floor, max_detections=args.max_detections,
             )
             count = len(result["predictions"])
+        elif args.command == "georeference-ossdd-predictions":
+            result = georeference_ossdd_predictions(args.dataset_root, args.predictions, args.output)
+            count = result["darkfleet_metadata"]["georeferenced_candidate_count"]
         elif args.command == "evaluate-ossdd-detector":
             result = evaluate_ossdd_predictions(
                 args.predictions, args.annotations,
@@ -711,6 +720,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Completed {count} training epochs; train loss {last['train_loss_mean']:.4f}, validation loss {last['validation_loss_mean']:.4f}; losses are not detection metrics; checkpoint {args.checkpoint}; report {args.output}")
     elif args.command == "infer-ossdd-detector":
         print(f"Generated {count} OSSDD pixel-space ship candidates on {result['image_count']} {result['info']['split']} chips; not georeferenced; report {args.output}")
+    elif args.command == "georeference-ossdd-predictions":
+        print(f"Georeferenced {count} OSSDD candidates using source GeoTIFF CRS/affine metadata; GeoJSON {args.output}")
     elif args.command == "evaluate-ossdd-detector":
         print(f"Evaluated {result['image_count']} OSSDD chips: AP@IoU {result['iou_threshold']:.2f}={result['average_precision_at_iou']:.3f}, precision={result['precision_at_score_threshold']:.3f}, recall={result['recall_at_score_threshold']:.3f}; pixel-space only; report {args.output}")
     elif args.command == "run-ossdd-cfar":
