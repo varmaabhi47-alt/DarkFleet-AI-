@@ -1,6 +1,6 @@
 """GitHub Actions daily runner. All outputs are source-backed or explicitly unavailable."""
 from __future__ import annotations
-import json, os, sys, io, time
+import json, os, sys, io, time, subprocess
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timezone
@@ -29,17 +29,33 @@ def main()->int:
         ("eu","ingest-eu-xml",data/"eu_financial_sanctions.jsonl"),
     ]
     sanction_paths=[]
-    for name,command,path in sanctions:
-        source_started=time.monotonic()
-        captured=io.StringIO()
-        with redirect_stdout(captured), redirect_stderr(captured):
-            rc=cli_main([command,"--output",str(path)])
-        state="success" if rc==0 and path.exists() and path.stat().st_size else "error"
+    def ingest_sanction(item):
+        name,command,path=item
+        started_at=time.monotonic()
+        try:
+            result=subprocess.run(
+                [sys.executable,"-c",
+                 "from darkfleet.sanctions.cli import main; raise SystemExit(main())",
+                 command,"--output",str(path)],
+                cwd=ROOT,capture_output=True,text=True,timeout=180,check=False)
+            detail=(result.stderr or result.stdout or "")[-2000:]
+            ok=result.returncode==0 and path.exists() and path.stat().st_size>0
+            return name,path,("success" if ok else "error"),detail,round(time.monotonic()-started_at,2)
+        except subprocess.TimeoutExpired as exc:
+            detail=((exc.stderr or exc.stdout or "") if isinstance(exc.stderr,str) else "Sanctions source exceeded its 180-second limit.")[-2000:]
+            return name,path,"error",detail,round(time.monotonic()-started_at,2)
+        except Exception as exc:
+            return name,path,"error",f"{type(exc).__name__}: {exc}",round(time.monotonic()-started_at,2)
+    # These four official sanctions feeds are independent. Fetch them concurrently;
+    # keep GFW requests sequential below to respect its API quota and rate limits.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        sanction_results=list(pool.map(ingest_sanction,sanctions))
+    for name,path,state,detail,latency in sanction_results:
         status["sources"][name]={"status":state,"completed_at":datetime.now(timezone.utc).isoformat(),
-                                 "output":str(path.relative_to(ROOT)),"detail":captured.getvalue()[-2000:],
-                                 "latency_seconds":round(time.monotonic()-source_started,2)}
+                                 "output":str(path.relative_to(ROOT)),"detail":detail,
+                                 "latency_seconds":latency}
         if state=="success": sanction_paths.append(path)
-        else: status["errors"].append({"source":name,"reason":captured.getvalue()[-2000:] or f"ingestion command returned {rc} or produced no data"})
+        else: status["errors"].append({"source":name,"reason":detail or "Ingestion failed or produced no data."})
     config=json.loads((ROOT/"config/maritime_regions.json").read_text(encoding="utf-8"))
     gfw_started=time.monotonic()
     gfw_results=[];gfw_sources={};gfw_states=[]
