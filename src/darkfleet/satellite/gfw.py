@@ -64,7 +64,7 @@ def _polygon(bbox: list[float]) -> dict[str, Any]:
     return {"type": "Polygon", "coordinates": [[[west,south],[east,south],[east,north],[west,north],[west,south]]]}
 
 def _request(url: str, token: str, *, method: str = "GET", body: dict | None = None,
-             timeout: int = 60, opener: Callable = urllib.request.urlopen) -> Any:
+             timeout: int = 25, opener: Callable = urllib.request.urlopen) -> Any:
     data = json.dumps(body).encode("utf-8") if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={
         "Authorization": "Bearer " + token,
@@ -72,7 +72,7 @@ def _request(url: str, token: str, *, method: str = "GET", body: dict | None = N
         "Content-Type": "application/json",
         "User-Agent": "DarkFleet-AI research client",
     })
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             with opener(req, timeout=timeout) as response:
                 payload = json.loads(response.read().decode("utf-8"))
@@ -82,7 +82,7 @@ def _request(url: str, token: str, *, method: str = "GET", body: dict | None = N
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", "replace")[:1000]
             rate_limit = _rate_limit_headers(exc.headers)
-            if exc.code == 429 and attempt < 2:
+            if exc.code == 429 and attempt < 1:
                 time.sleep(2 ** attempt)
                 continue
             if exc.code == 429:
