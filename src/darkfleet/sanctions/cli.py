@@ -409,9 +409,9 @@ def main(argv: list[str] | None = None) -> int:
             with args.output.open("w", encoding="utf-8") as handle:
                 handle.write(json.dumps({"_meta": True, "status": result.get("status"),
                     "retrieved_at": result.get("retrieved_at"), "sources": result.get("sources"),
-                    "error": result.get("error")}, ensure_ascii=False) + "\\n")
+                    "error": result.get("error")}, ensure_ascii=False) + "\n")
                 for row in result.get("records", []):
-                    handle.write(json.dumps(row, ensure_ascii=False) + "\\n")
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
             count = result.get("record_count", 0)
         elif args.command == "verify-gee-sar":
             from darkfleet.satellite.gee_sar import verify_events
@@ -440,7 +440,7 @@ def main(argv: list[str] | None = None) -> int:
             result = {"matches":[{"vessel":v,"matches":match_vessel_to_sanctions(v,sanctions)}
                 for v in vessels], "notice":"Identity candidates require human review; not legal determinations."}
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
             count = sum(len(x["matches"]) for x in result["matches"])
         elif args.command == "ai-brief":
             from darkfleet.reports.ai_brief import write_briefs
