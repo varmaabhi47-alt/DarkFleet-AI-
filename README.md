@@ -249,6 +249,8 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli evaluate-ossdd-detector \
   --output data/processed/ossdd_val_vh_metrics.json
 ```
 
+Training seeds Python, NumPy and PyTorch and enables deterministic cuDNN settings where supported. Each checkpoint now carries schema version 1.0, the train/validation manifest SHA-256 hashes, dataset/polarization/license metadata, preprocessing specification, seed, and an explicit note that bit-for-bit reproducibility is not guaranteed across hardware or library versions. Inference refuses checkpoints with missing metadata, incompatible preprocessing, or a VV/VH polarization mismatch with the selected COCO manifest. Older checkpoints without schema metadata must be retrained or explicitly migrated; they are not silently accepted.
+
 Inference is restricted to validation or test exports and writes candidate boxes in image-pixel coordinates. Evaluation reports 101-point interpolated AP at IoU 0.50 (AP50), plus precision, recall and F1 at the selected confidence threshold. These are chip-level dataset metrics, not geospatial vessel positions. Do not use validation results as final generalization claims. Once model choices are frozen, run inference/evaluation on the untouched official test split exactly once and preserve the test report.
 
 ### Compare the neural detector with a CFAR baseline on the same chips
