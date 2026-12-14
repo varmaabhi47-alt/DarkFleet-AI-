@@ -27,6 +27,7 @@ from darkfleet.satellite_download import download_sentinel1_product
 from darkfleet.sar_preprocess import write_sentinel1_grd_graph
 from darkfleet.sar_execute import run_sentinel1_snap_graph
 from darkfleet.sar_qa import inspect_sentinel1_raster
+from darkfleet.sar_cfar import detect_sentinel1_cfar
 
 
 def download_text(url: str) -> str:
@@ -184,6 +185,17 @@ def main(argv: list[str] | None = None) -> int:
     sarqa.add_argument("--input", type=Path, required=True, help="Processed Sentinel-1 GeoTIFF")
     sarqa.add_argument("--output", type=Path, default=Path("data/processed/sar_raster_qa.json"))
 
+    cfar = sub.add_parser("detect-sentinel1-cfar", help="Run experimental CA-CFAR candidate detection on calibrated linear-intensity GeoTIFF")
+    cfar.add_argument("--input", type=Path, required=True)
+    cfar.add_argument("--output", type=Path, required=True)
+    cfar.add_argument("--band", type=int, default=1)
+    cfar.add_argument("--pfa", type=float, default=1e-6)
+    cfar.add_argument("--guard-cells", type=int, default=2)
+    cfar.add_argument("--reference-cells", type=int, default=8)
+    cfar.add_argument("--max-pixels", type=int, default=5000000)
+    cfar.add_argument("--max-candidates", type=int, default=100000)
+    cfar.add_argument("--min-cluster-pixels", type=int, default=1)
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -265,7 +277,17 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["band_count"]
-        elif args.command == "compare-sentinel1-ais":
+        elif args.command == "detect-sentinel1-cfar":
+            result = detect_sentinel1_cfar(
+                args.input, args.output, band=args.band, pfa=args.pfa,
+                guard_cells=args.guard_cells, reference_cells=args.reference_cells,
+                max_pixels=args.max_pixels, max_candidates=args.max_candidates,
+                min_cluster_pixels=args.min_cluster_pixels,
+            )
+            count = result["cluster_count"]
+        elif args.command == "detect-sentinel1-cfar":
+        print(f"CA-CFAR produced {count} experimental bright-target clusters; not confirmed vessels; GeoJSON {args.output}")
+    elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
