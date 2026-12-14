@@ -64,12 +64,22 @@ class SatelliteMatchTests(unittest.TestCase):
         self.assertTrue(point_in_geojson_geometry(-179.5, 0, geometry))
         self.assertFalse(point_in_geojson_geometry(0, 0, geometry))
 
+    def test_rejects_non_sentinel_collection_and_invalid_mmsi(self):
+        other_scene = dict(self.scene, collection="sentinel-2-l2a")
+        bad_ais = dict(self.ais[0], mmsi="123")
+        result = match_ais_to_sentinel1_scenes(self.ais, [other_scene])
+        self.assertEqual(result["catalogue_scenes_rejected"], 1)
+        result = match_ais_to_sentinel1_scenes([bad_ais], [self.scene])
+        self.assertEqual(result["ais_observations_rejected"], 1)
+        self.assertEqual(result["candidate_overlap_count"], 0)
+
     def test_rejects_bad_scene_metadata_and_invalid_tolerance(self):
         bad_scene = {"id": "bad", "geometry": self.geometry, "properties": {}}
         result = match_ais_to_sentinel1_scenes(self.ais, [bad_scene])
         self.assertEqual(result["catalogue_scenes_rejected"], 1)
-        with self.assertRaises(ValueError):
-            match_ais_to_sentinel1_scenes(self.ais, [self.scene], time_tolerance_minutes=-1)
+        for invalid in (-1, float("nan"), float("inf")):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                match_ais_to_sentinel1_scenes(self.ais, [self.scene], time_tolerance_minutes=invalid)
 
 
 if __name__ == "__main__":
