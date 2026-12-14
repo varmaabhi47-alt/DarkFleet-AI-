@@ -35,6 +35,7 @@ from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 from darkfleet.ossdd_training import train_ossdd_detector
 from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predictions
 from darkfleet.ossdd_comparison import run_ossdd_cfar_baseline, compare_ossdd_cfar_and_model
+from darkfleet.ossdd_webdataset import materialize_ossdd_webdataset
 from darkfleet.sar_vessel_intel import associate_cfar_candidates_with_ais
 from darkfleet.sar_metadata import extract_sentinel1_acquisition_time
 from darkfleet.sar_pipeline import run_sentinel1_scene_pipeline
@@ -270,6 +271,12 @@ def main(argv: list[str] | None = None) -> int:
     sarsweep.add_argument("--max-pixels", type=int, default=1000000)
     sarsweep.add_argument("--max-candidates", type=int, default=100000)
 
+    ossddstream = sub.add_parser("materialize-ossdd-webdataset", help="Stream bounded OSSDD train/validation samples from Hugging Face; never accesses test shards")
+    ossddstream.add_argument("--output-dir", type=Path, required=True)
+    ossddstream.add_argument("--train-samples", type=int, default=500)
+    ossddstream.add_argument("--val-samples", type=int, default=500)
+    ossddstream.add_argument("--revision", default="main")
+
     ossdd = sub.add_parser("inspect-ossdd", help="Validate OSSDD chip files and pixel-space ship annotations for non-commercial research")
     ossdd.add_argument("--dataset-root", type=Path, required=True)
     ossdd.add_argument("--split", choices=["all", "train", "val", "test"], default="all")
@@ -481,6 +488,12 @@ def main(argv: list[str] | None = None) -> int:
                 max_candidates=args.max_candidates,
             )
             count = result["configuration_count"]
+        elif args.command == "materialize-ossdd-webdataset":
+            result = materialize_ossdd_webdataset(
+                args.output_dir, train_samples=args.train_samples,
+                val_samples=args.val_samples, revision=args.revision,
+            )
+            count = sum(x["samples_materialized"] for x in result["splits"].values())
         elif args.command == "inspect-ossdd":
             result = inspect_ossdd_dataset(args.dataset_root, split=args.split,
                                            polarization=args.polarization, max_chips=args.max_chips,
