@@ -101,6 +101,7 @@ The default output is `data/processed/uk_sanctions_list.jsonl`. Override it with
 ```text
 src/darkfleet/sanctions/   sanctions ingestion and normalization
 src/darkfleet/identity_history.py source-backed vessel history and relationship changes
+src/darkfleet/observations.py     provenance and identifier validation
 config/sources.yaml        official source registry
 tests/                     synthetic unit tests
 data/processed/            local generated outputs (not committed)
@@ -108,7 +109,7 @@ data/processed/            local generated outputs (not committed)
 
 ## Vessel identity resolution
 
-The identity resolver validates IMO check digits and treats matching valid IMO numbers as strong identity evidence. MMSI matches remain provisional; names alone are low-confidence review candidates. The source-backed history builder groups only by valid IMO and records reported name, flag, owner, operator and manager observations with both source references and observation times. It does not invent effective dates or infer wrongdoing. The relationship graph links vessels to owner/operator/manager/charterer records only from explicit source observations; company nodes are merged only by source-provided stable identifiers, while name-only parties remain separate review candidates. These edges are not legal conclusions about beneficial ownership or control. Build a history from a prepared observation JSONL file with `build-vessel-history`, or a graph with `build-relationship-graph`.
+The identity resolver validates IMO check digits and treats matching valid IMO numbers as strong identity evidence. MMSI matches remain provisional; names alone are low-confidence review candidates. The observation validator checks HTTP(S) source URLs, source IDs, timezone-aware observation timestamps and valid IMO check digits before downstream processing; it reports accepted and rejected records without claiming source authenticity. Run `PYTHONPATH=src python -m darkfleet.sanctions.cli validate-observations --input observations.jsonl`. The source-backed history builder groups only by valid IMO and records reported name, flag, owner, operator and manager observations with both source references and observation times. It does not invent effective dates or infer wrongdoing. The relationship graph links vessels to owner/operator/manager/charterer records only from explicit source observations; company nodes are merged only by source-provided stable identifiers, while name-only parties remain separate review candidates. These edges are not legal conclusions about beneficial ownership or control. Build a history from a prepared observation JSONL file with `build-vessel-history`, or a graph with `build-relationship-graph`.
 
 ## Limitations
 
