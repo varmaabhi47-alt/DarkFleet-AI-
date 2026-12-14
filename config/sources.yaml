@@ -54,5 +54,5 @@ sources:
     url: https://scsanctions.un.org/resources/xml/en/consolidated.xml
     landing_page: https://www.un.org/securitycouncil/content/un-sc-consolidated-list
     includes_vessel_designations: not_assumed
-    status: planned
-    legal_note: "Primarily individuals and entities; preserve subject type and applicable committee/regime."
+    status: xml_adapter_integrated
+    legal_note: "The UN Consolidated List covers individuals and entities; preserve committee-specific measures. It is not a vessel designation list."
