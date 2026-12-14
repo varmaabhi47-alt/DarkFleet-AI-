@@ -94,6 +94,6 @@ def match_vessel_to_sanctions(vessel: Mapping[str,Any], sanctions: Iterable[Mapp
 
 def _result(record: Mapping[str,Any],tier: str,score: float,fields: list[str]) -> dict[str,Any]:
     return {"match_tier":tier,"confidence_score":round(score,4),"matched_fields":sorted(set(fields)),
-        "sanctions_record":dict(record),"evidence_links":[record.get("source_url")] if record.get("source_url") else [],
+        "sanctions_record":dict(record),"raw_authority_fields":record.get("raw_source_record",dict(record)),"evidence_links":[record.get("source_url")] if record.get("source_url") else [],
         "human_review_required":True,
         "notice":"Research identity candidate only; verify against the issuing authority and primary records."}
