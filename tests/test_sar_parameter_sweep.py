@@ -49,10 +49,11 @@ class SarParameterSweepTests(unittest.TestCase):
             }), encoding="utf-8")
             result = run_sar_parameter_sweep(manifest, root/"out", required_split="validation", max_pixels=10000)
             saved = json.loads((root/"out"/"parameter_sweep.json").read_text(encoding="utf-8"))
+            candidate_exists = (root/"out"/"config_01"/"scene_001.geojson").exists()
         self.assertEqual(result["configuration_count"], 2)
         self.assertEqual(result["scene_count"], 2)
         self.assertEqual(saved["best_configuration_by_micro_f1"], result["best_configuration_by_micro_f1"])
-        self.assertTrue((root/"out"/"config_01"/"scene_001.geojson").exists())
+        self.assertTrue(candidate_exists)
 
     def test_rejects_wrong_split_and_excessive_grid(self):
         with tempfile.TemporaryDirectory() as tmp:
