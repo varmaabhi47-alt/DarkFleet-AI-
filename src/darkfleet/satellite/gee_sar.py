@@ -98,7 +98,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
             image = ee_module.Image(collection.first())
             # ESA WorldCover water class 80 is used as a conservative land exclusion
             # where coverage exists; masked pixels outside WorldCover remain unclassified.
-            water = ee_module.ImageCollection("ESA/WorldCover/v200").first().select("Map").eq(80)
+            water = ee_module.ImageCollection("MODIS/006/MOD44W").sort("system:time_start", False).first().select("water_mask").bitwiseAnd(1).eq(1)
             vv = image.select("VV").updateMask(water)
             local_mean = vv.focal_mean(radius=150, units="meters")
             local_std = vv.reduceNeighborhood(ee_module.Reducer.stdDev(),
