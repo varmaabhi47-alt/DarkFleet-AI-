@@ -171,8 +171,12 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
                 "rate_limit":payload.get("_darkfleet_rate_limit",{})})
             if next_offset is None or not entries or int(next_offset) <= offset:
                 break
+            if page == max_pages - 1:
+                page_status[-1]["truncated"] = True
+                page_status[-1]["next_offset"] = int(next_offset)
+                break
             offset = int(next_offset)
-    event_status = "partial" if any(p.get("status")=="error" for p in page_status) else "success"
+    event_status = "partial" if any(p.get("status")=="error" or p.get("truncated") for p in page_status) else "success"
     return {"status":event_status,"source":"Global Fishing Watch API v3 Events",
         "api_version":API_VERSION,"retrieved_at":_utc_now(),"query":{"bbox":box,
         "start_date":start.isoformat(),"end_date_exclusive":(end + timedelta(days=1)).isoformat()},
