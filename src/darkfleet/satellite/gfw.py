@@ -107,7 +107,9 @@ def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | 
                         if isinstance(row, dict):
                             rows.append({**row, "record_type":"sar_unmatched_grid_cell",
                                 "coordinate_semantics":"aggregated_grid_cell_centre",
-                                "source_dataset":SAR_DATASET})
+                                "source_dataset":SAR_DATASET,"source_url":url,
+                                "retrieved_at":_utc_now(),"api_version":API_VERSION,
+                                "query_bbox":box})
     return {"status":"success","source":"Global Fishing Watch API v3 4Wings",
         "api_version":API_VERSION,"source_url":url,"retrieved_at":_utc_now(),
         "query":{"bbox":box,"start_date":start.isoformat(),"end_date_exclusive":end.isoformat(),
@@ -147,13 +149,16 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
             for row in entries:
                 if isinstance(row, dict):
                     all_records.append({**row,"record_type":kind,"source_dataset":dataset,
-                        "source_url":url,"retrieved_at":_utc_now(),"api_version":API_VERSION})
+                        "source_url":url,"retrieved_at":_utc_now(),"api_version":API_VERSION,
+                        "query_bbox":box,"query_start_date":start.isoformat(),
+                        "query_end_date_exclusive":end.isoformat()})
             next_offset = payload.get("nextOffset")
             page_status.append({"type":kind,"page":page+1,"offset":offset,"returned":len(entries)})
             if next_offset is None or not entries or int(next_offset) <= offset:
                 break
             offset = int(next_offset)
-    return {"status":"success","source":"Global Fishing Watch API v3 Events",
+    event_status = "partial" if any(p.get("status")=="error" for p in page_status) else "success"
+    return {"status":event_status,"source":"Global Fishing Watch API v3 Events",
         "api_version":API_VERSION,"retrieved_at":_utc_now(),"query":{"bbox":box,
         "start_date":start.isoformat(),"end_date_exclusive":end.isoformat()},
         "pages":page_status,"records":all_records,"record_count":len(all_records),\n        "error": next((p for p in page_status if p.get("status")=="error"),None),
