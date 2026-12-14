@@ -14,4 +14,11 @@ class RiskScoringTests(unittest.TestCase):
         self.assertEqual(result["triage_score"],10)
         self.assertIn("not a probability",NOTICE)
 
+
+    def test_ais_gap_is_a_research_signal_not_proof_of_disabling(self):
+        result=score_vessel("ais_gap",[])
+        self.assertEqual(result["triage_score"],20)
+        self.assertEqual(result["triage_components"][0]["signal"],"GFW_AIS_gap_event")
+        self.assertIn("not a probability",result["triage_score_notice"])
+
 if __name__=="__main__": unittest.main()
