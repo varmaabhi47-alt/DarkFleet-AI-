@@ -232,6 +232,7 @@ def _train_one(dataset_root: Path, train_path: Path, val_path: Path, out_dir: Pa
         train_mean = sum(train_losses) / len(train_losses)
         val_mean = sum(val_losses) / len(val_losses)
         history.append({"epoch": epoch, "train_loss": train_mean, "validation_loss": val_mean,
+                        "validation_seed": validation_seed,
                         "train_batches": len(train_losses), "validation_batches": len(val_losses)})
         save_checkpoint(out_dir / f"epoch_{epoch:03d}.pt", epoch, val_mean, False)
         if val_mean < best_loss:
@@ -241,14 +242,16 @@ def _train_one(dataset_root: Path, train_path: Path, val_path: Path, out_dir: Pa
 
     curve_path = out_dir / "training_curves.csv"
     with curve_path.open("w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["epoch", "train_loss", "validation_loss", "train_batches", "validation_batches"])
+        writer = csv.DictWriter(f, fieldnames=["epoch", "train_loss", "validation_loss", "validation_seed", "train_batches", "validation_batches"])
         writer.writeheader(); writer.writerows(history)
     report = {"status": "training_complete", "polarization": polarization, "best_epoch": best_epoch,
               "best_validation_loss": best_loss, "history": history,
               "checkpoints": {"best": str(out_dir / "best.pt"), "last": str(out_dir / "last.pt"),
                               "per_epoch_directory": str(out_dir)},
               "training_curves_csv": str(curve_path), "train_images": len(train_doc["images"]),
-              "validation_images": len(val_doc["images"]), "test_split_used": False,
+              "train_images_available": train_available,
+              "validation_images": len(val_doc["images"]),
+              "validation_images_available": val_available, "test_split_used": False,
               "validation_loss_is_not_detection_accuracy": True}
     (out_dir / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report
