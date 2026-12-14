@@ -61,11 +61,20 @@ def ingest_csv(
     output: Path,
     *,
     normalizer: Callable[..., dict] = normalize_csv_row,
+    skip_report_date: bool = False,
 ) -> int:
     text = download_text(url)
-    reader = csv.DictReader(io.StringIO(text))
+    csv_text = text
+    if skip_report_date:
+        first_line = text.splitlines()[0].strip() if text.splitlines() else ""
+        if first_line.lower().startswith("report date"):
+            csv_text = "\n".join(text.splitlines()[1:])
+    reader = csv.DictReader(io.StringIO(csv_text))
     if not reader.fieldnames or len(reader.fieldnames) < 2:
         raise ValueError("CSV header appears missing or malformed; refusing to ingest.")
+    normalized_headers = {str(name).strip().lower() for name in reader.fieldnames if name}
+    if skip_report_date and not {"unique id", "individual, entity, ship"}.issubset(normalized_headers):
+        raise ValueError("UK Sanctions List CSV headers do not match the documented UKSL schema; refusing to ingest.")
 
     retrieved_at = datetime.now(timezone.utc).isoformat()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -447,7 +456,7 @@ def main(argv: list[str] | None = None) -> int:
             result = write_briefs(args.input, args.output)
             count = len(result.get("briefs", []))
         elif args.command == "ingest-uk-csv":
-            count = ingest_csv("uk_sanctions_list", "GB", args.url, args.output, normalizer=normalize_uk_row)
+            count = ingest_csv("uk_sanctions_list", "GB", args.url, args.output, normalizer=normalize_uk_row, skip_report_date=True)
         elif args.command == "ingest-ofac-xml":
             count = ingest_ofac_xml(args.url, args.output)
         elif args.command == "ingest-un-xml":

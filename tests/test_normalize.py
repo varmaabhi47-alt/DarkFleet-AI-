@@ -1,5 +1,9 @@
 """Synthetic fixtures only; these are not real sanctions records."""
 import unittest
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from darkfleet.sanctions.cli import ingest_csv
 
 from darkfleet.sanctions.normalize import normalize_csv_row, normalize_uk_row
 
@@ -71,6 +75,31 @@ class NormalizeTests(unittest.TestCase):
         self.assertIsNone(record["subject"]["imo"])
         self.assertIsNone(record["subject"]["mmsi"])
 
+
+    def test_uk_csv_ingestion_skips_report_date_preamble(self):
+        csv_text = (
+            "Report Date: 14-Dec-2026\n"
+            'Unique ID,"Individual, Entity, Ship",Name 6,IMO number,Regime Name\n'
+            "UKTEST-003,Ship,SYNTHETIC TEST TANKER,1234567,Test Regime\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "uk.jsonl"
+            with patch("darkfleet.sanctions.cli.download_text", return_value=csv_text):
+                count = ingest_csv("uk_sanctions_list", "GB", "https://example.invalid/uk.csv",
+                    output, normalizer=normalize_uk_row, skip_report_date=True)
+            self.assertEqual(count, 1)
+            row = __import__("json").loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(row["subject"]["authority_subject_type"], "Ship")
+            self.assertEqual(row["subject"]["imo"], "1234567")
+
+    def test_uk_csv_ingestion_rejects_unexpected_schema(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "uk.jsonl"
+            with patch("darkfleet.sanctions.cli.download_text",
+                       return_value="Report Date: today\nwrong,header\nvalue,here\n"):
+                with self.assertRaisesRegex(ValueError, "documented UKSL schema"):
+                    ingest_csv("uk_sanctions_list", "GB", "https://example.invalid/uk.csv",
+                        output, normalizer=normalize_uk_row, skip_report_date=True)
 
 if __name__ == "__main__":
     unittest.main()

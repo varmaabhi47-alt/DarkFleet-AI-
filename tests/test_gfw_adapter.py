@@ -33,7 +33,8 @@ class GFWTests(unittest.TestCase):
         self.assertEqual(row["detections"],3)
         self.assertIn("source_url",row);self.assertIn("retrieved_at",row)
         self.assertEqual(result["rate_limit"]["x-ratelimit-daily-remaining-requests"],49990)
-        self.assertIsInstance(seen["body"]["geojson"],str)
+        self.assertEqual(seen["body"]["geojson"]["type"],"Polygon")
+        self.assertEqual(len(seen["body"]["geojson"]["coordinates"][0]),5)
         self.assertIn("matched",seen["url"])
 
     def test_events_uses_bounded_pagination_and_both_event_types(self):
@@ -44,6 +45,8 @@ class GFWTests(unittest.TestCase):
         result=fetch_events([1,2,3,4],days=2,token="secret",opener=opener)
         self.assertEqual(result["status"],"success")
         self.assertEqual(len(calls),3)
+        self.assertTrue(all("/v3/events?" in call[0] and "/api/v3/events" not in call[0] for call in calls))
+        self.assertTrue(all(call[1]["startDate"] and call[1]["endDate"] for call in calls))
         datasets={x[1]["datasets"][0] for x in calls}
         self.assertEqual(len(datasets),3)
         self.assertTrue(all("geometry" in x[1] for x in calls))
