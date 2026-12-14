@@ -159,6 +159,9 @@ def main(argv: list[str] | None = None) -> int:
 
     investigate = sub.add_parser("investigate-vessel", help="Build a vessel track and sanctions evidence report by exact MMSI")
     investigate.add_argument("--mmsi", required=True)
+    investigate.add_argument("--imo", help="Optional valid IMO number to attach identity history")
+    investigate.add_argument("--identity-history-file", type=Path, action="append", default=[],
+                             help="JSONL source observations containing IMO and reported identity fields")
     investigate.add_argument("--database", type=Path, default=Path("data/darkfleet.sqlite3"))
     investigate.add_argument("--sanctions-file", type=Path, action="append", default=[], help="Sanctions JSONL file; may be supplied more than once")
     investigate.add_argument("--limit", type=int, default=1000)
@@ -237,7 +240,19 @@ def main(argv: list[str] | None = None) -> int:
                                 sanctions_records.append(json.loads(line))
                             except json.JSONDecodeError as exc:
                                 raise ValueError(f"Invalid JSON in {source_file} line {line_number}: {exc}") from exc
-            result = build_vessel_investigation(args.mmsi, track, sanctions_records)
+            identity_observations = []
+            for source_file in args.identity_history_file:
+                with source_file.open("r", encoding="utf-8") as handle:
+                    for line_number, line in enumerate(handle, 1):
+                        if line.strip():
+                            try:
+                                identity_observations.append(json.loads(line))
+                            except json.JSONDecodeError as exc:
+                                raise ValueError(f"Invalid JSON in {source_file} line {line_number}: {exc}") from exc
+            result = build_vessel_investigation(
+                args.mmsi, track, sanctions_records, imo=args.imo,
+                identity_observations=identity_observations,
+            )
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = len(track)
