@@ -56,6 +56,15 @@ def run_sentinel1_scene_pipeline(
     qa_path.write_text(json.dumps(qa, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if qa.get("errors"):
         raise RuntimeError(f"Raster metadata QA failed; inspect {qa_path}")
+    sampled_bands = qa.get("band_pixel_statistics")
+    if sampled_bands is not None:
+        if band < 1 or band > len(sampled_bands):
+            raise ValueError(f"Requested CFAR band {band} is not present in the QA report")
+        if not sampled_bands[band - 1].get("positive_intensity_compatible", False):
+            raise RuntimeError(
+                f"Selected band {band} is not compatible with the positive-linear-intensity "
+                f"CFAR input contract; inspect {qa_path}. Confirm Sigma0 units and preprocessing."
+            )
     detector = detect_sentinel1_cfar(
         raster, predictions, band=band, pfa=pfa, guard_cells=guard_cells,
         reference_cells=reference_cells, max_pixels=max_pixels, scene_id=scene_id,
