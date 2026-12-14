@@ -17,9 +17,9 @@ DarkFleet AI is a research and compliance-support project that combines official
 
 ## Current status
 
-**Milestone 1 — sanctions data foundation (in progress).** The UK Sanctions List CSV adapter is implemented; OFAC and other jurisdiction-specific parsers remain planned.
+**Milestone 1 — sanctions data foundation (in progress).** The UK Sanctions List CSV adapter and OFAC SDN XML adapter are implemented; other jurisdiction-specific parsers remain planned.
 
-The first implementation provides a source registry, a UK-specific CSV adapter, and a generic headered-CSV utility. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
+The first implementation provides a source registry, a UK-specific CSV adapter, an OFAC SDN XML parser, and a generic headered-CSV utility. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
 
 ### Planned source coverage
 
@@ -57,7 +57,7 @@ python -m darkfleet.sanctions.cli ingest-csv \
   --output data/processed/ofac_sdn.jsonl
 ```
 
-The UK adapter preserves source columns and records provenance, including the authority's subject type, designation reference, regime, IMO number and ship attributes when present. It does not infer that every listed entity is a ship. The generic `ingest-csv` command is for headered CSV files only; do not use it on OFAC's legacy headerless relational CSV files.
+The UK adapter preserves source columns and records provenance, including the authority's subject type, designation reference, regime, IMO number and ship attributes when present. The OFAC adapter streams the official SDN XML and retains source subject types, aliases, programs, typed identifiers and vessel attributes when supplied. It does not infer that every listed entity is a ship. Run OFAC ingestion with `PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-ofac-xml`. The generic `ingest-csv` command is for headered CSV files only; do not use it on OFAC's legacy headerless relational CSV files.
 
 ## Design principles
 
@@ -68,10 +68,18 @@ The UK adapter preserves source columns and records provenance, including the au
 5. **Data latency is visible:** every observation must retain its acquisition or publication time.
 6. **Privacy and safety:** the project focuses on commercial maritime compliance research, not tactical military tracking.
 
-### Ingest the UK Sanctions List
+### Ingest official sanctions sources
+
+UK Sanctions List:
 
 ```bash
 PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-uk-csv
+```
+
+OFAC SDN XML:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-ofac-xml
 ```
 
 The default output is `data/processed/uk_sanctions_list.jsonl`. Override it with `--output PATH` or the source URL with `--url URL`.
