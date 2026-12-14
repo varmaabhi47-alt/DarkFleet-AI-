@@ -39,12 +39,12 @@ sources:
     authority: European Commission
     jurisdiction: EU
     list_name: Consolidated Financial Sanctions List
-    format: xml_or_csv
-    url: https://webgate.ec.europa.eu/fsd/fsf#!/files
+    format: xml_1_1
+    url: https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw
     landing_page: https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions
     includes_vessel_designations: not_assumed
-    status: planned
-    legal_note: "Financial sanctions list; a record must not automatically be treated as a vessel designation."
+    status: xml_adapter_integrated
+    legal_note: "Financial sanctions list of persons/groups/entities. Preserve explicit subject type and legal basis; do not treat records as vessel designations."
 
   - id: un_sc_consolidated
     authority: United Nations Security Council
