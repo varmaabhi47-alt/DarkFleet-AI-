@@ -19,9 +19,9 @@ DarkFleet AI is a research and compliance-support project that combines official
 
 **Milestone 1 — sanctions and vessel evidence foundation (in progress).** UK Sanctions List CSV, OFAC SDN XML, UN Security Council Consolidated List XML, and EU financial-sanctions XML 1.1 adapters are implemented. Vessel identity history, relationship graphing, decoded-AIS validation/storage, and auditable investigation reports are integrated.
 
-**Milestone 2 — satellite data integration (early).** Sentinel-1 GRD catalogue metadata discovery and conservative AIS-to-scene footprint/time overlap analysis are implemented and tested. Actual SAR raster download, preprocessing, model inference, and image-detection/AIS comparison are not yet implemented.
+**Milestone 2 — satellite data integration (early).** Sentinel-1 GRD catalogue metadata discovery, conservative AIS-to-scene footprint/time overlap analysis, an authenticated bounded product downloader, a SNAP graph generator, and a bounded SNAP GPT execution wrapper are implemented with synthetic tests. A real CDSE product download and real SNAP run have not yet been performed; no raster output or vessel detection has been validated.
 
-The implementation provides a source registry, UK-specific CSV and OFAC/UN/EU XML parsers, a generic headered-CSV utility, and a Sentinel-1 GRD catalogue metadata discovery command. The satellite adapter currently discovers scene metadata only; it does not download imagery or detect vessels. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
+The implementation provides a source registry, UK-specific CSV and OFAC/UN/EU XML parsers, a generic headered-CSV utility, and Sentinel-1 catalogue, download and preprocessing workflow commands. The downloader and SNAP execution wrapper are not live-validated yet, and no vessel detector is integrated. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
 
 ### Planned source coverage
 
@@ -182,7 +182,7 @@ src/darkfleet/ais.py              decoded AIS normalization and track screening
 src/darkfleet/track_store.py     persistent SQLite AIS observation store
 src/darkfleet/investigation.py   auditable AIS and sanctions investigation reports
 src/darkfleet/satellite.py       Sentinel-1 GRD catalogue metadata discovery
-src/darkfleet/satellite_match.py AIS/scene footprint and acquisition-time joins
+src/darkfleet/satellite_match.py AIS/scene footprint and acquisition-time joins\nsrc/darkfleet/satellite_download.py authenticated Sentinel-1 product acquisition\nsrc/darkfleet/sar_preprocess.py SNAP graph generation\nsrc/darkfleet/sar_execute.py bounded SNAP GPT execution and output checks
 config/sources.yaml        official source registry
 tests/                     synthetic unit tests
 data/processed/            local generated outputs (not committed)
@@ -190,7 +190,7 @@ data/processed/            local generated outputs (not committed)
 
 ## SAR model and dataset licensing
 
-Before training or integrating a vessel detector, review [`docs/sar_model_research.md`](docs/sar_model_research.md). xView3 and OSSDD datasets carry non-commercial terms; OpenSAR Insight's dataset card declares MIT, but its companion model card declares AGPL-3.0. Dataset, model weights, source code, and upstream imagery rights are evaluated separately. No pretrained detector is currently integrated.
+Before training or integrating a vessel detector, review [`docs/sar_model_research.md`](docs/sar_model_research.md). xView3 and OSSDD datasets carry non-commercial terms; OpenSAR Insight's dataset card declares MIT while its companion model card declares AGPL-3.0. The Sentinel-1 imagery in that dataset remains subject to Copernicus data terms. Dataset, model weights, source code, and upstream imagery rights are evaluated separately. No pretrained detector is currently integrated.
 
 ## Vessel identity resolution
 
