@@ -11,7 +11,7 @@ Export four COCO manifests from the same OSSDD release and split definitions:
 - VH train (split=train, polarization=VH)
 - VH validation (split=val, polarization=VH)
 
-VV and VH manifests must contain paired chip filenames (the terminal _VV / _VH suffix is ignored), matching dimensions and identical pixel-space annotation geometry. The workflow rejects mismatched pairing, wrong polarization, wrong split and test manifests.
+VV and VH manifests must contain paired chip filenames using OSSDD's Chip_VV/Chip_VV_<name> and Chip_VH/Chip_VH_<name> convention, matching dimensions and identical pixel-space annotation geometry. The workflow rejects mismatched pairing, wrong polarization, wrong split and test manifests.
 
 ## Export the four manifests
 
