@@ -374,8 +374,78 @@ def main(argv: list[str] | None = None) -> int:
                          help="JSONL observations with imo, observed_at, source_id and source_url")
     history.add_argument("--output", type=Path, default=Path("data/processed/vessel_history.json"))
 
+
+    gfw = sub.add_parser("fetch-gfw", help="Fetch GFW v3 unmatched SAR grid cells and encounter/loitering events")
+    gfw.add_argument("--bbox", required=True, help="WGS84 min_lon,min_lat,max_lon,max_lat")
+    gfw.add_argument("--days", type=int, default=7)
+    gfw.add_argument("--output", type=Path, default=Path("data/processed/gfw_events.jsonl"))
+
+    gee = sub.add_parser("verify-gee-sar", help="Verify event locations against preprocessed GEE Sentinel-1 GRD")
+    gee.add_argument("--events", type=Path, required=True)
+    gee.add_argument("--max-chips", type=int, default=10)
+    gee.add_argument("--output", type=Path, default=Path("data/processed/gee_verifications.json"))
+
+    report = sub.add_parser("build-report", help="Build provenance-preserving static dashboard report")
+    report.add_argument("--gfw-jsonl", type=Path, required=True)
+    report.add_argument("--gee-json", type=Path)
+    report.add_argument("--sanctions-file", type=Path, action="append", default=[])
+    report.add_argument("--output", type=Path, default=Path("site/data/latest_report.json"))
+
+    resolve = sub.add_parser("resolve-identities", help="Resolve vessel evidence against sanctions JSONL")
+    resolve.add_argument("--vessels-jsonl", type=Path, required=True)
+    resolve.add_argument("--sanctions-file", type=Path, action="append", required=True)
+    resolve.add_argument("--output", type=Path, default=Path("data/processed/identity_matches.json"))
+
+    brief = sub.add_parser("ai-brief", help="Generate evidence-only optional AI or deterministic compliance briefs")
+    brief.add_argument("--input", type=Path, required=True)
+    brief.add_argument("--output", type=Path, default=Path("data/processed/ai_briefs.json"))
+
     args = parser.parse_args(argv)
     try:
+
+        elif args.command == "fetch-gfw":
+            from darkfleet.satellite.gfw import fetch_all
+            result = fetch_all(args.bbox, args.days)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open("w", encoding="utf-8") as handle:
+                if not result.get("records"):
+                    handle.write(json.dumps({"_meta": True, "status": result.get("status"),
+                        "retrieved_at": result.get("retrieved_at"), "sources": result.get("sources"),
+                        "error": result.get("error")}, ensure_ascii=False) + "\\n")
+                for row in result.get("records", []):
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\\n")
+            count = result.get("record_count", 0)
+        elif args.command == "verify-gee-sar":
+            from darkfleet.satellite.gee_sar import verify_events
+            result = verify_events(args.events, max_chips=args.max_chips, output=args.output)
+            count = len(result.get("verifications", []))
+        elif args.command == "build-report":
+            from darkfleet.reports.builder import build_report
+            rows = []
+            with args.gfw_jsonl.open("r", encoding="utf-8") as handle:
+                for line in handle:
+                    if line.strip():
+                        row = json.loads(line)
+                        if not row.get("_meta"): rows.append(row)
+            gee_data = json.loads(args.gee_json.read_text(encoding="utf-8")) if args.gee_json and args.gee_json.exists() else None
+            result = build_report(gfw={"status":"success","records":rows}, gee=gee_data,
+                                  sanctions_files=args.sanctions_file, output=args.output)
+            count = len(rows)
+        elif args.command == "resolve-identities":
+            from darkfleet.identity_resolution import match_vessel_to_sanctions
+            sanctions = []
+            for path in args.sanctions_file:
+                sanctions.extend(json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+            vessels = [json.loads(line) for line in args.vessels_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
+            result = {"matches":[{"vessel":v,"matches":match_vessel_to_sanctions(v,sanctions)}
+                for v in vessels], "notice":"Identity candidates require human review; not legal determinations."}
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+            count = sum(len(x["matches"]) for x in result["matches"])
+        elif args.command == "ai-brief":
+            from darkfleet.reports.ai_brief import write_briefs
+            result = write_briefs(args.input, args.output)
+            count = len(result.get("briefs", []))
         if args.command == "ingest-uk-csv":
             count = ingest_csv("uk_sanctions_list", "GB", args.url, args.output, normalizer=normalize_uk_row)
         elif args.command == "ingest-ofac-xml":
