@@ -11,7 +11,7 @@ The core Python package uses the standard library only. The Earth Engine client 
 - SAR source: `public-global-sar-presence:latest`, filtered with `matched='false'`.
 - The documented 4Wings SAR report is spatially and temporally aggregated. It returns detection counts and grid-cell centre coordinates, not a per-vessel SAR detection record. The dashboard labels these as SAR grid cells and does not identify a ship from them.
 - Events source datasets: `public-global-encounters-events:latest` and `public-global-loitering-events:latest`, and `public-global-gaps-events:latest` (GAP_START/GAP).
-- API calls use a bearer token, bounded pagination and bounded exponential retry for HTTP 429. HTTP status and response reason are retained on failures.
+- API calls use a bearer token, bounded pagination and bounded exponential retry for HTTP 429. HTTP status, response reason and rate-limit headers are retained on failures. GFW 4Wings allows only one concurrent report per user, so the daily workflow runs region reports sequentially; a 524 timeout is surfaced rather than replaced with invented data.
 - The four configured AOIs in `config/maritime_regions.json` are editable research regions, not risk determinations.
 
 ## GEE SAR review
