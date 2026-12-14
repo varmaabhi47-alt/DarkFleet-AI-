@@ -145,7 +145,7 @@ def main(argv: list[str] | None = None) -> int:
                             raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
             result = build_vessel_history(observations)
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["summary"]["accepted_observations"]
         else:
             count = ingest_csv(args.source_id, args.jurisdiction, args.url, args.output)
