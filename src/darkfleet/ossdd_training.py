@@ -125,6 +125,12 @@ def train_ossdd_detector(dataset_root, train_json, val_json, checkpoint_path, re
             if not torch.isfinite(total): raise RuntimeError(f"Non-finite training loss at epoch {epoch}")
             optimizer.zero_grad(set_to_none=True); total.backward(); optimizer.step(); train_losses.append(float(total.detach().cpu()))
         model.train(); val_losses=[]
+        # Detection models need training mode to return loss dictionaries. Freeze
+        # BatchNorm/Dropout during validation so validation chips do not mutate
+        # running statistics or inject stochastic dropout into the next epoch.
+        for module in model.modules():
+            if isinstance(module, (torch.nn.modules.batchnorm._BatchNorm, torch.nn.modules.dropout._DropoutNd)):
+                module.eval()
         with torch.no_grad():
             for images,targets in val_loader:
                 images=[x.to(selected) for x in images]; targets=[{k:v.to(selected) for k,v in t.items()} for t in targets]
