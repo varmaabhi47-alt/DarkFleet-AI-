@@ -25,6 +25,14 @@ class AISNormalizationTests(unittest.TestCase):
         self.assertEqual(row["sog_knots"], 12.5)
         self.assertIn("raw", row)
 
+    def test_retains_only_valid_imo_identifiers(self):
+        valid = normalize_ais_observations([dict(self.base, imo="1234567")])["observations"][0]
+        invalid = normalize_ais_observations([dict(self.base, imo="7654321")])["observations"][0]
+        self.assertEqual(valid["imo"], "1234567")
+        self.assertEqual(valid["imo_status"], "valid")
+        self.assertIsNone(invalid["imo"])
+        self.assertEqual(invalid["imo_status"], "invalid_or_bad_check_digit")
+
     def test_rejects_invalid_mmsi_coordinates_and_timestamp(self):
         row = dict(self.base, mmsi="123", latitude=91, timestamp="2026-01-01T00:00:00")
         result = normalize_ais_observations([row])
