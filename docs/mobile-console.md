@@ -1,0 +1,35 @@
+# DarkFleet Field Console (Android)
+
+The Field Console is a single-file, mobile-first report viewer at `docs/index.html`. It uses plain HTML, CSS and JavaScript; no build step, Node.js, local server, app installation, API key or paid service is required.
+
+## Open it on Android
+
+For a hosted copy, enable GitHub Pages once:
+
+1. Open this repository on GitHub.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select branch `feature/mobile-field-dashboard` and folder `/docs`, then save.
+5. Open the Pages URL GitHub displays. You can bookmark it in Chrome on Android.
+
+The dashboard source can also be opened directly from the repository at `docs/index.html`; GitHub Pages is the convenient browser-hosted option.
+
+## Load a report
+
+1. Export a DarkFleet SAR–AIS association JSON or OSSDD detector inference JSON from the pipeline.
+2. Save the JSON on the Android phone (for example, in Downloads).
+3. Open the Field Console and tap **Choose JSON report**.
+4. Select the report. The browser reads it locally; the report contents are not sent to a DarkFleet server.
+
+Supported report formats:
+- SAR–AIS association output containing an `associations` array. Candidate points are mapped only when the report contains WGS84 coordinates.
+- OSSDD detector inference output containing `info` and `predictions`. Bounding boxes are displayed in image-pixel coordinates and are deliberately not placed on a geographic map.
+
+Map tiles require an internet connection and are provided by OpenStreetMap. The rest of the report viewer works without map tiles. No third-party map API key is used.
+
+## Important interpretation limits
+
+- A nearby AIS report is a correspondence candidate, not proof that the AIS-reported vessel is the SAR target.
+- No nearby AIS report means only that none was found in the supplied AIS records and selected time/distance window. It does not establish a dark vessel, AIS shutdown, spoofing or wrongdoing.
+- OSSDD detector boxes are pixel-space outputs. They are not georeferenced positions.
+- The console is an evidence viewer, not a live vessel tracker, automatic identity resolver or legal decision system.
