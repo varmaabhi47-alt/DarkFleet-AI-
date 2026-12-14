@@ -32,7 +32,7 @@ Add these under **GitHub repository → Settings → Secrets and variables → A
 | `GEE_SERVICE_ACCOUNT_EMAIL` | Secret or variable | Optional | Only needed if the JSON omits `client_email` |
 | `LLM_API_KEY` | Secret | Optional | API key for an OpenAI-compatible or Gemini REST endpoint |
 
-Optional repository **Variables**:
+Only the ten highest research-priority vessel candidates receive API-backed briefs by default (configurable with `LLM_MAX_BRIEFS`, capped at 50). With no API key, summaries use deterministic local templates. Use only an endpoint whose free-tier terms you have verified; a user-supplied third-party API key may have its own billing terms.\n\nOptional repository **Variables**:
 - `LLM_API_URL`: OpenAI-compatible chat completions URL or Gemini `generateContent` URL. For a Gemini model URL, use `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`.
 - `LLM_MODEL`: model name (required when the URL contains `{model}`).
 
