@@ -16,7 +16,7 @@ The core Python package uses the standard library only. The Earth Engine client 
 
 ## GEE SAR review
 
-GEE uses `COPERNICUS/S1_GRD`, already processed by Google to calibrated Sigma0 backscatter in decibels and terrain corrected. The optional verifier queries VV and VH separately, filters to IW mode and the event's supplied date, masks land with the global MODIS MOD44W water mask, computes a local-contrast score (research threshold 3.0 standard-deviation-like units), and downloads up to ten small PNG review thumbnails (VV/VH prioritized per event) into `site/data/sar_chips/`.
+GEE uses `COPERNICUS/S1_GRD`, already processed by Google to calibrated Sigma0 backscatter in decibels and terrain corrected. Google's documented GRD processing does not apply radiometric terrain flattening, so steep-terrain radiometry needs separate caution. The optional verifier queries VV and VH separately, filters to IW mode and the event's supplied date, masks land with the global MODIS MOD44W water mask, computes a local-contrast score (research threshold 3.0 standard-deviation-like units), and downloads up to ten small PNG review thumbnails (VV/VH prioritized per event) into `site/data/sar_chips/`.
 
 The MOD44W mask is a historical 250 m global land/water mask. Coastal pixels, ports, new reclamation, islands and small features need human review. The local-contrast value and 3.0 threshold are exploratory heuristics, not a validated CFAR detector or ship classifier. GEE does not run DarkFleet's Faster R-CNN model, does not create a georeferenced Sentinel-1 GeoTIFF for that model, and does not replace a future scientific validation effort. GEE service-account access, project registration, quotas and current terms must be checked before enabling the optional step.
 
