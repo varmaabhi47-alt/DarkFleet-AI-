@@ -35,8 +35,9 @@ def associate_cfar_candidates_with_ais(predictions_path,ais_jsonl_path,output_pa
     if not isinstance(doc,dict) or doc.get("type")!="FeatureCollection" or not isinstance(doc.get("features"),list):
         raise ValueError("Predictions must be a GeoJSON FeatureCollection")
     meta=doc.get("darkfleet_metadata")
-    if not isinstance(meta,dict) or meta.get("detector")!="CA-CFAR":
-        raise ValueError("Input must contain DarkFleet CA-CFAR metadata")
+    supported_detectors = ("CA-CFAR", "DarkFleet-OSSDD-FasterRCNN")
+    if not isinstance(meta,dict) or meta.get("detector") not in supported_detectors:
+        raise ValueError("Input must contain DarkFleet CA-CFAR or georeferenced OSSDD detector metadata")
     ais=[]; rejected=0
     with ais_path.open("r",encoding="utf-8") as handle:
         for line_number,line in enumerate(handle,1):
