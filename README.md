@@ -184,10 +184,11 @@ After extracting the dataset so the root contains `metadata.csv`, `Chip_VV/` (or
 ```bash
 PYTHONPATH=src python -m darkfleet.sanctions.cli inspect-ossdd \
   --dataset-root data/ossdd --split val --polarization VV \
-  --max-chips 5000 --output data/processed/ossdd_val_manifest.json
+  --max-chips 5000 --verify-raster \\
+  --output data/processed/ossdd_val_manifest.json
 ```
 
-The command checks metadata rows, expected chip and annotation files, declared AABB counts and in-bounds pixel coordinates. It records the official split and emits an auditable manifest. Training chips are documented as 700×700 and validation/test chips as 512×512. It deliberately keeps labels in pixel coordinates: the published chip metadata does not provide a per-chip WGS84 transform, so converting centres to map coordinates would be fabricated. Export validated annotations for a detector experiment with `export-ossdd-coco`:
+The command checks metadata rows, expected chip and annotation files, declared AABB counts and in-bounds pixel coordinates. Add `--verify-raster` to open every GeoTIFF and validate dimensions, single-band float32 format, readable finite pixels, nodata coverage and basic intensity statistics (requires `pip install -e '.[sar]'`). This does not prove calibration or scientific validity. It records the official split and emits an auditable manifest. Training chips are documented as 700×700 and validation/test chips as 512×512. It deliberately keeps labels in pixel coordinates: the published chip metadata does not provide a per-chip WGS84 transform, so converting centres to map coordinates would be fabricated. Export validated annotations for a detector experiment with `export-ossdd-coco`:
 
 \`\`\`bash
 PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco \\
