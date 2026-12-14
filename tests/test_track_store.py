@@ -54,6 +54,10 @@ class TrackStoreTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             store_ais_observations(self.database, [dict(self.row, latitude=91)])
 
+    def test_rejects_malformed_source_url(self):
+        with self.assertRaises(ValueError):
+            store_ais_observations(self.database, [dict(self.row, source_url="https://bad host")])
+
     def test_query_validates_mmsi_and_limit(self):
         with self.assertRaises(ValueError):
             query_ais_track(self.database, "123")
