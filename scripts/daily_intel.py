@@ -2,12 +2,10 @@
 from __future__ import annotations
 import json, os, sys, io, time, subprocess
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-from darkfleet.sanctions.cli import main as cli_main
 from darkfleet.satellite.gfw import fetch_all
 from darkfleet.satellite.gee_sar import verify_events
 from darkfleet.reports.builder import build_report
@@ -32,6 +30,7 @@ def main()->int:
         ("eu","ingest-eu-xml",data/"eu_financial_sanctions.jsonl"),
     ]
     sanction_paths=[]
+    print("STAGE sanctions: starting four independent official feeds", flush=True)
     stage("Starting four independent sanctions-feed ingestions")
     def ingest_sanction(item):
         name,command,path=item
@@ -39,7 +38,7 @@ def main()->int:
         try:
             result=subprocess.run(
                 [sys.executable,"-c",
-                 "from darkfleet.sanctions.cli import main; raise SystemExit(main())",
+                 "from darkfleet.sanctions.feeds import main; raise SystemExit(main())",
                  command,"--output",str(path)],
                 cwd=ROOT,capture_output=True,text=True,timeout=180,check=False)
             detail=(result.stderr or result.stdout or "")[-2000:]
@@ -62,7 +61,9 @@ def main()->int:
         if state=="success": sanction_paths.append(path)
         else: status["errors"].append({"source":name,"reason":detail or "Ingestion failed or produced no data."})
     stage("Starting bounded GFW regional collection")
+    print("STAGE sanctions: finished all feed workers", flush=True)
     config=json.loads((ROOT/"config/maritime_regions.json").read_text(encoding="utf-8"))
+    print("STAGE GFW: starting bounded regional collection", flush=True)
     gfw_started=time.monotonic()
     gfw_results=[];gfw_sources={};gfw_states=[]
     def fetch_region(region):
@@ -115,7 +116,9 @@ def main()->int:
     if gfw_state != "success":
         status["errors"].append({"source":"gfw","detail":"Primary GFW feed is not fully available: "+gfw_state})
     stage(f"GFW collection finished with status={gfw_state}, records={len(gfw_results)}")
+    print("STAGE GFW: regional collection finished", flush=True)
     gee_started=time.monotonic()
+    print("STAGE GEE: starting optional verification", flush=True)
     gee=verify_events(data/"gfw_events.jsonl",max_chips=int(os.getenv("GEE_MAX_CHIPS","10")),
         output=data/"gee_verifications.json",chip_dir=ROOT/"site/data/sar_chips")
     status["sources"]["gee"]={"status":gee.get("status"),"chip_count":len(gee.get("verifications",[])),
@@ -124,10 +127,12 @@ def main()->int:
     if gee.get("status") in {"error","partial"}: status["errors"].append({"source":"gee","detail":gee.get("error") or gee.get("errors")})
     stage(f"GEE verification finished with status={gee.get('status')}")
     stage("Building evidence report")
+    print("STAGE GEE: verification finished", flush=True)
     report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
     stage("Evidence report built; starting bounded AI brief enrichment")
     brief_started=time.monotonic()
+    print("STAGE AI briefs: starting bounded enrichment", flush=True)
     briefs=[];brief_errors=[]
     max_briefs=max(0,min(int(os.getenv("LLM_MAX_BRIEFS","10")),50))
     top_vessels=sorted(report.get("flagged_vessels",[]),
@@ -154,6 +159,7 @@ def main()->int:
         "latency_seconds":round(time.monotonic()-brief_started,2)}
     if brief_errors: status["errors"].append({"source":"ai_briefs","detail":brief_errors})
     stage(f"AI brief enrichment finished with status={ai_status}, briefs={len(briefs)}")
+    print("STAGE AI briefs: enrichment finished", flush=True)
     status["completed_at"]=datetime.now(timezone.utc).isoformat()
     status["overall"]="partial" if status["errors"] or any(v["status"] in {"error","partial"} for v in status["sources"].values()) else "success"
     report["pipeline_status"]={"overall":status["overall"],"sources":status["sources"],
