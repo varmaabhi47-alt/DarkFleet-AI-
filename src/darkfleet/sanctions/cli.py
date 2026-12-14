@@ -21,6 +21,7 @@ from darkfleet.observations import validate_observations
 from darkfleet.ais import normalize_ais_observations, detect_ais_track_anomalies
 from darkfleet.track_store import store_ais_observations, get_track_store_summary, query_ais_track
 from darkfleet.investigation import build_vessel_investigation
+from darkfleet.satellite import discover_sentinel1_grd
 
 
 def download_text(url: str) -> str:
@@ -146,6 +147,12 @@ def main(argv: list[str] | None = None) -> int:
     eu.add_argument("--url", default="https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw")
     eu.add_argument("--output", type=Path, default=Path("data/processed/eu_financial_sanctions.jsonl"))
 
+    sentinel = sub.add_parser("discover-sentinel1", help="Discover Sentinel-1 GRD catalogue scenes for a bbox and time interval")
+    sentinel.add_argument("--bbox", required=True, help="min_lon,min_lat,max_lon,max_lat in WGS84")
+    sentinel.add_argument("--datetime", required=True, help="ISO-8601 interval start/end, e.g. 2026-01-01T00:00:00Z/2026-01-31T23:59:59Z")
+    sentinel.add_argument("--limit", type=int, default=50)
+    sentinel.add_argument("--output", type=Path, default=Path("data/processed/sentinel1_catalogue.json"))
+
     ais = sub.add_parser("process-ais-jsonl", help="Normalize decoded AIS JSONL and screen reporting gaps/position jumps")
     ais.add_argument("--input", type=Path, required=True)
     ais.add_argument("--output", type=Path, default=Path("data/processed/ais_screening.json"))
@@ -189,6 +196,15 @@ def main(argv: list[str] | None = None) -> int:
             count = ingest_un_xml(args.url, args.output)
         elif args.command == "ingest-eu-xml":
             count = ingest_eu_xml(args.url, args.output)
+        elif args.command == "discover-sentinel1":
+            try:
+                bbox = [float(part.strip()) for part in args.bbox.split(",")]
+            except ValueError as exc:
+                raise ValueError("--bbox must be four comma-separated numeric coordinates") from exc
+            result = discover_sentinel1_grd(bbox, args.datetime, limit=args.limit)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = result["returned_count"]
         elif args.command == "process-ais-jsonl":
             records = []
             with args.input.open("r", encoding="utf-8") as handle:
@@ -300,7 +316,9 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         print(f"ERROR: ingestion failed: {exc}", file=sys.stderr)
         return 1
-    if args.command == "store-ais-jsonl":
+    if args.command == "discover-sentinel1":
+        print(f"Discovered {count} Sentinel-1 GRD catalogue items (metadata only) into {args.output}")
+    elif args.command == "store-ais-jsonl":
         print(
             f"Stored {result['storage']['inserted_count']} new AIS observations; "
             f"repeat deliveries {result['storage']['duplicate_delivery_count']}; "
