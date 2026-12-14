@@ -38,7 +38,9 @@ def _write_sample(root: Path, sample: dict, expected_split: str) -> dict:
         if not isinstance(key, str) or not key:
             raise ValueError("OSSDD sample has no file_name or __key__")
         raw_name = key if key.lower().endswith(".tif") else key + ".tif"
-    filename = _safe_tif_name(raw_name)
+    if Path(raw_name).name != raw_name or raw_name in ("", ".", ".."):
+        raise ValueError(f"Unsafe OSSDD sample filename: {raw_name!r}")
+    filename = raw_name
     # meta.json may store either the source basename or the ZIP-layout filename.
     for prefix in ("Chip_VV_", "Chip_VH_"):
         if filename.startswith(prefix):
