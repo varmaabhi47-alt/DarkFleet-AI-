@@ -1,0 +1,63 @@
+name: OSSDD VV-VH training experiment
+
+on:
+  push:
+    branches:
+      - experimental/ossdd-training-workflow
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  train-vv-vh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out experiment branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install SAR ML and streaming dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[sar-ml,sar-data]"
+      - name: Stream bounded OSSDD train and validation samples only
+        run: |
+          PYTHONPATH=src python -m darkfleet.sanctions.cli materialize-ossdd-webdataset \
+            --output-dir data/ossdd --train-samples 500 --val-samples 500
+      - name: Export paired VV and VH COCO manifests
+        run: |
+          set -euo pipefail
+          for polarization in VV VH; do
+            for split in train val; do
+              PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco \
+                --dataset-root data/ossdd --split "$split" --polarization "$polarization" \
+                --max-chips 5000 --verify-raster \
+                --output "data/processed/ossdd_${split}_${polarization,,}.json"
+            done
+          done
+      - name: Train controlled VV versus VH models
+        run: |
+          PYTHONPATH=src python -m darkfleet.ossdd_experiment \
+            --dataset-root data/ossdd \
+            --vv-train data/processed/ossdd_train_vv.json \
+            --vv-val data/processed/ossdd_val_vv.json \
+            --vh-train data/processed/ossdd_train_vh.json \
+            --vh-val data/processed/ossdd_val_vh.json \
+            --output-dir data/experiments/vv-vh-001 \
+            --epochs 5 --batch-size 2 --max-images 500 --seed 42 --device auto
+      - name: Preserve experiment outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: darkfleet-ossdd-vv-vh-experiment
+          path: |
+            data/experiments/
+            data/ossdd/darkfleet_materialization_report.json
+            data/processed/ossdd_*_*.json
+          if-no-files-found: warn
+          retention-days: 30
