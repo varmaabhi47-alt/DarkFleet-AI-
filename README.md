@@ -184,6 +184,7 @@ src/darkfleet/track_store.py     persistent SQLite AIS observation store
 src/darkfleet/investigation.py   auditable AIS and sanctions investigation reports
 src/darkfleet/satellite.py       Sentinel-1 GRD catalogue metadata discovery
 src/darkfleet/satellite_match.py AIS/scene footprint and acquisition-time joins\nsrc/darkfleet/satellite_download.py authenticated Sentinel-1 product acquisition\nsrc/darkfleet/sar_preprocess.py SNAP graph generation\nsrc/darkfleet/sar_execute.py bounded SNAP GPT execution and output checks
+src/darkfleet/sar_evaluation.py single-scene SAR candidate/label evaluation
 config/sources.yaml        official source registry
 tests/                     synthetic unit tests
 data/processed/            local generated outputs (not committed)
@@ -192,6 +193,25 @@ data/processed/            local generated outputs (not committed)
 ## SAR model and dataset licensing
 
 Before training or integrating a vessel detector, review [`docs/sar_model_research.md`](docs/sar_model_research.md). xView3 and OSSDD datasets carry non-commercial terms; OpenSAR Insight's dataset card declares MIT while its companion model card declares AGPL-3.0. The Sentinel-1 imagery in that dataset remains subject to Copernicus data terms. Dataset, model weights, source code, and upstream imagery rights are evaluated separately. No pretrained detector is currently integrated.
+
+### Evaluate CA-CFAR candidates against labelled vessels
+
+The evaluation command compares one scene's candidate point GeoJSON with a ground-truth GeoJSON containing labelled vessel-centre points. It performs one-to-one matching within a configurable distance and reports precision, recall, F1, false-positive candidates, missed labels and localisation error:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli evaluate-sentinel1-cfar \
+  --predictions data/processed/scene_cfar_candidates.geojson \
+  --annotations data/labels/scene_vessels.geojson \
+  --scene-id EXACT_SENTINEL1_SCENE_ID \
+  --annotation-source "Dataset name and version or annotation URL" \
+  --annotation-license "Exact dataset license/terms" \
+  --max-distance-m 100 \
+  --output data/processed/sar_evaluation.json
+```
+
+The annotation file must be a GeoJSON FeatureCollection of Point features in WGS84 longitude/latitude, with `properties.class` set to `vessel` (or `ship`). The prediction file is the CFAR GeoJSON output. If either file includes `darkfleet_metadata.scene_id`, it must match `--scene-id`. Record the actual annotation source and its applicable license/terms; do not assume xView3, OSSDD, or any model/data license permits commercial use. A documented exhaustively surveyed area may optionally be supplied with `--surveyed-area-km2` to report false alarms per km². Without it, that metric is null.
+
+This is a **single-scene point-localisation evaluation**, not a complete detector benchmark. It does not estimate true negatives from sparse point labels, and it does not evaluate vessel-size classes, confidence calibration, or ship/non-ship classification. Keep all chips/acquisitions from the same scene in a single train/validation/test split to avoid scene leakage. Report results over multiple independently held-out scenes before drawing conclusions. The evaluator has synthetic unit fixtures only until a properly licensed labelled scene is supplied and processed.
 
 ## Vessel identity resolution
 
