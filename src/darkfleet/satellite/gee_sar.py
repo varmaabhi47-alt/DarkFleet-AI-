@@ -96,8 +96,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
             if size == 0:
                 raise GEEError("no Sentinel-1 IW VV scene intersects the event date/AOI")
             image = ee_module.Image(collection.first())
-            # ESA WorldCover water class 80 is used as a conservative land exclusion
-            # where coverage exists; masked pixels outside WorldCover remain unclassified.
+            # Global MOD44W water mask includes ocean pixels, at coarse historical 250m resolution.
             water = ee_module.ImageCollection("MODIS/006/MOD44W").sort("system:time_start", False).first().select("water_mask").bitwiseAnd(1).eq(1)
             vv = image.select("VV").updateMask(water)
             local_mean = vv.focal_mean(radius=150, units="meters")
