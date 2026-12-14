@@ -27,7 +27,7 @@ class Sentinel1PipelineTests(unittest.TestCase):
                 return {"status":"processed","output_bytes":8,"command":["/usr/bin/gpt"]}
             graph.side_effect=create_graph
             snap.side_effect=execute_snap
-            qa.return_value={"status":"metadata_plausible_not_pixel_validated","errors":[]}
+            qa.return_value={"status":"sampled_values_plausible_not_calibration_verified","errors":[],"band_pixel_statistics":[{"positive_intensity_compatible":True}]}
             cfar.return_value={"cluster_count":2}
             ais.return_value={"candidate_count":2}
             result=run_sentinel1_scene_pipeline(manifest,aisfile,work,map_projection="EPSG:32643")
@@ -52,6 +52,23 @@ class Sentinel1PipelineTests(unittest.TestCase):
             qa.return_value={"errors":["missing CRS"]}
             with self.assertRaisesRegex(RuntimeError,"metadata QA failed"):
                 run_sentinel1_scene_pipeline(manifest,aisfile,root/"work",map_projection="EPSG:32643")
+
+    @patch("darkfleet.sar_pipeline.detect_sentinel1_cfar")
+    @patch("darkfleet.sar_pipeline.inspect_sentinel1_raster")
+    @patch("darkfleet.sar_pipeline.run_sentinel1_snap_graph")
+    @patch("darkfleet.sar_pipeline.write_sentinel1_grd_graph")
+    @patch("darkfleet.sar_pipeline.extract_sentinel1_acquisition_time")
+    def test_stops_if_selected_band_is_not_positive_intensity_compatible(self, get_time, graph, snap, qa, cfar):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); safe=root/"scene.SAFE"; safe.mkdir()
+            manifest=safe/"manifest.safe"; manifest.write_text("<root/>")
+            aisfile=root/"ais.jsonl"; aisfile.write_text("{}\\n")
+            get_time.return_value="2026-01-01T00:00:00Z"
+            graph.return_value={}; snap.return_value={}
+            qa.return_value={"errors":[],"band_pixel_statistics":[{"positive_intensity_compatible":False}]}
+            with self.assertRaisesRegex(RuntimeError,"positive-linear-intensity"):
+                run_sentinel1_scene_pipeline(manifest,aisfile,root/"work",map_projection="EPSG:32643")
+            cfar.assert_not_called()
 
     def test_refuses_nonempty_work_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
