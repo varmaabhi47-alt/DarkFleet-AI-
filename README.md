@@ -251,6 +251,34 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli evaluate-ossdd-detector \
 
 Inference is restricted to validation or test exports and writes candidate boxes in image-pixel coordinates. Evaluation reports 101-point interpolated AP at IoU 0.50 (AP50), plus precision, recall and F1 at the selected confidence threshold. These are chip-level dataset metrics, not geospatial vessel positions. Do not use validation results as final generalization claims. Once model choices are frozen, run inference/evaluation on the untouched official test split exactly once and preserve the test report.
 
+### Compare the neural detector with a CFAR baseline on the same chips
+
+Run the pixel-only CA-CFAR baseline on the same validation chips. This version does not require georeferencing and preserves candidate centres in chip pixel coordinates:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli run-ossdd-cfar \
+  --dataset-root data/ossdd \
+  --annotations data/processed/ossdd_val_vh.json \
+  --pfa 0.000001 --guard-cells 2 --reference-cells 8 \
+  --output data/processed/ossdd_val_vh_cfar.json
+```
+
+Then compare the two methods on exactly those chips:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli compare-ossdd-cfar-model \
+  --annotations data/processed/ossdd_val_vh.json \
+  --model-predictions data/processed/ossdd_val_vh_predictions.json \
+  --cfar-predictions data/processed/ossdd_val_vh_cfar.json \
+  --distance-tolerance-pixels 10 \
+  --model-score-threshold 0.5 \
+  --output data/processed/ossdd_val_vh_model_vs_cfar.json
+```
+
+The comparison converts neural bounding boxes and CFAR clusters into centre points, then uses the same one-to-one Euclidean pixel-distance matching rule for both methods. It reports precision, recall, F1 and false candidates per chip, both overall and per chip. CFAR candidates are ranked by peak-to-background ratio; that ratio is not a calibrated probability. The comparison is restricted to the same official validation or test split and refuses split mismatches. It is a point-localisation comparison, not a COCO AP comparison; it does not score box size or shape. Use validation to choose settings. Freeze the model and CFAR parameters before running the untouched test split once.
+
+The CFAR baseline is the same experimental CA-CFAR algorithm operating on non-georeferenced chip pixels. It is not a ship detector ground truth and can flag clutter. OSSDD metrics are not global maritime detection accuracy.
+
 The dataset offers a ZIP archive and WebDataset shards. The full corpus is sizeable; begin with a small split/shard subset. The command does not download data automatically, so storage and download remain under your control.
 
 ## Repository layout
