@@ -35,6 +35,7 @@ from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 from darkfleet.ossdd_training import train_ossdd_detector
 from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predictions
 from darkfleet.ossdd_georeference import georeference_ossdd_predictions
+from darkfleet.sar_scene_inference import infer_sentinel1_scene
 from darkfleet.ossdd_comparison import run_ossdd_cfar_baseline, compare_ossdd_cfar_and_model
 from darkfleet.ossdd_webdataset import materialize_ossdd_webdataset
 from darkfleet.sar_vessel_intel import associate_cfar_candidates_with_ais
@@ -317,6 +318,18 @@ def main(argv: list[str] | None = None) -> int:
     inferml.add_argument("--score-floor", type=float, default=0.001)
     inferml.add_argument("--max-detections", type=int, default=300)
 
+    sceneml = sub.add_parser("infer-sentinel1-scene", help="Run tiled experimental OSSDD detector inference over a georeferenced single-band Sentinel-1 GeoTIFF")
+    sceneml.add_argument("--input", type=Path, required=True, help="Preprocessed single-band GeoTIFF (calibrated/terrain-corrected by a verified workflow)")
+    sceneml.add_argument("--checkpoint", type=Path, required=True, help="Selected VV or VH best.pt checkpoint")
+    sceneml.add_argument("--output", type=Path, required=True)
+    sceneml.add_argument("--tile-size", type=int, default=512)
+    sceneml.add_argument("--overlap", type=int, default=64)
+    sceneml.add_argument("--batch-size", type=int, default=2)
+    sceneml.add_argument("--score-floor", type=float, default=0.05)
+    sceneml.add_argument("--nms-iou", type=float, default=0.3)
+    sceneml.add_argument("--max-tiles", type=int, default=20000)
+    sceneml.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+
     georefml = sub.add_parser("georeference-ossdd-predictions", help="Convert pixel-space detections to WGS84 only when GeoTIFF georeferencing exists")
     georefml.add_argument("--dataset-root", type=Path, required=True)
     georefml.add_argument("--predictions", type=Path, required=True)
@@ -528,6 +541,14 @@ def main(argv: list[str] | None = None) -> int:
                 score_floor=args.score_floor, max_detections=args.max_detections,
             )
             count = len(result["predictions"])
+        elif args.command == "infer-sentinel1-scene":
+            result = infer_sentinel1_scene(
+                args.input, args.checkpoint, args.output,
+                tile_size=args.tile_size, overlap=args.overlap,
+                batch_size=args.batch_size, score_floor=args.score_floor,
+                nms_iou=args.nms_iou, max_tiles=args.max_tiles, device=args.device,
+            )
+            count = len(result["features"])
         elif args.command == "georeference-ossdd-predictions":
             result = georeference_ossdd_predictions(args.dataset_root, args.predictions, args.output)
             count = result["darkfleet_metadata"]["georeferenced_candidate_count"]
