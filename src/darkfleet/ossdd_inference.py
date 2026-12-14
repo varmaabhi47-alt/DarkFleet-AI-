@@ -61,6 +61,7 @@ def run_ossdd_inference(dataset_root,coco_path,checkpoint_path,output_path,*,bat
         raise ValueError("Unsupported or incompatible DarkFleet checkpoint")
     model=fasterrcnn_mobilenet_v3_large_fpn(weights=None,weights_backbone=None,num_classes=2,min_size=512,max_size=700)
     model.load_state_dict(checkpoint["state_dict"])
+    model.roi_heads.detections_per_img = max_detections
     model.to(selected); model.eval()
     predictions=[]
     for start in range(0,len(doc["images"]),batch_size):
