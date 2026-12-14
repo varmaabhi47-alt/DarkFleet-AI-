@@ -53,19 +53,23 @@ def _request(url: str, token: str, *, method: str = "GET", body: dict | None = N
         "Content-Type": "application/json",
         "User-Agent": "DarkFleet-AI research client",
     })
-    try:
-        with opener(req, timeout=timeout) as response:
-            payload = response.read()
-            return json.loads(payload.decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", "replace")[:1000]
-        if exc.code == 429:
-            raise GFWError("GFW rate limit reached", status=429, reason=detail) from exc
-        raise GFWError("GFW request failed", status=exc.code, reason=detail) from exc
-    except urllib.error.URLError as exc:
-        raise GFWError("GFW network error", reason=str(exc.reason)) from exc
-    except (TimeoutError, json.JSONDecodeError) as exc:
-        raise GFWError("GFW timeout or invalid JSON response", reason=str(exc)) from exc
+    for attempt in range(3):
+        try:
+            with opener(req, timeout=timeout) as response:
+                payload = response.read()
+                return json.loads(payload.decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "replace")[:1000]
+            if exc.code == 429 and attempt < 2:
+                time.sleep(2 ** attempt)
+                continue
+            if exc.code == 429:
+                raise GFWError("GFW rate limit reached after bounded retries", status=429, reason=detail) from exc
+            raise GFWError("GFW request failed", status=exc.code, reason=detail) from exc
+        except urllib.error.URLError as exc:
+            raise GFWError("GFW network error", reason=str(exc.reason)) from exc
+        except (TimeoutError, json.JSONDecodeError) as exc:
+            raise GFWError("GFW timeout or invalid JSON response", reason=str(exc)) from exc
 
 def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | None = None,
                         now: datetime | None = None, opener: Callable = urllib.request.urlopen) -> dict[str, Any]:
@@ -80,13 +84,13 @@ def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | 
     start = end - timedelta(days=int(days))
     params = urllib.parse.urlencode([
         ("spatial-resolution","HIGH"),("temporal-resolution","HOURLY"),
-        ("datasets[0]",SAR_DATASET),("date-range",f"{start.isoformat()},{end.isoformat()}"),
+        ("datasets[0]",SAR_DATASET),("date-range",f"{start.isoformat()},{(end + timedelta(days=1)).isoformat()}"),
         ("format","JSON"),("filters[0]","matched='false'"),
     ])
     url = f"{BASE_URL}/v3/4wings/report?{params}"
-    body = {"geojson": {"type":"FeatureCollection","features":[
+    body = {"geojson": json.dumps({"type":"FeatureCollection","features":[
         {"type":"Feature","properties":{},"geometry":_polygon(box)}
-    ]}}
+    ]})}
     payload = _request(url, token, method="POST", body=body, opener=opener)
     entries = payload.get("entries", []) if isinstance(payload, dict) else []
     rows = []
