@@ -81,7 +81,10 @@ def main()->int:
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
     brief_started=time.monotonic()
     briefs=[]
-    for vessel in report.get("flagged_vessels",[]):
+    max_briefs=max(0,min(int(os.getenv("LLM_MAX_BRIEFS","10")),50))
+    top_vessels=sorted(report.get("flagged_vessels",[]),
+        key=lambda vessel:(vessel.get("triage_score",0),vessel.get("confidence_score") or 0),reverse=True)[:max_briefs]
+    for vessel in top_vessels:
         brief=generate_brief(vessel)
         vessel["compliance_brief"]=brief["brief"]
         vessel["brief_status"]=brief["status"]
