@@ -50,6 +50,13 @@ class TrackStoreTests(unittest.TestCase):
         self.assertEqual(result["inserted_count"], 2)
         self.assertEqual(len(query_ais_track(self.database, "123456789")), 2)
 
+    def test_same_instant_with_different_timezone_offset_is_deduplicated(self):
+        offset_row = dict(self.row, timestamp="2026-01-01T01:00:00+01:00")
+        result = store_ais_observations(self.database, [self.row, offset_row])
+        self.assertEqual(result["inserted_count"], 1)
+        self.assertEqual(result["duplicate_delivery_count"], 1)
+        self.assertEqual(len(query_ais_track(self.database, "123456789")), 1)
+
     def test_rejects_invalid_observation(self):
         with self.assertRaises(ValueError):
             store_ais_observations(self.database, [dict(self.row, latitude=91)])
