@@ -489,7 +489,7 @@ The MOD44W mask is a historical 250 m global land/water mask. Coastal pixels, po
 
 ## Secrets and repository variables
 
-Add these under **GitHub repository → Settings → Secrets and variables → Actions**:
+Before adding the token, confirm GFW eligibility: its current terms require an organization-backed application. Add these under **GitHub repository → Settings → Secrets and variables → Actions** only after GFW issues an authorized API token:
 
 | Name | Type | Required | Purpose |
 |---|---|---:|---|
@@ -503,7 +503,7 @@ Optional repository **Variables**:
 - `LLM_API_URL`: OpenAI-compatible chat completions URL or Gemini `generateContent` URL. For a Gemini model URL, use `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`.
 - `LLM_MODEL`: model name (required when the URL contains `{model}`).
 
-Do not put tokens or private keys in source files, the dashboard, committed configuration, issue comments, or workflow logs. The pipeline never publishes credentials.
+Do not put tokens or private keys in source files, the dashboard, committed configuration, issue comments, or workflow logs. GFW tokens are personal to the authorized account and must never be shared or exposed in the public website. The pipeline never publishes credentials.
 
 ## Enable GitHub Pages and run
 
@@ -533,3 +533,6 @@ Sanctions matches, GFW events, unmatched SAR grid cells and GEE bright/local-con
 ## SNAP / local SAFE pipeline status
 
 The existing `download-sentinel1`, SAFE extraction, SNAP graph, SNAP GPT execution and local CA-CFAR commands are retained as legacy/experimental research tooling. They are not called by the daily GitHub Actions workflow and are not required for GFW/GEE operation. Do not use them in the zero-local-compute production path. They can be revisited later for controlled, separately resourced scientific comparisons.
+
+
+The research triage score is not a probability or legal determination; its component weights are documented in `docs/daily_platform.md`.
