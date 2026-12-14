@@ -1,6 +1,7 @@
 """GitHub Actions daily runner. All outputs are source-backed or explicitly unavailable."""
 from __future__ import annotations
 import json, os, sys, io, time
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timezone
 from pathlib import Path
@@ -96,8 +97,13 @@ def main()->int:
     max_briefs=max(0,min(int(os.getenv("LLM_MAX_BRIEFS","10")),50))
     top_vessels=sorted(report.get("flagged_vessels",[]),
         key=lambda vessel:(vessel.get("triage_score",0),vessel.get("confidence_score") or 0),reverse=True)[:max_briefs]
-    for vessel in top_vessels:
-        brief=generate_brief(vessel)
+    # Bound the wall-clock time of optional LLM enrichment. Serial 45-second
+    # network timeouts across ten vessels could otherwise hold publication for
+    # several minutes. Preserve input order and keep deterministic fallbacks.
+    workers=max(1,min(int(os.getenv("LLM_BRIEF_WORKERS","5")),5,len(top_vessels) or 1))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        brief_results=list(pool.map(generate_brief,top_vessels))
+    for vessel,brief in zip(top_vessels,brief_results):
         vessel["compliance_brief"]=brief["brief"]
         vessel["brief_status"]=brief["status"]
         briefs.append({"vessel_key":vessel.get("imo") or vessel.get("mmsi") or vessel.get("name"),**brief})
