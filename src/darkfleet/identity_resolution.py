@@ -54,7 +54,8 @@ def match_vessel_to_sanctions(vessel: Mapping[str,Any], sanctions: Iterable[Mapp
         if fuzzy:
             best=max(score for _,score in fuzzy)
             matched=[field for field,score in fuzzy if score>=fuzzy_threshold]
-            prior_flags={_norm(x) for x in _get(record,"previous_flags","subject.previous_flags")}\n            flag_change=bool(v_flags and prior_flags and not v_flags.intersection(prior_flags))
+            prior_flags={_norm(x) for x in _get(record,"previous_flags","subject.previous_flags")}
+            flag_change=bool(v_flags and prior_flags and not v_flags.intersection(prior_flags))
             if flag_change: matched.append("flag_history_signal")
             confidence=min(0.95,0.65*best+0.1*min(len(matched)-1,2))
             matches.append(_result(record,"fuzzy",confidence,matched))
