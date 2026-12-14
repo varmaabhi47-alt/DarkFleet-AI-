@@ -10,6 +10,7 @@ on:
       - "config/**"
       - "pyproject.toml"
       - ".github/workflows/deploy-pages.yml"
+      - ".github/workflows/daily-intel.yml"
   workflow_dispatch:
 
 permissions:
