@@ -1,0 +1,75 @@
+name: Recover original OSSDD VV-VH checkpoints
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/recover-original-ossdd-checkpoints.yml
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  recover-original-checkpoints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download the original successful training artifact (no retraining)
+        uses: actions/download-artifact@v4
+        with:
+          name: darkfleet-ossdd-vv-vh-experiment
+          run-id: 49293624261
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: original-artifact
+
+      - name: Isolate and verify original VV/VH best and last checkpoints
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p recovered/VV recovered/VH
+          for polarization in VV VH; do
+            for checkpoint in best last; do
+              source_file="$(find original-artifact -type f -path "*/${polarization}/${checkpoint}.pt" -print -quit)"
+              if [ -z "$source_file" ]; then
+                echo "Missing original ${polarization}/${checkpoint}.pt" >&2
+                exit 1
+              fi
+              cp "$source_file" "recovered/${polarization}/${checkpoint}.pt"
+              sha256sum "recovered/${polarization}/${checkpoint}.pt"
+              test -s "recovered/${polarization}/${checkpoint}.pt"
+            done
+          done
+
+      - name: Preserve VV best checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VV-best
+          path: recovered/VV/best.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve VV last checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VV-last
+          path: recovered/VV/last.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve VH best checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VH-best
+          path: recovered/VH/best.pt
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Preserve VH last checkpoint separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: recovered-original-VH-last
+          path: recovered/VH/last.pt
+          if-no-files-found: error
+          retention-days: 90
