@@ -48,7 +48,9 @@ class Sentinel1PipelineTests(unittest.TestCase):
 
     def test_refuses_nonempty_work_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp); work=root/"work"; work.mkdir(); (work/"keep").write_text("x")
+            root=Path(tmp); safe=root/"scene.SAFE"; safe.mkdir(); (safe/"manifest.safe").write_text("<root/>")
+            (root/"ais.jsonl").write_text("{}\\n")
+            work=root/"work"; work.mkdir(); (work/"keep").write_text("x")
             with self.assertRaises(FileExistsError):
                 run_sentinel1_scene_pipeline(root/"manifest.safe",root/"ais.jsonl",work,map_projection="EPSG:32643")
 
