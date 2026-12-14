@@ -16,7 +16,7 @@ class SarRasterPreflightCLITests(unittest.TestCase):
         inspector.return_value = {
             "status": "metadata_plausible_not_pixel_validated",
             "band_count": 2,
-            "notice": "Metadata only; no pixel validation.",
+            "notice": "Metadata and sampled pixels; calibration not verified.",
         }
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -31,7 +31,7 @@ class SarRasterPreflightCLITests(unittest.TestCase):
             self.assertEqual(result, 0)
             self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["band_count"], 2)
             self.assertIn("2 bands", stdout.getvalue())
-            inspector.assert_called_once_with(root / "scene.tif")
+            inspector.assert_called_once_with(root / "scene.tif", max_sample_pixels=1000000)
 
 
 if __name__ == "__main__":
