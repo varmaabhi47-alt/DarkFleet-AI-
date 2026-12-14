@@ -31,7 +31,7 @@ from darkfleet.sar_cfar import detect_sentinel1_cfar
 from darkfleet.sar_evaluation import evaluate_sar_candidates
 from darkfleet.sar_benchmark import evaluate_sar_benchmark
 from darkfleet.sar_parameter_sweep import run_sar_parameter_sweep
-from darkfleet.ossdd import inspect_ossdd_dataset
+from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 
 
 def download_text(url: str) -> str:
@@ -234,6 +234,13 @@ def main(argv: list[str] | None = None) -> int:
     ossdd.add_argument("--max-chips", type=int, default=5000)
     ossdd.add_argument("--output", type=Path, default=Path("data/processed/ossdd_manifest.json"))
 
+    coco = sub.add_parser("export-ossdd-coco", help="Export validated OSSDD AABB labels as COCO JSON for model experiments")
+    coco.add_argument("--dataset-root", type=Path, required=True)
+    coco.add_argument("--split", choices=["all", "train", "val", "test"], default="all")
+    coco.add_argument("--polarization", choices=["VV", "VH"], default="VV")
+    coco.add_argument("--max-chips", type=int, default=5000)
+    coco.add_argument("--output", type=Path, default=Path("data/processed/ossdd_coco.json"))
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -357,6 +364,12 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["inspected_chip_count"]
+        elif args.command == "export-ossdd-coco":
+            result = build_ossdd_coco(args.dataset_root, split=args.split,
+                                      polarization=args.polarization, max_chips=args.max_chips)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = len(result["images"])
         elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
@@ -509,6 +522,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Completed {count} CFAR configurations across {result['scene_count']} {args.split} scenes; top configuration {result['best_configuration_by_micro_f1']}; report {result['report_path']}")
     elif args.command == "inspect-ossdd":
         print(f"Inspected {count} OSSDD research chips and {result['inspected_box_count']} pixel-space ship boxes; manifest {args.output}")
+    elif args.command == "export-ossdd-coco":
+        print(f"Exported {count} OSSDD images and {len(result['annotations'])} ship boxes to COCO JSON; pixel-space only; {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
