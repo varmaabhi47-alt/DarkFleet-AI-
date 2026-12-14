@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "scripts/build_research_status.py"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -14,8 +15,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: true
+  group: darkfleet-pages
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -26,6 +27,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Generate honest local SAR pipeline inventory
+        run: python scripts/build_research_status.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload dashboard site
