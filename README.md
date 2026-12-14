@@ -19,7 +19,7 @@ DarkFleet AI is a research and compliance-support project that combines official
 
 **Milestone 1 — sanctions data foundation (in progress).** UK Sanctions List CSV, OFAC SDN XML, UN Security Council Consolidated List XML, and EU financial-sanctions XML 1.1 adapters are implemented. Additional national adapters remain planned.
 
-The implementation provides a source registry, UK-specific CSV and OFAC/UN/EU XML parsers, and a generic headered-CSV utility. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
+The implementation provides a source registry, UK-specific CSV and OFAC/UN/EU XML parsers, a generic headered-CSV utility, and a Sentinel-1 GRD catalogue metadata discovery command. The satellite adapter currently discovers scene metadata only; it does not download imagery or detect vessels. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
 
 ### Planned source coverage
 
@@ -96,6 +96,20 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli ingest-eu-xml
 
 The default output is `data/processed/uk_sanctions_list.jsonl`. Override it with `--output PATH` or the source URL with `--url URL`.
 
+### Discover Sentinel-1 GRD scenes
+
+The Copernicus Data Space STAC catalogue can be queried for Sentinel-1 Ground Range Detected scenes by area and acquisition interval. The current CDSE STAC endpoint is used for metadata discovery; the adapter writes item identifiers, acquisition properties, footprints, asset references and retrieval time. Example:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli discover-sentinel1 \\
+  --bbox 72,10,74,12 \\
+  --datetime 2026-01-01T00:00:00Z/2026-01-31T23:59:59Z \\
+  --limit 50 \\
+  --output data/processed/sentinel1_catalogue.json
+```
+
+The bbox is WGS84 `min_lon,min_lat,max_lon,max_lat`; the time interval must contain timezone-aware ISO-8601 timestamps. This is catalogue discovery, not image acquisition or ship detection. Sentinel-1 SAR is useful when optical imagery is obstructed by cloud or darkness, but detections still require image processing and independent review. The xView3 challenge provides a relevant Sentinel-1 ship-detection benchmark and the DIUx-xView fourth-place reference implementation is Apache-2.0 licensed; dataset and model-weight terms must be checked separately before redistribution or commercial reuse.
+
 ## Repository layout
 
 ```text
@@ -105,6 +119,7 @@ src/darkfleet/observations.py     provenance and identifier validation
 src/darkfleet/ais.py              decoded AIS normalization and track screening
 src/darkfleet/track_store.py     persistent SQLite AIS observation store
 src/darkfleet/investigation.py   auditable AIS and sanctions investigation reports
+src/darkfleet/satellite.py       Sentinel-1 GRD catalogue metadata discovery
 config/sources.yaml        official source registry
 tests/                     synthetic unit tests
 data/processed/            local generated outputs (not committed)
