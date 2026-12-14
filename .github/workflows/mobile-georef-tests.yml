@@ -1,0 +1,31 @@
+name: DarkFleet mobile georeferencing tests
+
+on:
+  push:
+    branches:
+      - feature/mobile-field-dashboard
+  pull_request:
+    branches:
+      - experimental/ossdd-training-workflow
+
+permissions:
+  contents: read
+
+jobs:
+  georeference-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lightweight geospatial dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[sar]"
+      - name: Test fail-closed georeferencing and AIS association
+        run: |
+          PYTHONPATH=src python -m unittest discover -s tests -p "test_ossdd_georeference.py" -v
+          PYTHONPATH=src python -m unittest discover -s tests -p "test_ossdd_georeference_cli.py" -v
+          PYTHONPATH=src python -m unittest discover -s tests -p "test_sar_vessel_intel.py" -v
