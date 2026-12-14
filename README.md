@@ -213,6 +213,19 @@ The annotation file must be a GeoJSON FeatureCollection of Point features in WGS
 
 This is a **single-scene point-localisation evaluation**, not a complete detector benchmark. It does not estimate true negatives from sparse point labels, and it does not evaluate vessel-size classes, confidence calibration, or ship/non-ship classification. Keep all chips/acquisitions from the same scene in a single train/validation/test split to avoid scene leakage. Report results over multiple independently held-out scenes before drawing conclusions. The evaluator has synthetic unit fixtures only until a properly licensed labelled scene is supplied and processed.
 
+### Tune CFAR settings on validation scenes
+
+A bounded parameter sweep can run multiple CA-CFAR settings over labelled GeoTIFF scenes assigned to one validation split. It preserves candidate GeoJSON per scene/configuration and ranks settings by micro F1:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli sweep-sentinel1-cfar \
+  --manifest data/benchmark/validation_sweep.json \
+  --split validation \
+  --output-dir data/processed/cfar_validation_sweep
+```
+
+Use validation scenes to select settings, then freeze the configuration and evaluate it on a separate untouched test split using the multi-scene benchmark. See [the parameter-sweep guide](docs/sar_parameter_sweep.md). This workflow is implemented and synthetically tested; it has not yet been run on real labelled satellite scenes.
+
 ### Multi-scene SAR benchmark
 
 After generating CFAR GeoJSON for each acquisition and preparing independently labelled vessel-centre points, aggregate a held-out split using a manifest. Paths are relative to the manifest:
