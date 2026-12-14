@@ -221,9 +221,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "download-sentinel1":
             result = download_sentinel1_product(args.product_name, args.output, max_bytes=args.max_bytes)
             count = result["bytes"]
-        elif args.command == "download-sentinel1":
-        print(f"Downloaded {count} bytes from CDSE to {args.output}; SHA-256 {result['sha256']}")
-    elif args.command == "compare-sentinel1-ais":
+        elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
@@ -355,6 +353,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if args.command == "discover-sentinel1":
         print(f"Discovered {count} Sentinel-1 GRD catalogue items (metadata only) into {args.output}")
+    elif args.command == "download-sentinel1":
+        print(f"Downloaded {count} bytes from CDSE to {args.output}; SHA-256 {result['sha256']}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
