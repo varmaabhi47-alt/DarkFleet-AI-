@@ -47,7 +47,7 @@ def _validate_observation(row: Mapping[str, Any]) -> None:
     except ValueError as exc:
         raise ValueError("observation has malformed source_url") from exc
     if (parsed is None or parsed.scheme.lower() not in {"http", "https"}
-            or not parsed.hostname or parsed.username is not None
+            or not parsed.hostname or any(char.isspace() for char in parsed.hostname) or parsed.username is not None
             or parsed.password is not None):
         raise ValueError("observation is missing a valid HTTP(S) source_url")
 
