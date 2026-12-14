@@ -14,6 +14,7 @@ from typing import Callable
 from .normalize import normalize_csv_row, normalize_uk_row
 from .ofac_xml import iter_ofac_sdn_xml
 from .un_xml import iter_un_consolidated_xml
+from darkfleet.identity_history import build_vessel_history
 
 
 def download_text(url: str) -> str:
@@ -119,6 +120,11 @@ def main(argv: list[str] | None = None) -> int:
     un = sub.add_parser("ingest-un-xml", help="Ingest UN Security Council Consolidated List XML")
     un.add_argument("--url", default="https://scsanctions.un.org/resources/xml/en/consolidated.xml")
     un.add_argument("--output", type=Path, default=Path("data/processed/un_sc_consolidated.jsonl"))
+
+    history = sub.add_parser("build-vessel-history", help="Build source-backed vessel history from observation JSONL")
+    history.add_argument("--input", type=Path, required=True,
+                         help="JSONL observations with imo, observed_at, source_id and source_url")
+    history.add_argument("--output", type=Path, default=Path("data/processed/vessel_history.json"))
 
     args = parser.parse_args(argv)
     try:
