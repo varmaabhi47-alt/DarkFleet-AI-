@@ -6,11 +6,11 @@ sources:
     authority: US Department of the Treasury - Office of Foreign Assets Control
     jurisdiction: US
     list_name: Specially Designated Nationals and Blocked Persons List
-    format: csv
-    url: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
+    format: advanced_xml_and_relational_csv
+    url: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML
     landing_page: https://ofac.treasury.gov/sanctions-list-service
     includes_vessel_designations: true
-    status: initial_csv_adapter
+    status: planned_authority_specific_parser
     legal_note: "The SDN list includes designated vessels as well as individuals, entities, and groups."
 
   - id: ofac_non_sdn_consolidated
@@ -32,8 +32,8 @@ sources:
     url: https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv
     landing_page: https://www.gov.uk/government/publications/the-uk-sanctions-list
     includes_vessel_designations: true
-    status: planned
-    legal_note: "The UK Sanctions List is the current UK source for designations, including specified ships."
+    status: csv_adapter_integrated
+    legal_note: "Since 28 January 2026, UKSL is the single current source for UK sanctions designations. CSV rows identify Individual, Entity, or Ship; only Ship rows are treated as ship designations."
 
   - id: eu_consolidated_financial_sanctions
     authority: European Commission
