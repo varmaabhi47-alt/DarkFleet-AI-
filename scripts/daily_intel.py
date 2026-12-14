@@ -40,12 +40,12 @@ def main()->int:
                 [sys.executable,"-c",
                  "from darkfleet.sanctions.feeds import main; raise SystemExit(main())",
                  command,"--output",str(path)],
-                cwd=ROOT,capture_output=True,text=True,timeout=180,check=False)
+                cwd=ROOT,capture_output=True,text=True,timeout=60,check=False)
             detail=(result.stderr or result.stdout or "")[-2000:]
             ok=result.returncode==0 and path.exists() and path.stat().st_size>0
             return name,path,("success" if ok else "error"),detail,round(time.monotonic()-started_at,2)
         except subprocess.TimeoutExpired as exc:
-            detail=((exc.stderr or exc.stdout or "") if isinstance(exc.stderr,str) else "Sanctions source exceeded its 180-second limit.")[-2000:]
+            detail=((exc.stderr or exc.stdout or "") if isinstance(exc.stderr,str) else "Sanctions source exceeded its 60-second limit.")[-2000:]
             return name,path,"error",detail,round(time.monotonic()-started_at,2)
         except Exception as exc:
             return name,path,"error",f"{type(exc).__name__}: {exc}",round(time.monotonic()-started_at,2)
@@ -118,9 +118,16 @@ def main()->int:
     stage(f"GFW collection finished with status={gfw_state}, records={len(gfw_results)}")
     print("STAGE GFW: regional collection finished", flush=True)
     gee_started=time.monotonic()
-    print("STAGE GEE: starting optional verification", flush=True)
-    gee=verify_events(data/"gfw_events.jsonl",max_chips=int(os.getenv("GEE_MAX_CHIPS","10")),
-        output=data/"gee_verifications.json",chip_dir=ROOT/"site/data/sar_chips")
+    if os.getenv("DARKFLEET_ENABLE_GEE","false").lower() not in {"1","true","yes"}:
+        gee={"status":"skipped_disabled","checked_at":datetime.now(timezone.utc).isoformat(),
+             "error":"GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
+             "verifications":[]}
+        write_json(data/"gee_verifications.json",gee)
+        stage("GEE skipped: explicit opt-in is required")
+    else:
+        print("STAGE GEE: starting optional verification", flush=True)
+        gee=verify_events(data/"gfw_events.jsonl",max_chips=int(os.getenv("GEE_MAX_CHIPS","10")),
+            output=data/"gee_verifications.json",chip_dir=ROOT/"site/data/sar_chips")
     status["sources"]["gee"]={"status":gee.get("status"),"chip_count":len(gee.get("verifications",[])),
         "completed_at":gee.get("retrieved_at") or gee.get("checked_at"),"error":gee.get("error"),
         "latency_seconds":round(time.monotonic()-gee_started,2)}
