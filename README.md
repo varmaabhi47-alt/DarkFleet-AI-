@@ -385,12 +385,12 @@ After CFAR creates a candidate GeoJSON file, compare its WGS84 candidate points 
 PYTHONPATH=src python -m darkfleet.sanctions.cli associate-sar-candidates-ais \
   --predictions data/processed/scene_cfar_candidates.geojson \
   --ais-file data/processed/decoded_ais.jsonl \
-  --scene-acquired-at 2026-01-15T04:32:10Z \
+  --manifest data/imagery/scene.SAFE/manifest.safe \
   --max-distance-m 1000 \
   --time-tolerance-minutes 15 \
   --output data/processed/scene_sar_ais_associations.json
 ```
 
-Supply the acquisition timestamp from the actual Sentinel-1 product metadata; the example timestamp is illustrative only. The command records nearby MMSIs, distances, AIS timestamps and source provenance. Its distance and time windows are research parameters, not universal vessel-matching tolerances.
+The preferred option is `--manifest`: DarkFleet reads `acquisitionPeriod/startTime` from the SAFE manifest and normalizes it to UTC. Alternatively, use `--scene-acquired-at` with a timezone-aware timestamp copied from authoritative product metadata. These options are mutually exclusive. The command records nearby MMSIs, distances, AIS timestamps and source provenance. Its distance and time windows are research parameters, not universal vessel-matching tolerances.
 
 A candidate without a nearby AIS report is labelled only as having no match in the supplied AIS data and time window. It is **not** labelled a dark vessel. Missing reports can result from AIS coverage, sampling, timing, geolocation uncertainty, or an incomplete feed. A nearby report is also not proof that the SAR bright target is that vessel. The association output is an evidence-review aid, not a vessel classifier or legal finding.
