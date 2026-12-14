@@ -375,7 +375,7 @@ def main(argv: list[str] | None = None) -> int:
     history.add_argument("--output", type=Path, default=Path("data/processed/vessel_history.json"))
 
 
-    gfw = sub.add_parser("fetch-gfw", help="Fetch GFW v3 unmatched SAR grid cells and encounter/loitering events")
+    gfw = sub.add_parser("fetch-gfw", help="Fetch GFW v3 unmatched SAR grid cells plus encounter, loitering and AIS-gap events")
     gfw.add_argument("--bbox", required=True, help="WGS84 min_lon,min_lat,max_lon,max_lat")
     gfw.add_argument("--days", type=int, default=7)
     gfw.add_argument("--output", type=Path, default=Path("data/processed/gfw_events.jsonl"))
