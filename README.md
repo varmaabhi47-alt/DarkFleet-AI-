@@ -394,3 +394,18 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli associate-sar-candidates-ais \
 The preferred option is `--manifest`: DarkFleet reads `acquisitionPeriod/startTime` from the SAFE manifest and normalizes it to UTC. Alternatively, use `--scene-acquired-at` with a timezone-aware timestamp copied from authoritative product metadata. These options are mutually exclusive. The command records nearby MMSIs, distances, AIS timestamps and source provenance. Its distance and time windows are research parameters, not universal vessel-matching tolerances.
 
 A candidate without a nearby AIS report is labelled only as having no match in the supplied AIS data and time window. It is **not** labelled a dark vessel. Missing reports can result from AIS coverage, sampling, timing, geolocation uncertainty, or an incomplete feed. A nearby report is also not proof that the SAR bright target is that vessel. The association output is an evidence-review aid, not a vessel classifier or legal finding.
+
+### Run the complete local single-scene workflow
+
+Once you have an extracted Sentinel-1 SAFE product, a normalized AIS JSONL file, ESA SNAP/S1TBX installed, and the optional SAR dependencies installed (`pip install -e ".[sar]"`), one command can run the stages in sequence:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli run-sentinel1-scene-pipeline \\
+  --manifest data/imagery/scene.SAFE/manifest.safe \\
+  --ais-file data/processed/decoded_ais.jsonl \\
+  --work-dir data/processed/scene_run \\
+  --map-projection EPSG:32643 \\
+  --polarizations VV,VH
+```
+
+Choose a projected CRS appropriate for the scene; `EPSG:32643` is only an example for a scene in the relevant UTM zone. The work directory must be new or empty. The command creates the SNAP graph, executes SNAP, performs metadata-only raster QA, runs experimental CA-CFAR, associates candidates with AIS using the acquisition time read from `manifest.safe`, and writes `pipeline_report.json` plus intermediate artifacts. It does not download the product or install SNAP. If SNAP, the product, or the AIS file is unavailable, the pipeline cannot run end to end. A completed run produces unclassified bright-target candidates, not confirmed vessels or dark vessels; all outputs require scientific and human validation.
