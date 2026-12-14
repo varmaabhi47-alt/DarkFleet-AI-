@@ -3,6 +3,7 @@ from pathlib import Path
 from darkfleet.satellite.gee_sar import verify_events
 
 class FakeEE:
+    def Initialize(self,*args,**kwargs): pass
     def ServiceAccountCredentials(self,*args,**kwargs): raise RuntimeError("mock credential rejected")
 
 class GEETests(unittest.TestCase):
