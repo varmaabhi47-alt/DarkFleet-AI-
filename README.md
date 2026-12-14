@@ -485,7 +485,7 @@ The core Python package uses the standard library only. The Earth Engine client 
 
 GEE uses `COPERNICUS/S1_GRD`, already processed by Google to calibrated Sigma0 backscatter in decibels and terrain corrected. The optional verifier queries VV and VH separately, filters to IW mode and the event's supplied date, masks land with the global MODIS MOD44W water mask, computes a local-contrast score, and downloads small PNG review thumbnails into `site/data/sar_chips/`.
 
-The MOD44W mask is a historical 250 m global land/water mask. Coastal pixels, ports, new reclamation, islands and small features need human review. The local-contrast value is not a validated CFAR detector or ship classifier. GEE does not run DarkFleet's Faster R-CNN model, does not create a georeferenced Sentinel-1 GeoTIFF for that model, and does not replace a future scientific validation effort. GEE service-account access, project registration, quotas and current terms must be checked before enabling the optional step.
+The MOD44W mask is a historical 250 m global land/water mask. Coastal pixels, ports, new reclamation, islands and small features need human review. The local-contrast value is not a validated CFAR detector or ship classifier. GEE does not run DarkFleet's Faster R-CNN model, does not create a georeferenced Sentinel-1 GeoTIFF for that model, and does not replace a future scientific validation effort. GEE Community Tier is free for verified non-commercial use, but is quota-limited; 150 EECU-hours/month is not unlimited compute. Registration and annual reverification are required. Avoid enabling unrelated billable Google Cloud services.
 
 ## Secrets and repository variables
 
