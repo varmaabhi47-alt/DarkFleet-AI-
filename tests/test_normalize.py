@@ -1,5 +1,5 @@
 """Synthetic fixtures only; these are not real sanctions records."""
-import unittest
+import unittest\nimport tempfile\nfrom pathlib import Path\nfrom unittest.mock import patch\nfrom darkfleet.sanctions.cli import ingest_csv
 
 from darkfleet.sanctions.normalize import normalize_csv_row, normalize_uk_row
 
