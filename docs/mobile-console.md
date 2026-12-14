@@ -32,7 +32,7 @@ Map tiles require an internet connection and are provided by OpenStreetMap. The 
 - A nearby AIS report is a correspondence candidate, not proof that the AIS-reported vessel is the SAR target.
 - No nearby AIS report means only that none was found in the supplied AIS records and selected time/distance window. It does not establish a dark vessel, AIS shutdown, spoofing or wrongdoing.
 - OSSDD detector boxes are pixel-space outputs. They are not georeferenced positions.
-- The console is an evidence viewer, not a live vessel tracker, automatic identity resolver or legal decision system.
+- The console is an evidence viewer, not a live vessel tracker, automatic identity resolver or legal decision system. Full-scene OSSDD-to-Sentinel-1 model transfer remains experimental and unvalidated; candidate pins are not confirmed vessels.
 
 ## Experimental detector-to-AIS bridge
 
