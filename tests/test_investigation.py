@@ -62,6 +62,29 @@ class VesselInvestigationTests(unittest.TestCase):
         self.assertEqual(result["track"]["observation_count"], 0)
         self.assertEqual(result["sanctions_screening"]["exact_match_count"], 0)
 
+    def test_identity_history_is_attached_only_for_valid_requested_imo(self):
+        identity_rows = [
+            {"imo": "1234567", "name": "Old Name", "observed_at": "2026-01-01T00:00:00Z",
+             "source_id": "registry_a", "source_url": "https://example.invalid/a"},
+            {"imo": "1234567", "name": "New Name", "observed_at": "2026-02-01T00:00:00Z",
+             "source_id": "registry_b", "source_url": "https://example.invalid/b"},
+        ]
+        result = build_vessel_investigation(
+            "123456789", self.track, imo="1234567", identity_observations=identity_rows
+        )
+        self.assertEqual(result["vessel_query"]["imo"], "1234567")
+        self.assertEqual(result["identity_history"]["summary"]["reported_changes_requiring_review"], 1)
+        self.assertTrue(result["human_review_required"])
+
+    def test_invalid_requested_imo_rejected(self):
+        with self.assertRaises(ValueError):
+            build_vessel_investigation("123456789", self.track, imo="1234568")
+
+    def test_ais_track_anomalies_are_included(self):
+        second = dict(self.track[0], timestamp="2026-01-01T12:00:00Z", latitude=11.0)
+        result = build_vessel_investigation("123456789", self.track + [second])
+        self.assertGreater(result["ais_track_screening"]["summary"]["anomaly_count"], 0)
+
     def test_invalid_mmsi_rejected(self):
         with self.assertRaises(ValueError):
             build_vessel_investigation("123", self.track)
