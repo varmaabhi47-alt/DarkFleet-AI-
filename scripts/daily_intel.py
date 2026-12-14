@@ -1,0 +1,92 @@
+"""GitHub Actions daily runner. All outputs are source-backed or explicitly unavailable."""
+from __future__ import annotations
+import json, os, sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"src"))
+from darkfleet.sanctions.cli import main as cli_main
+from darkfleet.satellite.gfw import fetch_all
+from darkfleet.satellite.gee_sar import verify_events
+from darkfleet.reports.builder import build_report
+from darkfleet.reports.ai_brief import generate_brief
+
+def write_json(path:Path,data:dict)->None:
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+def main()->int:
+    started=datetime.now(timezone.utc).isoformat()
+    status={"started_at":started,"sources":{},"errors":[]}
+    data=ROOT/"data/processed";site=ROOT/"site/data"
+    data.mkdir(parents=True,exist_ok=True);site.mkdir(parents=True,exist_ok=True)
+    sanctions=[
+        ("uk","ingest-uk-csv",data/"uk_sanctions_list.jsonl"),
+        ("ofac","ingest-ofac-xml",data/"ofac_sdn.jsonl"),
+        ("un","ingest-un-xml",data/"un_sc_consolidated.jsonl"),
+        ("eu","ingest-eu-xml",data/"eu_financial_sanctions.jsonl"),
+    ]
+    sanction_paths=[]
+    for name,command,path in sanctions:
+        rc=cli_main([command,"--output",str(path)])
+        state="success" if rc==0 and path.exists() and path.stat().st_size else "error"
+        status["sources"][name]={"status":state,"completed_at":datetime.now(timezone.utc).isoformat(),
+                                 "output":str(path.relative_to(ROOT))}
+        if state=="success": sanction_paths.append(path)
+        else: status["errors"].append({"source":name,"reason":f"ingestion command returned {rc} or produced no data"})
+    config=json.loads((ROOT/"config/maritime_regions.json").read_text(encoding="utf-8"))
+    gfw_results=[];gfw_sources={};gfw_states=[]
+    for region in config.get("regions",[]):
+        label=region["name"]
+        try:
+            result=fetch_all(region["bbox"],int(os.getenv("GFW_DAYS","7")))
+            gfw_results.extend(result.get("records",[]))
+            gfw_sources[label]=result.get("sources",{})
+            gfw_states.append(result.get("status","error"))
+            if result.get("status") not in {"success","skipped_missing_credentials"}:
+                status["errors"].append({"source":f"gfw:{label}","detail":result.get("sources")})
+        except Exception as exc:
+            gfw_states.append("error")
+            gfw_sources[label]={"error":f"{type(exc).__name__}: {exc}"}
+            status["errors"].append({"source":f"gfw:{label}","detail":gfw_sources[label]["error"]})
+    gfw_state=("success" if gfw_states and all(x=="success" for x in gfw_states) else
+               "skipped_missing_credentials" if gfw_states and all(x=="skipped_missing_credentials" for x in gfw_states) else
+               "partial" if "success" in gfw_states else "error")
+    gfw={"status":gfw_state,"records":gfw_results,"sources":gfw_sources,
+         "retrieved_at":datetime.now(timezone.utc).isoformat()}
+    write_json(data/"gfw_status.json",gfw)
+    with (data/"gfw_events.jsonl").open("w",encoding="utf-8") as handle:
+        for row in gfw_results: handle.write(json.dumps(row,ensure_ascii=False)+"\n")
+    status["sources"]["gfw"]={"status":gfw_state,"record_count":len(gfw_results),
+        "completed_at":gfw["retrieved_at"]}
+    if gfw_state in {"error","partial"} and not any(e["source"].startswith("gfw:") for e in status["errors"]):
+        status["errors"].append({"source":"gfw","detail":"One or more upstream GFW queries did not complete."})
+    gee=verify_events(data/"gfw_events.jsonl",max_chips=int(os.getenv("GEE_MAX_CHIPS","10")),
+        output=data/"gee_verifications.json",chip_dir=ROOT/"site/data/sar_chips")
+    status["sources"]["gee"]={"status":gee.get("status"),"chip_count":len(gee.get("verifications",[])),
+        "completed_at":gee.get("retrieved_at"),"error":gee.get("error")}
+    if gee.get("status")=="error": status["errors"].append({"source":"gee","detail":gee.get("error") or gee.get("errors")})
+    report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
+        output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
+    briefs=[]
+    for vessel in report.get("flagged_vessels",[]):
+        brief=generate_brief(vessel)
+        vessel["compliance_brief"]=brief["brief"]
+        vessel["brief_status"]=brief["status"]
+        briefs.append({"vessel_key":vessel.get("imo") or vessel.get("mmsi") or vessel.get("name"),**brief})
+    write_json(site/"ai_briefs.json",{"status":"success","briefs":briefs,
+        "notice":"AI summaries are constrained to structured evidence and are not legal determinations."})
+    status["sources"]["ai_briefs"]={"status":"success" if briefs else "no_eligible_vessels",
+        "brief_count":len(briefs),"provider":"configured LLM or deterministic evidence template"}
+    status["completed_at"]=datetime.now(timezone.utc).isoformat()
+    status["overall"]="partial" if status["errors"] or any(v["status"] in {"error","partial"} for v in status["sources"].values()) else "success"
+    report["pipeline_status"]={"overall":status["overall"],"sources":status["sources"],
+        "errors":status["errors"],"started_at":status["started_at"],"completed_at":status["completed_at"]}
+    write_json(ROOT/"site/data/latest_report.json",report)
+    write_json(ROOT/"site/data/pipeline_status.json",status)
+    print(json.dumps(status,indent=2))
+    return 0
+
+if __name__=="__main__":
+    raise SystemExit(main())
