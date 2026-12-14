@@ -6,6 +6,7 @@ footprint near the scene acquisition time. It is not a SAR vessel detection.
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+import math
 from typing import Any, Iterable, Mapping, Sequence
 
 
@@ -115,8 +116,9 @@ def match_ais_to_sentinel1_scenes(
     time_tolerance_minutes: float = 15.0,
 ) -> dict[str, Any]:
     """Find AIS reports inside scene footprints and acquisition windows."""
-    if not isinstance(time_tolerance_minutes, (int, float)) or time_tolerance_minutes < 0:
-        raise ValueError("time_tolerance_minutes must be a non-negative number")
+    if (not isinstance(time_tolerance_minutes, (int, float))
+            or not math.isfinite(time_tolerance_minutes) or time_tolerance_minutes < 0):
+        raise ValueError("time_tolerance_minutes must be a finite non-negative number")
     tolerance = timedelta(minutes=float(time_tolerance_minutes))
     scenes = [dict(item) for item in catalogue_items if isinstance(item, Mapping)]
     valid_scenes: list[tuple[dict[str, Any], Mapping[str, Any], tuple[datetime, datetime]]] = []
@@ -125,7 +127,8 @@ def match_ais_to_sentinel1_scenes(
         props = scene.get("properties")
         geometry = scene.get("geometry")
         window = _scene_time_window(props) if isinstance(props, Mapping) else None
-        if not isinstance(geometry, Mapping) or window is None:
+        if (not isinstance(geometry, Mapping) or window is None
+                or scene.get("collection") not in {None, "sentinel-1-grd"}):
             rejected_scenes += 1
             continue
         valid_scenes.append((scene, geometry, window))
@@ -139,6 +142,9 @@ def match_ais_to_sentinel1_scenes(
             continue
         checked_ais += 1
         timestamp = _parse_timestamp(observation.get("timestamp"))
+        mmsi = str(observation.get("mmsi", "")).strip()
+        if len(mmsi) != 9 or not mmsi.isdigit() or mmsi == "000000000":
+            timestamp = None
         try:
             lat, lon = float(observation.get("latitude")), float(observation.get("longitude"))
         except (TypeError, ValueError):
@@ -155,7 +161,7 @@ def match_ais_to_sentinel1_scenes(
                 "match_type": "ais_spatial_temporal_overlap",
                 "human_review_required": True,
                 "not_a_satellite_detection": True,
-                "mmsi": observation.get("mmsi"),
+                "mmsi": mmsi,
                 "ais_timestamp": observation.get("timestamp"),
                 "ais_source_id": observation.get("source_id"),
                 "ais_source_url": observation.get("source_url"),
