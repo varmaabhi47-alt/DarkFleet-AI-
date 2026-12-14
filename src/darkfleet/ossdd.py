@@ -42,7 +42,7 @@ def _parse_aabb(path: Path, *, width: int, height: int) -> list[dict]:
 
 
 def inspect_ossdd_dataset(dataset_root, *, split: str = "all", polarization: str = "VV",
-                          max_chips: int = 5000) -> dict:
+                          max_chips: int = 5000, verify_rasters: bool = False) -> dict:
     """Validate OSSDD files/labels and emit a bounded chip manifest."""
     root = Path(dataset_root).expanduser().resolve()
     if split not in {"all", "train", "val", "test"}:
@@ -94,13 +94,42 @@ def inspect_ossdd_dataset(dataset_root, *, split: str = "all", polarization: str
             if not annotation_path.is_file():
                 raise ValueError(f"Missing AABB annotation: {annotation_path}")
             boxes = _parse_aabb(annotation_path, width=width, height=height)
+            raster_validation = None
+            if verify_rasters:
+                try:
+                    import numpy as np
+                    import rasterio
+                except ImportError as exc:
+                    raise ValueError("Raster verification requires optional SAR dependencies: pip install -e '.[sar]'") from exc
+                try:
+                    with rasterio.open(image_path) as dataset:
+                        if dataset.count != 1 or dataset.width != width or dataset.height != height:
+                            raise ValueError(f"Unexpected raster shape/bands for {filename}: {dataset.width}x{dataset.height}, {dataset.count} bands")
+                        if dataset.dtypes[0] != "float32":
+                            raise ValueError(f"Expected float32 SAR amplitude chip for {filename}, got {dataset.dtypes[0]}")
+                        pixels = dataset.read(1, masked=True)
+                        values = np.asarray(pixels.compressed(), dtype=np.float32)
+                        if values.size == 0 or not np.isfinite(values).all():
+                            raise ValueError(f"Raster has no valid finite pixels: {filename}")
+                        raster_validation = {
+                            "readable": True, "width": dataset.width, "height": dataset.height,
+                            "band_count": dataset.count, "dtype": dataset.dtypes[0],
+                            "valid_pixel_count": int(values.size),
+                            "masked_pixel_count": int(pixels.size - values.size),
+                            "negative_pixel_count": int(np.count_nonzero(values < 0)),
+                            "minimum": float(values.min()), "maximum": float(values.max()),
+                        }
+                except Exception as exc:
+                    if isinstance(exc, ValueError):
+                        raise
+                    raise ValueError(f"Could not read SAR raster {image_path}: {exc}") from exc
             total_boxes += len(boxes)
             records.append({
                 "file_name": filename, "split": row_split, "polarization": polarization,
                 "image_path": str(image_path.relative_to(root)),
                 "annotation_path": str(annotation_path.relative_to(root)),
                 "width": width, "height": height, "box_count": len(boxes), "boxes": boxes,
-                "scene_class": row.get("class"),
+                "scene_class": row.get("class"), "raster_validation": raster_validation,
             })
     if not records:
         raise ValueError("No dataset chips matched the requested split")
@@ -117,6 +146,7 @@ def inspect_ossdd_dataset(dataset_root, *, split: str = "all", polarization: str
         "records": records,
         "limitations": [
             "Dataset inspection only; not model training or accuracy evaluation.",
+            "Raster pixel checks do not prove radiometric calibration, geolocation, or scientific suitability.",
             "Chip pixel coordinates are not WGS84 positions; do not geolocate without a valid per-chip transform.",
             "VV and VH are separate single-band images; this output selects one polarization.",
             "Non-commercial terms apply to annotations/metadata/code; imagery has separate Copernicus terms.",
@@ -127,10 +157,11 @@ def inspect_ossdd_dataset(dataset_root, *, split: str = "all", polarization: str
 
 
 def build_ossdd_coco(dataset_root, *, split: str = "all", polarization: str = "VV",
-                     max_chips: int = 5000) -> dict:
+                     max_chips: int = 5000, verify_rasters: bool = False) -> dict:
     """Convert validated OSSDD pixel-space AABBs into a COCO detection JSON object."""
     manifest = inspect_ossdd_dataset(
-        dataset_root, split=split, polarization=polarization, max_chips=max_chips
+        dataset_root, split=split, polarization=polarization, max_chips=max_chips,
+        verify_rasters=verify_rasters
     )
     images, annotations = [], []
     annotation_id = 1
@@ -185,5 +216,6 @@ def build_ossdd_coco(dataset_root, *, split: str = "all", polarization: str = "V
             "polarization": polarization,
             "not_georeferenced": True,
             "not_model_evaluation": True,
+            "raster_verification_requested": verify_rasters,
         },
     }
