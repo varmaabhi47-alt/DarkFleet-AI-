@@ -68,7 +68,7 @@ def ingest_csv(
     if skip_report_date:
         first_line = text.splitlines()[0].strip() if text.splitlines() else ""
         if first_line.lower().startswith("report date"):
-            csv_text = "\\n".join(text.splitlines()[1:])
+            csv_text = "\n".join(text.splitlines()[1:])
     reader = csv.DictReader(io.StringIO(csv_text))
     if not reader.fieldnames or len(reader.fieldnames) < 2:
         raise ValueError("CSV header appears missing or malformed; refusing to ingest.")
