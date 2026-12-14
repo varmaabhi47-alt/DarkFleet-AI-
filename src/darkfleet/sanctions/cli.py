@@ -19,6 +19,7 @@ from darkfleet.identity_history import build_vessel_history
 from darkfleet.identity_graph import build_relationship_graph
 from darkfleet.observations import validate_observations
 from darkfleet.ais import normalize_ais_observations, detect_ais_track_anomalies
+from darkfleet.track_store import store_ais_observations, get_track_store_summary
 
 
 def download_text(url: str) -> str:
@@ -150,6 +151,11 @@ def main(argv: list[str] | None = None) -> int:
     ais.add_argument("--gap-hours", type=float, default=6.0)
     ais.add_argument("--max-speed-knots", type=float, default=60.0)
 
+    store_ais = sub.add_parser("store-ais-jsonl", help="Normalize decoded AIS JSONL and persist vessel tracks in SQLite")
+    store_ais.add_argument("--input", type=Path, required=True)
+    store_ais.add_argument("--database", type=Path, default=Path("data/darkfleet.sqlite3"))
+    store_ais.add_argument("--output", type=Path, default=Path("data/processed/ais_store_report.json"))
+
     validate = sub.add_parser("validate-observations", help="Validate source provenance, timestamps and IMO identifiers in observation JSONL")
     validate.add_argument("--input", type=Path, required=True)
     validate.add_argument("--output", type=Path, default=Path("data/processed/observation_validation.json"))
@@ -191,6 +197,28 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = normalized["summary"]["accepted_count"]
+        elif args.command == "store-ais-jsonl":
+            records = []
+            with args.input.open("r", encoding="utf-8") as handle:
+                for line_number, line in enumerate(handle, 1):
+                    if line.strip():
+                        try:
+                            records.append(json.loads(line))
+                        except json.JSONDecodeError as exc:
+                            raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
+            normalized = normalize_ais_observations(records)
+            stored = store_ais_observations(args.database, normalized["observations"])
+            store_summary = get_track_store_summary(args.database)
+            result = {
+                "normalization": normalized["summary"],
+                "storage": stored,
+                "store_summary": store_summary,
+                "database": str(args.database),
+                "notice": "Stored AIS reports are source-reported observations, not verified vessel locations.",
+            }
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = stored["inserted_count"]
         elif args.command == "validate-observations":
             observations = []
             with args.input.open("r", encoding="utf-8") as handle:
@@ -235,7 +263,13 @@ def main(argv: list[str] | None = None) -> int:
     except Exception as exc:
         print(f"ERROR: ingestion failed: {exc}", file=sys.stderr)
         return 1
-    if args.command == "process-ais-jsonl":
+    if args.command == "store-ais-jsonl":
+        print(
+            f"Stored {result['storage']['inserted_count']} new AIS observations; "
+            f"repeat deliveries {result['storage']['duplicate_delivery_count']}; "
+            f"rejected {result['normalization']['rejected_count']}; database {args.database}"
+        )
+    elif args.command == "process-ais-jsonl":
         rejected_count = result["normalization"]["summary"]["rejected_count"]
         anomaly_count = result["track_screening"]["summary"]["anomaly_count"]
         print(f"Processed {count} AIS observations; rejected {rejected_count}; flagged {anomaly_count} anomalies into {args.output}")
