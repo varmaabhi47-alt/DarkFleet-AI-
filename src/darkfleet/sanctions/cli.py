@@ -170,12 +170,12 @@ def main(argv: list[str] | None = None) -> int:
     sentinel.add_argument("--limit", type=int, default=50)
     sentinel.add_argument("--output", type=Path, default=Path("data/processed/sentinel1_catalogue.json"))
 
-    satdownload = sub.add_parser("download-sentinel1", help="Download one exact Sentinel-1 product from CDSE OData using CDSE_ACCESS_TOKEN")
+    satdownload = sub.add_parser("download-sentinel1", help="LEGACY/EXPERIMENTAL local path: download Sentinel-1 product; not used by GFW/GEE automation")
     satdownload.add_argument("--product-name", required=True, help="Exact product name, normally the STAC item id")
     satdownload.add_argument("--output", type=Path, required=True, help="New output path; existing files are never overwritten")
     satdownload.add_argument("--max-bytes", type=int, default=2 * 1024 * 1024 * 1024, help="Maximum download size (default 2 GiB)")
 
-    safeextract = sub.add_parser("extract-sentinel1-safe", help="Safely extract a Sentinel-1 SAFE ZIP with bounded expansion and manifest validation")
+    safeextract = sub.add_parser("extract-sentinel1-safe", help="LEGACY/EXPERIMENTAL local path: extract Sentinel-1 SAFE ZIP; not used by GFW/GEE automation")
     safeextract.add_argument("--archive", type=Path, required=True)
     safeextract.add_argument("--output-dir", type=Path, required=True)
     safeextract.add_argument("--max-uncompressed-bytes", type=int, default=20 * 1024 * 1024 * 1024)
@@ -183,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     safeextract.add_argument("--max-compression-ratio", type=float, default=500.0)
     safeextract.add_argument("--report", type=Path, default=Path("data/processed/safe_extraction.json"))
 
-    sarprep = sub.add_parser("prepare-sentinel1-snap", help="Generate an ESA SNAP GPT graph for an extracted Sentinel-1 SAFE product; does not run SNAP")
+    sarprep = sub.add_parser("prepare-sentinel1-snap", help="LEGACY/EXPERIMENTAL: generate local ESA SNAP graph; GEE is preferred for research-stage preprocessing")
     sarprep.add_argument("--manifest", type=Path, required=True, help="Path to manifest.safe inside the extracted SAFE product")
     sarprep.add_argument("--output-geotiff", type=Path, required=True, help="New output GeoTIFF path for the generated graph")
     sarprep.add_argument("--graph", type=Path, required=True, help="New SNAP graph XML path")
@@ -191,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     sarprep.add_argument("--polarizations", default="VV,VH", help="Comma-separated available bands: VV,VH,HH,HV")
     sarprep.add_argument("--dem-name", default="Copernicus 30m Global DEM", help="SNAP DEM name; choose one supported by your SNAP installation")
 
-    sarexec = sub.add_parser("run-sentinel1-snap", help="Execute a prepared SNAP GPT graph and verify the GeoTIFF output")
+    sarexec = sub.add_parser("run-sentinel1-snap", help="LEGACY/EXPERIMENTAL: execute local ESA SNAP; not used by the automated GFW/GEE pipeline")
     sarexec.add_argument("--manifest", type=Path, required=True, help="Path to manifest.safe")
     sarexec.add_argument("--graph", type=Path, required=True, help="Prepared SNAP graph XML")
     sarexec.add_argument("--output-geotiff", type=Path, required=True, help="New output GeoTIFF path")
@@ -200,12 +200,12 @@ def main(argv: list[str] | None = None) -> int:
     sarexec.add_argument("--gpt-executable", default="gpt", help="SNAP GPT executable or absolute path")
     sarexec.add_argument("--timeout-seconds", type=int, default=7200, help="Execution timeout, 1-86400 seconds")
 
-    sarqa = sub.add_parser("inspect-sentinel1-raster", help="Inspect GeoTIFF metadata and a bounded sample of pixel values")
+    sarqa = sub.add_parser("inspect-sentinel1-raster", help="LEGACY/EXPERIMENTAL local GeoTIFF QA; not required by the GFW/GEE pipeline")
     sarqa.add_argument("--input", type=Path, required=True, help="Processed Sentinel-1 GeoTIFF")
     sarqa.add_argument("--output", type=Path, default=Path("data/processed/sar_raster_qa.json"))
     sarqa.add_argument("--max-sample-pixels", type=int, default=1000000, help="Maximum deterministic sample pixels per band")
 
-    cfar = sub.add_parser("detect-sentinel1-cfar", help="Run experimental CA-CFAR candidate detection on calibrated linear-intensity GeoTIFF")
+    cfar = sub.add_parser("detect-sentinel1-cfar", help="LEGACY/EXPERIMENTAL local CA-CFAR; GEE local-contrast review is the optional cloud path")
     cfar.add_argument("--input", type=Path, required=True)
     cfar.add_argument("--output", type=Path, required=True)
     cfar.add_argument("--band", type=int, default=1)
@@ -217,7 +217,7 @@ def main(argv: list[str] | None = None) -> int:
     cfar.add_argument("--min-cluster-pixels", type=int, default=1)
     cfar.add_argument("--scene-id", help="Optional exact Sentinel-1 scene/product ID to preserve in output metadata")
 
-    sarais = sub.add_parser("associate-sar-candidates-ais", help="Associate CA-CFAR scene candidates with supplied AIS reports near the acquisition time; not vessel identification")
+    sarais = sub.add_parser("associate-sar-candidates-ais", help="LEGACY/EXPERIMENTAL: associate local CA-CFAR candidates with AIS; not vessel identification")
     sarais.add_argument("--predictions", type=Path, required=True, help="CA-CFAR GeoJSON FeatureCollection")
     sarais.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL")
     scene_time = sarais.add_mutually_exclusive_group(required=True)
@@ -227,7 +227,7 @@ def main(argv: list[str] | None = None) -> int:
     sarais.add_argument("--time-tolerance-minutes", type=float, default=15.0)
     sarais.add_argument("--output", type=Path, default=Path("data/processed/sar_ais_associations.json"))
 
-    sarpipeline = sub.add_parser("run-sentinel1-scene-pipeline", help="Run local SAFE -> SNAP -> raster QA -> CFAR -> AIS association workflow")
+    sarpipeline = sub.add_parser("run-sentinel1-scene-pipeline", help="LEGACY/EXPERIMENTAL local-only SAFE -> SNAP -> QA -> CFAR -> AIS workflow; excluded from daily automation")
     sarpipeline.add_argument("--manifest", type=Path, required=True, help="Extracted Sentinel-1 SAFE manifest.safe")
     sarpipeline.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL input")
     sarpipeline.add_argument("--work-dir", type=Path, required=True, help="New or empty output directory")
@@ -374,9 +374,79 @@ def main(argv: list[str] | None = None) -> int:
                          help="JSONL observations with imo, observed_at, source_id and source_url")
     history.add_argument("--output", type=Path, default=Path("data/processed/vessel_history.json"))
 
+
+    gfw = sub.add_parser("fetch-gfw", help="Fetch GFW v3 unmatched SAR grid cells plus encounter, loitering and AIS-gap events")
+    gfw.add_argument("--bbox", required=True, help="WGS84 min_lon,min_lat,max_lon,max_lat")
+    gfw.add_argument("--days", type=int, default=7)
+    gfw.add_argument("--output", type=Path, default=Path("data/processed/gfw_events.jsonl"))
+
+    gee = sub.add_parser("verify-gee-sar", help="Verify event locations against preprocessed GEE Sentinel-1 GRD")
+    gee.add_argument("--events", type=Path, required=True)
+    gee.add_argument("--max-chips", type=int, default=10)
+    gee.add_argument("--output", type=Path, default=Path("data/processed/gee_verifications.json"))
+
+    report = sub.add_parser("build-report", help="Build provenance-preserving static dashboard report")
+    report.add_argument("--gfw-jsonl", type=Path, required=True)
+    report.add_argument("--gee-json", type=Path)
+    report.add_argument("--sanctions-file", type=Path, action="append", default=[])
+    report.add_argument("--output", type=Path, default=Path("site/data/latest_report.json"))
+
+    resolve = sub.add_parser("resolve-identities", help="Resolve vessel evidence against sanctions JSONL")
+    resolve.add_argument("--vessels-jsonl", type=Path, required=True)
+    resolve.add_argument("--sanctions-file", type=Path, action="append", required=True)
+    resolve.add_argument("--output", type=Path, default=Path("data/processed/identity_matches.json"))
+
+    brief = sub.add_parser("ai-brief", help="Generate evidence-only optional AI or deterministic compliance briefs")
+    brief.add_argument("--input", type=Path, required=True)
+    brief.add_argument("--output", type=Path, default=Path("data/processed/ai_briefs.json"))
+
     args = parser.parse_args(argv)
     try:
-        if args.command == "ingest-uk-csv":
+        if args.command == "fetch-gfw":
+            from darkfleet.satellite.gfw import fetch_all
+            result = fetch_all(args.bbox, args.days)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            with args.output.open("w", encoding="utf-8") as handle:
+                handle.write(json.dumps({"_meta": True, "status": result.get("status"),
+                    "retrieved_at": result.get("retrieved_at"), "sources": result.get("sources"),
+                    "error": result.get("error")}, ensure_ascii=False) + "\n")
+                for row in result.get("records", []):
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+            count = result.get("record_count", 0)
+        elif args.command == "verify-gee-sar":
+            from darkfleet.satellite.gee_sar import verify_events
+            result = verify_events(args.events, max_chips=args.max_chips, output=args.output)
+            count = len(result.get("verifications", []))
+        elif args.command == "build-report":
+            from darkfleet.reports.builder import build_report
+            rows = []
+            gfw_status = "not_run"
+            with args.gfw_jsonl.open("r", encoding="utf-8") as handle:
+                for line in handle:
+                    if line.strip():
+                        row = json.loads(line)
+                        if row.get("_meta"): gfw_status = row.get("status", "error")
+                        else: rows.append(row)
+            gee_data = json.loads(args.gee_json.read_text(encoding="utf-8")) if args.gee_json and args.gee_json.exists() else None
+            result = build_report(gfw={"status":gfw_status,"records":rows}, gee=gee_data,
+                                  sanctions_files=args.sanctions_file, output=args.output)
+            count = len(rows)
+        elif args.command == "resolve-identities":
+            from darkfleet.identity_resolution import match_vessel_to_sanctions
+            sanctions = []
+            for path in args.sanctions_file:
+                sanctions.extend(json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+            vessels = [json.loads(line) for line in args.vessels_jsonl.read_text(encoding="utf-8").splitlines() if line.strip()]
+            result = {"matches":[{"vessel":v,"matches":match_vessel_to_sanctions(v,sanctions)}
+                for v in vessels], "notice":"Identity candidates require human review; not legal determinations."}
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+            count = sum(len(x["matches"]) for x in result["matches"])
+        elif args.command == "ai-brief":
+            from darkfleet.reports.ai_brief import write_briefs
+            result = write_briefs(args.input, args.output)
+            count = len(result.get("briefs", []))
+        elif args.command == "ingest-uk-csv":
             count = ingest_csv("uk_sanctions_list", "GB", args.url, args.output, normalizer=normalize_uk_row)
         elif args.command == "ingest-ofac-xml":
             count = ingest_ofac_xml(args.url, args.output)

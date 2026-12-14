@@ -1,0 +1,9 @@
+{
+  "regions": [
+    {"name":"Strait of Hormuz","bbox":[55.0,23.0,58.5,27.5]},
+    {"name":"Kerch Strait and Sea of Azov approach","bbox":[35.0,44.0,38.5,47.0]},
+    {"name":"Strait of Malacca","bbox":[98.0,-1.5,104.5,6.5]},
+    {"name":"Eastern Mediterranean","bbox":[25.0,30.0,37.0,37.5]}
+  ],
+  "notice":"These are configurable research AOIs, not a claim that all traffic in these areas is high risk."
+}

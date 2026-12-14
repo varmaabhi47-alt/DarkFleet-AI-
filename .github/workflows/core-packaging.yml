@@ -1,0 +1,29 @@
+name: DarkFleet Core Packaging
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [feature/gfw-gee-automated-intel]
+
+permissions:
+  contents: read
+
+jobs:
+  core-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install core only
+        run: python -m pip install -e .
+      - name: Verify installed console command without PYTHONPATH
+        run: darkfleet --help
+      - name: Import stdlib-only data and report modules
+        run: |
+          python -c "from darkfleet.satellite.gfw import fetch_all; from darkfleet.identity_resolution import match_vessel_to_sanctions; from darkfleet.risk_scoring import score_vessel; from darkfleet.reports.builder import build_report; from darkfleet.reports.ai_brief import generate_brief; from darkfleet.satellite.gee_sar import verify_events; print('core imports OK')"
+      - name: Compile package
+        run: python -m compileall -q src/darkfleet

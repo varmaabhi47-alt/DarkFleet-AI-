@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08111f"><title>DarkFleet | Maritime Research Intelligence</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--line:#24364e;--muted:#91a5bf;--text:#e8f0fa;--cyan:#61d3d1;--amber:#f5bd62;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b192b,#07101d 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px clamp(16px,4vw,48px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+h1{margin:0;font-size:22px;letter-spacing:.08em}header p{margin:4px 0 0;color:var(--muted);font-size:13px}.gfw-attribution{color:var(--cyan);font-size:12px}
+main{max-width:1500px;margin:auto;padding:18px clamp(12px,3vw,36px) 40px}
+.health{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);font-size:12px}.pill.ok{color:#9be0c2;border-color:#285844}.pill.warn{color:var(--amber);border-color:#68502c}.pill.bad{color:var(--red);border-color:#6a3434}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.metric,.panel{background:rgba(16,29,48,.92);border:1px solid var(--line);border-radius:14px;padding:14px}.metric small{display:block;color:var(--muted)}.metric strong{font-size:25px;display:block;margin-top:5px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.8fr);gap:14px}.panel h2{font-size:15px;margin:0 0 12px;letter-spacing:.03em}.muted{color:var(--muted)}#map{height:470px;border-radius:10px;background:#0a1728}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}input,select{background:#091525;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}td a{color:var(--cyan)}.table-wrap{overflow:auto}
+#chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}.chip{background:#091525;border:1px solid var(--line);border-radius:10px;padding:8px}.chip img{width:100%;border-radius:6px;display:block}.chip small{display:block;color:var(--muted);margin-top:6px}
+.brief{font-size:13px;color:#c5d3e5;max-width:460px}.notice{margin-top:16px;padding:12px;border-left:3px solid var(--amber);background:#151d29;color:#bdcadd;font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#map{height:380px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.metric strong{font-size:21px}header{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div><h1>DARKFLEET <span style="color:var(--cyan)">/</span> INTELLIGENCE</h1><p>Maritime sanctions-risk research · evidence-first · human review required</p></div><a class="gfw-attribution" href="https://globalfishingwatch.org" target="_blank" rel="noopener">Powered by Global Fishing Watch.</a><div class="health" id="health"><span class="pill">Loading pipeline…</span></div></header>
+<main>
+<section class="grid">
+<div class="metric"><small>GFW records</small><strong id="m-events">—</strong></div>
+<div class="metric"><small>Vessel event records</small><strong id="m-vessels">—</strong></div>
+<div class="metric"><small>SAR grid cells</small><strong id="m-sar">—</strong></div>
+<div class="metric"><small>GEE review chips</small><strong id="m-chips">—</strong></div>
+</section>
+<section class="layout">
+<div class="panel"><h2>Global event and research map</h2><div class="muted" style="font-size:12px;margin-bottom:8px">SAR circles are aggregated GFW grid-cell centres, not exact vessel positions. Encounter/loitering markers are event coordinates.</div><div id="map"></div></div>
+<div class="panel"><h2>Pipeline health</h2><div id="source-health" class="health"></div><p class="muted" id="generated" style="font-size:12px"></p><h2 style="margin-top:22px">Sentinel-1 review chips</h2><div id="chips"><p class="muted">No GEE review chips in the latest report.</p></div></div>
+</section>
+<section class="panel" style="margin-top:14px"><h2>Vessel events and sanctions identity candidates</h2><div class="controls"><input id="search" placeholder="Filter name, IMO, MMSI, flag…" aria-label="Filter vessels"><select id="type"><option value="">All event types</option><option value="encounter">Encounter</option><option value="loitering">Loitering</option><option value="ais_gap">AIS gap</option></select><select id="match"><option value="">All identity states</option><option value="exact">Exact identifier match</option><option value="fuzzy">Fuzzy candidate</option><option value="none">No match returned</option></select></div><div class="table-wrap"><table><thead><tr><th>Vessel / identifiers</th><th>Event</th><th>Flag</th><th>Sanctions match</th><th>Match confidence</th><th>Research priority</th><th>Research brief</th></tr></thead><tbody id="vessels"><tr><td colspan="7" class="muted">Loading report…</td></tr></tbody></table></div></section>
+<div class="notice" id="disclaimer">Research indicators only. They are not legal determinations, proof of sanctions evasion, or confirmation that a vessel is dark. An AIS-gap event is not proof of intentional disabling; gaps can have multiple causes. Verify all evidence against original sources and official authority lists.</div>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+const $=id=>document.getElementById(id);let report={};
+const map=L.map('map',{worldCopyJump:true}).setView([20,35],2);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+function validPoint(lat,lon){lat=Number(lat);lon=Number(lon);return Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180}
+function pill(label,state){const el=document.createElement('span');el.className='pill '+(state==='success'?'ok':state==='error'?'bad':'warn');el.textContent=label+': '+state;return el}
+function addMarker(lat,lon,label,color,detail,verification,sourceUrl){
+ if(!validPoint(lat,lon))return;
+ let popup='<b>'+escapeHtml(label)+'</b><br>'+escapeHtml(detail);
+ if(sourceUrl&&String(sourceUrl).startsWith('https://'))popup+='<br><a href="'+escapeHtml(sourceUrl)+'" target="_blank" rel="noopener">Event provenance</a>';
+ if(verification){
+  const image=verification.thumbnail_url||verification.thumbnail_path||'';
+  if(/^data\/sar_chips\/[\w.-]+\.png$/.test(image))popup+='<br><img src="'+escapeHtml(image)+'" alt="Sentinel-1 research chip" style="width:220px;max-width:100%;margin-top:8px;border-radius:6px">';
+  popup+='<br><small>'+escapeHtml(verification.scene_id||'Scene ID unavailable')+' · '+escapeHtml(verification.acquisition_time||'time unavailable')+' · '+escapeHtml(verification.orbit_pass||'orbit unavailable')+' · '+escapeHtml(verification.polarization||'polarization unavailable')+'</small>';
+  if(verification.source_url&&String(verification.source_url).startsWith('https://'))popup+='<br><a href="'+escapeHtml(verification.source_url)+'" target="_blank" rel="noopener">Sentinel-1 dataset provenance</a>';
+ }
+ L.circleMarker([Number(lat),Number(lon)],{radius:7,color,fillOpacity:.75,weight:1}).addTo(map).bindPopup(popup)
+}
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const events=report.events||[],cells=events.filter(x=>x.record_type==='sar_unmatched_grid_cell'),vessels=report.flagged_vessels||[],chips=report.sar_verifications||[];
+ $('m-events').textContent=events.length;$('m-vessels').textContent=vessels.length;$('m-sar').textContent=cells.length;$('m-chips').textContent=chips.length;
+ const status=report.pipeline_status||{};$('health').replaceChildren(pill('Pipeline',status.overall||'unknown',status.overall));
+ $('source-health').replaceChildren(...Object.entries(status.sources||{}).map(([k,v])=>{
+  let label=k+(typeof v==='object'&&v.latency_seconds!=null?' · '+v.latency_seconds+'s':'');
+  if(k==='gfw'&&v.rate_limit){const values=Object.values(v.rate_limit).map(x=>x.sar?.['x-ratelimit-daily-remaining-requests']??x.events?.['x-ratelimit-daily-remaining-requests']).filter(x=>x!=null);if(values.length)label+=' · '+values[values.length-1]+' daily requests left'}
+  return pill(label,typeof v==='object'?v.status:v)
+ }));
+ $('generated').textContent='Generated: '+(report.generated_at||'not available')+' · '+(status.completed_at||'completion time unavailable');
+ const chipFor=e=>chips.find(c=>c.event?.id&&e.id&&c.event.id===e.id)||chips.find(c=>{
+  const a=c.event||{},p=a.position||{};
+  const lat=a.lat??p.lat,lon=a.lon??p.lon,elat=e.lat??(e.position||{}).lat,elon=e.lon??(e.position||{}).lon;
+  return validPoint(lat,lon)&&validPoint(elat,elon)&&Math.abs(Number(lat)-Number(elat))<0.001&&Math.abs(Number(lon)-Number(elon))<0.001;
+ });
+ cells.forEach(x=>addMarker(x.lat,x.lon,'GFW unmatched SAR grid cell','#f5bd62',(x.detections??0)+' aggregated detections · '+(x.date||'date unavailable'),chipFor(x),x.source_url));
+ events.filter(x=>['encounter','loitering','ais_gap'].includes(x.record_type)).forEach(x=>{const p=x.position||{};const label=x.record_type==='ais_gap'?'GFW AIS gap':'GFW '+x.record_type;addMarker(p.lat,p.lon,label,'#61d3d1',(x.vessel?.name||'Vessel name unavailable')+' · '+(x.start||''),chipFor(x),x.source_url);});
+ vessels.forEach(v=>addMarker(v.latitude,v.longitude,v.name||'Vessel event','#ff8585',v.event_type||'event'));
+ const chipsEl=$('chips');chipsEl.replaceChildren();
+ if(!chips.length){const p=document.createElement('p');p.className='muted';p.textContent='No GEE review chips in the latest report.';chipsEl.append(p)}
+ chips.forEach(c=>{const box=document.createElement('div');box.className='chip';const img=document.createElement('img');img.loading='lazy';img.alt='Water-masked Sentinel-1 local contrast research thumbnail';img.src=c.thumbnail_url||c.thumbnail_path||'';const cap=document.createElement('small');cap.textContent=(c.scene_id||'Scene ID unavailable')+' · '+(c.acquisition_time||'time unavailable')+' · '+(c.orbit_pass||'orbit unavailable')+' · '+(c.polarization||'pol unavailable');box.append(img,cap);chipsEl.append(box)});
+ $('disclaimer').textContent=report.disclaimer||$('disclaimer').textContent;
+ renderRows();
+}
+function renderRows(){
+ const q=$('search').value.toLowerCase(),type=$('type').value,match=$('match').value;
+ const rows=(report.flagged_vessels||[]).filter(v=>{
+  const hay=[v.name,v.imo,v.mmsi,v.flag].join(' ').toLowerCase();
+  const tier=v.match_tier||'none';
+  return hay.includes(q)&&(!type||v.event_type===type)&&(!match||tier===match);
+ });
+ const body=$('vessels');body.replaceChildren();
+ if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='muted';td.textContent='No vessel events match this filter in the latest retrieved data.';tr.append(td);body.append(tr);return}
+ rows.forEach(v=>{const tr=document.createElement('tr');const vals=[
+  (v.name||'Name unavailable')+'\nIMO '+(v.imo||'—')+' · MMSI '+(v.mmsi||'—'),
+  v.event_type||'—',v.flag||'—',
+  v.sanctions_matches?.length?((v.sanctions_matches[0].match_tier||'candidate')+' · '+(v.sanctions_matches[0].matched_fields||[]).join(', ')):'No match returned',
+  v.confidence_score==null?'—':Number(v.confidence_score).toFixed(2),
+  (v.triage_score??0)+'/100 · '+(v.triage_score_notice?'research-only':''),
+  v.compliance_brief||'Evidence-only brief not generated'
+ ];vals.forEach((value,i)=>{const td=document.createElement('td');td.textContent=value;if(i===6)td.className='brief';tr.append(td)});body.append(tr)});
+}
+['search','type','match'].forEach(id=>$(id).addEventListener('input',renderRows));
+fetch('data/latest_report.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{report=data;render()}).catch(err=>{$('health').replaceChildren(pill('Report','error'));$('vessels').innerHTML='<tr><td colspan="6">Could not load latest_report.json: '+escapeHtml(err.message)+'</td></tr>'});
+</script>
+</body></html>
