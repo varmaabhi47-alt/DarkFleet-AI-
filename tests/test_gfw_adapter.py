@@ -1,4 +1,4 @@
-import io, json, unittest
+import io, json, unittest, urllib.error
 from datetime import datetime, timezone
 from darkfleet.satellite.gfw import fetch_sar_unmatched, fetch_events, _bbox
 
@@ -46,5 +46,14 @@ class GFWTests(unittest.TestCase):
         datasets={x[1]["datasets"][0] for x in calls}
         self.assertEqual(len(datasets),2)
         self.assertTrue(all("geometry" in x[1] for x in calls))
+
+
+    def test_http_auth_error_is_transparent(self):
+        def opener(req,timeout=0):
+            raise urllib.error.HTTPError(req.full_url,401,"Unauthorized",{},io.BytesIO(b"invalid token"))
+        result=fetch_sar_unmatched([1,2,3,4],token="bad-token",opener=opener)
+        self.assertEqual(result["status"],"error")
+        self.assertEqual(result["error"]["http_status"],401)
+        self.assertIn("invalid token",result["error"]["reason"])
 
 if __name__=="__main__": unittest.main()
