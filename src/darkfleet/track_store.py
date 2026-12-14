@@ -52,10 +52,15 @@ def _validate_observation(row: Mapping[str, Any]) -> None:
         raise ValueError("observation is missing a valid HTTP(S) source_url")
 
 
+def _canonical_timestamp(value: Any) -> str:
+    parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    return parsed.astimezone(timezone.utc).isoformat()
+
+
 def _observation_key(row: Mapping[str, Any]) -> str:
-    # Same-source position identity; repeat deliveries increment seen_count.
+    # Same-source position identity; normalize timezone offsets before deduplication.
     fields = [
-        str(row["mmsi"]), str(row["timestamp"]), float(row["latitude"]),
+        str(row["mmsi"]), _canonical_timestamp(row["timestamp"]), float(row["latitude"]),
         float(row["longitude"]), str(row["source_id"]),
         str(row.get("source_record_id") or ""),
     ]
@@ -146,7 +151,7 @@ def store_ais_observations(
                     last_ingested_at = excluded.last_ingested_at,
                     seen_count = ais_observations.seen_count + 1
             """, (
-                key, str(row["mmsi"]), str(row["timestamp"]), str(row["source_id"]),
+                key, str(row["mmsi"]), _canonical_timestamp(row["timestamp"]), str(row["source_id"]),
                 str(row["source_url"]), row.get("source_record_id"),
                 float(row["latitude"]), float(row["longitude"]), payload, now, now,
             ))
