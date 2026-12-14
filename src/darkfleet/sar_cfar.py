@@ -15,8 +15,7 @@ def _rectangle_sum(integral, radius, margin=None):
     width = integral.shape[1] - 1 - 2 * margin
     y0, x0 = offset, offset
     y1, x1 = y0 + height, x0 + width
-    return (integral[y1 + 2*radius, x1 + 2*radius] if False else
-            integral[y0 + 2*radius + 1:y1 + 2*radius + 1, x0 + 2*radius + 1:x1 + 2*radius + 1]
+    return (integral[y0 + 2*radius + 1:y1 + 2*radius + 1, x0 + 2*radius + 1:x1 + 2*radius + 1]
             - integral[y0:y1, x0 + 2*radius + 1:x1 + 2*radius + 1]
             - integral[y0 + 2*radius + 1:y1 + 2*radius + 1, x0:x1]
             + integral[y0:y1, x0:x1])
@@ -46,7 +45,7 @@ def _cluster_candidates(mask, values, local_mean, thresholds, min_pixels, max_ca
         clusters.append({"pixel_count":len(pixels),"centroid_row":float(rows.mean()),"centroid_col":float(cols.mean()),"peak_row":py,"peak_col":px,"peak_intensity":float(pixel_values[peak]),"background_mean":bg,"cfar_threshold":float(thresholds[py,px]),"peak_to_background_ratio":float(pixel_values[peak]/max(bg,1e-30))})
     return clusters,int(len(coords))
 
-def detect_sentinel1_cfar(input_path, output_path, *, band=1, pfa=1e-6, guard_cells=2, reference_cells=8, max_pixels=5_000_000, max_candidates=100_000, min_cluster_pixels=1):
+def detect_sentinel1_cfar(input_path, output_path, *, band=1, pfa=1e-6, guard_cells=2, reference_cells=8, max_pixels=1_000_000, max_candidates=100_000, min_cluster_pixels=1):
     source=Path(input_path).expanduser(); output=Path(output_path).expanduser()
     if not source.is_file(): raise FileNotFoundError(f"Input GeoTIFF does not exist: {source}")
     if output.exists(): raise FileExistsError(f"Refusing to overwrite existing output: {output}")
@@ -74,12 +73,17 @@ def detect_sentinel1_cfar(input_path, output_path, *, band=1, pfa=1e-6, guard_ce
         valid_count=int(valid.sum())
         if not valid_count: raise ValueError("Selected band contains no finite positive intensity pixels")
         values=np.where(valid,data,0.0)
-        outer_sum=_rectangle_sum(_integral_image(values,np),radius,margin=radius)
-        inner_sum=_rectangle_sum(_integral_image(values,np),guard_cells,margin=radius)
+        outer_integral=_integral_image(values,np)
+        outer_sum=_rectangle_sum(outer_integral,radius,margin=radius)
+        inner_sum=_rectangle_sum(outer_integral,guard_cells,margin=radius)
+        ring_sum=outer_sum-inner_sum
+        del outer_integral,outer_sum,inner_sum
         valid_float=valid.astype(np.float64)
-        outer_count=_rectangle_sum(_integral_image(valid_float,np),radius,margin=radius)
-        inner_count=_rectangle_sum(_integral_image(valid_float,np),guard_cells,margin=radius)
-        ring_sum=outer_sum-inner_sum; ring_count=outer_count-inner_count
+        count_integral=_integral_image(valid_float,np)
+        outer_count=_rectangle_sum(count_integral,radius,margin=radius)
+        inner_count=_rectangle_sum(count_integral,guard_cells,margin=radius)
+        ring_count=outer_count-inner_count
+        del count_integral,valid_float,outer_count,inner_count
         nominal=(2*radius+1)**2-(2*guard_cells+1)**2
         min_refs=max(1,int(math.ceil(nominal*0.5)))
         local_mean=np.divide(ring_sum,ring_count,out=np.zeros_like(ring_sum),where=ring_count>=min_refs)
