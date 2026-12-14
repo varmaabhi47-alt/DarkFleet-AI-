@@ -151,6 +151,6 @@ def run_sar_parameter_sweep(manifest_path, output_directory, *, required_split="
         "output_directory": str(output_root.resolve()),
     }
     report_path = output_root / "parameter_sweep.json"
-    report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     result["report_path"] = str(report_path.resolve())
+    report_path.write_text(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return result
