@@ -23,6 +23,7 @@ from darkfleet.track_store import store_ais_observations, get_track_store_summar
 from darkfleet.investigation import build_vessel_investigation
 from darkfleet.satellite import discover_sentinel1_grd
 from darkfleet.satellite_match import match_ais_to_sentinel1_scenes
+from darkfleet.satellite_download import download_sentinel1_product
 
 
 def download_text(url: str) -> str:
@@ -154,6 +155,11 @@ def main(argv: list[str] | None = None) -> int:
     sentinel.add_argument("--limit", type=int, default=50)
     sentinel.add_argument("--output", type=Path, default=Path("data/processed/sentinel1_catalogue.json"))
 
+    satdownload = sub.add_parser("download-sentinel1", help="Download one exact Sentinel-1 product from CDSE OData using CDSE_ACCESS_TOKEN")
+    satdownload.add_argument("--product-name", required=True, help="Exact product name, normally the STAC item id")
+    satdownload.add_argument("--output", type=Path, required=True, help="New output path; existing files are never overwritten")
+    satdownload.add_argument("--max-bytes", type=int, default=2 * 1024 * 1024 * 1024, help="Maximum download size (default 2 GiB)")
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -212,7 +218,12 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["returned_count"]
-        elif args.command == "compare-sentinel1-ais":
+        elif args.command == "download-sentinel1":
+            result = download_sentinel1_product(args.product_name, args.output, max_bytes=args.max_bytes)
+            count = result["bytes"]
+        elif args.command == "download-sentinel1":
+        print(f"Downloaded {count} bytes from CDSE to {args.output}; SHA-256 {result['sha256']}")
+    elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
