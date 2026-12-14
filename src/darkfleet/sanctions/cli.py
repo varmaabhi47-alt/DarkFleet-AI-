@@ -31,6 +31,7 @@ from darkfleet.sar_cfar import detect_sentinel1_cfar
 from darkfleet.sar_evaluation import evaluate_sar_candidates
 from darkfleet.sar_benchmark import evaluate_sar_benchmark
 from darkfleet.sar_parameter_sweep import run_sar_parameter_sweep
+from darkfleet.ossdd import inspect_ossdd_dataset
 
 
 def download_text(url: str) -> str:
@@ -226,6 +227,13 @@ def main(argv: list[str] | None = None) -> int:
     sarsweep.add_argument("--max-pixels", type=int, default=1000000)
     sarsweep.add_argument("--max-candidates", type=int, default=100000)
 
+    ossdd = sub.add_parser("inspect-ossdd", help="Validate OSSDD chip files and pixel-space ship annotations for non-commercial research")
+    ossdd.add_argument("--dataset-root", type=Path, required=True)
+    ossdd.add_argument("--split", choices=["all", "train", "val", "test"], default="all")
+    ossdd.add_argument("--polarization", choices=["VV", "VH"], default="VV")
+    ossdd.add_argument("--max-chips", type=int, default=5000)
+    ossdd.add_argument("--output", type=Path, default=Path("data/processed/ossdd_manifest.json"))
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -343,7 +351,15 @@ def main(argv: list[str] | None = None) -> int:
                 max_candidates=args.max_candidates,
             )
             count = result["configuration_count"]
-        elif args.command == "compare-sentinel1-ais":
+        elif args.command == "inspect-ossdd":
+            result = inspect_ossdd_dataset(args.dataset_root, split=args.split,
+                                           polarization=args.polarization, max_chips=args.max_chips)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = result["inspected_chip_count"]
+        elif args.command == "inspect-ossdd":
+        print(f"Inspected {count} OSSDD research chips and {result['inspected_box_count']} pixel-space ship boxes; manifest {args.output}")
+    elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
