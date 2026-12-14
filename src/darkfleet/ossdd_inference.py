@@ -31,6 +31,24 @@ def _read_coco(path):
     return doc
 
 
+
+def _validate_checkpoint_metadata(checkpoint, coco_doc):
+    """Reject checkpoints with missing schema or mismatched SAR preprocessing."""
+    if checkpoint.get("model") != "fasterrcnn_mobilenet_v3_large_fpn" or checkpoint.get("num_classes") != 2:
+        raise ValueError("Unsupported or incompatible DarkFleet checkpoint")
+    if checkpoint.get("checkpoint_schema_version") != "1.0":
+        raise ValueError("Checkpoint is missing the supported DarkFleet metadata schema")
+    manifest_polarization=(coco_doc.get("darkfleet_validation") or {}).get("polarization")
+    checkpoint_polarization=(checkpoint.get("dataset") or {}).get("train_polarization")
+    if manifest_polarization not in ("VV","VH") or checkpoint_polarization not in ("VV","VH"):
+        raise ValueError("Inference requires explicit VV/VH polarization metadata in both checkpoint and COCO manifest")
+    if manifest_polarization != checkpoint_polarization:
+        raise ValueError(f"Polarization mismatch: checkpoint={checkpoint_polarization}, inference_manifest={manifest_polarization}")
+    expected="per-chip 1st-99th percentile amplitude scaling to [0,1], repeated to 3 channels"
+    if checkpoint.get("normalization") != expected:
+        raise ValueError("Checkpoint preprocessing metadata is incompatible with this inference implementation")
+
+
 def run_ossdd_inference(dataset_root,coco_path,checkpoint_path,output_path,*,batch_size=2,device="auto",score_floor=0.001,max_detections=300):
     if isinstance(batch_size,bool) or not isinstance(batch_size,int) or not 1<=batch_size<=16:
         raise ValueError("batch_size must be between 1 and 16")
@@ -57,19 +75,7 @@ def run_ossdd_inference(dataset_root,coco_path,checkpoint_path,output_path,*,bat
         selected=device
     else: raise ValueError("device must be auto, cpu, or cuda")
     checkpoint=torch.load(checkpoint_path,map_location=selected,weights_only=True)
-    if checkpoint.get("model")!="fasterrcnn_mobilenet_v3_large_fpn" or checkpoint.get("num_classes")!=2:
-        raise ValueError("Unsupported or incompatible DarkFleet checkpoint")
-    if checkpoint.get("checkpoint_schema_version") != "1.0":
-        raise ValueError("Checkpoint is missing the supported DarkFleet metadata schema")
-    manifest_polarization=(doc.get("darkfleet_validation") or {}).get("polarization")
-    checkpoint_polarization=(checkpoint.get("dataset") or {}).get("train_polarization")
-    if manifest_polarization not in ("VV","VH") or checkpoint_polarization not in ("VV","VH"):
-        raise ValueError("Inference requires explicit VV/VH polarization metadata in both checkpoint and COCO manifest")
-    if manifest_polarization != checkpoint_polarization:
-        raise ValueError(f"Polarization mismatch: checkpoint={checkpoint_polarization}, inference_manifest={manifest_polarization}")
-    expected_normalization="per-chip 1st-99th percentile amplitude scaling to [0,1], repeated to 3 channels"
-    if checkpoint.get("normalization") != expected_normalization:
-        raise ValueError("Checkpoint preprocessing metadata is incompatible with this inference implementation")
+    _validate_checkpoint_metadata(checkpoint, doc)
     model=fasterrcnn_mobilenet_v3_large_fpn(weights=None,weights_backbone=None,num_classes=2,min_size=512,max_size=700)
     model.load_state_dict(checkpoint["state_dict"])
     model.roi_heads.detections_per_img = max_detections
