@@ -36,8 +36,12 @@ def _annotation_signature(doc: dict) -> tuple:
 
 
 def _pair_key(name: str) -> str:
+    """Normalize OSSDD's Chip_VV/Chip_VH directory and filename conventions."""
     import re
     stem = Path(name).stem
+    # OSSDD stores matching chips as Chip_VV/Chip_VV_<source-name> and
+    # Chip_VH/Chip_VH_<source-name>; remove the leading polarization marker.
+    stem = re.sub(r"(?i)^chip[_-](vv|vh)[_-]", "", stem)
     return re.sub(r"(?i)([_-])(vv|vh)$", "", stem)
 
 
