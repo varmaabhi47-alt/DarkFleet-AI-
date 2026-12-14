@@ -84,7 +84,7 @@ sources:
     jurisdiction: global
     list_name: Sentinel-1 Ground Range Detected (GRD) STAC catalogue
     format: stac_api
-    url: https://stac.opensearch.dataspace.copernicus.eu/v1/search
+    url: https://stac.dataspace.copernicus.eu/v1/search
     landing_page: https://documentation.dataspace.copernicus.eu/APIs/STAC.html
     includes_vessel_designations: false
     status: metadata_discovery_integrated
