@@ -18,7 +18,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: darkfleet-intel
+  group: darkfleet-intel-v2
   cancel-in-progress: false
 
 jobs:
@@ -56,7 +56,7 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           GFW_DAYS: "7"
           GFW_EVENTS_PAGE_SIZE: "500"
-          GFW_EVENTS_MAX_PAGES: "4"
+          GFW_EVENTS_MAX_PAGES: "2"
           GEE_MAX_CHIPS: "4"
           LLM_BRIEF_WORKERS: "5"
           LLM_MAX_BRIEFS: "10"
