@@ -469,7 +469,7 @@ Choose a projected CRS appropriate for the scene; `EPSG:32643` is only an exampl
 
 ## Data flow
 
-The daily GitHub Actions job downloads official sanctions publications, queries Global Fishing Watch API v3 for unmatched Sentinel-1 SAR 4Wings grid aggregates and vessel encounter/loitering events, optionally reviews event areas with Google Earth Engine Sentinel-1 GRD, resolves vessel identity against the downloaded sanctions JSONL records, writes a static JSON report, and deploys `site/` to GitHub Pages.
+The daily GitHub Actions job downloads official sanctions publications, queries Global Fishing Watch API v3 for unmatched Sentinel-1 SAR 4Wings grid aggregates and vessel encounter, loitering and AIS-gap events, optionally reviews event areas with Google Earth Engine Sentinel-1 GRD, resolves vessel identity against the downloaded sanctions JSONL records, writes a static JSON report, and deploys `site/` to GitHub Pages.
 
 The core Python package uses the standard library only. The Earth Engine client is an optional extra: `pip install -e '.[gee]'`. No SNAP, Java, SAFE archive download, rasterio, NumPy, or local machine is required by the daily workflow.
 
@@ -477,7 +477,7 @@ The core Python package uses the standard library only. The Earth Engine client 
 
 - SAR source: `public-global-sar-presence:latest`, filtered with `matched='false'`.
 - The documented 4Wings SAR report is spatially and temporally aggregated. It returns detection counts and grid-cell centre coordinates, not a per-vessel SAR detection record. The dashboard labels these as SAR grid cells and does not identify a ship from them.
-- Events source datasets: `public-global-encounters-events:latest` and `public-global-loitering-events:latest`.
+- Events source datasets: `public-global-encounters-events:latest` and `public-global-loitering-events:latest`, and `public-global-gaps-events:latest` (GAP_START/GAP).
 - API calls use a bearer token, bounded pagination and bounded exponential retry for HTTP 429. HTTP status and response reason are retained on failures.
 - The four configured AOIs in `config/maritime_regions.json` are editable research regions, not risk determinations.
 
@@ -528,7 +528,7 @@ Missing credentials are reported as explicit skipped states. A provider failure 
 
 GFW and Earth Engine integrations are intended for eligible non-commercial research use. Review current provider terms, API rate limits, Earth Engine eligibility and quotas before enabling them. Sentinel data remains subject to the applicable Copernicus Sentinel Data Terms. A free tier is not a promise of unlimited compute or availability.
 
-Sanctions matches, GFW events, unmatched SAR grid cells and GEE bright/local-contrast targets are explainable research indicators for human review, not legal determinations or proof of wrongdoing. An unmatched SAR cell is not an identified vessel. An AIS non-match is not proof that AIS was switched off. Verify every candidate against original authority records and contextual evidence.
+Sanctions matches, GFW events, unmatched SAR grid cells and GEE bright/local-contrast targets are explainable research indicators for human review, not legal determinations or proof of wrongdoing. An unmatched SAR cell is not an identified vessel. An AIS-gap event is not proof of intentional disabling, and an AIS non-match is not proof that AIS was switched off. Verify every candidate against original authority records and contextual evidence.
 
 ## SNAP / local SAFE pipeline status
 
