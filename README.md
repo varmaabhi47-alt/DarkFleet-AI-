@@ -108,7 +108,19 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli discover-sentinel1 \\
   --output data/processed/sentinel1_catalogue.json
 ```
 
-The bbox is WGS84 `min_lon,min_lat,max_lon,max_lat`; the time interval must contain timezone-aware ISO-8601 timestamps. This is catalogue discovery, not image acquisition or ship detection. Sentinel-1 SAR is useful when optical imagery is obstructed by cloud or darkness, but detections still require image processing and independent review. The xView3 challenge provides a relevant Sentinel-1 ship-detection benchmark and the DIUx-xView fourth-place reference implementation is Apache-2.0 licensed; dataset and model-weight terms must be checked separately before redistribution or commercial reuse.
+The bbox is WGS84 `min_lon,min_lat,max_lon,max_lat`; the time interval must contain timezone-aware ISO-8601 timestamps. This is catalogue discovery, not image acquisition or ship detection.
+
+Compare normalized AIS JSONL observations with discovered scene footprints and acquisition times:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli compare-sentinel1-ais \\
+  --ais-file data/processed/decoded_ais.jsonl \\
+  --catalogue-file data/processed/sentinel1_catalogue.json \\
+  --time-tolerance-minutes 15 \\
+  --output data/processed/sentinel1_ais_overlaps.json
+```
+
+This creates spatial/temporal overlap candidates only. It does not confirm a vessel is visible in the SAR pixels, and it does not classify any vessel as dark or suspicious. The next stage must acquire the scene, run a separately validated SAR detector, and compare actual image detections with AIS positions. Sentinel-1 SAR is useful when optical imagery is obstructed by cloud or darkness, but detections still require image processing and independent review. The xView3 challenge provides a relevant Sentinel-1 ship-detection benchmark and the DIUx-xView fourth-place reference implementation is Apache-2.0 licensed; dataset and model-weight terms must be checked separately before redistribution or commercial reuse.
 
 ## Repository layout
 
@@ -120,6 +132,7 @@ src/darkfleet/ais.py              decoded AIS normalization and track screening
 src/darkfleet/track_store.py     persistent SQLite AIS observation store
 src/darkfleet/investigation.py   auditable AIS and sanctions investigation reports
 src/darkfleet/satellite.py       Sentinel-1 GRD catalogue metadata discovery
+src/darkfleet/satellite_match.py AIS/scene footprint and acquisition-time joins
 config/sources.yaml        official source registry
 tests/                     synthetic unit tests
 data/processed/            local generated outputs (not committed)
