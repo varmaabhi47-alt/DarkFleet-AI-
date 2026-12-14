@@ -22,4 +22,22 @@ class IdentityResolutionTests(unittest.TestCase):
         person={"subject":{"name":"SEA STAR","authority_subject_type":"Individual"}}
         self.assertEqual(match_vessel_to_sanctions(vessel,[person]),[])
 
+
+    def test_ofac_vessel_alias_dictionary_and_callsign_are_supported(self):
+        vessel={"name":"OCEAN STAR","callsign":"ABCD"}
+        sanction={"source_url":"https://ofac.example/record","subject":{
+            "authority_subject_type":"Vessel","name":"FORMER NAME",
+            "aliases":[{"first_name":"OCEAN","last_name":"STAR"}],"call_sign":"ABCD"}}
+        result=match_vessel_to_sanctions(vessel,[sanction],fuzzy_threshold=.8)
+        self.assertEqual(result[0]["match_tier"],"fuzzy")
+        self.assertIn("name_or_alias",result[0]["matched_fields"])
+        self.assertIn("callsign",result[0]["matched_fields"])
+
+    def test_identical_seven_digit_imo_is_exact_but_checksum_warning_is_preserved(self):
+        vessel={"imo":"1234568"}
+        sanction={"subject":{"authority_subject_type":"Vessel","imo":"1234568"}}
+        result=match_vessel_to_sanctions(vessel,[sanction])
+        self.assertEqual(result[0]["match_tier"],"exact")
+        self.assertIn("imo_checksum_invalid",result[0]["matched_fields"])
+
 if __name__=="__main__": unittest.main()
