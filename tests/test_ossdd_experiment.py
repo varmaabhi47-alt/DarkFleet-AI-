@@ -18,10 +18,10 @@ class ControlledPolarizationExperimentTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             paths = [root / name for name in ("train_vv.json", "val_vv.json", "train_vh.json", "val_vh.json")]
-            self._write(paths[0], "train", "VV", "chip_001_VV.tif")
-            self._write(paths[1], "val", "VV", "chip_002_VV.tif")
-            self._write(paths[2], "train", "VH", "chip_001_VH.tif")
-            self._write(paths[3], "val", "VH", "chip_002_VH.tif")
+            self._write(paths[0], "train", "VV", "Chip_VV/Chip_VV_001.tif")
+            self._write(paths[1], "val", "VV", "Chip_VV/Chip_VV_002.tif")
+            self._write(paths[2], "train", "VH", "Chip_VH/Chip_VH_001.tif")
+            self._write(paths[3], "val", "VH", "Chip_VH/Chip_VH_002.tif")
             report = validate_paired_manifests(*paths)
         self.assertTrue(report["paired"])
         self.assertFalse(report["test_split_accessed"])
@@ -44,7 +44,7 @@ class ControlledPolarizationExperimentTests(unittest.TestCase):
             paths = [root / name for name in ("train_vv.json", "val_vv.json", "train_vh.json", "val_vh.json")]
             self._write(paths[0], "train", "VV", "chip_001_VV.tif")
             self._write(paths[1], "val", "VV", "chip_002_VV.tif")
-            self._write(paths[2], "train", "VH", "different_001_VH.tif")
+            self._write(paths[2], "train", "VH", "Chip_VH/Chip_VH_different_001.tif")
             self._write(paths[3], "val", "VH", "chip_002_VH.tif")
             with self.assertRaisesRegex(ValueError, "membership differs"):
                 validate_paired_manifests(*paths)
