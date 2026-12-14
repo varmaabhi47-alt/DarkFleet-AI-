@@ -56,6 +56,10 @@ jobs:
         run: python scripts/daily_intel.py
       - name: Generate honest local SAR pipeline inventory
         run: python scripts/build_research_status.py
+      - name: Generate honest local SAR pipeline inventory
+        run: python scripts/build_research_status.py
+      - name: Validate SAR Lab JavaScript syntax
+        run: node --check site/sar-lab.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
