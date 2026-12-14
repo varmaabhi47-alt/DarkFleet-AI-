@@ -14,6 +14,7 @@ from typing import Callable
 from .normalize import normalize_csv_row, normalize_uk_row
 from .ofac_xml import iter_ofac_sdn_xml
 from .un_xml import iter_un_consolidated_xml
+from .eu_xml import iter_eu_financial_sanctions_xml
 from darkfleet.identity_history import build_vessel_history
 
 
@@ -99,6 +100,21 @@ def ingest_un_xml(url: str, output: Path) -> int:
     return count
 
 
+def ingest_eu_xml(url: str, output: Path) -> int:
+    request = urllib.request.Request(url, headers={"User-Agent": "DarkFleet-AI/0.1 (open-source compliance research)"})
+    retrieved_at = datetime.now(timezone.utc).isoformat()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with urllib.request.urlopen(request, timeout=120) as response:
+        with output.open("w", encoding="utf-8", newline="") as handle:
+            for record in iter_eu_financial_sanctions_xml(response, source_url=url, retrieved_at=retrieved_at):
+                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+                count += 1
+    if count == 0:
+        raise ValueError("No EU sanctionEntity records found; refusing empty success.")
+    return count
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Ingest official sanctions data into provenance-preserving JSONL.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -121,6 +137,10 @@ def main(argv: list[str] | None = None) -> int:
     un.add_argument("--url", default="https://scsanctions.un.org/resources/xml/en/consolidated.xml")
     un.add_argument("--output", type=Path, default=Path("data/processed/un_sc_consolidated.jsonl"))
 
+    eu = sub.add_parser("ingest-eu-xml", help="Ingest the European Commission financial-sanctions XML 1.1")
+    eu.add_argument("--url", default="https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw")
+    eu.add_argument("--output", type=Path, default=Path("data/processed/eu_financial_sanctions.jsonl"))
+
     history = sub.add_parser("build-vessel-history", help="Build source-backed vessel history from observation JSONL")
     history.add_argument("--input", type=Path, required=True,
                          help="JSONL observations with imo, observed_at, source_id and source_url")
@@ -134,6 +154,8 @@ def main(argv: list[str] | None = None) -> int:
             count = ingest_ofac_xml(args.url, args.output)
         elif args.command == "ingest-un-xml":
             count = ingest_un_xml(args.url, args.output)
+        elif args.command == "ingest-eu-xml":
+            count = ingest_eu_xml(args.url, args.output)
         elif args.command == "build-vessel-history":
             observations = []
             with args.input.open("r", encoding="utf-8") as handle:
