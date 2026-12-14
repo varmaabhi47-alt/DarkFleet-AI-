@@ -37,7 +37,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                   output: str | Path = "data/processed/gee_verifications.json",
                   chip_dir: str | Path = "site/data/sar_chips",
                   ee_module: Any = None, environ: dict[str,str] | None = None) -> dict[str, Any]:
-    env = environ or os.environ
+    env = os.environ if environ is None else environ
     project = env.get("GEE_PROJECT_ID")
     if not project:
         result = {"status":"skipped_missing_credentials","error":"GEE_PROJECT_ID is not configured","verifications":[]}
@@ -62,7 +62,13 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
 
     source = Path(events_path)
     records = []
-    for line in source.read_text(encoding="utf-8").splitlines():
+    try:
+        lines = source.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        result = {"status":"error","error":f"Cannot read event file: {type(exc).__name__}: {exc}","verifications":[]}
+        _write(result, output)
+        return result
+    for line in lines:
         if line.strip():
             try: records.append(json.loads(line))
             except json.JSONDecodeError: continue
