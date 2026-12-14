@@ -199,9 +199,10 @@ def main(argv: list[str] | None = None) -> int:
     sarexec.add_argument("--gpt-executable", default="gpt", help="SNAP GPT executable or absolute path")
     sarexec.add_argument("--timeout-seconds", type=int, default=7200, help="Execution timeout, 1-86400 seconds")
 
-    sarqa = sub.add_parser("inspect-sentinel1-raster", help="Inspect GeoTIFF metadata before SAR analysis; does not read pixels")
+    sarqa = sub.add_parser("inspect-sentinel1-raster", help="Inspect GeoTIFF metadata and a bounded sample of pixel values")
     sarqa.add_argument("--input", type=Path, required=True, help="Processed Sentinel-1 GeoTIFF")
     sarqa.add_argument("--output", type=Path, default=Path("data/processed/sar_raster_qa.json"))
+    sarqa.add_argument("--max-sample-pixels", type=int, default=1000000, help="Maximum deterministic sample pixels per band")
 
     cfar = sub.add_parser("detect-sentinel1-cfar", help="Run experimental CA-CFAR candidate detection on calibrated linear-intensity GeoTIFF")
     cfar.add_argument("--input", type=Path, required=True)
