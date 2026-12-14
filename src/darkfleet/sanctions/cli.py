@@ -465,6 +465,9 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "evaluate-sentinel1-cfar":
         metrics = result["summary"]
         print(f"Evaluated scene {args.scene_id}: precision {metrics['precision']:.3f}, recall {metrics['recall']:.3f}, F1 {metrics['f1']:.3f}; report {args.output}")
+    elif args.command == "benchmark-sentinel1-cfar":
+        metrics = result["micro_averaged"]
+        print(f"Benchmarked {count} {args.split} scenes: micro precision {metrics['precision']:.3f}, recall {metrics['recall']:.3f}, F1 {metrics['f1']:.3f}; report {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
