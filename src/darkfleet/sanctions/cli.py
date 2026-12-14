@@ -585,6 +585,10 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "train-ossdd-detector":
         last = result["history"][-1]
         print(f"Completed {count} training epochs; train loss {last['train_loss_mean']:.4f}, validation loss {last['validation_loss_mean']:.4f}; losses are not detection metrics; checkpoint {args.checkpoint}; report {args.output}")
+    elif args.command == "infer-ossdd-detector":
+        print(f"Generated {count} OSSDD pixel-space ship candidates on {result['image_count']} {result['info']['split']} chips; not georeferenced; report {args.output}")
+    elif args.command == "evaluate-ossdd-detector":
+        print(f"Evaluated {result['image_count']} OSSDD chips: AP@IoU {result['iou_threshold']:.2f}={result['average_precision_at_iou']:.3f}, precision={result['precision_at_score_threshold']:.3f}, recall={result['recall_at_score_threshold']:.3f}; pixel-space only; report {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
