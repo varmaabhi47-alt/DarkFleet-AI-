@@ -56,7 +56,7 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           GFW_DAYS: "7"
           GFW_EVENTS_PAGE_SIZE: "500"
-          GFW_EVENTS_MAX_PAGES: "2"
+          GFW_EVENTS_MAX_PAGES: "1"
           GEE_MAX_CHIPS: "4"
           LLM_BRIEF_WORKERS: "5"
           LLM_MAX_BRIEFS: "10"
