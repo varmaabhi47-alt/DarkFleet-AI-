@@ -65,8 +65,10 @@ def _observation_key(row: Mapping[str, Any]) -> str:
 
 def _connect(database_path: str | Path) -> sqlite3.Connection:
     path = str(database_path)
-    if path != ":memory:":
-        Path(path).expanduser().parent.mkdir(parents=True, exist_ok=True)
+    if path == ":memory:":
+        raise ValueError("Track storage requires a file-backed SQLite database")
+    path = str(Path(path).expanduser())
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(path, timeout=30)
     connection.row_factory = sqlite3.Row
     connection.execute("PRAGMA busy_timeout = 30000")
@@ -127,7 +129,7 @@ def store_ais_observations(
     initialize_track_store(database_path)
     inserted = duplicates = 0
     now = _utc_now()
-    with _connect(database_path) as connection:
+    with _database(database_path) as connection:
         for row in observations:
             if not isinstance(row, Mapping):
                 raise ValueError("each observation must be an object")
@@ -174,7 +176,7 @@ def query_ais_track(
     if isinstance(limit, bool) or limit <= 0:
         raise ValueError("limit must be positive")
     initialize_track_store(database_path)
-    with _connect(database_path) as connection:
+    with _database(database_path) as connection:
         rows = connection.execute("""
             SELECT payload_json, seen_count, first_ingested_at, last_ingested_at
             FROM ais_observations
@@ -196,7 +198,7 @@ def query_ais_track(
 
 def get_track_store_summary(database_path: str | Path) -> dict[str, int]:
     initialize_track_store(database_path)
-    with _connect(database_path) as connection:
+    with _database(database_path) as connection:
         row = connection.execute("""
             SELECT COUNT(*) AS observation_count,
                    COUNT(DISTINCT mmsi) AS vessel_count,
