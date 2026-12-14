@@ -740,6 +740,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Built {count} source-backed relationship edges into {args.output}")
     elif args.command == "build-vessel-history":
         print(f"Processed {count} source-backed observations into {args.output}")
+    elif args.command == "materialize-ossdd-webdataset":
+        print(f"Materialized {count} paired OSSDD train/validation samples into {args.output_dir}; official test split was not accessed")
     else:
         print(f"Ingested {count} source records into {args.output}")
     return 0
