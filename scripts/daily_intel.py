@@ -69,8 +69,13 @@ def main()->int:
     write_json(data/"gfw_status.json",gfw)
     with (data/"gfw_events.jsonl").open("w",encoding="utf-8") as handle:
         for row in gfw_results: handle.write(json.dumps(row,ensure_ascii=False)+"\n")
+    gfw_rate_limits={region:{
+        "sar":sources.get("sar",{}).get("rate_limit",{}),
+        "events":sources.get("events",{}).get("rate_limit",{})}
+        for region,sources in gfw_sources.items()}
     status["sources"]["gfw"]={"status":gfw_state,"record_count":len(gfw_results),
-        "completed_at":gfw["retrieved_at"],"latency_seconds":round(time.monotonic()-gfw_started,2)}
+        "completed_at":gfw["retrieved_at"],"latency_seconds":round(time.monotonic()-gfw_started,2),
+        "rate_limit":gfw_rate_limits}
     if gfw_state != "success":
         status["errors"].append({"source":"gfw","detail":"Primary GFW feed is not fully available: "+gfw_state})
     gee_started=time.monotonic()
