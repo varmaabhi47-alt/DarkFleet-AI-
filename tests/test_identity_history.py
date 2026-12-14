@@ -47,6 +47,24 @@ class VesselHistoryTests(unittest.TestCase):
         self.assertEqual(len(result["rejected_observations"]), 2)
         self.assertEqual(result["summary"]["accepted_observations"], 0)
 
+    def test_relationships_include_first_reported_owner_and_operator(self):
+        vessel = build_vessel_history(self.rows)["vessels"][0]
+        pairs = {(r["relationship_type"], r["party_name"]) for r in vessel["relationships"]}
+        self.assertIn(("owner", "Example Holdings A"), pairs)
+        self.assertIn(("owner", "Example Holdings B"), pairs)
+        self.assertIn(("operator", "Example Operator A"), pairs)
+
+    def test_missing_field_between_reports_does_not_erase_last_known_value(self):
+        middle = {"imo":"1234567","observed_at":"2026-01-15T10:00:00Z",
+                  "source_id":"registry_mid","source_url":"https://example.invalid/mid",
+                  "flag":"Flag A"}
+        last = dict(self.rows[1])
+        last["owner"] = "Example Holdings C"
+        result = build_vessel_history([self.rows[0], middle, last])
+        owner = next(e for e in result["vessels"][0]["history_events"] if e["field"] == "owner")
+        self.assertEqual(owner["previous_value"], "Example Holdings A")
+        self.assertEqual(owner["previous_source_id"], "registry_a")
+
     def test_input_order_does_not_change_history_order(self):
         result = build_vessel_history(list(reversed(self.rows)))
         observations = result["vessels"][0]["observations"]
