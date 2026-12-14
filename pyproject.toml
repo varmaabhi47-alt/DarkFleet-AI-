@@ -17,4 +17,4 @@ pythonpath = ["src"]
 testpaths = ["tests"]
 
 [project.optional-dependencies]
-sar = ["rasterio>=1.3"]
+sar = ["numpy>=1.24", "rasterio>=1.3"]
