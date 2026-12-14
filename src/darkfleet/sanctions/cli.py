@@ -33,6 +33,7 @@ from darkfleet.sar_benchmark import evaluate_sar_benchmark
 from darkfleet.sar_parameter_sweep import run_sar_parameter_sweep
 from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 from darkfleet.ossdd_training import train_ossdd_detector
+from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predictions
 
 
 def download_text(url: str) -> str:
@@ -257,6 +258,23 @@ def main(argv: list[str] | None = None) -> int:
     trainml.add_argument("--seed", type=int, default=42)
     trainml.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
 
+    inferml = sub.add_parser("infer-ossdd-detector", help="Run a trained OSSDD detector on a validation or test chip manifest")
+    inferml.add_argument("--dataset-root", type=Path, required=True)
+    inferml.add_argument("--coco", type=Path, required=True)
+    inferml.add_argument("--checkpoint", type=Path, required=True)
+    inferml.add_argument("--output", type=Path, required=True)
+    inferml.add_argument("--batch-size", type=int, default=2)
+    inferml.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+    inferml.add_argument("--score-floor", type=float, default=0.001)
+    inferml.add_argument("--max-detections", type=int, default=300)
+
+    evalml = sub.add_parser("evaluate-ossdd-detector", help="Calculate pixel-space AP50 and threshold metrics against OSSDD annotations")
+    evalml.add_argument("--predictions", type=Path, required=True)
+    evalml.add_argument("--annotations", type=Path, required=True)
+    evalml.add_argument("--score-threshold", type=float, default=0.5)
+    evalml.add_argument("--iou-threshold", type=float, default=0.5)
+    evalml.add_argument("--output", type=Path, default=Path("data/processed/ossdd_evaluation.json"))
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -395,6 +413,21 @@ def main(argv: list[str] | None = None) -> int:
                 learning_rate=args.learning_rate, seed=args.seed, device=args.device,
             )
             count = len(result["history"])
+        elif args.command == "infer-ossdd-detector":
+            result = run_ossdd_inference(
+                args.dataset_root, args.coco, args.checkpoint, args.output,
+                batch_size=args.batch_size, device=args.device,
+                score_floor=args.score_floor, max_detections=args.max_detections,
+            )
+            count = len(result["predictions"])
+        elif args.command == "evaluate-ossdd-detector":
+            result = evaluate_ossdd_predictions(
+                args.predictions, args.annotations,
+                score_threshold=args.score_threshold, iou_threshold=args.iou_threshold,
+            )
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            count = result["image_count"]
         elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
