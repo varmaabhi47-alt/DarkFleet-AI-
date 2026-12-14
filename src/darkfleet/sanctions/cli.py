@@ -402,8 +402,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     try:
-
-        elif args.command == "fetch-gfw":
+        if args.command == "fetch-gfw":
             from darkfleet.satellite.gfw import fetch_all
             result = fetch_all(args.bbox, args.days)
             args.output.parent.mkdir(parents=True, exist_ok=True)
