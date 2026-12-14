@@ -8,6 +8,8 @@ import hashlib
 import json
 import sqlite3
 from datetime import datetime, timezone
+from contextlib import contextmanager
+from urllib.parse import urlsplit
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -38,9 +40,16 @@ def _validate_observation(row: Mapping[str, Any]) -> None:
         raise ValueError("observation coordinates are out of range")
     if not str(row.get("source_id", "")).strip():
         raise ValueError("observation is missing source_id")
-    source_url = str(row.get("source_url", ""))
-    if not source_url.startswith(("https://", "http://")):
-        raise ValueError("observation is missing an HTTP(S) source_url")
+    source_url = row.get("source_url")
+    try:
+        parsed = urlsplit(source_url.strip()) if isinstance(source_url, str) else None
+        _ = parsed.port if parsed is not None else None
+    except ValueError as exc:
+        raise ValueError("observation has malformed source_url") from exc
+    if (parsed is None or parsed.scheme.lower() not in {"http", "https"}
+            or not parsed.hostname or parsed.username is not None
+            or parsed.password is not None):
+        raise ValueError("observation is missing a valid HTTP(S) source_url")
 
 
 def _observation_key(row: Mapping[str, Any]) -> str:
@@ -64,9 +73,19 @@ def _connect(database_path: str | Path) -> sqlite3.Connection:
     return connection
 
 
+@contextmanager
+def _database(database_path: str | Path):
+    connection = _connect(database_path)
+    try:
+        with connection:
+            yield connection
+    finally:
+        connection.close()
+
+
 def initialize_track_store(database_path: str | Path) -> None:
     """Create the versioned SQLite schema if it does not already exist."""
-    with _connect(database_path) as connection:
+    with _database(database_path) as connection:
         connection.execute("""
             CREATE TABLE IF NOT EXISTS ais_observations (
                 id INTEGER PRIMARY KEY,
