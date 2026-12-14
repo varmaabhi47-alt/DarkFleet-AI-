@@ -134,12 +134,28 @@ def main(argv: list[str] | None = None) -> int:
             count = ingest_ofac_xml(args.url, args.output)
         elif args.command == "ingest-un-xml":
             count = ingest_un_xml(args.url, args.output)
+        elif args.command == "build-vessel-history":
+            observations = []
+            with args.input.open("r", encoding="utf-8") as handle:
+                for line_number, line in enumerate(handle, 1):
+                    if line.strip():
+                        try:
+                            observations.append(json.loads(line))
+                        except json.JSONDecodeError as exc:
+                            raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
+            result = build_vessel_history(observations)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = result["summary"]["accepted_observations"]
         else:
             count = ingest_csv(args.source_id, args.jurisdiction, args.url, args.output)
     except Exception as exc:
         print(f"ERROR: ingestion failed: {exc}", file=sys.stderr)
         return 1
-    print(f"Ingested {count} source records into {args.output}")
+    if args.command == "build-vessel-history":
+        print(f"Processed {count} source-backed observations into {args.output}")
+    else:
+        print(f"Ingested {count} source records into {args.output}")
     return 0
 
 
