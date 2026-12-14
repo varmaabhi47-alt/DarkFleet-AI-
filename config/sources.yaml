@@ -6,11 +6,11 @@ sources:
     authority: US Department of the Treasury - Office of Foreign Assets Control
     jurisdiction: US
     list_name: Specially Designated Nationals and Blocked Persons List
-    format: advanced_xml_and_relational_csv
+    format: xml
     url: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML
     landing_page: https://ofac.treasury.gov/sanctions-list-service
     includes_vessel_designations: true
-    status: planned_authority_specific_parser
+    status: xml_adapter_integrated
     legal_note: "The SDN list includes designated vessels as well as individuals, entities, and groups."
 
   - id: ofac_non_sdn_consolidated
