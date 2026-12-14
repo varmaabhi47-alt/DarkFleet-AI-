@@ -318,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
                 default_max_distance_m=args.max_distance_m,
             )
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["scene_count"]
         elif args.command == "compare-sentinel1-ais":
             ais_records = []
