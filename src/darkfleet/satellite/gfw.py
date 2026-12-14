@@ -31,6 +31,18 @@ class GFWError(RuntimeError):
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
 
+def _rate_limit_headers(headers: Any) -> dict[str, int]:
+    names=("x-ratelimit-daily-limit-requests","x-ratelimit-monthly-limit-requests",
+           "x-ratelimit-daily-remaining-requests","x-ratelimit-monthly-remaining-requests",
+           "x-ratelimit-daily-reset-hours","x-ratelimit-monthly-reset-days")
+    result={}
+    for name in names:
+        value=headers.get(name) if headers is not None else None
+        if value is not None:
+            try: result[name]=int(value)
+            except (TypeError,ValueError): continue
+    return result
+
 def _bbox(value: str | list[float]) -> list[float]:
     parts = [float(x.strip()) for x in value.split(",")] if isinstance(value, str) else [float(x) for x in value]
     if len(parts) != 4:
@@ -56,8 +68,10 @@ def _request(url: str, token: str, *, method: str = "GET", body: dict | None = N
     for attempt in range(3):
         try:
             with opener(req, timeout=timeout) as response:
-                payload = response.read()
-                return json.loads(payload.decode("utf-8"))
+                payload = json.loads(response.read().decode("utf-8"))
+                if isinstance(payload,dict):
+                    payload["_darkfleet_rate_limit"]=_rate_limit_headers(getattr(response,"headers",None))
+                return payload
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", "replace")[:1000]
             if exc.code == 429 and attempt < 2:
@@ -114,7 +128,7 @@ def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | 
         "api_version":API_VERSION,"source_url":url,"retrieved_at":_utc_now(),
         "query":{"bbox":box,"start_date":start.isoformat(),"end_date_exclusive":(end + timedelta(days=1)).isoformat(),
                  "filter":"matched='false'","spatial_resolution":"HIGH","temporal_resolution":"HOURLY"},
-        "records":rows,"record_count":len(rows),
+        "records":rows,"record_count":len(rows),"rate_limit":payload.get("_darkfleet_rate_limit",{}),
         "limitations":["SAR output is aggregated by grid cell; lat/lon are cell centres, not exact vessel positions.",
                        "A GFW unmatched SAR detection is not proof of AIS evasion or sanctions breach.",
                        "GFW data access and use must comply with its current non-commercial research terms."]}
@@ -153,7 +167,8 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
                         "query_bbox":box,"query_start_date":start.isoformat(),
                         "query_end_date_exclusive":(end + timedelta(days=1)).isoformat()})
             next_offset = payload.get("nextOffset")
-            page_status.append({"type":kind,"page":page+1,"offset":offset,"returned":len(entries)})
+            page_status.append({"type":kind,"page":page+1,"offset":offset,"returned":len(entries),
+                "rate_limit":payload.get("_darkfleet_rate_limit",{})})
             if next_offset is None or not entries or int(next_offset) <= offset:
                 break
             offset = int(next_offset)
@@ -162,6 +177,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
         "api_version":API_VERSION,"retrieved_at":_utc_now(),"query":{"bbox":box,
         "start_date":start.isoformat(),"end_date_exclusive":(end + timedelta(days=1)).isoformat()},
         "pages":page_status,"records":all_records,"record_count":len(all_records),
+        "rate_limit":next((p.get("rate_limit") for p in reversed(page_status) if p.get("rate_limit")),{}),
         "error": next((p for p in page_status if p.get("status")=="error"),None),
         "limitations":["Events are model-derived research indicators and require contextual review.",
                        "GFW data access and use must comply with its current non-commercial research terms."]}
