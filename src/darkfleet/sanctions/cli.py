@@ -35,6 +35,7 @@ from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 from darkfleet.ossdd_training import train_ossdd_detector
 from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predictions
 from darkfleet.sar_vessel_intel import associate_cfar_candidates_with_ais
+from darkfleet.sar_metadata import extract_sentinel1_acquisition_time
 
 
 def download_text(url: str) -> str:
@@ -207,7 +208,9 @@ def main(argv: list[str] | None = None) -> int:
     sarais = sub.add_parser("associate-sar-candidates-ais", help="Associate CA-CFAR scene candidates with supplied AIS reports near the acquisition time; not vessel identification")
     sarais.add_argument("--predictions", type=Path, required=True, help="CA-CFAR GeoJSON FeatureCollection")
     sarais.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL")
-    sarais.add_argument("--scene-acquired-at", required=True, help="Scene acquisition timestamp, timezone-aware ISO-8601")
+    scene_time = sarais.add_mutually_exclusive_group(required=True)
+    scene_time.add_argument("--scene-acquired-at", help="Scene acquisition timestamp, timezone-aware ISO-8601")
+    scene_time.add_argument("--manifest", type=Path, help="Extract acquisitionPeriod/startTime from Sentinel-1 manifest.safe")
     sarais.add_argument("--max-distance-m", type=float, default=1000.0)
     sarais.add_argument("--time-tolerance-minutes", type=float, default=15.0)
     sarais.add_argument("--output", type=Path, default=Path("data/processed/sar_ais_associations.json"))
@@ -377,9 +380,10 @@ def main(argv: list[str] | None = None) -> int:
             result = detect_sentinel1_cfar(args.input, args.output, **detector_options)
             count = result["cluster_count"]
         elif args.command == "associate-sar-candidates-ais":
+            acquired_at = args.scene_acquired_at if args.scene_acquired_at else extract_sentinel1_acquisition_time(args.manifest)
             result = associate_cfar_candidates_with_ais(
                 args.predictions, args.ais_file, args.output,
-                scene_acquired_at=args.scene_acquired_at,
+                scene_acquired_at=acquired_at,
                 max_distance_m=args.max_distance_m,
                 time_tolerance_minutes=args.time_tolerance_minutes,
             )
