@@ -24,4 +24,78 @@ class GEETests(unittest.TestCase):
             self.assertEqual(result["status"],"error")
             self.assertIn("mock credential rejected",result["error"])
 
+
+    def test_mocked_earth_engine_generates_vv_and_vh_chips(self):
+        from unittest.mock import patch
+        class Value:
+            def __init__(self,value): self.value=value
+            def getInfo(self): return self.value
+        class Stats:
+            def get(self,key): return Value(4.2)
+        class FakeImage:
+            def select(self,*args): return self
+            def bitwiseAnd(self,*args): return self
+            def eq(self,*args): return self
+            def updateMask(self,*args): return self
+            def focal_mean(self,**kwargs): return self
+            def reduceNeighborhood(self,*args,**kwargs): return self
+            def subtract(self,*args): return self
+            def divide(self,*args): return self
+            def rename(self,*args): return self
+            def reduceRegion(self,**kwargs): return Stats()
+            def visualize(self,**kwargs): return self
+            def getThumbURL(self,kwargs): return "https://example.invalid/thumb.png"
+            def toDictionary(self,keys):
+                return Value({"system:id":"mock-scene","system:time_start":1797206400000,
+                    "orbitProperties_pass":"DESCENDING",
+                    "transmitterReceiverPolarisation":["VV","VH"],"instrumentMode":"IW"})
+        class Collection:
+            def __init__(self,dataset): self.dataset=dataset
+            def sort(self,*args): return self
+            def first(self): return FakeImage()
+            def filterBounds(self,*args): return self
+            def filterDate(self,*args): return self
+            def filter(self,*args): return self
+            def size(self): return Value(1)
+        class Namespace:
+            @staticmethod
+            def Point(coords): return Namespace()
+            @staticmethod
+            def square(**kwargs): return Namespace()
+            @staticmethod
+            def max(): return Namespace()
+            @staticmethod
+            def stdDev(): return Namespace()
+            @staticmethod
+            def eq(*args): return Namespace()
+            @staticmethod
+            def listContains(*args): return Namespace()
+        class MockEE:
+            Geometry=Namespace
+            Filter=Namespace
+            Kernel=Namespace
+            Reducer=Namespace
+            ImageCollection=staticmethod(lambda dataset: Collection(dataset))
+            Image=staticmethod(lambda image: image)
+            @staticmethod
+            def ServiceAccountCredentials(*args,**kwargs): return object()
+            @staticmethod
+            def Initialize(*args,**kwargs): return None
+        class ThumbResponse:
+            def __enter__(self): return self
+            def __exit__(self,*args): return False
+            def read(self): return b"mock-png-bytes"
+        with tempfile.TemporaryDirectory() as tmp:
+            events=Path(tmp)/"events.jsonl"
+            events.write_text(json.dumps({"id":"event-1","date":"2026-12-14","lat":12.0,"lon":34.0})+"\\n",encoding="utf-8")
+            with patch("darkfleet.satellite.gee_sar.urllib.request.urlopen",return_value=ThumbResponse()):
+                result=verify_events(events,max_chips=2,output=Path(tmp)/"out.json",
+                    chip_dir=Path(tmp)/"chips",ee_module=MockEE(),
+                    environ={"GEE_PROJECT_ID":"mock-project",
+                    "GEE_SERVICE_ACCOUNT_JSON":json.dumps({"client_email":"mock@example.invalid"})})
+            self.assertEqual(len(result["verifications"]),2)
+            self.assertEqual({x["polarization"] for x in result["verifications"]},{"VV","VH"})
+            self.assertTrue(all(x["threshold_crossed"] for x in result["verifications"]))
+            self.assertEqual(len(list((Path(tmp)/"chips").glob("*.png"))),2)
+
 if __name__=="__main__": unittest.main()
