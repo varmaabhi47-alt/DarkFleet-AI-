@@ -13,6 +13,7 @@ from typing import Callable
 
 from .normalize import normalize_csv_row, normalize_uk_row
 from .ofac_xml import iter_ofac_sdn_xml
+from .un_xml import iter_un_consolidated_xml
 
 
 def download_text(url: str) -> str:
@@ -82,6 +83,21 @@ def ingest_ofac_xml(url: str, output: Path) -> int:
     return count
 
 
+def ingest_un_xml(url: str, output: Path) -> int:
+    request = urllib.request.Request(url, headers={"User-Agent": "DarkFleet-AI/0.1 (open-source research)"})
+    retrieved_at = datetime.now(timezone.utc).isoformat()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with urllib.request.urlopen(request, timeout=90) as response:
+        with output.open("w", encoding="utf-8", newline="") as handle:
+            for record in iter_un_consolidated_xml(response, source_url=url, retrieved_at=retrieved_at):
+                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+                count += 1
+    if count == 0:
+        raise ValueError("No UN individual/entity entries found; refusing empty success.")
+    return count
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Ingest official sanctions data into provenance-preserving JSONL.")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -100,12 +116,18 @@ def main(argv: list[str] | None = None) -> int:
     ofac.add_argument("--url", default="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML")
     ofac.add_argument("--output", type=Path, default=Path("data/processed/ofac_sdn.jsonl"))
 
+    un = sub.add_parser("ingest-un-xml", help="Ingest UN Security Council Consolidated List XML")
+    un.add_argument("--url", default="https://scsanctions.un.org/resources/xml/en/consolidated.xml")
+    un.add_argument("--output", type=Path, default=Path("data/processed/un_sc_consolidated.jsonl"))
+
     args = parser.parse_args(argv)
     try:
         if args.command == "ingest-uk-csv":
             count = ingest_csv("uk_sanctions_list", "GB", args.url, args.output, normalizer=normalize_uk_row)
         elif args.command == "ingest-ofac-xml":
             count = ingest_ofac_xml(args.url, args.output)
+        elif args.command == "ingest-un-xml":
+            count = ingest_un_xml(args.url, args.output)
         else:
             count = ingest_csv(args.source_id, args.jurisdiction, args.url, args.output)
     except Exception as exc:
