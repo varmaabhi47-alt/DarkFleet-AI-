@@ -192,7 +192,7 @@ def main(argv: list[str] | None = None) -> int:
     cfar.add_argument("--pfa", type=float, default=1e-6)
     cfar.add_argument("--guard-cells", type=int, default=2)
     cfar.add_argument("--reference-cells", type=int, default=8)
-    cfar.add_argument("--max-pixels", type=int, default=5000000)
+    cfar.add_argument("--max-pixels", type=int, default=1000000)
     cfar.add_argument("--max-candidates", type=int, default=100000)
     cfar.add_argument("--min-cluster-pixels", type=int, default=1)
 
