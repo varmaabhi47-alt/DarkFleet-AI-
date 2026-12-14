@@ -57,4 +57,12 @@ class GFWTests(unittest.TestCase):
         self.assertEqual(result["error"]["http_status"],401)
         self.assertIn("invalid token",result["error"]["reason"])
 
+
+    def test_events_marks_pagination_truncation(self):
+        def opener(req,timeout=0):
+            return Response({"entries":[{"id":"event"}],"nextOffset":100,"total":1000})
+        result=fetch_events([1,2,3,4],days=2,token="secret",page_size=100,max_pages=1,opener=opener)
+        self.assertEqual(result["status"],"partial")
+        self.assertTrue(all(page.get("truncated") for page in result["pages"]))
+
 if __name__=="__main__": unittest.main()
