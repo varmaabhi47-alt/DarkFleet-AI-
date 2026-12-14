@@ -46,6 +46,17 @@ class SarVesselIntelTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"timezone-aware"):
                 associate_cfar_candidates_with_ais(p,a,root/"out.json",scene_acquired_at="2026-01-01T00:00:00")
 
+    def test_accepts_georeferenced_ossdd_detector_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); p,a=self.fixture(root)
+            doc=json.loads(p.read_text())
+            doc["darkfleet_metadata"]["detector"]="DarkFleet-OSSDD-FasterRCNN"
+            p.write_text(json.dumps(doc))
+            result=associate_cfar_candidates_with_ais(p,a,root/"out.json",
+                scene_acquired_at="2026-01-01T00:00:00Z")
+        self.assertEqual(result["candidate_count"],1)
+        self.assertTrue(result["associations"][0]["not_a_vessel_identification"])
+
     def test_rejects_non_cfar_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); p,a=self.fixture(root)
