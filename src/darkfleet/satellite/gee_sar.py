@@ -42,14 +42,16 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
         raise ValueError("max_chips must be between 1 and 25")
     project = env.get("GEE_PROJECT_ID")
     if not project:
-        result = {"status":"skipped_missing_credentials","error":"GEE_PROJECT_ID is not configured","verifications":[]}
+        result = {"status":"skipped_missing_credentials","checked_at":datetime.now(timezone.utc).isoformat(),
+                  "error":"GEE_PROJECT_ID is not configured","verifications":[]}
         _write(result, output)
         return result
     if ee_module is None:
         try:
             import ee as ee_module
         except ImportError:
-            result = {"status":"skipped_dependency_missing","error":"Install darkfleet-ai[gee] to enable Earth Engine","verifications":[]}
+            result = {"status":"skipped_dependency_missing","checked_at":datetime.now(timezone.utc).isoformat(),
+                      "error":"Install darkfleet-ai[gee] to enable Earth Engine","verifications":[]}
             _write(result, output)
             return result
     try:
@@ -58,7 +60,8 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
         else:
             _credentials(ee_module, project)
     except Exception as exc:
-        result = {"status":"error","error":f"GEE authentication failed: {type(exc).__name__}: {exc}","verifications":[]}
+        result = {"status":"error","checked_at":datetime.now(timezone.utc).isoformat(),
+                  "error":f"GEE authentication failed: {type(exc).__name__}: {exc}","verifications":[]}
         _write(result, output)
         return result
 
@@ -67,7 +70,8 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
     try:
         lines = source.read_text(encoding="utf-8").splitlines()
     except OSError as exc:
-        result = {"status":"error","error":f"Cannot read event file: {type(exc).__name__}: {exc}","verifications":[]}
+        result = {"status":"error","checked_at":datetime.now(timezone.utc).isoformat(),
+                  "error":f"Cannot read event file: {type(exc).__name__}: {exc}","verifications":[]}
         _write(result, output)
         return result
     for line in lines:
