@@ -2,7 +2,7 @@
 
 ## Data flow
 
-The daily GitHub Actions job downloads official sanctions publications, queries Global Fishing Watch API v3 for unmatched Sentinel-1 SAR 4Wings grid aggregates and vessel encounter/loitering events, optionally reviews event areas with Google Earth Engine Sentinel-1 GRD, resolves vessel identity against the downloaded sanctions JSONL records, writes a static JSON report, and deploys `site/` to GitHub Pages.
+The daily GitHub Actions job downloads official sanctions publications, queries Global Fishing Watch API v3 for unmatched Sentinel-1 SAR 4Wings grid aggregates and vessel encounter/loitering events, optionally reviews event areas with Google Earth Engine Sentinel-1 GRD, resolves vessel identity against the downloaded sanctions JSONL records, calculates a transparent research-priority score, writes a static JSON report, and deploys `site/` to GitHub Pages.
 
 The core Python package uses the standard library only. The Earth Engine client is an optional extra: `pip install -e '.[gee]'`. No SNAP, Java, SAFE archive download, rasterio, NumPy, or local machine is required by the daily workflow.
 
@@ -57,7 +57,7 @@ GitHub Actions schedules run from the default branch. A draft feature branch doe
 
 Missing credentials are reported as explicit skipped states. A provider failure does not create synthetic vessel events or SAR detections. A no-data response remains an empty result with its source status and query metadata.
 
-## Legal, licensing and interpretation
+## Research triage score\n\nEach vessel-event candidate receives a transparent 0–100 research-priority score: exact IMO/MMSI sanctions identifier match +75; fuzzy identity candidate +50 multiplied by its matcher confidence; documented flag-history difference +10; GFW encounter +10 or loitering +15. The score is capped at 100, its component signals are included in the JSON, and it is explicitly not a probability or legal determination. Match confidence is shown separately. These weights are triage heuristics, not empirically calibrated weights.\n\n## Legal, licensing and interpretation
 
 GFW and Earth Engine integrations are intended for eligible non-commercial research use. Review current provider terms, API rate limits, Earth Engine eligibility and quotas before enabling them. Sentinel data remains subject to the applicable Copernicus Sentinel Data Terms. A free tier is not a promise of unlimited compute or availability.
 
