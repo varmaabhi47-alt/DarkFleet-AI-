@@ -133,7 +133,8 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                     target.write_bytes(response.read())
                 meta = image.toDictionary(["system:id","system:time_start","orbitProperties_pass",
                     "transmitterReceiverPolarisation","instrumentMode"]).getInfo()
-                verifications.append({"status":"bright_target_candidate" if is_bright_candidate else "below_research_threshold",\n                    "retrieved_at":datetime.now(timezone.utc).isoformat(),
+                verifications.append({"status":"bright_target_candidate" if is_bright_candidate else "below_research_threshold",
+                    "retrieved_at":datetime.now(timezone.utc).isoformat(),
                     "event":item,"latitude":lat,"longitude":lon,
                     "scene_id":meta.get("system:id"),"acquisition_time":datetime.fromtimestamp(
                         meta["system:time_start"]/1000,timezone.utc).isoformat() if meta.get("system:time_start") else None,
