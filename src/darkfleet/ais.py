@@ -25,6 +25,23 @@ def _parse_time(value: Any) -> datetime | None:
     return parsed
 
 
+def _is_http_url(value: Any) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
+    try:
+        parsed = urlsplit(value.strip())
+        # Accessing .port also validates malformed port syntax.
+        _ = parsed.port
+    except ValueError:
+        return False
+    return (
+        parsed.scheme.lower() in {"http", "https"}
+        and bool(parsed.hostname)
+        and parsed.username is None
+        and parsed.password is None
+    )
+
+
 def _number(value: Any) -> float | None:
     if isinstance(value, bool) or value is None:
         return None
@@ -71,10 +88,7 @@ def normalize_ais_observations(records: Iterable[Any]) -> dict[str, Any]:
         if not isinstance(source_id, str) or not source_id.strip():
             reasons.append("missing_source_id")
         source_url = raw.get("source_url")
-        parsed_url = urlsplit(source_url.strip()) if isinstance(source_url, str) else None
-        if (parsed_url is None or parsed_url.scheme.lower() not in {"https", "http"}
-                or not parsed_url.hostname or parsed_url.username is not None
-                or parsed_url.password is not None):
+        if not _is_http_url(source_url):
             reasons.append("missing_or_invalid_source_url")
 
         sog = _number(raw.get("sog", raw.get("speed_over_ground")))
