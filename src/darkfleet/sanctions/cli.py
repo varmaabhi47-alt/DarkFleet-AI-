@@ -22,6 +22,7 @@ from darkfleet.ais import normalize_ais_observations, detect_ais_track_anomalies
 from darkfleet.track_store import store_ais_observations, get_track_store_summary, query_ais_track
 from darkfleet.investigation import build_vessel_investigation
 from darkfleet.satellite import discover_sentinel1_grd
+from darkfleet.satellite_match import match_ais_to_sentinel1_scenes
 
 
 def download_text(url: str) -> str:
@@ -153,6 +154,12 @@ def main(argv: list[str] | None = None) -> int:
     sentinel.add_argument("--limit", type=int, default=50)
     sentinel.add_argument("--output", type=Path, default=Path("data/processed/sentinel1_catalogue.json"))
 
+    satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
+    satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
+    satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
+    satmatch.add_argument("--time-tolerance-minutes", type=float, default=15.0)
+    satmatch.add_argument("--output", type=Path, default=Path("data/processed/sentinel1_ais_overlaps.json"))
+
     ais = sub.add_parser("process-ais-jsonl", help="Normalize decoded AIS JSONL and screen reporting gaps/position jumps")
     ais.add_argument("--input", type=Path, required=True)
     ais.add_argument("--output", type=Path, default=Path("data/processed/ais_screening.json"))
@@ -205,6 +212,25 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["returned_count"]
+        elif args.command == "compare-sentinel1-ais":
+            ais_records = []
+            with args.ais_file.open("r", encoding="utf-8") as handle:
+                for line_number, line in enumerate(handle, 1):
+                    if line.strip():
+                        try:
+                            ais_records.append(json.loads(line))
+                        except json.JSONDecodeError as exc:
+                            raise ValueError(f"Invalid AIS JSON on line {line_number}: {exc}") from exc
+            catalogue = json.loads(args.catalogue_file.read_text(encoding="utf-8"))
+            if not isinstance(catalogue, dict) or not isinstance(catalogue.get("items"), list):
+                raise ValueError("Catalogue file must contain an items array from discover-sentinel1")
+            result = match_ais_to_sentinel1_scenes(
+                ais_records, catalogue["items"],
+                time_tolerance_minutes=args.time_tolerance_minutes,
+            )
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            count = result["candidate_overlap_count"]
         elif args.command == "process-ais-jsonl":
             records = []
             with args.input.open("r", encoding="utf-8") as handle:
@@ -318,6 +344,8 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     if args.command == "discover-sentinel1":
         print(f"Discovered {count} Sentinel-1 GRD catalogue items (metadata only) into {args.output}")
+    elif args.command == "compare-sentinel1-ais":
+        print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
         print(
             f"Stored {result['storage']['inserted_count']} new AIS observations; "
