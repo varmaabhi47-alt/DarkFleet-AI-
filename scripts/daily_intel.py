@@ -57,7 +57,7 @@ def main()->int:
             gfw_states.append("error")
             gfw_sources[label]={"error":f"{type(exc).__name__}: {exc}"}
             status["errors"].append({"source":f"gfw:{label}","detail":gfw_sources[label]["error"]})
-    gfw_priority={"loitering":0,"encounter":1,"sar_unmatched_grid_cell":2}
+    gfw_priority={"ais_gap":0,"loitering":1,"encounter":2,"sar_unmatched_grid_cell":3}
     gfw_results.sort(key=lambda row:(gfw_priority.get(row.get("record_type"),9),
         -float(row.get("detections",0) or 0)))
     gfw_state=("success" if gfw_states and all(x=="success" for x in gfw_states) else
