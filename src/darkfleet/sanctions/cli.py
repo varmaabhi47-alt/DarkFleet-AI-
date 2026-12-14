@@ -623,6 +623,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "associate-sar-candidates-ais":
         matched = sum(1 for item in result["associations"] if item["nearby_ais_reports"])
         print(f"Compared {count} SAR candidates with AIS: {matched} have nearby reports; no-match is not a dark-vessel finding; report {args.output}")
+    elif args.command == "run-sentinel1-scene-pipeline":
+        print(f"Completed local Sentinel-1 scene workflow; {count} experimental CFAR clusters; artifacts and pipeline report in {args.work_dir}; not confirmed vessels")
     elif args.command == "evaluate-sentinel1-cfar":
         metrics = result["summary"]
         print(f"Evaluated scene {args.scene_id}: precision {metrics['precision']:.3f}, recall {metrics['recall']:.3f}, F1 {metrics['f1']:.3f}; report {args.output}")
