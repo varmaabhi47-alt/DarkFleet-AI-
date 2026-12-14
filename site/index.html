@@ -34,7 +34,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div class="panel"><h2>Global event and research map</h2><div class="muted" style="font-size:12px;margin-bottom:8px">SAR circles are aggregated GFW grid-cell centres, not exact vessel positions. Encounter/loitering markers are event coordinates.</div><div id="map"></div></div>
 <div class="panel"><h2>Pipeline health</h2><div id="source-health" class="health"></div><p class="muted" id="generated" style="font-size:12px"></p><h2 style="margin-top:22px">Sentinel-1 review chips</h2><div id="chips"><p class="muted">No GEE review chips in the latest report.</p></div></div>
 </section>
-<section class="panel" style="margin-top:14px"><h2>Vessel events and sanctions identity candidates</h2><div class="controls"><input id="search" placeholder="Filter name, IMO, MMSI, flag…" aria-label="Filter vessels"><select id="type"><option value="">All event types</option><option value="encounter">Encounter</option><option value="loitering">Loitering</option></select><select id="match"><option value="">All identity states</option><option value="exact">Exact identifier match</option><option value="fuzzy">Fuzzy candidate</option><option value="none">No match returned</option></select></div><div class="table-wrap"><table><thead><tr><th>Vessel / identifiers</th><th>Event</th><th>Flag</th><th>Sanctions match</th><th>Confidence</th><th>Research brief</th></tr></thead><tbody id="vessels"><tr><td colspan="6" class="muted">Loading report…</td></tr></tbody></table></div></section>
+<section class="panel" style="margin-top:14px"><h2>Vessel events and sanctions identity candidates</h2><div class="controls"><input id="search" placeholder="Filter name, IMO, MMSI, flag…" aria-label="Filter vessels"><select id="type"><option value="">All event types</option><option value="encounter">Encounter</option><option value="loitering">Loitering</option></select><select id="match"><option value="">All identity states</option><option value="exact">Exact identifier match</option><option value="fuzzy">Fuzzy candidate</option><option value="none">No match returned</option></select></div><div class="table-wrap"><table><thead><tr><th>Vessel / identifiers</th><th>Event</th><th>Flag</th><th>Sanctions match</th><th>Match confidence</th><th>Research priority</th><th>Research brief</th></tr></thead><tbody id="vessels"><tr><td colspan="7" class="muted">Loading report…</td></tr></tbody></table></div></section>
 <div class="notice" id="disclaimer">Research indicators only. They are not legal determinations, proof of sanctions evasion, or confirmation that a vessel is dark. A missing AIS match is not proof that AIS was disabled. Verify all evidence against original sources and official authority lists.</div>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -85,14 +85,15 @@ function renderRows(){
   return hay.includes(q)&&(!type||v.event_type===type)&&(!match||tier===match);
  });
  const body=$('vessels');body.replaceChildren();
- if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='muted';td.textContent='No vessel events match this filter in the latest retrieved data.';tr.append(td);body.append(tr);return}
+ if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='muted';td.textContent='No vessel events match this filter in the latest retrieved data.';tr.append(td);body.append(tr);return}
  rows.forEach(v=>{const tr=document.createElement('tr');const vals=[
   (v.name||'Name unavailable')+'\nIMO '+(v.imo||'—')+' · MMSI '+(v.mmsi||'—'),
   v.event_type||'—',v.flag||'—',
   v.sanctions_matches?.length?((v.sanctions_matches[0].match_tier||'candidate')+' · '+(v.sanctions_matches[0].matched_fields||[]).join(', ')):'No match returned',
   v.confidence_score==null?'—':Number(v.confidence_score).toFixed(2),
+  (v.triage_score??0)+'/100 · '+(v.triage_score_notice?'research-only':''),
   v.compliance_brief||'Evidence-only brief not generated'
- ];vals.forEach((value,i)=>{const td=document.createElement('td');td.textContent=value;if(i===5)td.className='brief';tr.append(td)});body.append(tr)});
+ ];vals.forEach((value,i)=>{const td=document.createElement('td');td.textContent=value;if(i===6)td.className='brief';tr.append(td)});body.append(tr)});
 }
 ['search','type','match'].forEach(id=>$(id).addEventListener('input',renderRows));
 fetch('data/latest_report.json?ts='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(data=>{report=data;render()}).catch(err=>{$('health').replaceChildren(pill('Report','error'));$('vessels').innerHTML='<tr><td colspan="6">Could not load latest_report.json: '+escapeHtml(err.message)+'</td></tr>'});
