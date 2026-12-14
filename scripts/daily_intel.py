@@ -82,7 +82,7 @@ def main()->int:
     gee=verify_events(data/"gfw_events.jsonl",max_chips=int(os.getenv("GEE_MAX_CHIPS","10")),
         output=data/"gee_verifications.json",chip_dir=ROOT/"site/data/sar_chips")
     status["sources"]["gee"]={"status":gee.get("status"),"chip_count":len(gee.get("verifications",[])),
-        "completed_at":gee.get("retrieved_at"),"error":gee.get("error"),
+        "completed_at":gee.get("retrieved_at") or gee.get("checked_at"),"error":gee.get("error"),
         "latency_seconds":round(time.monotonic()-gee_started,2)}
     if gee.get("status")=="error": status["errors"].append({"source":"gee","detail":gee.get("error") or gee.get("errors")})
     report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
