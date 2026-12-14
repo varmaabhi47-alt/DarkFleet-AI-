@@ -1,6 +1,29 @@
 (() => {
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const title = value => String(value || "").replaceAll("_"," ").replace(/\\b\\w/g, c => c.toUpperCase());
+  // Session-only manual authorization. Default is always OFF on page load.
+  function setupManualControl() {
+    const button = document.getElementById("sar-manual-toggle");
+    const state = document.getElementById("sar-control-state");
+    const note = document.getElementById("sar-control-note");
+    const panel = button?.closest(".sar-control");
+    if (!button || !state || !note) return;
+    let enabled = false;
+    const render = () => {
+      button.setAttribute("aria-pressed", String(enabled));
+      button.textContent = enabled ? "Disable local controls" : "Enable manually";
+      button.classList.toggle("secondary", !enabled);
+      panel?.classList.toggle("enabled", enabled);
+      state.textContent = enabled ? "MANUALLY ENABLED · THIS SESSION ONLY" : "OFF · local processing is disabled";
+      note.textContent = enabled
+        ? "Manual authorization is ON for this dashboard session. No processing has started: this hosted dashboard has no connected local runner. SNAP / CFAR / training execution remains unavailable until a local runner is explicitly installed and connected."
+        : "OFF by default. No local processing can start from this dashboard state. A local runner is not connected.";
+    };
+    button.addEventListener("click", () => { enabled = !enabled; render(); });
+    render();
+  }
+  setupManualControl();
+
   async function loadSarLab() {
     const root = document.getElementById("sar-lab-stages");
     if (!root) return;
