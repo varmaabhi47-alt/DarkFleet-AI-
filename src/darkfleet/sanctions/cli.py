@@ -34,6 +34,7 @@ from darkfleet.sar_parameter_sweep import run_sar_parameter_sweep
 from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 from darkfleet.ossdd_training import train_ossdd_detector
 from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predictions
+from darkfleet.sar_vessel_intel import associate_cfar_candidates_with_ais
 
 
 def download_text(url: str) -> str:
@@ -203,6 +204,14 @@ def main(argv: list[str] | None = None) -> int:
     cfar.add_argument("--min-cluster-pixels", type=int, default=1)
     cfar.add_argument("--scene-id", help="Optional exact Sentinel-1 scene/product ID to preserve in output metadata")
 
+    sarais = sub.add_parser("associate-sar-candidates-ais", help="Associate CA-CFAR scene candidates with supplied AIS reports near the acquisition time; not vessel identification")
+    sarais.add_argument("--predictions", type=Path, required=True, help="CA-CFAR GeoJSON FeatureCollection")
+    sarais.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL")
+    sarais.add_argument("--scene-acquired-at", required=True, help="Scene acquisition timestamp, timezone-aware ISO-8601")
+    sarais.add_argument("--max-distance-m", type=float, default=1000.0)
+    sarais.add_argument("--time-tolerance-minutes", type=float, default=15.0)
+    sarais.add_argument("--output", type=Path, default=Path("data/processed/sar_ais_associations.json"))
+
     sareval = sub.add_parser("evaluate-sentinel1-cfar", help="Evaluate one scene's GeoJSON candidates against labelled vessel-centre points")
     sareval.add_argument("--predictions", type=Path, required=True, help="CFAR candidate GeoJSON FeatureCollection")
     sareval.add_argument("--annotations", type=Path, required=True, help="Ground-truth vessel-centre GeoJSON FeatureCollection")
@@ -367,7 +376,18 @@ def main(argv: list[str] | None = None) -> int:
                 detector_options["scene_id"] = args.scene_id
             result = detect_sentinel1_cfar(args.input, args.output, **detector_options)
             count = result["cluster_count"]
-        elif args.command == "evaluate-sentinel1-cfar":
+        elif args.command == "associate-sar-candidates-ais":
+            result = associate_cfar_candidates_with_ais(
+                args.predictions, args.ais_file, args.output,
+                scene_acquired_at=args.scene_acquired_at,
+                max_distance_m=args.max_distance_m,
+                time_tolerance_minutes=args.time_tolerance_minutes,
+            )
+            count = result["candidate_count"]
+        elif args.command == "associate-sar-candidates-ais":
+        matched = sum(1 for item in result["associations"] if item["nearby_ais_reports"])
+        print(f"Compared {count} SAR candidates with AIS: {matched} have nearby reports; no-match is not a dark-vessel finding; report {args.output}")
+    elif args.command == "evaluate-sentinel1-cfar":
             result = evaluate_sar_candidates(
                 args.predictions, args.annotations, scene_id=args.scene_id,
                 annotation_source=args.annotation_source, annotation_license=args.annotation_license,
