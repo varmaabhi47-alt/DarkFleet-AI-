@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from darkfleet.ossdd_inference import evaluate_ossdd_predictions, run_ossdd_inference
+from darkfleet.ossdd_inference import evaluate_ossdd_predictions, run_ossdd_inference, _validate_checkpoint_metadata
 
 
 class OssddInferenceEvaluationTests(unittest.TestCase):
@@ -46,6 +46,26 @@ class OssddInferenceEvaluationTests(unittest.TestCase):
             path=root/"train.json"; path.write_text(json.dumps(manifest),encoding="utf-8")
             with self.assertRaisesRegex(ValueError,"only on val or test"):
                 run_ossdd_inference(root,path,root/"checkpoint.pt",root/"predictions.json")
+
+
+    def test_checkpoint_requires_matching_polarization(self):
+        checkpoint={"model":"fasterrcnn_mobilenet_v3_large_fpn","num_classes":2,
+          "checkpoint_schema_version":"1.0","dataset":{"train_polarization":"VV"},
+          "normalization":"per-chip 1st-99th percentile amplitude scaling to [0,1], repeated to 3 channels"}
+        manifest={"darkfleet_validation":{"polarization":"VH"}}
+        with self.assertRaisesRegex(ValueError,"Polarization mismatch"):
+            _validate_checkpoint_metadata(checkpoint,manifest)
+
+    def test_checkpoint_requires_explicit_metadata(self):
+        checkpoint={"model":"fasterrcnn_mobilenet_v3_large_fpn","num_classes":2}
+        with self.assertRaisesRegex(ValueError,"metadata schema"):
+            _validate_checkpoint_metadata(checkpoint,{"darkfleet_validation":{"polarization":"VV"}})
+
+    def test_checkpoint_accepts_matching_polarization(self):
+        checkpoint={"model":"fasterrcnn_mobilenet_v3_large_fpn","num_classes":2,
+          "checkpoint_schema_version":"1.0","dataset":{"train_polarization":"VV"},
+          "normalization":"per-chip 1st-99th percentile amplitude scaling to [0,1], repeated to 3 channels"}
+        _validate_checkpoint_metadata(checkpoint,{"darkfleet_validation":{"polarization":"VV"}})
 
     def test_rejects_unknown_image_prediction(self):
         with tempfile.TemporaryDirectory() as tmp:
