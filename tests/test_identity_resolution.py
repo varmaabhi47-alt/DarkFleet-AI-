@@ -40,4 +40,13 @@ class IdentityResolutionTests(unittest.TestCase):
         self.assertEqual(result[0]["match_tier"],"exact")
         self.assertIn("imo_checksum_invalid",result[0]["matched_fields"])
 
+    def test_formatted_imo_and_mmsi_are_normalized_before_exact_matching(self):
+        vessel={"imo":"IMO 1234567","mmsi":"MMSI: 123 456 789"}
+        sanction={"subject":{"authority_subject_type":"Vessel",
+                            "imo":"IMO-1234567","mmsi":"123456789"}}
+        result=match_vessel_to_sanctions(vessel,[sanction])
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]["match_tier"],"exact")
+        self.assertEqual(set(result[0]["matched_fields"]),{"imo","mmsi"})
+
 if __name__=="__main__": unittest.main()
