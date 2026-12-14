@@ -36,6 +36,7 @@ class GEETests(unittest.TestCase):
             def select(self,*args): return self
             def bitwiseAnd(self,*args): return self
             def eq(self,*args): return self
+            def max(self,*args): return self
             def updateMask(self,*args): return self
             def focal_mean(self,**kwargs): return self
             def reduceNeighborhood(self,*args,**kwargs): return self
@@ -95,7 +96,7 @@ class GEETests(unittest.TestCase):
                     chip_dir=Path(tmp)/"chips",ee_module=MockEE(),
                     environ={"GEE_PROJECT_ID":"mock-project",
                     "GEE_SERVICE_ACCOUNT_JSON":json.dumps({"client_email":"mock@example.invalid"})})
-            self.assertEqual(len(result["verifications"]),2)
+            self.assertEqual(len(result["verifications"]),2,result)
             self.assertEqual({x["polarization"] for x in result["verifications"]},{"VV","VH"})
             self.assertTrue(all(x["threshold_crossed"] for x in result["verifications"]))
             self.assertEqual(len(list((Path(tmp)/"chips").glob("*.png"))),2)
