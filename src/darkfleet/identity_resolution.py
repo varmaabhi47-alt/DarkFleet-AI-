@@ -45,14 +45,16 @@ def match_vessel_to_sanctions(vessel: Mapping[str,Any], sanctions: Iterable[Mapp
             matches.append(_result(record,"exact",1.0,fields))
             continue
         fuzzy=[]
-        if s_names and v_names:
+        is_ship = (_norm(record.get("subject",{}).get("authority_subject_type")) == "ship"
+                   or bool(s_imos or s_mmsis or record.get("subject",{}).get("vessel_type")))
+        if is_ship and s_names and v_names:
             score=max(difflib.SequenceMatcher(None,a,b).ratio() for a in v_names for b in s_names)
             if score>=fuzzy_threshold: fuzzy.append(("name_or_alias",score))
         if s_calls and v_calls and s_calls.intersection(v_calls): fuzzy.append(("callsign",1.0))
         if fuzzy:
             best=max(score for _,score in fuzzy)
             matched=[field for field,score in fuzzy if score>=fuzzy_threshold]
-            flag_change=bool(v_flags and _get(record,"previous_flags","subject.previous_flags"))
+            prior_flags={_norm(x) for x in _get(record,"previous_flags","subject.previous_flags")}\n            flag_change=bool(v_flags and prior_flags and not v_flags.intersection(prior_flags))
             if flag_change: matched.append("flag_history_signal")
             confidence=min(0.95,0.65*best+0.1*min(len(matched)-1,2))
             matches.append(_result(record,"fuzzy",confidence,matched))
