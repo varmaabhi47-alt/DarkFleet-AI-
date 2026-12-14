@@ -1,6 +1,6 @@
 """GitHub Actions daily runner. All outputs are source-backed or explicitly unavailable."""
 from __future__ import annotations
-import json, os, sys, io
+import json, os, sys, io, time
 from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,15 +30,18 @@ def main()->int:
     ]
     sanction_paths=[]
     for name,command,path in sanctions:
+        source_started=time.monotonic()
         captured=io.StringIO()
         with redirect_stdout(captured), redirect_stderr(captured):
             rc=cli_main([command,"--output",str(path)])
         state="success" if rc==0 and path.exists() and path.stat().st_size else "error"
         status["sources"][name]={"status":state,"completed_at":datetime.now(timezone.utc).isoformat(),
-                                 "output":str(path.relative_to(ROOT)),"detail":captured.getvalue()[-2000:]}
+                                 "output":str(path.relative_to(ROOT)),"detail":captured.getvalue()[-2000:],
+                                 "latency_seconds":round(time.monotonic()-source_started,2)}
         if state=="success": sanction_paths.append(path)
         else: status["errors"].append({"source":name,"reason":captured.getvalue()[-2000:] or f"ingestion command returned {rc} or produced no data"})
     config=json.loads((ROOT/"config/maritime_regions.json").read_text(encoding="utf-8"))
+    gfw_started=time.monotonic()
     gfw_results=[];gfw_sources={};gfw_states=[]
     for region in config.get("regions",[]):
         label=region["name"]
@@ -64,16 +67,19 @@ def main()->int:
     with (data/"gfw_events.jsonl").open("w",encoding="utf-8") as handle:
         for row in gfw_results: handle.write(json.dumps(row,ensure_ascii=False)+"\n")
     status["sources"]["gfw"]={"status":gfw_state,"record_count":len(gfw_results),
-        "completed_at":gfw["retrieved_at"]}
+        "completed_at":gfw["retrieved_at"],"latency_seconds":round(time.monotonic()-gfw_started,2)}
     if gfw_state != "success":
         status["errors"].append({"source":"gfw","detail":"Primary GFW feed is not fully available: "+gfw_state})
+    gee_started=time.monotonic()
     gee=verify_events(data/"gfw_events.jsonl",max_chips=int(os.getenv("GEE_MAX_CHIPS","10")),
         output=data/"gee_verifications.json",chip_dir=ROOT/"site/data/sar_chips")
     status["sources"]["gee"]={"status":gee.get("status"),"chip_count":len(gee.get("verifications",[])),
-        "completed_at":gee.get("retrieved_at"),"error":gee.get("error")}
+        "completed_at":gee.get("retrieved_at"),"error":gee.get("error"),
+        "latency_seconds":round(time.monotonic()-gee_started,2)}
     if gee.get("status")=="error": status["errors"].append({"source":"gee","detail":gee.get("error") or gee.get("errors")})
     report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
+    brief_started=time.monotonic()
     briefs=[]
     for vessel in report.get("flagged_vessels",[]):
         brief=generate_brief(vessel)
@@ -83,7 +89,8 @@ def main()->int:
     write_json(site/"ai_briefs.json",{"status":"success","briefs":briefs,
         "notice":"AI summaries are constrained to structured evidence and are not legal determinations."})
     status["sources"]["ai_briefs"]={"status":"success" if briefs else "no_eligible_vessels",
-        "brief_count":len(briefs),"provider":"configured LLM or deterministic evidence template"}
+        "brief_count":len(briefs),"provider":"configured LLM or deterministic evidence template",
+        "latency_seconds":round(time.monotonic()-brief_started,2)}
     status["completed_at"]=datetime.now(timezone.utc).isoformat()
     status["overall"]="partial" if status["errors"] or any(v["status"] in {"error","partial"} for v in status["sources"].values()) else "success"
     report["pipeline_status"]={"overall":status["overall"],"sources":status["sources"],
