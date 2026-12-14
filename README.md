@@ -340,21 +340,24 @@ MIT. See [LICENSE](LICENSE).
 
 ### Inspect a processed Sentinel-1 GeoTIFF
 
-Install the optional raster metadata dependency:
+Install the optional SAR dependencies:
 
 ```bash
 pip install -e '.[sar]'
 ```
 
-Run the metadata-only preflight before attempting any detector:
+Run metadata and bounded pixel-sample QA before attempting a detector:
 
 ```bash
-PYTHONPATH=src python -m darkfleet.sanctions.cli inspect-sentinel1-raster \\
-  --input data/processed/scene_sigma0.tif \\
+PYTHONPATH=src python -m darkfleet.sanctions.cli inspect-sentinel1-raster \
+  --input data/processed/scene_sigma0.tif \
+  --max-sample-pixels 1000000 \
   --output data/processed/sar_raster_qa.json
 ```
 
-The report records dimensions, bands, CRS, bounds, pixel size, affine transform, data types, nodata declarations and storage blocks. Missing/invalid georeferencing is reported as an error. This check does not read pixel values and does not validate radiometric calibration, geolocation accuracy, image quality or vessel detection. A plausible metadata report is not proof that a scene is scientifically suitable.
+The report records dimensions, bands, CRS, bounds, pixel size, affine transform, dtypes, nodata declarations, storage blocks, and per-band sampled pixel counts, finite/nodata counts, negative/zero/positive fractions, minimum, median, p01/p99 and maximum. Sampling is deterministic nearest-neighbour across the full raster extent and is capped per band; it is not an exhaustive pixel audit.
+
+For the selected CFAR band, the end-to-end scene pipeline stops if more than 1% of sampled valid pixels are zero or negative, because the current CA-CFAR implementation requires positive linear-intensity values. This is only a compatibility screen: positive values do not prove Sigma0 calibration, linear units, or radiometric correctness. Confirm the SNAP processing graph and product metadata. dB imagery must not be passed to the current CFAR implementation. Missing/invalid georeferencing or a band with no valid sampled pixels is also a QA error.
 
 ### Experimental Sentinel-1 CA-CFAR candidate baseline
 
