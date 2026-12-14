@@ -321,6 +321,7 @@ def main(argv: list[str] | None = None) -> int:
     sceneml = sub.add_parser("infer-sentinel1-scene", help="Run tiled experimental OSSDD detector inference over a georeferenced single-band Sentinel-1 GeoTIFF")
     sceneml.add_argument("--input", type=Path, required=True, help="Preprocessed single-band GeoTIFF (calibrated/terrain-corrected by a verified workflow)")
     sceneml.add_argument("--checkpoint", type=Path, required=True, help="Selected VV or VH best.pt checkpoint")
+    sceneml.add_argument("--polarization", choices=["VV", "VH"], required=True, help="Explicitly declare the input raster polarization; must match checkpoint")
     sceneml.add_argument("--output", type=Path, required=True)
     sceneml.add_argument("--tile-size", type=int, default=512)
     sceneml.add_argument("--overlap", type=int, default=64)
@@ -547,6 +548,7 @@ def main(argv: list[str] | None = None) -> int:
                 tile_size=args.tile_size, overlap=args.overlap,
                 batch_size=args.batch_size, score_floor=args.score_floor,
                 nms_iou=args.nms_iou, max_tiles=args.max_tiles, device=args.device,
+                polarization=args.polarization,
             )
             count = len(result["features"])
         elif args.command == "georeference-ossdd-predictions":
