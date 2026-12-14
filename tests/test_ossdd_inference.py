@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from darkfleet.ossdd_inference import evaluate_ossdd_predictions
+from darkfleet.ossdd_inference import evaluate_ossdd_predictions, run_ossdd_inference
 
 
 class OssddInferenceEvaluationTests(unittest.TestCase):
@@ -37,6 +37,15 @@ class OssddInferenceEvaluationTests(unittest.TestCase):
             p.write_text(json.dumps(prediction))
             with self.assertRaisesRegex(ValueError,"split labels"):
                 evaluate_ossdd_predictions(p,a)
+
+    def test_inference_refuses_training_split_before_loading_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            manifest={"images":[{"id":1,"file_name":"missing.tif","width":512,"height":512}],
+                      "annotations":[],"darkfleet_validation":{"split":"train","not_georeferenced":True}}
+            path=root/"train.json"; path.write_text(json.dumps(manifest),encoding="utf-8")
+            with self.assertRaisesRegex(ValueError,"only on val or test"):
+                run_ossdd_inference(root,path,root/"checkpoint.pt",root/"predictions.json")
 
     def test_rejects_unknown_image_prediction(self):
         with tempfile.TemporaryDirectory() as tmp:
