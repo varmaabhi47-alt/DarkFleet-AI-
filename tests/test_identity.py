@@ -21,7 +21,7 @@ class VesselIdentityTests(unittest.TestCase):
     def test_different_valid_imos_are_conflict(self):
         result = compare_vessels(
             {"name": "SYNTHETIC SHIP", "imo": "1234567"},
-            {"name": "SYNTHETIC SHIP", "imo": "7654321"},
+            {"name": "SYNTHETIC SHIP", "imo": "7654329"},
         )
         self.assertEqual(result["result"], "identifier_conflict")
         self.assertTrue(result["human_review_required"])
