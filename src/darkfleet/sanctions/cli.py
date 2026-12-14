@@ -30,6 +30,7 @@ from darkfleet.sar_qa import inspect_sentinel1_raster
 from darkfleet.sar_cfar import detect_sentinel1_cfar
 from darkfleet.sar_evaluation import evaluate_sar_candidates
 from darkfleet.sar_benchmark import evaluate_sar_benchmark
+from darkfleet.sar_parameter_sweep import run_sar_parameter_sweep
 
 
 def download_text(url: str) -> str:
@@ -197,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     cfar.add_argument("--max-pixels", type=int, default=1000000)
     cfar.add_argument("--max-candidates", type=int, default=100000)
     cfar.add_argument("--min-cluster-pixels", type=int, default=1)
+    cfar.add_argument("--scene-id", help="Optional exact Sentinel-1 scene/product ID to preserve in output metadata")
 
     sareval = sub.add_parser("evaluate-sentinel1-cfar", help="Evaluate one scene's GeoJSON candidates against labelled vessel-centre points")
     sareval.add_argument("--predictions", type=Path, required=True, help="CFAR candidate GeoJSON FeatureCollection")
@@ -213,6 +215,16 @@ def main(argv: list[str] | None = None) -> int:
     sarbench.add_argument("--split", default="test", help="Only evaluate scenes assigned to this split (default: test)")
     sarbench.add_argument("--max-distance-m", type=float, default=100.0, help="Default point-match tolerance in metres")
     sarbench.add_argument("--output", type=Path, default=Path("data/processed/sar_benchmark.json"))
+
+    sarsweep = sub.add_parser("sweep-sentinel1-cfar", help="Run a bounded CA-CFAR parameter grid across labelled scenes")
+    sarsweep.add_argument("--manifest", type=Path, required=True, help="JSON manifest with scene rasters, annotations and parameter_grid")
+    sarsweep.add_argument("--output-dir", type=Path, required=True, help="New output directory; existing directories are not reused")
+    sarsweep.add_argument("--split", default="validation", help="Only evaluate this split (default: validation)")
+    sarsweep.add_argument("--max-configurations", type=int, default=25)
+    sarsweep.add_argument("--max-scenes", type=int, default=20)
+    sarsweep.add_argument("--max-distance-m", type=float, default=100.0)
+    sarsweep.add_argument("--max-pixels", type=int, default=1000000)
+    sarsweep.add_argument("--max-candidates", type=int, default=100000)
 
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
@@ -300,7 +312,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.input, args.output, band=args.band, pfa=args.pfa,
                 guard_cells=args.guard_cells, reference_cells=args.reference_cells,
                 max_pixels=args.max_pixels, max_candidates=args.max_candidates,
-                min_cluster_pixels=args.min_cluster_pixels,
+                min_cluster_pixels=args.min_cluster_pixels, scene_id=args.scene_id,
             )
             count = result["cluster_count"]
         elif args.command == "evaluate-sentinel1-cfar":
@@ -320,6 +332,14 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["scene_count"]
+        elif args.command == "sweep-sentinel1-cfar":
+            result = run_sar_parameter_sweep(
+                args.manifest, args.output_dir, required_split=args.split,
+                max_configurations=args.max_configurations, max_scenes=args.max_scenes,
+                max_distance_m=args.max_distance_m, max_pixels=args.max_pixels,
+                max_candidates=args.max_candidates,
+            )
+            count = result["configuration_count"]
         elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
@@ -468,6 +488,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "benchmark-sentinel1-cfar":
         metrics = result["micro_averaged"]
         print(f"Benchmarked {count} {args.split} scenes: micro precision {metrics['precision']:.3f}, recall {metrics['recall']:.3f}, F1 {metrics['f1']:.3f}; report {args.output}")
+    elif args.command == "sweep-sentinel1-cfar":
+        print(f"Completed {count} CFAR configurations across {result['scene_count']} {args.split} scenes; top configuration {result['best_configuration_by_micro_f1']}; report {result['report_path']}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
