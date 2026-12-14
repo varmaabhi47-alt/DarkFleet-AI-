@@ -33,3 +33,26 @@ Map tiles require an internet connection and are provided by OpenStreetMap. The 
 - No nearby AIS report means only that none was found in the supplied AIS records and selected time/distance window. It does not establish a dark vessel, AIS shutdown, spoofing or wrongdoing.
 - OSSDD detector boxes are pixel-space outputs. They are not georeferenced positions.
 - The console is an evidence viewer, not a live vessel tracker, automatic identity resolver or legal decision system.
+
+## Experimental detector-to-AIS bridge
+
+When a trained detector report has been generated, the optional bridge can convert pixel-space box centers into WGS84 points **only if** each source GeoTIFF contains a valid CRS and affine transform:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli georeference-ossdd-predictions \
+  --dataset-root data/ossdd \
+  --predictions data/processed/ossdd_vv_predictions.json \
+  --output data/processed/ossdd_vv_candidates.geojson
+```
+
+Then the georeferenced candidates can be compared with a supplied AIS JSONL file:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli associate-sar-candidates-ais \
+  --predictions data/processed/ossdd_vv_candidates.geojson \
+  --ais-file data/processed/decoded_ais.jsonl \
+  --scene-acquired-at "REPLACE_WITH_VERIFIED_SCENE_TIME" \
+  --output data/processed/ossdd_vv_ais_associations.json
+```
+
+Replace the timestamp only with a verified acquisition time from source metadata. The OSSDD materializer does not invent or infer an acquisition timestamp. If the TIFF has no CRS or usable affine transform, georeferencing stops with an error; do not add guessed coordinates. These are candidate correspondences for human review, not vessel identification.
