@@ -1,0 +1,50 @@
+import io, json, unittest
+from datetime import datetime, timezone
+from darkfleet.satellite.gfw import fetch_sar_unmatched, fetch_events, _bbox
+
+class Response:
+    def __init__(self,data): self.data=json.dumps(data).encode()
+    def __enter__(self): return self
+    def __exit__(self,*args): return False
+    def read(self): return self.data
+
+class GFWTests(unittest.TestCase):
+    def test_bbox_validation(self):
+        with self.assertRaises(ValueError): _bbox("1,2,3")
+        with self.assertRaises(ValueError): _bbox("181,0,182,1")
+
+    def test_missing_token_is_explicit(self):
+        result=fetch_sar_unmatched([1,2,3,4],token="")
+        self.assertEqual(result["status"],"skipped_missing_credentials")
+        self.assertEqual(result["records"],[])
+
+    def test_sar_report_preserves_grid_semantics_and_provenance(self):
+        seen={}
+        def opener(req,timeout=0):
+            seen["url"]=req.full_url
+            seen["body"]=json.loads(req.data)
+            return Response({"entries":[{"public-global-sar-presence:latest":[
+                {"date":"2026-12-01 10:00","detections":3,"lat":24.5,"lon":56.5}]}]})
+        result=fetch_sar_unmatched([55,23,58,27],days=3,token="secret",
+            now=datetime(2026,12,14,tzinfo=timezone.utc),opener=opener)
+        row=result["records"][0]
+        self.assertEqual(result["status"],"success")
+        self.assertEqual(row["coordinate_semantics"],"aggregated_grid_cell_centre")
+        self.assertEqual(row["detections"],3)
+        self.assertIn("source_url",row);self.assertIn("retrieved_at",row)
+        self.assertIsInstance(seen["body"]["geojson"],str)
+        self.assertIn("matched",seen["url"])
+
+    def test_events_uses_bounded_pagination_and_both_event_types(self):
+        calls=[]
+        def opener(req,timeout=0):
+            calls.append((req.full_url,json.loads(req.data)))
+            return Response({"entries":[],"nextOffset":None,"total":0})
+        result=fetch_events([1,2,3,4],days=2,token="secret",opener=opener)
+        self.assertEqual(result["status"],"success")
+        self.assertEqual(len(calls),2)
+        datasets={x[1]["datasets"][0] for x in calls}
+        self.assertEqual(len(datasets),2)
+        self.assertTrue(all("geometry" in x[1] for x in calls))
+
+if __name__=="__main__": unittest.main()
