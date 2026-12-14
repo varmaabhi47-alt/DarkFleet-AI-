@@ -56,3 +56,25 @@ sources:
     includes_vessel_designations: not_assumed
     status: xml_adapter_integrated
     legal_note: "The UN Consolidated List covers individuals and entities; preserve committee-specific measures. It is not a vessel designation list."
+
+  - id: open_ais_contributor_stream_candidate
+    authority: Open AIS
+    jurisdiction: global
+    list_name: Contributor-gated aggregate AIS stream
+    format: nmea_tcp
+    url: https://open-ais.com/
+    landing_page: https://open-ais.com/license/data/
+    includes_vessel_designations: false
+    status: evaluation_required_not_connected
+    legal_note: "Commercial derived-product analytics are permitted under the published data-use license, but raw AIS rebroadcast, vessel-position lookup, and tracking-as-a-service are restricted absent both written permission and affected provider opt-in. Ongoing qualifying receiver contribution is required for access; the live/historical API is described as in progress. Do not claim DarkFleet has access."
+
+  - id: ais_trail_historical_candidate
+    authority: AIS Trail
+    jurisdiction: source_network_dependent
+    list_name: Historical AIS API
+    format: json_csv_excel
+    url: https://aistrail.com/docs/
+    landing_page: https://aistrail.com/pricing
+    includes_vessel_designations: false
+    status: evaluation_required_not_connected
+    legal_note: "Published Free plan documents 500 credits/month, 1 request/second, up to 7 days of history, and no live data. Commercial use is subject to each underlying source license and attribution requirements. Do not infer global coverage or live access."
