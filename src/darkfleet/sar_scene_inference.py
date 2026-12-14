@@ -11,7 +11,7 @@ from pathlib import Path
 
 def infer_sentinel1_scene(input_raster, checkpoint_path, output_path, *,
                           tile_size=512, overlap=64, batch_size=2,
-                          score_floor=0.05, nms_iou=0.3, device="auto",
+                          score_floor=0.05, nms_iou=0.3, device="auto", polarization=None,
                           max_tiles=20000):
     try:
         import numpy as np
@@ -43,6 +43,7 @@ def infer_sentinel1_scene(input_raster, checkpoint_path, output_path, *,
         raise ValueError("Unsupported DarkFleet checkpoint schema/model")
     pol=(ckpt.get("dataset") or {}).get("train_polarization")
     if pol not in ("VV","VH"): raise ValueError("Checkpoint must declare VV or VH training polarization")
+    if polarization not in ("VV","VH") or polarization != pol: raise ValueError("Explicit input --polarization must match checkpoint polarization")
     expected="per-chip 1st-99th percentile amplitude scaling to [0,1], repeated to 3 channels"
     if ckpt.get("normalization")!=expected: raise ValueError("Checkpoint normalization is incompatible")
     model=fasterrcnn_mobilenet_v3_large_fpn(weights=None,weights_backbone=None,num_classes=2,min_size=512,max_size=700)
@@ -103,14 +104,14 @@ def infer_sentinel1_scene(input_raster, checkpoint_path, output_path, *,
     features=[]
     for idx,c in enumerate(kept,1):
         x1,y1,x2,y2=c["box"]; col=(x1+x2)/2; row=(y1+y2)/2
-        px,py=rasterio.transform.xy(affine,row,col,offset="center")
+        px,py=rasterio.transform.xy(affine,row,col,offset="ul")
         lon,lat=reproject(crs,"EPSG:4326",[px],[py])
         features.append({"type":"Feature","geometry":{"type":"Point","coordinates":[float(lon[0]),float(lat[0])]},
           "properties":{"candidate_id":idx,"score":c["score"],"bbox_pixel_xyxy":c["box"],
           "human_review_required":True,"not_a_vessel_identification":True}})
     result={"type":"FeatureCollection","features":features,"darkfleet_metadata":{
       "detector":"DarkFleet-OSSDD-FasterRCNN","checkpoint":str(checkpoint_file),
-      "checkpoint_polarization":pol,"input_raster":str(source),"input_polarization_assumed":pol,
+      "checkpoint_polarization":pol,"input_raster":str(source),"input_polarization_operator_declared":polarization,
       "dimensions":dimensions,"tile_size":tile_size,"overlap":overlap,"tile_count":len(windows),
       "raw_candidate_count":len(candidates),"nms_candidate_count":len(features),"nms_iou":nms_iou,
       "score_floor":score_floor,"device":selected,"crs":str(crs),"coordinate_reference_system":"EPSG:4326",
