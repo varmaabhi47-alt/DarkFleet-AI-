@@ -20,8 +20,8 @@ jobs:
     timeout-minutes: 25
     env:
       GEE_SERVICE_ACCOUNT_JSON: ${{ secrets.GEE_SERVICE_ACCOUNT_JSON }}
-      GEE_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GEE_SERVICE_ACCOUNT_EMAIL }}
-      GEE_PROJECT_ID: ${{ secrets.GEE_PROJECT_ID }}
+      GEE_SERVICE_ACCOUNT_EMAIL: ${{ secrets.GEE_SERVICE_ACCOUNT_EMAIL || vars.GEE_SERVICE_ACCOUNT_EMAIL }}
+      GEE_PROJECT_ID: ${{ secrets.GEE_PROJECT_ID || vars.GEE_PROJECT_ID }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
