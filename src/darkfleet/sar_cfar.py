@@ -8,8 +8,18 @@ from collections import deque
 def _integral_image(array, np):
     return np.pad(np.cumsum(np.cumsum(array, axis=0, dtype=np.float64), axis=1, dtype=np.float64), ((1, 0), (1, 0)), mode="constant")
 
-def _rectangle_sum(integral, radius):
-    return (integral[2*radius+1:,2*radius+1:] - integral[:-2*radius-1,2*radius+1:] - integral[2*radius+1:,:-2*radius-1] + integral[:-2*radius-1,:-2*radius-1])
+def _rectangle_sum(integral, radius, margin=None):
+    margin = radius if margin is None else margin
+    offset = margin - radius
+    height = integral.shape[0] - 1 - 2 * margin
+    width = integral.shape[1] - 1 - 2 * margin
+    y0, x0 = offset, offset
+    y1, x1 = y0 + height, x0 + width
+    return (integral[y1 + 2*radius, x1 + 2*radius] if False else
+            integral[y0 + 2*radius + 1:y1 + 2*radius + 1, x0 + 2*radius + 1:x1 + 2*radius + 1]
+            - integral[y0:y1, x0 + 2*radius + 1:x1 + 2*radius + 1]
+            - integral[y0 + 2*radius + 1:y1 + 2*radius + 1, x0:x1]
+            + integral[y0:y1, x0:x1])
 
 def _cluster_candidates(mask, values, local_mean, thresholds, min_pixels, max_candidates):
     import numpy as np
@@ -64,11 +74,11 @@ def detect_sentinel1_cfar(input_path, output_path, *, band=1, pfa=1e-6, guard_ce
         valid_count=int(valid.sum())
         if not valid_count: raise ValueError("Selected band contains no finite positive intensity pixels")
         values=np.where(valid,data,0.0)
-        outer_sum=_rectangle_sum(_integral_image(values,np),radius)
-        inner_sum=_rectangle_sum(_integral_image(values,np),guard_cells)
+        outer_sum=_rectangle_sum(_integral_image(values,np),radius,margin=radius)
+        inner_sum=_rectangle_sum(_integral_image(values,np),guard_cells,margin=radius)
         valid_float=valid.astype(np.float64)
-        outer_count=_rectangle_sum(_integral_image(valid_float,np),radius)
-        inner_count=_rectangle_sum(_integral_image(valid_float,np),guard_cells)
+        outer_count=_rectangle_sum(_integral_image(valid_float,np),radius,margin=radius)
+        inner_count=_rectangle_sum(_integral_image(valid_float,np),guard_cells,margin=radius)
         ring_sum=outer_sum-inner_sum; ring_count=outer_count-inner_count
         nominal=(2*radius+1)**2-(2*guard_cells+1)**2
         min_refs=max(1,int(math.ceil(nominal*0.5)))
