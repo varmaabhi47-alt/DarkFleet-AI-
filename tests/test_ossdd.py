@@ -2,6 +2,9 @@ import tempfile
 import unittest
 from pathlib import Path
 from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
+import numpy as np
+import rasterio
+from rasterio.transform import from_origin
 
 
 class OssddTests(unittest.TestCase):
@@ -41,6 +44,21 @@ class OssddTests(unittest.TestCase):
             old.rename(root/"Metadata_aabb"/"Metadata_aabb_sample.tif.txt")
             result=inspect_ossdd_dataset(root,split="val")
         self.assertEqual(result["inspected_box_count"],1)
+
+    def test_optional_raster_verification_checks_real_tiff(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.make_dataset(root)
+            with rasterio.open(root/"Chip_VV"/"Chip_VV_sample.tif","w",driver="GTiff",
+                               height=512,width=512,count=1,dtype="float32",
+                               transform=from_origin(0,512,1,1)) as ds:
+                pixels=np.ones((512,512),dtype="float32")
+                pixels[0,0]=-1.0
+                ds.write(pixels,1)
+            result=inspect_ossdd_dataset(root,split="val",verify_rasters=True)
+        check=result["records"][0]["raster_validation"]
+        self.assertTrue(check["readable"])
+        self.assertEqual(check["negative_pixel_count"],1)
+        self.assertEqual(check["dtype"],"float32")
 
     def test_rejects_out_of_bounds_box(self):
         with tempfile.TemporaryDirectory() as tmp:
