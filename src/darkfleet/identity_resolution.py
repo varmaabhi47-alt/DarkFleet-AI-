@@ -24,13 +24,28 @@ def _imo_valid(value: str) -> bool:
     digits=re.sub(r"\D","",value)
     return len(digits)==7 and sum(int(digits[i])*(7-i) for i in range(6))%10==int(digits[6])
 
+def _name_values(record: Mapping[str,Any]) -> set[str]:
+    values=set(_get(record,"name","ship_name","subject.name"))
+    for path in ("aliases","subject.aliases"):
+        aliases: Any=record
+        for part in path.split("."):
+            aliases=aliases.get(part) if isinstance(aliases,Mapping) else None
+        if isinstance(aliases,list):
+            for alias in aliases:
+                if isinstance(alias,Mapping):
+                    parts=[alias.get(key) for key in ("name","whole_name","first_name","last_name","firstName","lastName")]
+                    value=" ".join(str(part) for part in parts if part)
+                    if value: values.add(value)
+                elif alias: values.add(str(alias))
+    return {_norm(value) for value in values if _norm(value)}
+
 def match_vessel_to_sanctions(vessel: Mapping[str,Any], sanctions: Iterable[Mapping[str,Any]],
                               *, fuzzy_threshold: float=0.88) -> list[dict[str,Any]]:
     if not 0.5 <= fuzzy_threshold <= 1: raise ValueError("fuzzy_threshold must be in [0.5,1]")
     matches=[]
-    v_imos=[x for x in _get(vessel,"imo","identifiers.imo","subject.identifiers.imo") if _imo_valid(x)]
-    v_mmsis=[x for x in _get(vessel,"mmsi","ssvid","identifiers.mmsi","subject.identifiers.mmsi") if len(re.sub(r"\D","",x))==9]
-    v_names={_norm(x) for x in _get(vessel,"name","shipName","subject.name","aliases","subject.aliases") if _norm(x)}
+    v_imos=[re.sub(r"\D","",x) for x in _get(vessel,"imo","identifiers.imo","subject.identifiers.imo") if len(re.sub(r"\D","",x))==7]
+    v_mmsis=[re.sub(r"\D","",x) for x in _get(vessel,"mmsi","ssvid","identifiers.mmsi","subject.identifiers.mmsi") if len(re.sub(r"\D","",x))==9]
+    v_names=_name_values(vessel)
     v_calls={_norm(x) for x in _get(vessel,"callsign","call_sign","callsigns") if _norm(x)}
     v_flags={_norm(x) for x in _get(vessel,"flag","flag_current_believed","flags") if _norm(x)}
     for record in sanctions:
@@ -50,7 +65,7 @@ def match_vessel_to_sanctions(vessel: Mapping[str,Any], sanctions: Iterable[Mapp
         if is_ship and s_names and v_names:
             score=max(difflib.SequenceMatcher(None,a,b).ratio() for a in v_names for b in s_names)
             if score>=fuzzy_threshold: fuzzy.append(("name_or_alias",score))
-        if s_calls and v_calls and s_calls.intersection(v_calls): fuzzy.append(("callsign",1.0))
+        if is_ship and s_calls and v_calls and s_calls.intersection(v_calls): fuzzy.append(("callsign",1.0))
         if fuzzy:
             best=max(score for _,score in fuzzy)
             matched=[field for field,score in fuzzy if score>=fuzzy_threshold]
