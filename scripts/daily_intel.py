@@ -1,6 +1,7 @@
 """GitHub Actions daily runner. All outputs are source-backed or explicitly unavailable."""
 from __future__ import annotations
-import json, os, sys
+import json, os, sys, io
+from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -29,19 +30,23 @@ def main()->int:
     ]
     sanction_paths=[]
     for name,command,path in sanctions:
-        rc=cli_main([command,"--output",str(path)])
+        captured=io.StringIO()
+        with redirect_stdout(captured), redirect_stderr(captured):
+            rc=cli_main([command,"--output",str(path)])
         state="success" if rc==0 and path.exists() and path.stat().st_size else "error"
         status["sources"][name]={"status":state,"completed_at":datetime.now(timezone.utc).isoformat(),
-                                 "output":str(path.relative_to(ROOT))}
+                                 "output":str(path.relative_to(ROOT)),"detail":captured.getvalue()[-2000:]}
         if state=="success": sanction_paths.append(path)
-        else: status["errors"].append({"source":name,"reason":f"ingestion command returned {rc} or produced no data"})
+        else: status["errors"].append({"source":name,"reason":captured.getvalue()[-2000:] or f"ingestion command returned {rc} or produced no data"})
     config=json.loads((ROOT/"config/maritime_regions.json").read_text(encoding="utf-8"))
     gfw_results=[];gfw_sources={};gfw_states=[]
     for region in config.get("regions",[]):
         label=region["name"]
         try:
             result=fetch_all(region["bbox"],int(os.getenv("GFW_DAYS","7")))
-            gfw_results.extend(result.get("records",[]))
+            for row in result.get("records",[]):
+                row["query_region"]=label
+                gfw_results.append(row)
             gfw_sources[label]=result.get("sources",{})
             gfw_states.append(result.get("status","error"))
             if result.get("status") not in {"success","skipped_missing_credentials"}:
@@ -60,8 +65,8 @@ def main()->int:
         for row in gfw_results: handle.write(json.dumps(row,ensure_ascii=False)+"\n")
     status["sources"]["gfw"]={"status":gfw_state,"record_count":len(gfw_results),
         "completed_at":gfw["retrieved_at"]}
-    if gfw_state in {"error","partial"} and not any(e["source"].startswith("gfw:") for e in status["errors"]):
-        status["errors"].append({"source":"gfw","detail":"One or more upstream GFW queries did not complete."})
+    if gfw_state != "success":
+        status["errors"].append({"source":"gfw","detail":"Primary GFW feed is not fully available: "+gfw_state})
     gee=verify_events(data/"gfw_events.jsonl",max_chips=int(os.getenv("GEE_MAX_CHIPS","10")),
         output=data/"gee_verifications.json",chip_dir=ROOT/"site/data/sar_chips")
     status["sources"]["gee"]={"status":gee.get("status"),"chip_count":len(gee.get("verifications",[])),
