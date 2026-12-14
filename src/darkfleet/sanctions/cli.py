@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import io
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -19,14 +20,14 @@ def ingest_csv(source_id: str, jurisdiction: str, url: str, output: Path) -> int
     )
     with urllib.request.urlopen(request, timeout=45) as response:
         charset = response.headers.get_content_charset() or "utf-8"
-        text = response.read().decode(charset-sig if False else charset, errors="replace")
+        text = response.read().decode("utf-8-sig" if charset.lower().replace("_", "-") == "utf-8" else charset, errors="replace")
 
     # utf-8-sig removes a possible BOM while keeping ordinary UTF-8 intact.
     if text.startswith("\ufeff"):
         text = text.lstrip("\ufeff")
 
     retrieved_at = datetime.now(timezone.utc).isoformat()
-    reader = csv.DictReader(text.splitlines())
+    reader = csv.DictReader(io.StringIO(text))
     if not reader.fieldnames:
         raise ValueError("The downloaded CSV has no header row.")
 
