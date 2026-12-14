@@ -186,11 +186,7 @@ def main(argv: list[str] | None = None) -> int:
             count = ingest_un_xml(args.url, args.output)
         elif args.command == "ingest-eu-xml":
             count = ingest_eu_xml(args.url, args.output)
-        elif args.command == "investigate-vessel":
-        matches = result["sanctions_screening"]["exact_match_count"]
-        candidates = result["sanctions_screening"]["name_candidate_count"]
-        print(f"Investigated MMSI {args.mmsi}: {count} stored observations; {matches} exact sanctions identifier matches; {candidates} name-only review candidates into {args.output}")
-    elif args.command == "process-ais-jsonl":
+        elif args.command == "process-ais-jsonl":
             records = []
             with args.input.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
@@ -243,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
                                 raise ValueError(f"Invalid JSON in {source_file} line {line_number}: {exc}") from exc
             result = build_vessel_investigation(args.mmsi, track, sanctions_records)
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = len(track)
         elif args.command == "validate-observations":
             observations = []
@@ -295,6 +291,10 @@ def main(argv: list[str] | None = None) -> int:
             f"repeat deliveries {result['storage']['duplicate_delivery_count']}; "
             f"rejected {result['normalization']['rejected_count']}; database {args.database}"
         )
+    elif args.command == "investigate-vessel":
+        matches = result["sanctions_screening"]["exact_match_count"]
+        candidates = result["sanctions_screening"]["name_candidate_count"]
+        print(f"Investigated MMSI {args.mmsi}: {count} stored observations; {matches} exact sanctions identifier matches; {candidates} name-only review candidates into {args.output}")
     elif args.command == "process-ais-jsonl":
         rejected_count = result["normalization"]["summary"]["rejected_count"]
         anomaly_count = result["track_screening"]["summary"]["anomaly_count"]
