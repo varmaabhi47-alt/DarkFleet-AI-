@@ -3,44 +3,60 @@ from __future__ import annotations
 
 import argparse
 import csv
-import json
 import io
+import json
 import sys
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Callable
 
-from .normalize import normalize_csv_row
+from .normalize import normalize_csv_row, normalize_uk_row
 
 
-def ingest_csv(source_id: str, jurisdiction: str, url: str, output: Path) -> int:
+def download_text(url: str) -> str:
     request = urllib.request.Request(
         url,
         headers={"User-Agent": "DarkFleet-AI/0.1 (open-source research; contact via GitHub)"},
     )
     with urllib.request.urlopen(request, timeout=45) as response:
         charset = response.headers.get_content_charset() or "utf-8"
-        text = response.read().decode("utf-8-sig" if charset.lower().replace("_", "-") == "utf-8" else charset, errors="replace")
+        return response.read().decode(
+            "utf-8-sig" if charset.lower().replace("_", "-") == "utf-8" else charset,
+            errors="strict",
+        )
 
-    # utf-8-sig removes a possible BOM while keeping ordinary UTF-8 intact.
-    if text.startswith("\ufeff"):
-        text = text.lstrip("\ufeff")
 
-    retrieved_at = datetime.now(timezone.utc).isoformat()
+def ingest_csv(
+    source_id: str,
+    jurisdiction: str,
+    url: str,
+    output: Path,
+    *,
+    normalizer: Callable[..., dict] = normalize_csv_row,
+) -> int:
+    text = download_text(url)
     reader = csv.DictReader(io.StringIO(text))
     if not reader.fieldnames:
         raise ValueError("The downloaded CSV has no header row.")
+    if len(reader.fieldnames) < 2:
+        raise ValueError("CSV header appears malformed; refusing to ingest.")
 
+    retrieved_at = datetime.now(timezone.utc).isoformat()
     output.parent.mkdir(parents=True, exist_ok=True)
     count = 0
     with output.open("w", encoding="utf-8", newline="") as handle:
         for row in reader:
-            record = normalize_csv_row(
+            if not row or not any(value and value.strip() for value in row.values() if isinstance(value, str)):
+                continue
+            record = normalizer(
                 row,
                 source_id=source_id,
                 jurisdiction=jurisdiction,
                 source_url=url,
                 retrieved_at=retrieved_at,
+            ) if normalizer is normalize_csv_row else normalizer(
+                row, source_url=url, retrieved_at=retrieved_at
             )
             handle.write(json.dumps(record, ensure_ascii=False) + "\n")
             count += 1
@@ -48,18 +64,26 @@ def ingest_csv(source_id: str, jurisdiction: str, url: str, output: Path) -> int
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Ingest an official sanctions CSV into provenance-preserving JSONL.")
+    parser = argparse.ArgumentParser(description="Ingest official sanctions CSV data into provenance-preserving JSONL.")
     sub = parser.add_subparsers(dest="command", required=True)
-    ingest = sub.add_parser("ingest-csv", help="Download and normalize an official CSV source")
-    ingest.add_argument("--source-id", required=True)
-    ingest.add_argument("--jurisdiction", required=True)
-    ingest.add_argument("--url", required=True)
-    ingest.add_argument("--output", type=Path, required=True)
-    args = parser.parse_args(argv)
 
+    generic = sub.add_parser("ingest-csv", help="Ingest a headered CSV using generic field mapping")
+    generic.add_argument("--source-id", required=True)
+    generic.add_argument("--jurisdiction", required=True)
+    generic.add_argument("--url", required=True)
+    generic.add_argument("--output", type=Path, required=True)
+
+    uk = sub.add_parser("ingest-uk-csv", help="Ingest the official UK Sanctions List CSV")
+    uk.add_argument("--url", default="https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv")
+    uk.add_argument("--output", type=Path, default=Path("data/processed/uk_sanctions_list.jsonl"))
+
+    args = parser.parse_args(argv)
     try:
-        count = ingest_csv(args.source_id, args.jurisdiction, args.url, args.output)
-    except Exception as exc:  # surface failure; never fabricate fallback records
+        if args.command == "ingest-uk-csv":
+            count = ingest_csv("uk_sanctions_list", "GB", args.url, args.output, normalizer=normalize_uk_row)
+        else:
+            count = ingest_csv(args.source_id, args.jurisdiction, args.url, args.output)
+    except Exception as exc:
         print(f"ERROR: ingestion failed: {exc}", file=sys.stderr)
         return 1
     print(f"Ingested {count} source rows into {args.output}")
