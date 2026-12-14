@@ -108,7 +108,7 @@ def ingest_eu_xml(url: str, output: Path) -> int:
     with urllib.request.urlopen(request, timeout=120) as response:
         with output.open("w", encoding="utf-8", newline="") as handle:
             for record in iter_eu_financial_sanctions_xml(response, source_url=url, retrieved_at=retrieved_at):
-                handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 count += 1
     if count == 0:
         raise ValueError("No EU sanctionEntity records found; refusing empty success.")
