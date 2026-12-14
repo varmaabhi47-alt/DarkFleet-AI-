@@ -36,7 +36,7 @@ def _validate_checkpoint_metadata(checkpoint, coco_doc):
     """Reject checkpoints with missing schema or mismatched SAR preprocessing."""
     if checkpoint.get("model") != "fasterrcnn_mobilenet_v3_large_fpn" or checkpoint.get("num_classes") != 2:
         raise ValueError("Unsupported or incompatible DarkFleet checkpoint")
-    if checkpoint.get("checkpoint_schema_version") != "1.0":
+    if checkpoint.get("checkpoint_schema_version") not in ("1.0", "1.1"):
         raise ValueError("Checkpoint is missing the supported DarkFleet metadata schema")
     manifest_polarization=(coco_doc.get("darkfleet_validation") or {}).get("polarization")
     checkpoint_polarization=(checkpoint.get("dataset") or {}).get("train_polarization")
