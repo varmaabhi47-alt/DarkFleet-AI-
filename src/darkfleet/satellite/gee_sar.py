@@ -68,7 +68,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
             _credentials(ee_module, project)
     except Exception as exc:
         result = {"status":"error","checked_at":datetime.now(timezone.utc).isoformat(),
-                  "error":f"GEE authentication failed: {type(exc).__name__}: {exc}","verifications":[]}
+                  "error":"GEE authentication failed: "+_safe_error(exc),"verifications":[]}
         _write(result, output)
         return result
 
@@ -78,7 +78,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
         lines = source.read_text(encoding="utf-8").splitlines()
     except OSError as exc:
         result = {"status":"error","checked_at":datetime.now(timezone.utc).isoformat(),
-                  "error":f"Cannot read event file: {type(exc).__name__}: {exc}","verifications":[]}
+                  "error":"Cannot read event file: "+_safe_error(exc),"verifications":[]}
         _write(result, output)
         return result
     for line in lines:
