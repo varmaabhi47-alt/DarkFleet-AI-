@@ -1,6 +1,7 @@
 name: Recover original OSSDD VV-VH checkpoints
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
