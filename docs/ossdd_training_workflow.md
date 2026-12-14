@@ -13,6 +13,15 @@ Export four COCO manifests from the same OSSDD release and split definitions:
 
 VV and VH manifests must contain paired chip filenames (the terminal _VV / _VH suffix is ignored), matching dimensions and identical pixel-space annotation geometry. The workflow rejects mismatched pairing, wrong polarization, wrong split and test manifests.
 
+## Export the four manifests
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split train --polarization VV --max-chips 500 --verify-raster --output data/processed/ossdd_train_vv.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split val --polarization VV --max-chips 500 --verify-raster --output data/processed/ossdd_val_vv.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split train --polarization VH --max-chips 500 --verify-raster --output data/processed/ossdd_train_vh.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split val --polarization VH --max-chips 500 --verify-raster --output data/processed/ossdd_val_vh.json
+```
+
 ## Run
 
 Install the optional ML dependencies in an environment with compatible PyTorch and torchvision wheels:
