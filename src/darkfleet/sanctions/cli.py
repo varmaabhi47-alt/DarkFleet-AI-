@@ -285,9 +285,7 @@ def main(argv: list[str] | None = None) -> int:
                 min_cluster_pixels=args.min_cluster_pixels,
             )
             count = result["cluster_count"]
-        elif args.command == "detect-sentinel1-cfar":
-        print(f"CA-CFAR produced {count} experimental bright-target clusters; not confirmed vessels; GeoJSON {args.output}")
-    elif args.command == "compare-sentinel1-ais":
+        elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
@@ -427,6 +425,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"SNAP processed {count} bytes to {args.output_geotiff}; SHA-256 {result['output_sha256']}; log {args.log}")
     elif args.command == "inspect-sentinel1-raster":
         print(f"Inspected GeoTIFF metadata ({count} bands); pixel data and scientific quality not validated; report {args.output}")
+    elif args.command == "detect-sentinel1-cfar":
+        print(f"CA-CFAR produced {count} experimental bright-target clusters; not confirmed vessels; GeoJSON {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
