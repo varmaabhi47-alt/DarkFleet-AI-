@@ -72,12 +72,14 @@ def run_ossdd_inference(dataset_root,coco_path,checkpoint_path,output_path,*,bat
                 if raster.count!=1 or raster.width!=info["width"] or raster.height!=info["height"] or raster.dtypes[0]!="float32":
                     raise ValueError(f"Unexpected raster shape/band/dtype: {path}")
                 masked=raster.read(1,masked=True)
-            raw=np.asarray(masked.filled(0),dtype=np.float32)
-            valid=raw[np.isfinite(raw)]
-            if not valid.size: raise ValueError(f"No finite pixels: {path}")
+            raw=np.asarray(masked.data,dtype=np.float32)
+            valid_mask=(~np.ma.getmaskarray(masked)) & np.isfinite(raw)
+            valid=raw[valid_mask]
+            if not valid.size: raise ValueError(f"No finite, unmasked pixels: {path}")
             lo,hi=np.percentile(valid,[1,99])
             if not np.isfinite(lo) or not np.isfinite(hi) or hi<=lo: hi=lo+1.0
-            scaled=np.clip((np.nan_to_num(raw,nan=lo,posinf=hi,neginf=lo)-lo)/(hi-lo),0,1)
+            scaled=np.zeros(raw.shape,dtype=np.float32)
+            scaled[valid_mask]=np.clip((raw[valid_mask]-lo)/(hi-lo),0,1)
             tensors.append(torch.from_numpy(scaled.copy()).unsqueeze(0).repeat(3,1,1))
         with torch.no_grad():
             outputs=model([tensor.to(selected) for tensor in tensors])
