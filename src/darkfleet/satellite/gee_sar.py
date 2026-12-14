@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -14,6 +15,12 @@ from typing import Any
 
 class GEEError(RuntimeError):
     pass
+
+def _safe_error(exc: Exception) -> str:
+    message=str(exc)
+    message=re.sub(r"(?i)(access[_-]?token|api[_-]?key|token|key)=([^&\\s]+)",r"\\1=[REDACTED]",message)
+    message=re.sub(r"https?://[^\\s]+\\?[^\\s]+","[redacted URL]",message)
+    return f"{type(exc).__name__}: {message}"
 
 def _credentials(ee: Any, project: str) -> None:
     raw = os.getenv("GEE_SERVICE_ACCOUNT_JSON")
@@ -133,8 +140,11 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                 folder = Path(chip_dir); folder.mkdir(parents=True,exist_ok=True)
                 filename = f"gee_{len(verifications)+1:02d}_{polarization}_{int((lon+180)*1000)}_{int((lat+90)*1000)}.png"
                 target = folder / filename
-                with urllib.request.urlopen(thumb,timeout=45) as response:
-                    target.write_bytes(response.read())
+                try:
+                    with urllib.request.urlopen(thumb,timeout=45) as response:
+                        target.write_bytes(response.read())
+                except Exception as download_exc:
+                    raise GEEError(f"thumbnail download failed: {type(download_exc).__name__}") from None
                 meta = image.toDictionary(["system:id","system:time_start","orbitProperties_pass",
                     "transmitterReceiverPolarisation","instrumentMode"]).getInfo()
                 verifications.append({"status":"bright_target_candidate" if is_bright_candidate else "below_research_threshold",
@@ -153,7 +163,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                     "interpretation":"Water-masked local-contrast research indicator; not a confirmed vessel detection.",
                     "human_review_required":True})
         except Exception as exc:
-            errors.append({"event_id":item.get("id"),"error":f"{type(exc).__name__}: {exc}"})
+            errors.append({"event_id":item.get("id"),"error":_safe_error(exc)})
     final_status = ("partial" if verifications and errors else "success" if verifications
                     else "error" if errors else "success_no_candidates")
     result = {"status":final_status,
