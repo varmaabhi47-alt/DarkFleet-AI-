@@ -73,10 +73,12 @@ def detect_sentinel1_cfar(input_path, output_path, *, band=1, pfa=1e-6, guard_ce
         valid_count=int(valid.sum())
         if not valid_count: raise ValueError("Selected band contains no finite positive intensity pixels")
         values=np.where(valid,data,0.0)
+        del data
         outer_integral=_integral_image(values,np)
         outer_sum=_rectangle_sum(outer_integral,radius,margin=radius)
         inner_sum=_rectangle_sum(outer_integral,guard_cells,margin=radius)
         ring_sum=outer_sum-inner_sum
+        np.maximum(ring_sum,0.0,out=ring_sum)
         del outer_integral,outer_sum,inner_sum
         valid_float=valid.astype(np.float64)
         count_integral=_integral_image(valid_float,np)
