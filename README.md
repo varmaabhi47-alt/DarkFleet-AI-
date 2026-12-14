@@ -108,7 +108,7 @@ data/processed/            local generated outputs (not committed)
 
 ## Vessel identity resolution
 
-The identity resolver validates IMO check digits and treats matching valid IMO numbers as strong identity evidence. MMSI matches remain provisional; names alone are low-confidence review candidates. The source-backed history builder groups only by valid IMO and records reported name, flag, owner, operator and manager observations with both source references and observation times. It does not invent effective dates or infer wrongdoing. Build a history from a prepared observation JSONL file with the `build-vessel-history` CLI command.
+The identity resolver validates IMO check digits and treats matching valid IMO numbers as strong identity evidence. MMSI matches remain provisional; names alone are low-confidence review candidates. The source-backed history builder groups only by valid IMO and records reported name, flag, owner, operator and manager observations with both source references and observation times. It does not invent effective dates or infer wrongdoing. The relationship graph links vessels to owner/operator/manager/charterer records only from explicit source observations; company nodes are merged only by source-provided stable identifiers, while name-only parties remain separate review candidates. These edges are not legal conclusions about beneficial ownership or control. Build a history from a prepared observation JSONL file with `build-vessel-history`, or a graph with `build-relationship-graph`.
 
 ## Limitations
 
