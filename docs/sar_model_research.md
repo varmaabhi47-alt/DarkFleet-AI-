@@ -29,7 +29,7 @@ The current DarkFleet SNAP graph is a starting workflow for Sentinel-1 GRD:
 6. Terrain-correct using an explicit projected CRS.
 7. Write GeoTIFF.
 
-The graph generator writes XML only. SNAP GPT has not been run on a real product, and no preprocessing output has been validated yet. The CRS must be appropriate for the scene; do not use one UTM zone globally. A later production workflow should also record SNAP version, graph hash, input product ID, DEM source, polarization, processing parameters, output checksum, and warnings.
+The graph generator writes XML only. A bounded SNAP GPT execution wrapper now exists and verifies a non-empty TIFF signature, but SNAP GPT has not been run on a real product and no preprocessing output has been validated yet. The CRS must be appropriate for the scene; do not use one UTM zone globally. A later production workflow should also record SNAP version, graph hash, input product ID, DEM source, polarization, processing parameters, output checksum, and warnings.
 
 ## Validation requirements before calling this a detector
 
