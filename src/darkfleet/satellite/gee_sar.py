@@ -128,7 +128,9 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                 "human_review_required":True})
         except Exception as exc:
             errors.append({"event_id":item.get("id"),"error":f"{type(exc).__name__}: {exc}"})
-    result = {"status":"success" if verifications and not errors else ("partial" if verifications else "error"),
+    final_status = ("partial" if verifications and errors else "success" if verifications
+                    else "error" if errors else "success_no_candidates")
+    result = {"status":final_status,
         "retrieved_at":datetime.now(timezone.utc).isoformat(),"dataset":"COPERNICUS/S1_GRD",
         "verifications":verifications,"errors":errors,
         "notice":"Non-commercial research use only. GEE Sentinel-1 GRD is preprocessed by Google; this is not ESA SNAP processing. Bright/local-contrast targets require human review and are not legal determinations."}
