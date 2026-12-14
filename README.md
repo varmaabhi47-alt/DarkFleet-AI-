@@ -376,3 +376,21 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli detect-sentinel1-cfar \
 This experimental cell-averaging CFAR implementation estimates local background from a reference ring, excludes guard cells, applies an exponential-intensity CA-CFAR threshold, and groups adjacent candidate pixels into GeoJSON point features. It reports pixel coordinates, georeferenced centroids, peak intensity and local background. Processing is bounded by a default 1-million-pixel cap and a candidate-pixel cap; crop large scenes to an area of interest first.
 
 **Interpretation limits:** theoretical PFA assumes locally homogeneous exponential clutter, which real SAR scenes often violate. Bright targets can be land, waves, infrastructure, sidelobes or noise. This is a candidate generator only—not a validated operational ship detector, a dark-vessel determination, or evidence of sanctions evasion. No real Sentinel-1 scene or labelled benchmark has yet been processed. Before operational use, evaluate precision/recall and false alarms on labelled scenes separated by acquisition scene, including coast/port clutter and open water. Every candidate requires human review and independent AIS/source evidence.
+
+### Associate SAR candidates with AIS observations
+
+After CFAR creates a candidate GeoJSON file, compare its WGS84 candidate points with normalized AIS JSONL reports around the exact scene acquisition time:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli associate-sar-candidates-ais \
+  --predictions data/processed/scene_cfar_candidates.geojson \
+  --ais-file data/processed/decoded_ais.jsonl \
+  --scene-acquired-at 2026-01-15T04:32:10Z \
+  --max-distance-m 1000 \
+  --time-tolerance-minutes 15 \
+  --output data/processed/scene_sar_ais_associations.json
+```
+
+Supply the acquisition timestamp from the actual Sentinel-1 product metadata; the example timestamp is illustrative only. The command records nearby MMSIs, distances, AIS timestamps and source provenance. Its distance and time windows are research parameters, not universal vessel-matching tolerances.
+
+A candidate without a nearby AIS report is labelled only as having no match in the supplied AIS data and time window. It is **not** labelled a dark vessel. Missing reports can result from AIS coverage, sampling, timing, geolocation uncertainty, or an incomplete feed. A nearby report is also not proof that the SAR bright target is that vessel. The association output is an evidence-review aid, not a vessel classifier or legal finding.
