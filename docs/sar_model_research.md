@@ -29,7 +29,7 @@ The current DarkFleet SNAP graph is a starting workflow for Sentinel-1 GRD:
 6. Terrain-correct using an explicit projected CRS.
 7. Write GeoTIFF.
 
-The graph generator writes XML only. A bounded SNAP GPT execution wrapper now exists and verifies a non-empty TIFF signature, but SNAP GPT has not been run on a real product and no preprocessing output has been validated yet. The CRS must be appropriate for the scene; do not use one UTM zone globally. A later production workflow should also record SNAP version, graph hash, input product ID, DEM source, polarization, processing parameters, output checksum, and warnings.
+The graph generator writes XML only. A bounded SNAP GPT execution wrapper now exists and verifies a non-empty TIFF signature, but SNAP GPT has not been run on a real product and no preprocessing output has been validated yet. ESA's download page currently lists SNAP 14.0.0; record the installed SNAP/S1TBX version with every real processing run and validate the graph against that exact installation before treating the workflow as production-ready. The CRS must be appropriate for the scene; do not use one UTM zone globally. A later production workflow should also record SNAP version, graph hash, input product ID, DEM source, polarization, processing parameters, output checksum, and warnings.
 
 ## Validation requirements before calling this a detector
 
@@ -48,4 +48,6 @@ The graph generator writes XML only. A bounded SNAP GPT execution wrapper now ex
 - OpenSAR Insight dataset card: https://huggingface.co/datasets/opensar-insight/vessel-detection-dataset
 - OpenSAR Insight model card: https://huggingface.co/opensar-insight/vessel-detection-model
 - iVision MRSSD paper: https://pmc.ncbi.nlm.nih.gov/articles/PMC10471922/
-- ESA SNAP GPT documentation: https://step.esa.int/main/wp-content/help/versions/11.0.0/snap/org.esa.snap.snap.gpf.ui/gpf/GraphProcessingTool.html
+- ESA SNAP download/version page: https://step.esa.int/main/snap-download2/
+- ESA SNAP GPT documentation: https://step.esa.int/main/wp-content/help/oh-toc.php
+- ESA Thermal Noise Removal operator documentation: https://step.esa.int/main/wp-content/help/versions/13.0.0/snap-toolboxes/eu.esa.microwavetbx.sar.op.calibration.ui/operators/ThermalNoiseRemoval.html
