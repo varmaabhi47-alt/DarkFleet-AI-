@@ -88,7 +88,7 @@ def main()->int:
     report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
     brief_started=time.monotonic()
-    briefs=[]
+    briefs=[];brief_errors=[]
     max_briefs=max(0,min(int(os.getenv("LLM_MAX_BRIEFS","10")),50))
     top_vessels=sorted(report.get("flagged_vessels",[]),
         key=lambda vessel:(vessel.get("triage_score",0),vessel.get("confidence_score") or 0),reverse=True)[:max_briefs]
@@ -97,11 +97,17 @@ def main()->int:
         vessel["compliance_brief"]=brief["brief"]
         vessel["brief_status"]=brief["status"]
         briefs.append({"vessel_key":vessel.get("imo") or vessel.get("mmsi") or vessel.get("name"),**brief})
-    write_json(site/"ai_briefs.json",{"status":"success","briefs":briefs,
+        if brief["status"] in {"fallback_upstream_error","fallback_missing_endpoint"}:
+            brief_errors.append({"vessel_key":vessel.get("imo") or vessel.get("mmsi") or vessel.get("name"),
+                                 "error":brief.get("error","LLM endpoint unavailable")})
+    ai_status="partial" if brief_errors else "success" if briefs else "no_eligible_vessels"
+    write_json(site/"ai_briefs.json",{"status":ai_status,"briefs":briefs,"errors":brief_errors,
         "notice":"AI summaries are constrained to structured evidence and are not legal determinations."})
-    status["sources"]["ai_briefs"]={"status":"success" if briefs else "no_eligible_vessels",
-        "brief_count":len(briefs),"provider":"configured LLM or deterministic evidence template",
+    status["sources"]["ai_briefs"]={"status":ai_status,"brief_count":len(briefs),
+        "provider":"configured LLM or deterministic evidence template","errors":brief_errors,
+        "completed_at":datetime.now(timezone.utc).isoformat(),
         "latency_seconds":round(time.monotonic()-brief_started,2)}
+    if brief_errors: status["errors"].append({"source":"ai_briefs","detail":brief_errors})
     status["completed_at"]=datetime.now(timezone.utc).isoformat()
     status["overall"]="partial" if status["errors"] or any(v["status"] in {"error","partial"} for v in status["sources"].values()) else "success"
     report["pipeline_status"]={"overall":status["overall"],"sources":status["sources"],
