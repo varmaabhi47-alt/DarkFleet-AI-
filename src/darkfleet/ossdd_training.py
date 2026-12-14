@@ -1,6 +1,6 @@
 """Research-only Faster R-CNN baseline for OSSDD single-band SAR chips."""
 from __future__ import annotations
-import json, math, random
+import hashlib, json, math, random
 from pathlib import Path
 
 
@@ -56,6 +56,8 @@ def validate_training_inputs(dataset_root, train_json, val_json, *, max_images=5
 
 def train_ossdd_detector(dataset_root, train_json, val_json, checkpoint_path, report_path, *,
                          epochs=3,batch_size=2,max_images=500,learning_rate=0.0005,seed=42,device="auto"):
+    if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= 2**32 - 1:
+        raise ValueError("seed must be an integer between 0 and 2**32-1")
     if isinstance(epochs,bool) or not isinstance(epochs,int) or not 1<=epochs<=100: raise ValueError("epochs must be between 1 and 100")
     if isinstance(batch_size,bool) or not isinstance(batch_size,int) or not 1<=batch_size<=16: raise ValueError("batch_size must be between 1 and 16")
     if not math.isfinite(learning_rate) or not 0<learning_rate<=0.1: raise ValueError("learning_rate must be in (0, 0.1]")
@@ -77,6 +79,10 @@ def train_ossdd_detector(dataset_root, train_json, val_json, checkpoint_path, re
     else: raise ValueError("device must be auto, cpu, or cuda")
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
+    # Improve repeatability without promising bit-for-bit identity across hardware
+    # or library versions. Some CUDA kernels remain nondeterministic.
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
     root=Path(dataset_root).expanduser().resolve()
     class ChipDataset(Dataset):
         def __init__(self,path):
@@ -141,10 +147,26 @@ def train_ossdd_detector(dataset_root, train_json, val_json, checkpoint_path, re
                         "validation_loss_mean":sum(val_losses)/len(val_losses),
                         "train_batches":len(train_losses),"validation_batches":len(val_losses)})
     checkpoint.parent.mkdir(parents=True,exist_ok=True); report.parent.mkdir(parents=True,exist_ok=True)
-    metadata={"model":"fasterrcnn_mobilenet_v3_large_fpn","num_classes":2,"class_names":["background","ship"],
+    def file_sha256(path):
+        digest=hashlib.sha256()
+        with Path(path).open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024*1024), b""): digest.update(chunk)
+        return digest.hexdigest()
+    train_doc=json.loads(Path(train_json).read_text(encoding="utf-8"))
+    val_doc=json.loads(Path(val_json).read_text(encoding="utf-8"))
+    metadata={"checkpoint_schema_version":"1.0",
+              "model":"fasterrcnn_mobilenet_v3_large_fpn","num_classes":2,"class_names":["background","ship"],
               "polarization":json.loads(Path(train_json).read_text(encoding="utf-8"))["info"].get("polarization"),
               "normalization":"per-chip 1st-99th percentile amplitude scaling to [0,1], repeated to 3 channels",
-              "seed":seed,"training":{"epochs":epochs,"batch_size":batch_size,"learning_rate":learning_rate,
+              "seed":seed,
+              "reproducibility":{"python_numpy_torch_seeds_set":True,"cudnn_deterministic":True,
+                  "cudnn_benchmark":False,"bitwise_reproducibility_guaranteed":False},
+              "dataset":{"name":"OSSDD","repository":"https://huggingface.co/datasets/sylviaHoch/OpenSARShip-Ship-Detection-Dataset",
+                  "license":"CC-BY-NC-SA-4.0 for annotations/metadata/code; Sentinel imagery terms separate",
+                  "train_manifest_sha256":file_sha256(train_json),"validation_manifest_sha256":file_sha256(val_json),
+                  "train_polarization":train_doc.get("darkfleet_validation",{}).get("polarization"),
+                  "validation_polarization":val_doc.get("darkfleet_validation",{}).get("polarization")},
+              "training":{"epochs":epochs,"batch_size":batch_size,"learning_rate":learning_rate,
               "device":selected,"max_images_per_split":max_images},"data_validation":validated,"history":history,
               "scope":"non-commercial research prototype; losses are not detection accuracy metrics"}
     torch.save({"state_dict":model.state_dict(),**metadata},checkpoint)
