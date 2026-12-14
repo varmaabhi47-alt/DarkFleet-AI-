@@ -25,9 +25,9 @@ class OssddTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp); self.make_dataset(root)
             (root/"Chip_VV"/"Chip_VV_empty.tif").write_bytes(b"fixture")
-            (root/"Metadata_aabb"/"Metadata_aabb_empty.txt").write_text("0\\n",encoding="utf-8")
+            (root/"Metadata_aabb"/"Metadata_aabb_empty.txt").write_text("0\n",encoding="utf-8")
             with (root/"metadata.csv").open("a",encoding="utf-8") as handle:
-                handle.write("empty.tif,val,water\\n")
+                handle.write("empty.tif,val,water\n")
             result=build_ossdd_coco(root,split="val")
         self.assertEqual(len(result["images"]),2)
         self.assertEqual(len(result["annotations"]),1)
