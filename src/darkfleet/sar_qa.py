@@ -62,9 +62,11 @@ def inspect_sentinel1_raster(
         if band_count == 1:
             warnings.append("Only one band is present; confirm the required polarization is available")
 
-        scale = min(1.0, math.sqrt(max_sample_pixels / max(width * height, 1)))
-        sample_width = max(1, min(width, int(width * scale)))
-        sample_height = max(1, min(height, int(height * scale)))
+        if width * height <= max_sample_pixels:
+            sample_width, sample_height = width, height
+        else:
+            sample_width = max(1, min(width, int(math.sqrt(max_sample_pixels * width / height))))
+            sample_height = max(1, min(height, max_sample_pixels // sample_width))
         sampled = dataset.read(
             out_shape=(band_count, sample_height, sample_width),
             masked=False,
