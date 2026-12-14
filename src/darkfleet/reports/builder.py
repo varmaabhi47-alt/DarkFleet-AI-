@@ -9,7 +9,7 @@ from darkfleet.risk_scoring import score_vessel
 
 DISCLAIMER=("All risk flags, identity matches, event records and SAR bright-target indications are explainable "
 "research indicators for human review, not legal determinations or proof of sanctions evasion. "
-"Absence of an AIS match is not proof that AIS was disabled.")
+"An AIS-gap event is not proof of intentional disabling; gaps can have multiple causes. Absence of an AIS match is not proof that AIS was disabled.")
 
 def _read_jsonl(path: str|Path) -> list[dict[str,Any]]:
     rows=[]
