@@ -263,11 +263,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "inspect-sentinel1-raster":
             result = inspect_sentinel1_raster(args.input)
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["band_count"]
-        elif args.command == "inspect-sentinel1-raster":
-        print(f"Inspected GeoTIFF metadata ({count} bands); pixel data and scientific quality not validated; report {args.output}")
-    elif args.command == "compare-sentinel1-ais":
+        elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
@@ -405,6 +403,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Created SNAP graph {args.graph}; not executed. Output target: {args.output_geotiff}")
     elif args.command == "run-sentinel1-snap":
         print(f"SNAP processed {count} bytes to {args.output_geotiff}; SHA-256 {result['output_sha256']}; log {args.log}")
+    elif args.command == "inspect-sentinel1-raster":
+        print(f"Inspected GeoTIFF metadata ({count} bands); pixel data and scientific quality not validated; report {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
