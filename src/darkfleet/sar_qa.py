@@ -14,13 +14,13 @@ def inspect_sentinel1_raster(
     input_path: str | Path, *, max_sample_pixels: int = 1_000_000
 ) -> dict[str, Any]:
     """Inspect raster metadata and a deterministic, bounded sample of every band."""
+    if isinstance(max_sample_pixels, bool) or not isinstance(max_sample_pixels, int) or max_sample_pixels < 1:
+        raise ValueError("max_sample_pixels must be a positive integer")
     path = Path(input_path).expanduser()
     if not path.is_file():
         raise FileNotFoundError(f"Raster does not exist: {path}")
     if path.stat().st_size == 0:
         raise ValueError("Raster file is empty")
-    if isinstance(max_sample_pixels, bool) or not isinstance(max_sample_pixels, int) or max_sample_pixels < 1:
-        raise ValueError("max_sample_pixels must be a positive integer")
     try:
         import numpy as np
         import rasterio
