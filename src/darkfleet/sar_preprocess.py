@@ -43,6 +43,7 @@ def build_sentinel1_grd_graph(
     *,
     map_projection: str,
     polarizations: str = "VV,VH",
+    dem_name: str = "Copernicus 30m Global DEM",
 ) -> str:
     """Build an ESA SNAP GPT graph for calibrated, terrain-corrected GRD data."""
     manifest = Path(input_manifest).expanduser()
@@ -54,6 +55,8 @@ def build_sentinel1_grd_graph(
     if not re.fullmatch(r"EPSG:[0-9]{4,6}", map_projection or ""):
         raise ValueError("map_projection must be an explicit EPSG code such as EPSG:32631")
     selected = _validate_polarizations(polarizations)
+    if not isinstance(dem_name, str) or not dem_name.strip() or len(dem_name) > 120:
+        raise ValueError("dem_name must be a non-empty SNAP DEM name (maximum 120 characters)")
 
     root = ET.Element("graph", {"id": GRAPH_ID})
     ET.SubElement(root, "version").text = "1.0"
@@ -80,13 +83,12 @@ def build_sentinel1_grd_graph(
         "outputImageScaleInDb": "false",
     })
     _node(root, "Terrain-Correction", "Terrain-Correction", "Calibration", {
-        "demName": "SRTM 3Sec",
+        "demName": dem_name,
         "demResamplingMethod": "BILINEAR_INTERPOLATION",
         "imgResamplingMethod": "BILINEAR_INTERPOLATION",
         "pixelSpacingInMeter": "10.0",
         "mapProjection": "${mapProjection}",
         "nodataValueAtSea": "false",
-        "saveSigma0": "true",
     })
     _node(root, "Write", "Write", "Terrain-Correction", {
         "file": "${output}",
@@ -103,6 +105,7 @@ def write_sentinel1_grd_graph(
     *,
     map_projection: str,
     polarizations: str = "VV,VH",
+    dem_name: str = "Copernicus 30m Global DEM",
 ) -> dict[str, str]:
     """Write a reusable SNAP graph without executing external software."""
     graph_file = Path(graph_path).expanduser()
@@ -110,7 +113,7 @@ def write_sentinel1_grd_graph(
         raise FileExistsError(f"Refusing to overwrite existing graph: {graph_file}")
     content = build_sentinel1_grd_graph(
         input_manifest, output_geotiff,
-        map_projection=map_projection, polarizations=polarizations,
+        map_projection=map_projection, polarizations=polarizations, dem_name=dem_name,
     )
     graph_file.parent.mkdir(parents=True, exist_ok=True)
     with graph_file.open("x", encoding="utf-8") as handle:
@@ -122,6 +125,7 @@ def write_sentinel1_grd_graph(
         "output_geotiff": str(Path(output_geotiff).expanduser()),
         "map_projection": map_projection,
         "polarizations": _validate_polarizations(polarizations),
+        "dem_name": dem_name,
         "operator_chain": "Read -> Apply-Orbit-File -> ThermalNoiseRemoval -> Remove-GRD-Border-Noise -> Calibration -> Terrain-Correction -> Write",
         "notice": "SNAP GPT has not been run. No raster has been processed and no vessel detection has been performed.",
     }
