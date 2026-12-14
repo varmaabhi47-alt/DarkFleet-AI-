@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import datetime
 from math import asin, cos, radians, sin, sqrt
 from typing import Any, Iterable, Mapping
+from urllib.parse import urlsplit
 
 EARTH_RADIUS_NM = 3440.065
 
@@ -70,7 +71,10 @@ def normalize_ais_observations(records: Iterable[Any]) -> dict[str, Any]:
         if not isinstance(source_id, str) or not source_id.strip():
             reasons.append("missing_source_id")
         source_url = raw.get("source_url")
-        if not isinstance(source_url, str) or not source_url.startswith(("https://", "http://")):
+        parsed_url = urlsplit(source_url.strip()) if isinstance(source_url, str) else None
+        if (parsed_url is None or parsed_url.scheme.lower() not in {"https", "http"}
+                or not parsed_url.hostname or parsed_url.username is not None
+                or parsed_url.password is not None):
             reasons.append("missing_or_invalid_source_url")
 
         sog = _number(raw.get("sog", raw.get("speed_over_ground")))
@@ -80,7 +84,10 @@ def normalize_ais_observations(records: Iterable[Any]) -> dict[str, Any]:
         if cog is not None and not 0 <= cog <= 360:
             reasons.append("course_over_ground_out_of_range")
 
-        received_time = _parse_time(raw.get("received_at"))
+        received_value = raw.get("received_at")
+        received_time = _parse_time(received_value)
+        if received_value not in (None, "") and received_time is None:
+            reasons.append("invalid_received_at_timestamp")
         if reasons:
             rejected.append({"input_index": index, "reasons": reasons})
             continue
@@ -88,6 +95,11 @@ def normalize_ais_observations(records: Iterable[Any]) -> dict[str, Any]:
         latency_seconds = None
         if received_time is not None:
             latency_seconds = (received_time - position_time).total_seconds()
+        latency_status = (
+            "clock_skew_or_future_position_timestamp"
+            if latency_seconds is not None and latency_seconds < 0
+            else "measured" if latency_seconds is not None else "not_available"
+        )
 
         accepted.append({
             "mmsi": mmsi_raw,
@@ -105,8 +117,22 @@ def normalize_ais_observations(records: Iterable[Any]) -> dict[str, Any]:
             "message_type": raw.get("message_type", raw.get("ais_message_type")),
             "vessel_name": raw.get("vessel_name", raw.get("name")),
             "latency_seconds": latency_seconds,
+            "latency_status": latency_status,
             "raw": dict(raw),
         })
+
+    # Retain duplicate records for audit, but make exact repeats explicit.
+    seen_duplicate_keys: set[tuple[Any, ...]] = set()
+    duplicate_count = 0
+    for row in accepted:
+        duplicate_key = (
+            row["mmsi"], row["timestamp"], row["latitude"], row["longitude"],
+            row["source_id"], row["source_record_id"],
+        )
+        row["duplicate_observation"] = duplicate_key in seen_duplicate_keys
+        if row["duplicate_observation"]:
+            duplicate_count += 1
+        seen_duplicate_keys.add(duplicate_key)
 
     accepted.sort(key=lambda row: (row["mmsi"], row["timestamp"], row["source_id"]))
     return {
@@ -117,6 +143,11 @@ def normalize_ais_observations(records: Iterable[Any]) -> dict[str, Any]:
             "input_count": len(accepted) + len(rejected),
             "accepted_count": len(accepted),
             "rejected_count": len(rejected),
+            "duplicate_count": duplicate_count,
+            "clock_skew_count": sum(
+                row["latency_status"] == "clock_skew_or_future_position_timestamp"
+                for row in accepted
+            ),
         },
         "notice": "AIS positions are source-reported signals, not verified vessel locations.",
     }
