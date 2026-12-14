@@ -133,7 +133,16 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli prepare-sentinel1-snap \\\
   --polarizations VV,VH
 ```
 
-The generated chain applies orbit information, removes thermal noise and GRD border noise, calibrates Sigma0 in linear units, terrain-corrects, and writes GeoTIFF. The map projection is explicit because a global service must not silently use one UTM zone for every scene. The graph uses the SNAP GPT XML workflow model documented by ESA. A graph file is not evidence that SNAP ran successfully; inspect SNAP logs and output metadata before downstream inference. No vessel detection is performed by this step.
+The generated chain applies orbit information, removes thermal noise and GRD border noise, calibrates Sigma0 in linear units, terrain-corrects, and writes GeoTIFF. Run the generated graph with the SNAP Graph Processing Tool (GPT), supplying the same manifest path and the same projection value:
+
+```bash
+gpt data/processed/scene_preprocess.xml \\\
+  -Pinput=data/imagery/scene.SAFE/manifest.safe \\\
+  -Poutput=data/processed/scene_sigma0.tif \\\
+  -PmapProjection=EPSG:32631
+```
+
+The example EPSG code is illustrative only; choose the appropriate projected CRS for the scene's location. The map projection is explicit because a global service must not silently use one UTM zone for every scene. The graph uses the SNAP GPT XML workflow model documented by ESA. A graph file is not evidence that SNAP ran successfully; inspect SNAP logs and output metadata before downstream inference. No vessel detection is performed by this step.
 
 Acquire one exact product by passing its STAC item ID (product name) to the OData resolver. Set `CDSE_ACCESS_TOKEN` privately in your environment first; do not paste it into chat, source code, or command arguments:
 
