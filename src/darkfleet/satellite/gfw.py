@@ -91,7 +91,12 @@ def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | 
     body = {"geojson": json.dumps({"type":"FeatureCollection","features":[
         {"type":"Feature","properties":{},"geometry":_polygon(box)}
     ]})}
-    payload = _request(url, token, method="POST", body=body, opener=opener)
+    try:
+        payload = _request(url, token, method="POST", body=body, opener=opener)
+    except GFWError as exc:
+        return {"status":"error","source":"Global Fishing Watch API v3 4Wings","api_version":API_VERSION,
+                "retrieved_at":_utc_now(),"source_url":url,"records":[],
+                "error":{"message":str(exc),"http_status":exc.status,"reason":exc.reason}}
     entries = payload.get("entries", []) if isinstance(payload, dict) else []
     rows = []
     for group in entries:
@@ -133,7 +138,11 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
             body = {"datasets":[dataset],"types":["ENCOUNTER" if kind=="encounter" else "LOITERING"],
                     "startDate":start.isoformat(),"endDate":end.isoformat(),
                     "geometry":_polygon(box),"includes":[]}
-            payload = _request(url, token, method="POST", body=body, opener=opener)
+            try:
+                payload = _request(url, token, method="POST", body=body, opener=opener)
+            except GFWError as exc:
+                page_status.append({"type":kind,"status":"error","http_status":exc.status,"reason":exc.reason})
+                break
             entries = payload.get("entries", []) if isinstance(payload, dict) else []
             for row in entries:
                 if isinstance(row, dict):
@@ -147,7 +156,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
     return {"status":"success","source":"Global Fishing Watch API v3 Events",
         "api_version":API_VERSION,"retrieved_at":_utc_now(),"query":{"bbox":box,
         "start_date":start.isoformat(),"end_date_exclusive":end.isoformat()},
-        "pages":page_status,"records":all_records,"record_count":len(all_records),
+        "pages":page_status,"records":all_records,"record_count":len(all_records),\n        "error": next((p for p in page_status if p.get("status")=="error"),None),
         "limitations":["Events are model-derived research indicators and require contextual review.",
                        "GFW data access and use must comply with its current non-commercial research terms."]}
 
