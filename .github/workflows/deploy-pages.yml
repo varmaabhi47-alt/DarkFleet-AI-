@@ -57,6 +57,8 @@ jobs:
         with:
           path: site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Allow Pages artifact metadata to settle
+        run: sleep 10
       - name: Deploy dashboard
         id: deployment
         uses: actions/deploy-pages@v4
