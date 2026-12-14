@@ -9,6 +9,7 @@ from .sar_execute import run_sentinel1_snap_graph
 from .sar_qa import inspect_sentinel1_raster
 from .sar_cfar import detect_sentinel1_cfar
 from .sar_vessel_intel import associate_cfar_candidates_with_ais
+from .sar_provenance import build_sentinel1_provenance
 
 
 def run_sentinel1_scene_pipeline(
@@ -20,11 +21,7 @@ def run_sentinel1_scene_pipeline(
     max_pixels: int = 1_000_000, max_distance_m: float = 1000.0,
     time_tolerance_minutes: float = 15.0,
 ) -> dict[str, Any]:
-    """Execute graph -> SNAP -> metadata QA -> CFAR -> AIS association.
-
-    This is a local execution workflow. It does not download data, install SNAP,
-    validate pixels scientifically, or establish vessel identity.
-    """
+    """Execute graph -> SNAP -> metadata QA -> CFAR -> AIS association."""
     manifest = Path(manifest_path).expanduser().resolve()
     ais = Path(ais_path).expanduser().resolve()
     root = Path(work_dir).expanduser().resolve()
@@ -45,8 +42,8 @@ def run_sentinel1_scene_pipeline(
     qa_path = root / "raster_qa.json"
     predictions = root / "cfar_candidates.geojson"
     associations = root / "sar_ais_associations.json"
+    provenance_path = root / "scene_provenance.json"
     report_path = root / "pipeline_report.json"
-
     graph_report = write_sentinel1_grd_graph(
         manifest, raster, graph, map_projection=map_projection,
         polarizations=polarizations, dem_name=dem_name,
@@ -67,6 +64,14 @@ def run_sentinel1_scene_pipeline(
         predictions, ais, associations, scene_acquired_at=acquired_at,
         max_distance_m=max_distance_m, time_tolerance_minutes=time_tolerance_minutes,
     )
+    provenance = build_sentinel1_provenance(
+        manifest_path=manifest, graph_path=graph, raster_path=raster,
+        scene_id=scene_id, acquired_at=acquired_at,
+        map_projection=map_projection, polarizations=polarizations,
+        dem_name=dem_name, gpt_executable=gpt_executable,
+        snap_execution=execution,
+    )
+    provenance_path.write_text(json.dumps(provenance, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {
         "status": "pipeline_completed_research_candidates_only",
         "scene_id": scene_id,
@@ -76,22 +81,20 @@ def run_sentinel1_scene_pipeline(
         "ais_path": str(ais),
         "work_dir": str(root),
         "steps": {
-            "snap_graph": graph_report,
-            "snap_execution": execution,
-            "raster_metadata_qa": qa,
-            "cfar_detection": detector,
+            "snap_graph": graph_report, "snap_execution": execution,
+            "raster_metadata_qa": qa, "cfar_detection": detector,
             "ais_association": association,
         },
         "artifacts": {
             "graph": str(graph), "raster": str(raster), "snap_log": str(snap_log),
             "raster_qa": str(qa_path), "predictions": str(predictions),
-            "associations": str(associations),
+            "associations": str(associations), "provenance": str(provenance_path),
         },
         "notice": (
-            "Pipeline completion means only that the software stages completed and produced outputs. "
+            "Pipeline completion means only that software stages completed and produced outputs. "
             "CA-CFAR bright targets are unclassified candidates; AIS proximity or absence does not "
             "identify a vessel or establish AIS manipulation, sanctions status, or wrongdoing. "
-            "Review source provenance, scene quality, calibration, geolocation and labelled validation."
+            "File hashes support reproducibility but do not establish scientific validity."
         ),
     }
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
