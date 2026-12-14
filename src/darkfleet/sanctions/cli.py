@@ -232,6 +232,7 @@ def main(argv: list[str] | None = None) -> int:
     ossdd.add_argument("--split", choices=["all", "train", "val", "test"], default="all")
     ossdd.add_argument("--polarization", choices=["VV", "VH"], default="VV")
     ossdd.add_argument("--max-chips", type=int, default=5000)
+    ossdd.add_argument("--verify-raster", action="store_true", help="Read each GeoTIFF and validate dimensions, band count, float32 values and basic pixel statistics; requires .[sar]")
     ossdd.add_argument("--output", type=Path, default=Path("data/processed/ossdd_manifest.json"))
 
     coco = sub.add_parser("export-ossdd-coco", help="Export validated OSSDD AABB labels as COCO JSON for model experiments")
@@ -239,6 +240,7 @@ def main(argv: list[str] | None = None) -> int:
     coco.add_argument("--split", choices=["all", "train", "val", "test"], default="all")
     coco.add_argument("--polarization", choices=["VV", "VH"], default="VV")
     coco.add_argument("--max-chips", type=int, default=5000)
+    coco.add_argument("--verify-raster", action="store_true", help="Validate source GeoTIFFs while exporting")
     coco.add_argument("--output", type=Path, default=Path("data/processed/ossdd_coco.json"))
 
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
@@ -360,13 +362,15 @@ def main(argv: list[str] | None = None) -> int:
             count = result["configuration_count"]
         elif args.command == "inspect-ossdd":
             result = inspect_ossdd_dataset(args.dataset_root, split=args.split,
-                                           polarization=args.polarization, max_chips=args.max_chips)
+                                           polarization=args.polarization, max_chips=args.max_chips,
+                                           verify_rasters=args.verify_raster)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["inspected_chip_count"]
         elif args.command == "export-ossdd-coco":
             result = build_ossdd_coco(args.dataset_root, split=args.split,
-                                      polarization=args.polarization, max_chips=args.max_chips)
+                                      polarization=args.polarization, max_chips=args.max_chips,
+                                      verify_rasters=args.verify_raster)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = len(result["images"])
