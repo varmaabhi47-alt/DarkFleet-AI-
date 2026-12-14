@@ -38,6 +38,8 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                   chip_dir: str | Path = "site/data/sar_chips",
                   ee_module: Any = None, environ: dict[str,str] | None = None) -> dict[str, Any]:
     env = os.environ if environ is None else environ
+    if not 1 <= int(max_chips) <= 25:
+        raise ValueError("max_chips must be between 1 and 25")
     project = env.get("GEE_PROJECT_ID")
     if not project:
         result = {"status":"skipped_missing_credentials","error":"GEE_PROJECT_ID is not configured","verifications":[]}
@@ -85,7 +87,8 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
         if -90 <= lat <= 90 and -180 <= lon <= 180:
             candidates.append((item,lat,lon))
     verifications, errors = [], []
-    for item,lat,lon in candidates[:max(0,min(int(max_chips),25))]:
+    for item,lat,lon in candidates:
+        if len(verifications) >= int(max_chips): break
         try:
             date_value = item.get("date") or item.get("start") or item.get("timestamp")
             if not date_value:
@@ -96,6 +99,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
             water = ee_module.ImageCollection("MODIS/006/MOD44W").sort(
                 "system:time_start", False).first().select("water_mask").bitwiseAnd(1).eq(1)
             for polarization in ("VV", "VH"):
+                if len(verifications) >= int(max_chips): break
                 collection = (ee_module.ImageCollection("COPERNICUS/S1_GRD")
                     .filterBounds(region)
                     .filterDate(day, (datetime.fromisoformat(day)+timedelta(days=1)).date().isoformat())
@@ -117,6 +121,9 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                 stats = contrast.reduceRegion(reducer=ee_module.Reducer.max(),geometry=region,
                     scale=40,maxPixels=100000)
                 peak = stats.get("local_contrast").getInfo()
+                peak_value = float(peak) if peak is not None else None
+                threshold = 3.0
+                is_bright_candidate = peak_value is not None and peak_value >= threshold
                 thumb = contrast.visualize(min=0,max=5,palette=["081b2c","2a7f9e","f6c85f","ffffff"]).getThumbURL({
                     "region":region,"dimensions":512,"format":"png"})
                 folder = Path(chip_dir); folder.mkdir(parents=True,exist_ok=True)
@@ -126,12 +133,14 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                     target.write_bytes(response.read())
                 meta = image.toDictionary(["system:id","system:time_start","orbitProperties_pass",
                     "transmitterReceiverPolarisation","instrumentMode"]).getInfo()
-                verifications.append({"status":"review_candidate","event":item,"latitude":lat,"longitude":lon,
+                verifications.append({"status":"bright_target_candidate" if is_bright_candidate else "below_research_threshold",
+                    "event":item,"latitude":lat,"longitude":lon,
                     "scene_id":meta.get("system:id"),"acquisition_time":datetime.fromtimestamp(
                         meta["system:time_start"]/1000,timezone.utc).isoformat() if meta.get("system:time_start") else None,
                     "orbit_pass":meta.get("orbitProperties_pass"),
                     "polarization":polarization,"scene_polarizations":meta.get("transmitterReceiverPolarisation"),
-                    "ee_asset":"COPERNICUS/S1_GRD","local_contrast_peak":peak,
+                    "ee_asset":"COPERNICUS/S1_GRD","local_contrast_peak":peak_value,
+                    "local_contrast_threshold":threshold,"threshold_crossed":is_bright_candidate,
                     "thumbnail_path":"data/sar_chips/"+filename,
                     "thumbnail_url":"data/sar_chips/"+filename,
                     "source_url":"https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
