@@ -7,16 +7,25 @@ from __future__ import annotations
 
 from typing import Any, Iterable, Mapping
 
-from .identity import normalize_vessel_name
+from .identity import is_valid_imo, normalize_imo, normalize_vessel_name
+from .identity_history import build_vessel_history
+from .ais import detect_ais_track_anomalies
 
 
 def build_vessel_investigation(
     mmsi: str,
     track: Iterable[Mapping[str, Any]],
     sanctions_records: Iterable[Mapping[str, Any]] = (),
+    *,
+    imo: str | None = None,
+    identity_observations: Iterable[Mapping[str, Any]] = (),
 ) -> dict[str, Any]:
     if not (isinstance(mmsi, str) and mmsi.isdigit() and len(mmsi) == 9 and mmsi != "000000000"):
         raise ValueError("MMSI must be a valid nine-digit string")
+
+    normalized_imo = normalize_imo(imo) if imo else None
+    if imo and (not normalized_imo or not is_valid_imo(normalized_imo)):
+        raise ValueError("IMO must be a valid seven-digit IMO number with a correct check digit")
 
     observations = [dict(row) for row in track if str(row.get("mmsi", "")) == mmsi]
     observations.sort(key=lambda row: str(row.get("timestamp", "")))
@@ -26,6 +35,23 @@ def build_vessel_investigation(
         for normalized in (normalize_vessel_name(row.get("vessel_name")) for row in observations)
         if normalized
     }
+
+    identity_rows = []
+    if normalized_imo:
+        identity_rows = [
+            dict(row) for row in identity_observations
+            if normalize_imo(str(row.get("imo", ""))) == normalized_imo
+        ]
+    identity_history = (
+        build_vessel_history(identity_rows) if normalized_imo and identity_rows
+        else {
+            "vessels": [], "rejected_observations": [],
+            "summary": {"vessels_with_valid_imo": 0, "accepted_observations": 0,
+                        "rejected_observations": 0, "reported_changes_requiring_review": 0},
+            "notice": "No identity-history observations supplied for this IMO.",
+        }
+    )
+    track_screening = detect_ais_track_anomalies(observations)
 
     exact_matches: list[dict[str, Any]] = []
     name_candidates: list[dict[str, Any]] = []
@@ -73,7 +99,7 @@ def build_vessel_investigation(
 
     return {
         "schema_version": "1.0",
-        "vessel_query": {"mmsi": mmsi},
+        "vessel_query": {"mmsi": mmsi, "imo": normalized_imo},
         "track": {
             "observation_count": len(observations),
             "first_observed_at": observations[0].get("timestamp") if observations else None,
@@ -90,6 +116,8 @@ def build_vessel_investigation(
             ),
             "observations": observations,
         },
+        "ais_track_screening": track_screening,
+        "identity_history": identity_history,
         "sanctions_screening": {
             "exact_identifier_matches": exact_matches,
             "name_only_review_candidates": name_candidates,
@@ -97,7 +125,10 @@ def build_vessel_investigation(
             "name_candidate_count": len(name_candidates),
             "screening_scope": "Only supplied JSONL records were checked; absence of a match is not proof of non-designation.",
         },
-        "human_review_required": bool(exact_matches or name_candidates),
+        "human_review_required": bool(
+            exact_matches or name_candidates or track_screening["summary"]["anomaly_count"]
+            or identity_history["summary"]["reported_changes_requiring_review"]
+        ),
         "notice": (
             "AIS reports are source-reported observations, not verified positions. "
             "Exact MMSI matches require review and source validation. Name-only candidates "
