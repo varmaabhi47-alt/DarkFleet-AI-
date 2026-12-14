@@ -101,4 +101,23 @@ class GEETests(unittest.TestCase):
             self.assertTrue(all(x["threshold_crossed"] for x in result["verifications"]))
             self.assertEqual(len(list((Path(tmp)/"chips").glob("*.png"))),2)
 
+
+    def test_email_plus_private_key_secret_auth_path(self):
+        class Credentials:
+            def __init__(self,email,key_data): self.email=email;self.key_data=key_data
+        class EE:
+            def ServiceAccountCredentials(self,email,key_data=None):
+                self.credentials=Credentials(email,key_data);return self.credentials
+            def Initialize(self,credentials,project=None):
+                self.initialized=(credentials,project)
+        with tempfile.TemporaryDirectory() as tmp:
+            events=Path(tmp)/"events.jsonl";events.write_text("",encoding="utf-8")
+            ee=EE();private_key="-----BEGIN PRIVATE KEY-----\\nmock\\n-----END PRIVATE KEY-----\\n"
+            result=verify_events(events,output=Path(tmp)/"out.json",ee_module=ee,
+                environ={"GEE_PROJECT_ID":"mock-project","GEE_SERVICE_ACCOUNT_EMAIL":"mock@example.invalid",
+                         "GEE_SERVICE_ACCOUNT_KEY":private_key})
+            self.assertEqual(result["status"],"success_no_candidates")
+            self.assertEqual(ee.credentials.email,"mock@example.invalid")
+            self.assertIn("mock",json.loads(ee.credentials.key_data)["private_key"])
+
 if __name__=="__main__": unittest.main()
