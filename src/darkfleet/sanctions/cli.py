@@ -32,6 +32,7 @@ from darkfleet.sar_evaluation import evaluate_sar_candidates
 from darkfleet.sar_benchmark import evaluate_sar_benchmark
 from darkfleet.sar_parameter_sweep import run_sar_parameter_sweep
 from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
+from darkfleet.ossdd_training import train_ossdd_detector
 
 
 def download_text(url: str) -> str:
@@ -243,6 +244,19 @@ def main(argv: list[str] | None = None) -> int:
     coco.add_argument("--verify-raster", action="store_true", help="Validate source GeoTIFFs while exporting")
     coco.add_argument("--output", type=Path, default=Path("data/processed/ossdd_coco.json"))
 
+    trainml = sub.add_parser("train-ossdd-detector", help="Train bounded research-only Faster R-CNN baseline from separate OSSDD train/validation COCO exports")
+    trainml.add_argument("--dataset-root", type=Path, required=True)
+    trainml.add_argument("--train-coco", type=Path, required=True)
+    trainml.add_argument("--val-coco", type=Path, required=True)
+    trainml.add_argument("--checkpoint", type=Path, required=True)
+    trainml.add_argument("--output", type=Path, default=Path("data/processed/ossdd_training_report.json"))
+    trainml.add_argument("--epochs", type=int, default=3)
+    trainml.add_argument("--batch-size", type=int, default=2)
+    trainml.add_argument("--max-images", type=int, default=500)
+    trainml.add_argument("--learning-rate", type=float, default=0.0005)
+    trainml.add_argument("--seed", type=int, default=42)
+    trainml.add_argument("--device", choices=["auto", "cpu", "cuda"], default="auto")
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -374,6 +388,13 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = len(result["images"])
+        elif args.command == "train-ossdd-detector":
+            result = train_ossdd_detector(
+                args.dataset_root, args.train_coco, args.val_coco, args.checkpoint, args.output,
+                epochs=args.epochs, batch_size=args.batch_size, max_images=args.max_images,
+                learning_rate=args.learning_rate, seed=args.seed, device=args.device,
+            )
+            count = len(result["history"])
         elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
@@ -528,6 +549,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Inspected {count} OSSDD research chips and {result['inspected_box_count']} pixel-space ship boxes; manifest {args.output}")
     elif args.command == "export-ossdd-coco":
         print(f"Exported {count} OSSDD images and {len(result['annotations'])} ship boxes to COCO JSON; pixel-space only; {args.output}")
+    elif args.command == "train-ossdd-detector":
+        last = result["history"][-1]
+        print(f"Completed {count} training epochs; train loss {last['train_loss_mean']:.4f}, validation loss {last['validation_loss_mean']:.4f}; losses are not detection metrics; checkpoint {args.checkpoint}; report {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
