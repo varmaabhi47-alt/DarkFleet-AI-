@@ -1,4 +1,4 @@
-"""Command-line ingestion for official sanctions CSV publications."""
+"""Command-line ingestion for official sanctions CSV and XML publications."""
 from __future__ import annotations
 
 import argparse
@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Callable
 
 from .normalize import normalize_csv_row, normalize_uk_row
+from .ofac_xml import iter_ofac_sdn_xml
 
 
 def download_text(url: str) -> str:
@@ -37,10 +38,8 @@ def ingest_csv(
 ) -> int:
     text = download_text(url)
     reader = csv.DictReader(io.StringIO(text))
-    if not reader.fieldnames:
-        raise ValueError("The downloaded CSV has no header row.")
-    if len(reader.fieldnames) < 2:
-        raise ValueError("CSV header appears malformed; refusing to ingest.")
+    if not reader.fieldnames or len(reader.fieldnames) < 2:
+        raise ValueError("CSV header appears missing or malformed; refusing to ingest.")
 
     retrieved_at = datetime.now(timezone.utc).isoformat()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -63,8 +62,28 @@ def ingest_csv(
     return count
 
 
+def ingest_ofac_xml(url: str, output: Path) -> int:
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "DarkFleet-AI/0.1 (open-source research; contact via GitHub)"},
+    )
+    retrieved_at = datetime.now(timezone.utc).isoformat()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    count = 0
+    with urllib.request.urlopen(request, timeout=90) as response:
+        with output.open("w", encoding="utf-8", newline="") as handle:
+            for record in iter_ofac_sdn_xml(
+                response, source_url=url, retrieved_at=retrieved_at
+            ):
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                count += 1
+    if count == 0:
+        raise ValueError("No SDN entries were found; refusing to treat an empty parse as success.")
+    return count
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Ingest official sanctions CSV data into provenance-preserving JSONL.")
+    parser = argparse.ArgumentParser(description="Ingest official sanctions data into provenance-preserving JSONL.")
     sub = parser.add_subparsers(dest="command", required=True)
 
     generic = sub.add_parser("ingest-csv", help="Ingest a headered CSV using generic field mapping")
@@ -77,16 +96,22 @@ def main(argv: list[str] | None = None) -> int:
     uk.add_argument("--url", default="https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv")
     uk.add_argument("--output", type=Path, default=Path("data/processed/uk_sanctions_list.jsonl"))
 
+    ofac = sub.add_parser("ingest-ofac-xml", help="Ingest the official OFAC SDN XML")
+    ofac.add_argument("--url", default="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML")
+    ofac.add_argument("--output", type=Path, default=Path("data/processed/ofac_sdn.jsonl"))
+
     args = parser.parse_args(argv)
     try:
         if args.command == "ingest-uk-csv":
             count = ingest_csv("uk_sanctions_list", "GB", args.url, args.output, normalizer=normalize_uk_row)
+        elif args.command == "ingest-ofac-xml":
+            count = ingest_ofac_xml(args.url, args.output)
         else:
             count = ingest_csv(args.source_id, args.jurisdiction, args.url, args.output)
     except Exception as exc:
         print(f"ERROR: ingestion failed: {exc}", file=sys.stderr)
         return 1
-    print(f"Ingested {count} source rows into {args.output}")
+    print(f"Ingested {count} source records into {args.output}")
     return 0
 
 
