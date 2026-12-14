@@ -85,6 +85,10 @@ tests/                     synthetic unit tests
 data/processed/            local generated outputs (not committed)
 ```
 
+## Vessel identity resolution
+
+The initial identity resolver validates IMO check digits and treats matching valid IMO numbers as strong identity evidence. MMSI matches remain provisional; names alone are low-confidence review candidates. Conflicting valid IMO numbers are surfaced as conflicts rather than silently merged. This module resolves identity evidence only and does not determine sanctions status.
+
 ## Limitations
 
 - The initial module is not a complete global sanctions-screening service.
