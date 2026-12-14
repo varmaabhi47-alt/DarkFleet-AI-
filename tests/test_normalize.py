@@ -64,6 +64,55 @@ class NormalizeTests(unittest.TestCase):
         self.assertIsNone(record["subject"]["imo"])
         self.assertIsNone(record["subject"]["vessel_type"])
 
+    def test_current_uk_schema_ship_row_extracts_imo_and_attributes(self):
+        record = normalize_uk_row(
+            {
+                "Unique ID": "UKTEST-NEW-001",
+                "Type of entity": "Ship",
+                "Name 1": "SYNTHETIC CURRENT-SCHEMA TANKER",
+                "IMO number": "7654321",
+                "Current believed flag of ship": "Test Flag",
+                "Type of ship": "Synthetic tanker",
+            },
+            source_url="https://example.invalid/uk.csv",
+            retrieved_at="2026-01-01T00:00:00+00:00",
+        )
+        self.assertEqual(record["subject"]["name"], "SYNTHETIC CURRENT-SCHEMA TANKER")
+        self.assertEqual(record["subject"]["authority_subject_type"], "Ship")
+        self.assertEqual(record["subject"]["imo"], "7654321")
+        self.assertEqual(record["subject"]["flag_current_believed"], "Test Flag")
+
+    def test_current_uk_schema_entity_is_not_misclassified_as_ship(self):
+        record = normalize_uk_row(
+            {
+                "Unique ID": "UKTEST-NEW-002",
+                "Type of entity": "Entity",
+                "Name 1": "SYNTHETIC CURRENT-SCHEMA COMPANY",
+                "IMO number": "7654321",
+            },
+            source_url="https://example.invalid/uk.csv",
+        )
+        self.assertEqual(record["subject"]["authority_subject_type"], "Entity")
+        self.assertIsNone(record["subject"]["imo"])
+
+    def test_uk_csv_ingestion_accepts_current_type_of_entity_header(self):
+        csv_text = (
+            "Report Date: 14-Dec-2026\n"
+            "Unique ID,Type of entity,Name 1,IMO number,Regime Name\n"
+            "UKTEST-NEW-003,Ship,SYNTHETIC CURRENT-SCHEMA SHIP,7654321,Test Regime\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "uk.jsonl"
+            with patch("darkfleet.sanctions.cli.download_text", return_value=csv_text):
+                count = ingest_csv(
+                    "uk_sanctions_list", "GB", "https://example.invalid/uk.csv",
+                    output, normalizer=normalize_uk_row, skip_report_date=True
+                )
+            self.assertEqual(count, 1)
+            row = __import__("json").loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(row["subject"]["authority_subject_type"], "Ship")
+            self.assertEqual(row["subject"]["imo"], "7654321")
+
     def test_generic_normalizer_does_not_invent_identifiers(self):
         record = normalize_csv_row(
             {"Name": "SYNTHETIC COMPANY", "Type": "Entity"},
@@ -74,7 +123,6 @@ class NormalizeTests(unittest.TestCase):
         self.assertEqual(record["subject"]["authority_subject_type"], "Entity")
         self.assertIsNone(record["subject"]["imo"])
         self.assertIsNone(record["subject"]["mmsi"])
-
 
     def test_uk_csv_ingestion_skips_report_date_preamble(self):
         csv_text = (
@@ -97,7 +145,7 @@ class NormalizeTests(unittest.TestCase):
             output = Path(tmp) / "uk.jsonl"
             with patch("darkfleet.sanctions.cli.download_text",
                        return_value="Report Date: today\nwrong,header\nvalue,here\n"):
-                with self.assertRaisesRegex(ValueError, "documented UKSL schema"):
+                with self.assertRaisesRegex(ValueError, "supported UKSL schema"):
                     ingest_csv("uk_sanctions_list", "GB", "https://example.invalid/uk.csv",
                         output, normalizer=normalize_uk_row, skip_report_date=True)
 

@@ -87,12 +87,19 @@ def ingest_csv(
         for name in reader.fieldnames
     ]
     normalized_headers = {str(name).strip().lower() for name in reader.fieldnames if name}
-    required_headers = {"unique id", "individual, entity, ship"}
-    if skip_report_date and not required_headers.issubset(normalized_headers):
+    # UK FCDO replaced the legacy "Individual, Entity, Ship" column with
+    # "Type of entity". Accept either documented layout, but still require
+    # the stable Unique ID and a usable subject-type column.
+    has_subject_type = bool(
+        {"individual, entity, ship", "type of entity"} & normalized_headers
+    )
+    if skip_report_date and ("unique id" not in normalized_headers or not has_subject_type):
         found = ", ".join(str(name) for name in reader.fieldnames if name)
         raise ValueError(
-            "UK Sanctions List CSV headers do not match the documented UKSL schema; "
-            f"required {sorted(required_headers)}; found [{found}]. Refusing to ingest."
+            "UK Sanctions List CSV headers do not match a supported UKSL schema; "
+            "required 'Unique ID' and either 'Type of entity' or legacy "
+            "'Individual, Entity, Ship'; "
+            f"found [{found}]. Refusing to ingest."
         )
 
     retrieved_at = datetime.now(timezone.utc).isoformat()
