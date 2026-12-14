@@ -43,10 +43,12 @@ class GFWTests(unittest.TestCase):
             return Response({"entries":[],"nextOffset":None,"total":0})
         result=fetch_events([1,2,3,4],days=2,token="secret",opener=opener)
         self.assertEqual(result["status"],"success")
-        self.assertEqual(len(calls),2)
+        self.assertEqual(len(calls),3)
         datasets={x[1]["datasets"][0] for x in calls}
-        self.assertEqual(len(datasets),2)
+        self.assertEqual(len(datasets),3)
         self.assertTrue(all("geometry" in x[1] for x in calls))
+        gap_call=next(x for x in calls if x[1]["datasets"][0]=="public-global-gaps-events:latest")
+        self.assertEqual(set(gap_call[1]["types"]),{"GAP_START","GAP"})
 
 
     def test_http_auth_error_is_transparent(self):
