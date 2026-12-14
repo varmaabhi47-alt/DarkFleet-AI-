@@ -59,26 +59,35 @@ def main()->int:
     config=json.loads((ROOT/"config/maritime_regions.json").read_text(encoding="utf-8"))
     gfw_started=time.monotonic()
     gfw_results=[];gfw_sources={};gfw_states=[]
-    for region in config.get("regions",[]):
+    def fetch_region(region):
         label=region["name"]
         try:
             result=fetch_all(
                 region["bbox"],
                 int(os.getenv("GFW_DAYS","7")),
                 page_size=int(os.getenv("GFW_EVENTS_PAGE_SIZE","500")),
-                max_pages=int(os.getenv("GFW_EVENTS_MAX_PAGES","10")),
+                max_pages=int(os.getenv("GFW_EVENTS_MAX_PAGES","1")),
             )
-            for row in result.get("records",[]):
-                row["query_region"]=label
-                gfw_results.append(row)
-            gfw_sources[label]=result.get("sources",{})
-            gfw_states.append(result.get("status","error"))
-            if result.get("status") not in {"success","skipped_missing_credentials"}:
-                status["errors"].append({"source":f"gfw:{label}","detail":result.get("sources")})
+            return label,result,None
         except Exception as exc:
+            return label,None,f"{type(exc).__name__}: {exc}"
+    # Four configured AOIs are independent. Bound concurrency to four requests
+    # streams; each stream paginates sequentially and the GFW adapter retries 429s.
+    with ThreadPoolExecutor(max_workers=min(4,len(config.get("regions",[])) or 1)) as pool:
+        region_results=list(pool.map(fetch_region,config.get("regions",[])))
+    for label,result,error in region_results:
+        if error:
             gfw_states.append("error")
-            gfw_sources[label]={"error":f"{type(exc).__name__}: {exc}"}
-            status["errors"].append({"source":f"gfw:{label}","detail":gfw_sources[label]["error"]})
+            gfw_sources[label]={"error":error}
+            status["errors"].append({"source":f"gfw:{label}","detail":error})
+            continue
+        for row in result.get("records",[]):
+            row["query_region"]=label
+            gfw_results.append(row)
+        gfw_sources[label]=result.get("sources",{})
+        gfw_states.append(result.get("status","error"))
+        if result.get("status") not in {"success","skipped_missing_credentials"}:
+            status["errors"].append({"source":f"gfw:{label}","detail":result.get("sources")})
     gfw_priority={"ais_gap":0,"loitering":1,"encounter":2,"sar_unmatched_grid_cell":3}
     gfw_results.sort(key=lambda row:(gfw_priority.get(row.get("record_type"),9),
         -float(row.get("detections",0) or 0)))
