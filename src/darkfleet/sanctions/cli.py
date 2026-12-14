@@ -34,7 +34,7 @@ from darkfleet.sar_parameter_sweep import run_sar_parameter_sweep
 from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 from darkfleet.ossdd_training import train_ossdd_detector
 from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predictions
-from darkfleet.ossdd_comparison import compare_ossdd_cfar_and_model
+from darkfleet.ossdd_comparison import run_ossdd_cfar_baseline, compare_ossdd_cfar_and_model
 from darkfleet.sar_vessel_intel import associate_cfar_candidates_with_ais
 from darkfleet.sar_metadata import extract_sentinel1_acquisition_time
 from darkfleet.sar_pipeline import run_sentinel1_scene_pipeline
@@ -316,10 +316,20 @@ def main(argv: list[str] | None = None) -> int:
     evalml.add_argument("--iou-threshold", type=float, default=0.5)
     evalml.add_argument("--output", type=Path, default=Path("data/processed/ossdd_evaluation.json"))
 
+    cfarml = sub.add_parser("run-ossdd-cfar", help="Run pixel-only CA-CFAR on the same OSSDD validation/test chips")
+    cfarml.add_argument("--dataset-root", type=Path, required=True)
+    cfarml.add_argument("--annotations", type=Path, required=True)
+    cfarml.add_argument("--band", type=int, default=1)
+    cfarml.add_argument("--pfa", type=float, default=1e-6)
+    cfarml.add_argument("--guard-cells", type=int, default=2)
+    cfarml.add_argument("--reference-cells", type=int, default=8)
+    cfarml.add_argument("--max-detections-per-chip", type=int, default=300)
+    cfarml.add_argument("--output", type=Path, required=True)
+
     compareml = sub.add_parser("compare-ossdd-cfar-model", help="Compare CFAR and Faster R-CNN on identical OSSDD validation/test chips")
     compareml.add_argument("--annotations", type=Path, required=True)
     compareml.add_argument("--model-predictions", type=Path, required=True)
-    compareml.add_argument("--cfar-manifest", type=Path, required=True)
+    compareml.add_argument("--cfar-predictions", type=Path, required=True)
     compareml.add_argument("--distance-tolerance-pixels", type=float, default=10.0)
     compareml.add_argument("--model-score-threshold", type=float, default=0.5)
     compareml.add_argument("--max-cfar-candidates-per-chip", type=int, default=300)
@@ -507,17 +517,22 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["image_count"]
+        elif args.command == "run-ossdd-cfar":
+            result = run_ossdd_cfar_baseline(
+                args.dataset_root, args.annotations, args.output, band=args.band,
+                pfa=args.pfa, guard_cells=args.guard_cells, reference_cells=args.reference_cells,
+                max_detections_per_chip=args.max_detections_per_chip,
+            )
+            count = len(result["predictions"])
         elif args.command == "compare-ossdd-cfar-model":
             result = compare_ossdd_cfar_and_model(
-                args.annotations, args.model_predictions, args.cfar_manifest, args.output,
+                args.annotations, args.model_predictions, args.cfar_predictions, args.output,
                 distance_tolerance_pixels=args.distance_tolerance_pixels,
                 model_score_threshold=args.model_score_threshold,
                 max_cfar_candidates_per_chip=args.max_cfar_candidates_per_chip,
             )
             count = result["image_count"]
-        elif args.command == "compare-ossdd-cfar-model":
-        print(f"Compared Faster R-CNN F1={result['model']['f1']:.3f} with CFAR F1={result['cfar']['f1']:.3f} on {count} identical {result['split']} chips; pixel-space only; report {args.output}")
-    elif args.command == "compare-sentinel1-ais":
+        elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
@@ -685,6 +700,10 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Generated {count} OSSDD pixel-space ship candidates on {result['image_count']} {result['info']['split']} chips; not georeferenced; report {args.output}")
     elif args.command == "evaluate-ossdd-detector":
         print(f"Evaluated {result['image_count']} OSSDD chips: AP@IoU {result['iou_threshold']:.2f}={result['average_precision_at_iou']:.3f}, precision={result['precision_at_score_threshold']:.3f}, recall={result['recall_at_score_threshold']:.3f}; pixel-space only; report {args.output}")
+    elif args.command == "run-ossdd-cfar":
+        print(f"Generated {count} pixel-space CA-CFAR candidates on {result['image_count']} OSSDD chips; output {args.output}")
+    elif args.command == "compare-ossdd-cfar-model":
+        print(f"Compared Faster R-CNN F1={result['model']['f1']:.3f} with CFAR F1={result['cfar']['f1']:.3f} on {count} identical {result['split']} chips; pixel-space only; report {args.output}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
