@@ -208,3 +208,21 @@ The identity resolver validates IMO check digits and treats matching valid IMO n
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+### Inspect a processed Sentinel-1 GeoTIFF
+
+Install the optional raster metadata dependency:
+
+```bash
+pip install -e '.[sar]'
+```
+
+Run the metadata-only preflight before attempting any detector:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli inspect-sentinel1-raster \\
+  --input data/processed/scene_sigma0.tif \\
+  --output data/processed/sar_raster_qa.json
+```
+
+The report records dimensions, bands, CRS, bounds, pixel size, affine transform, data types, nodata declarations and storage blocks. Missing/invalid georeferencing is reported as an error. This check does not read pixel values and does not validate radiometric calibration, geolocation accuracy, image quality or vessel detection. A plausible metadata report is not proof that a scene is scientifically suitable.
