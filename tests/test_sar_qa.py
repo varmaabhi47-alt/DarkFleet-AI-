@@ -57,7 +57,7 @@ class SarRasterPreflightTests(unittest.TestCase):
         self.assertEqual(report["crs"], "EPSG:32631")
         self.assertEqual(report["band_pixel_statistics"][0]["positive_fraction"], 1.0)
         self.assertEqual(report["pixel_sampling"]["sampled_pixels_per_band"], 16)
-        self.assertIn("does not prove linear Sigma0", report["notice"])
+        self.assertIn("do not prove linear Sigma0", report["notice"])
 
     def test_flags_negative_or_zero_values_for_linear_intensity_review(self):
         values = np.ones((2,4,4), dtype=float)
