@@ -64,7 +64,7 @@ def _polygon(bbox: list[float]) -> dict[str, Any]:
     return {"type": "Polygon", "coordinates": [[[west,south],[east,south],[east,north],[west,north],[west,south]]]}
 
 def _request(url: str, token: str, *, method: str = "GET", body: dict | None = None,
-             timeout: int = 25, opener: Callable = urllib.request.urlopen) -> Any:
+             timeout: int = 12, opener: Callable = urllib.request.urlopen) -> Any:
     data = json.dumps(body).encode("utf-8") if body is not None else None
     req = urllib.request.Request(url, data=data, method=method, headers={
         "Authorization": "Bearer " + token,
