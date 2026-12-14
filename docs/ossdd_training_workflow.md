@@ -16,10 +16,10 @@ VV and VH manifests must contain paired chip filenames using OSSDD's Chip_VV/Chi
 ## Export the four manifests
 
 ```bash
-PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split train --polarization VV --max-chips 500 --verify-raster --output data/processed/ossdd_train_vv.json
-PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split val --polarization VV --max-chips 500 --verify-raster --output data/processed/ossdd_val_vv.json
-PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split train --polarization VH --max-chips 500 --verify-raster --output data/processed/ossdd_train_vh.json
-PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split val --polarization VH --max-chips 500 --verify-raster --output data/processed/ossdd_val_vh.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split train --polarization VV --max-chips 50000 --verify-raster --output data/processed/ossdd_train_vv.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split val --polarization VV --max-chips 50000 --verify-raster --output data/processed/ossdd_val_vv.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split train --polarization VH --max-chips 50000 --verify-raster --output data/processed/ossdd_train_vh.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split val --polarization VH --max-chips 50000 --verify-raster --output data/processed/ossdd_val_vh.json
 ```
 
 ## Run
@@ -38,7 +38,7 @@ PYTHONPATH=src python -m darkfleet.ossdd_experiment \
   --epochs 5 --batch-size 2 --max-images 500 --seed 42 --device auto
 ```
 
-The output directory must not already exist. Start with a small bounded subset to estimate memory and runtime before increasing max-images or epochs. CPU execution is supported but may be slow; CUDA is used when available with device=auto.
+The output directory must not already exist. The four exports preserve each complete official train/validation split (up to the exporter ceiling). The experiment first verifies full VV/VH pairing, then deterministically selects the same first 500 normalized chip keys in each polarization for a bounded pilot. Increase --max-images only after estimating memory and runtime. No test manifest is read. CPU execution is supported but may be slow; CUDA is used when available with device=auto.
 
 ## Artifacts
 
