@@ -384,10 +384,7 @@ def main(argv: list[str] | None = None) -> int:
                 time_tolerance_minutes=args.time_tolerance_minutes,
             )
             count = result["candidate_count"]
-        elif args.command == "associate-sar-candidates-ais":
-        matched = sum(1 for item in result["associations"] if item["nearby_ais_reports"])
-        print(f"Compared {count} SAR candidates with AIS: {matched} have nearby reports; no-match is not a dark-vessel finding; report {args.output}")
-    elif args.command == "evaluate-sentinel1-cfar":
+        elif args.command == "evaluate-sentinel1-cfar":
             result = evaluate_sar_candidates(
                 args.predictions, args.annotations, scene_id=args.scene_id,
                 annotation_source=args.annotation_source, annotation_license=args.annotation_license,
@@ -590,6 +587,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Inspected GeoTIFF metadata ({count} bands); pixel data and scientific quality not validated; report {args.output}")
     elif args.command == "detect-sentinel1-cfar":
         print(f"CA-CFAR produced {count} experimental bright-target clusters; not confirmed vessels; GeoJSON {args.output}")
+    elif args.command == "associate-sar-candidates-ais":
+        matched = sum(1 for item in result["associations"] if item["nearby_ais_reports"])
+        print(f"Compared {count} SAR candidates with AIS: {matched} have nearby reports; no-match is not a dark-vessel finding; report {args.output}")
     elif args.command == "evaluate-sentinel1-cfar":
         metrics = result["summary"]
         print(f"Evaluated scene {args.scene_id}: precision {metrics['precision']:.3f}, recall {metrics['recall']:.3f}, F1 {metrics['f1']:.3f}; report {args.output}")
