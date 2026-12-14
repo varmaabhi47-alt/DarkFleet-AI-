@@ -33,16 +33,20 @@ class Sentinel1SnapGraphTests(unittest.TestCase):
         params = terrain.find("parameters")
         self.assertEqual(params.findtext("mapProjection"), "${mapProjection}")
         self.assertEqual(params.findtext("pixelSpacingInMeter"), "10.0")
+        self.assertEqual(params.findtext("demName"), "Copernicus 30m Global DEM")
+        self.assertIsNone(params.find("saveSigma0"))
         self.assertEqual(nodes[-1].findtext("parameters/file"), "${output}")
 
     def test_custom_polarizations_are_applied(self):
         graph = build_sentinel1_grd_graph(
             self.manifest, self.root / "out.tif",
-            map_projection="EPSG:4326", polarizations="vh",
+            map_projection="EPSG:4326", polarizations="vh", dem_name="SRTM 1Sec HGT",
         )
         root = ET.fromstring(graph)
         thermal = next(n for n in root.findall("node") if n.get("id") == "ThermalNoiseRemoval")
         self.assertEqual(thermal.findtext("parameters/selectedPolarisations"), "VH")
+        terrain = next(n for n in root.findall("node") if n.get("id") == "Terrain-Correction")
+        self.assertEqual(terrain.findtext("parameters/demName"), "SRTM 1Sec HGT")
 
     def test_rejects_missing_manifest_bad_projection_and_polarization(self):
         with self.assertRaises(ValueError):
@@ -51,6 +55,8 @@ class Sentinel1SnapGraphTests(unittest.TestCase):
             build_sentinel1_grd_graph(self.manifest, self.root / "out.tif", map_projection="UTM")
         with self.assertRaises(ValueError):
             build_sentinel1_grd_graph(self.manifest, self.root / "out.tif", map_projection="EPSG:32631", polarizations="VV,XX")
+        with self.assertRaises(ValueError):
+            build_sentinel1_grd_graph(self.manifest, self.root / "out.tif", map_projection="EPSG:32631", dem_name="")
 
     def test_refuses_overwrite_and_writes_graph(self):
         output = self.root / "scene.tif"
