@@ -22,7 +22,8 @@ def _read_coco(path):
         if not isinstance(name,str) or not name or Path(name).is_absolute() or ".." in Path(name).parts:
             raise ValueError("Unsafe COCO image path")
     for ann in doc["annotations"]:
-        box=ann.get("bbox") if isinstance(ann,dict) else None
+        if not isinstance(ann,dict): raise ValueError("Invalid COCO annotation")
+        box=ann.get("bbox")
         if ann.get("image_id") not in ids or not isinstance(box,list) or len(box)!=4:
             raise ValueError("Invalid COCO annotation")
         if not all(isinstance(v,(int,float)) and math.isfinite(v) for v in box) or box[2]<=0 or box[3]<=0:
@@ -163,11 +164,6 @@ def evaluate_ossdd_predictions(predictions_path,annotations_path,*,score_thresho
             ap+=max(eligible) if eligible else 0.0
         ap/=101
     kept=[p for p in detections if p["score"]>=score_threshold]
-    tp=sum(1 for p in kept if any(
-        _iou(p["bbox"],box)>=iou_threshold for idx,box in enumerate(gt[p["image_id"]])
-        if idx not in seen
-    ))
-    # Recompute thresholded one-to-one matching independently.
     threshold_matches={i:set() for i in image_ids}; tp=0
     for p in sorted(kept,key=lambda x:x["score"],reverse=True):
         candidates=[(_iou(p["bbox"],box),idx) for idx,box in enumerate(gt[p["image_id"]]) if idx not in threshold_matches[p["image_id"]]]
