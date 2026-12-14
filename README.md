@@ -122,6 +122,19 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli compare-sentinel1-ais \\
   --output data/processed/sentinel1_ais_overlaps.json
 ```
 
+Prepare an ESA SNAP Graph Processing Tool (GPT) workflow after extracting the downloaded SAFE archive. SNAP/S1TBX must be installed separately; this command only writes a reusable graph and does not execute processing. Supply a projected CRS suitable for the scene (do not copy the example EPSG code for a different region):
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli prepare-sentinel1-snap \\\
+  --manifest data/imagery/scene.SAFE/manifest.safe \\\
+  --output-geotiff data/processed/scene_sigma0.tif \\\
+  --graph data/processed/scene_preprocess.xml \\\
+  --map-projection EPSG:32631 \\\
+  --polarizations VV,VH
+```
+
+The generated chain applies orbit information, removes thermal noise and GRD border noise, calibrates Sigma0 in linear units, terrain-corrects, and writes GeoTIFF. The map projection is explicit because a global service must not silently use one UTM zone for every scene. The graph uses the SNAP GPT XML workflow model documented by ESA. A graph file is not evidence that SNAP ran successfully; inspect SNAP logs and output metadata before downstream inference. No vessel detection is performed by this step.
+
 Acquire one exact product by passing its STAC item ID (product name) to the OData resolver. Set `CDSE_ACCESS_TOKEN` privately in your environment first; do not paste it into chat, source code, or command arguments:
 
 ```bash
