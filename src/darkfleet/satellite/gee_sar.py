@@ -87,44 +87,51 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
             day = str(date_value)[:10]
             point = ee_module.Geometry.Point([lon,lat])
             region = point.buffer(2500).bounds()
-            collection = (ee_module.ImageCollection("COPERNICUS/S1_GRD")
-                .filterBounds(region).filterDate(day, (datetime.fromisoformat(day)+timedelta(days=1)).date().isoformat())
-                .filter(ee_module.Filter.eq("instrumentMode","IW"))
-                .filter(ee_module.Filter.listContains("transmitterReceiverPolarisation","VV"))
-                .sort("system:time_start",False))
-            size = int(collection.size().getInfo())
-            if size == 0:
-                raise GEEError("no Sentinel-1 IW VV scene intersects the event date/AOI")
-            image = ee_module.Image(collection.first())
-            # Global MOD44W water mask includes ocean pixels, at coarse historical 250m resolution.
-            water = ee_module.ImageCollection("MODIS/006/MOD44W").sort("system:time_start", False).first().select("water_mask").bitwiseAnd(1).eq(1)
-            vv = image.select("VV").updateMask(water)
-            local_mean = vv.focal_mean(radius=150, units="meters")
-            local_std = vv.reduceNeighborhood(ee_module.Reducer.stdDev(),
-                ee_module.Kernel.square(radius=5,units="pixels"))
-            contrast = vv.subtract(local_mean).divide(local_std.max(0.1)).rename("local_contrast")
-            stats = contrast.reduceRegion(reducer=ee_module.Reducer.max(),geometry=region,
-                scale=40,maxPixels=100000)
-            peak = stats.get("local_contrast").getInfo()
-            thumb = contrast.visualize(min=0,max=5,palette=["081b2c","2a7f9e","f6c85f","ffffff"]).getThumbURL({
-                "region":region,"dimensions":512,"format":"png"})
-            folder = Path(chip_dir); folder.mkdir(parents=True,exist_ok=True)
-            filename = f"gee_{len(verifications)+1:02d}_{int((lon+180)*1000)}_{int((lat+90)*1000)}.png"
-            target = folder / filename
-            with urllib.request.urlopen(thumb,timeout=45) as response:
-                target.write_bytes(response.read())
-            meta = image.toDictionary(["system:id","system:time_start","orbitProperties_pass",
-                "transmitterReceiverPolarisation","instrumentMode"]).getInfo()
-            verifications.append({"status":"review_candidate","event":item,"latitude":lat,"longitude":lon,
-                "scene_id":meta.get("system:id"),"acquisition_time":datetime.fromtimestamp(
-                    meta["system:time_start"]/1000,timezone.utc).isoformat() if meta.get("system:time_start") else None,
-                "orbit_pass":meta.get("orbitProperties_pass"),
-                "polarization":meta.get("transmitterReceiverPolarisation"),
-                "ee_asset":"COPERNICUS/S1_GRD","local_contrast_peak":peak,
-                "thumbnail_path":str(target).replace("\\","/"),
-                "source_url":"https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
-                "interpretation":"Water-masked local-contrast research indicator; not a confirmed vessel detection.",
-                "human_review_required":True})
+            water = ee_module.ImageCollection("MODIS/006/MOD44W").sort(
+                "system:time_start", False).first().select("water_mask").bitwiseAnd(1).eq(1)
+            for polarization in ("VV", "VH"):
+                collection = (ee_module.ImageCollection("COPERNICUS/S1_GRD")
+                    .filterBounds(region)
+                    .filterDate(day, (datetime.fromisoformat(day)+timedelta(days=1)).date().isoformat())
+                    .filter(ee_module.Filter.eq("instrumentMode","IW"))
+                    .filter(ee_module.Filter.listContains("transmitterReceiverPolarisation",polarization))
+                    .sort("system:time_start",False))
+                size = int(collection.size().getInfo())
+                if size == 0:
+                    errors.append({"event_id":item.get("id"),
+                        "polarization":polarization,
+                        "error":"no Sentinel-1 IW scene intersects the event date/AOI for this polarization"})
+                    continue
+                image = ee_module.Image(collection.first())
+                backscatter = image.select(polarization).updateMask(water)
+                local_mean = backscatter.focal_mean(radius=150, units="meters")
+                local_std = backscatter.reduceNeighborhood(ee_module.Reducer.stdDev(),
+                    ee_module.Kernel.square(radius=5,units="pixels"))
+                contrast = backscatter.subtract(local_mean).divide(local_std.max(0.1)).rename("local_contrast")
+                stats = contrast.reduceRegion(reducer=ee_module.Reducer.max(),geometry=region,
+                    scale=40,maxPixels=100000)
+                peak = stats.get("local_contrast").getInfo()
+                thumb = contrast.visualize(min=0,max=5,palette=["081b2c","2a7f9e","f6c85f","ffffff"]).getThumbURL({
+                    "region":region,"dimensions":512,"format":"png"})
+                folder = Path(chip_dir); folder.mkdir(parents=True,exist_ok=True)
+                filename = f"gee_{len(verifications)+1:02d}_{polarization}_{int((lon+180)*1000)}_{int((lat+90)*1000)}.png"
+                target = folder / filename
+                with urllib.request.urlopen(thumb,timeout=45) as response:
+                    target.write_bytes(response.read())
+                meta = image.toDictionary(["system:id","system:time_start","orbitProperties_pass",
+                    "transmitterReceiverPolarisation","instrumentMode"]).getInfo()
+                verifications.append({"status":"review_candidate","event":item,"latitude":lat,"longitude":lon,
+                    "scene_id":meta.get("system:id"),"acquisition_time":datetime.fromtimestamp(
+                        meta["system:time_start"]/1000,timezone.utc).isoformat() if meta.get("system:time_start") else None,
+                    "orbit_pass":meta.get("orbitProperties_pass"),
+                    "polarization":polarization,"scene_polarizations":meta.get("transmitterReceiverPolarisation"),
+                    "ee_asset":"COPERNICUS/S1_GRD","local_contrast_peak":peak,
+                    "thumbnail_path":str(target).replace("\\\\","/"),
+                    "thumbnail_url":"data/sar_chips/"+filename,
+                    "source_url":"https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
+                    "water_mask":"MODIS/006/MOD44W water_mask bit 0 (global, historical 250m)",
+                    "interpretation":"Water-masked local-contrast research indicator; not a confirmed vessel detection.",
+                    "human_review_required":True})
         except Exception as exc:
             errors.append({"event_id":item.get("id"),"error":f"{type(exc).__name__}: {exc}"})
     final_status = ("partial" if verifications and errors else "success" if verifications
