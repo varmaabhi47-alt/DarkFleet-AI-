@@ -22,7 +22,7 @@ The MOD44W mask is a historical 250 m global land/water mask. Coastal pixels, po
 
 ## Secrets and repository variables
 
-Add these under **GitHub repository → Settings → Secrets and variables → Actions**:
+Before adding the token, confirm GFW eligibility: its current terms require an organization-backed application. Add these under **GitHub repository → Settings → Secrets and variables → Actions** only after GFW issues an authorized API token:
 
 | Name | Type | Required | Purpose |
 |---|---|---:|---|
@@ -36,7 +36,7 @@ Only the ten highest research-priority vessel candidates receive API-backed brie
 - `LLM_API_URL`: OpenAI-compatible chat completions URL or Gemini `generateContent` URL. For a Gemini model URL, use `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`.
 - `LLM_MODEL`: model name (required when the URL contains `{model}`).
 
-Do not put tokens or private keys in source files, the dashboard, committed configuration, issue comments, or workflow logs. The pipeline never publishes credentials.
+Do not put tokens or private keys in source files, the dashboard, committed configuration, issue comments, or workflow logs. GFW tokens are personal to the authorized account and must never be shared or exposed in the public website. The pipeline never publishes credentials.
 
 ## Enable GitHub Pages and run
 
