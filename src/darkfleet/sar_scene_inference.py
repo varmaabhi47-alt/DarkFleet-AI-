@@ -13,16 +13,6 @@ def infer_sentinel1_scene(input_raster, checkpoint_path, output_path, *,
                           tile_size=512, overlap=64, batch_size=2,
                           score_floor=0.05, nms_iou=0.3, device="auto", polarization=None,
                           max_tiles=20000):
-    try:
-        import numpy as np
-        import rasterio
-        import torch
-        from rasterio.windows import Window
-        from rasterio.warp import transform as reproject
-        from torchvision.models.detection import fasterrcnn_mobilenet_v3_large_fpn
-        from torchvision.ops import nms
-    except ImportError as exc:
-        raise RuntimeError("Install optional dependencies: pip install -e '.[sar-ml]'") from exc
     source=Path(input_raster).expanduser().resolve()
     checkpoint_file=Path(checkpoint_path).expanduser().resolve()
     output=Path(output_path).expanduser()
@@ -35,6 +25,16 @@ def infer_sentinel1_scene(input_raster, checkpoint_path, output_path, *,
         raise ValueError("overlap must be an integer from 0 to less than half tile_size")
     if not math.isfinite(score_floor) or not 0<=score_floor<=1: raise ValueError("score_floor must be in [0,1]")
     if not math.isfinite(nms_iou) or not 0<nms_iou<=1: raise ValueError("nms_iou must be in (0,1]")
+    try:
+        import numpy as np
+        import rasterio
+        import torch
+        from rasterio.windows import Window
+        from rasterio.warp import transform as reproject
+        from torchvision.models.detection import fasterrcnn_mobilenet_v3_large_fpn
+        from torchvision.ops import nms
+    except ImportError as exc:
+        raise RuntimeError("Install optional dependencies: pip install -e '.[sar-ml]'") from exc
     selected=("cuda" if torch.cuda.is_available() else "cpu") if device=="auto" else device
     if selected not in ("cpu","cuda") or (selected=="cuda" and not torch.cuda.is_available()):
         raise ValueError("device must be auto/cpu/cuda and requested accelerator must exist")
