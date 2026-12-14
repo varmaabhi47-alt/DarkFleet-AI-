@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from darkfleet.satellite.gfw import fetch_sar_unmatched, fetch_events, _bbox
 
 class Response:
-    def __init__(self,data): self.data=json.dumps(data).encode()
+    def __init__(self,data,headers=None): self.data=json.dumps(data).encode(); self.headers=headers or {}
     def __enter__(self): return self
     def __exit__(self,*args): return False
     def read(self): return self.data
@@ -24,7 +24,7 @@ class GFWTests(unittest.TestCase):
             seen["url"]=req.full_url
             seen["body"]=json.loads(req.data)
             return Response({"entries":[{"public-global-sar-presence:latest":[
-                {"date":"2026-12-01 10:00","detections":3,"lat":24.5,"lon":56.5}]}]})
+                {"date":"2026-12-01 10:00","detections":3,"lat":24.5,"lon":56.5}]}]}, headers={"x-ratelimit-daily-remaining-requests":"49990"})
         result=fetch_sar_unmatched([55,23,58,27],days=3,token="secret",
             now=datetime(2026,12,14,tzinfo=timezone.utc),opener=opener)
         row=result["records"][0]
@@ -32,6 +32,7 @@ class GFWTests(unittest.TestCase):
         self.assertEqual(row["coordinate_semantics"],"aggregated_grid_cell_centre")
         self.assertEqual(row["detections"],3)
         self.assertIn("source_url",row);self.assertIn("retrieved_at",row)
+        self.assertEqual(result["rate_limit"]["x-ratelimit-daily-remaining-requests"],49990)
         self.assertIsInstance(seen["body"]["geojson"],str)
         self.assertIn("matched",seen["url"])
 
