@@ -181,9 +181,14 @@ def _credentials_with_env(ee: Any, project: str, env: dict[str,str]) -> None:
         info=json.loads(raw); email=email or info.get("client_email")
         if not email: raise GEEError("service-account JSON missing client_email")
         ee.Initialize(ee.ServiceAccountCredentials(email,key_data=raw),project=project)
+    elif email and env.get("GEE_SERVICE_ACCOUNT_KEY"):
+        private_key=env["GEE_SERVICE_ACCOUNT_KEY"].replace("\\n","\n")
+        key_data=json.dumps({"type":"service_account","client_email":email,
+            "private_key":private_key,"token_uri":"https://oauth2.googleapis.com/token"})
+        ee.Initialize(ee.ServiceAccountCredentials(email,key_data=key_data),project=project)
     elif email and env.get("GOOGLE_APPLICATION_CREDENTIALS"):
         ee.Initialize(ee.ServiceAccountCredentials(email,env["GOOGLE_APPLICATION_CREDENTIALS"]),project=project)
-    else: raise GEEError("GEE service-account credentials are not configured")
+    else: raise GEEError("Configure GEE_SERVICE_ACCOUNT_JSON or GEE_SERVICE_ACCOUNT_EMAIL plus GEE_SERVICE_ACCOUNT_KEY")
 
 def _write(value: dict[str,Any], path: str | Path) -> None:
     target=Path(path); target.parent.mkdir(parents=True,exist_ok=True)
