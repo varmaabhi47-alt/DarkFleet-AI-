@@ -81,7 +81,7 @@ def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | 
         raise ValueError("days must be between 1 and 30")
     box = _bbox(bbox)
     end = (now or datetime.now(timezone.utc)).date()
-    start = end - timedelta(days=int(days))
+    start = end - timedelta(days=int(days)-1)
     params = urllib.parse.urlencode([
         ("spatial-resolution","HIGH"),("temporal-resolution","HOURLY"),
         ("datasets[0]",SAR_DATASET),("date-range",f"{start.isoformat()},{(end + timedelta(days=1)).isoformat()}"),
@@ -122,7 +122,7 @@ def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | 
 def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = None,
                  page_size: int = 100, max_pages: int = 5,
                  opener: Callable = urllib.request.urlopen) -> dict[str, Any]:
-    token = token or os.getenv("GFW_API_TOKEN")
+    token = os.getenv("GFW_API_TOKEN") if token is None else token
     if not token:
         return {"status":"skipped_missing_credentials","source":"Global Fishing Watch API v3",
                 "records":[],"error":{"reason":"GFW_API_TOKEN is not configured"}}
@@ -151,7 +151,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
                     all_records.append({**row,"record_type":kind,"source_dataset":dataset,
                         "source_url":url,"retrieved_at":_utc_now(),"api_version":API_VERSION,
                         "query_bbox":box,"query_start_date":start.isoformat(),
-                        "query_end_date_exclusive":end.isoformat()})
+                        "query_end_date_exclusive":(end + timedelta(days=1)).isoformat()})
             next_offset = payload.get("nextOffset")
             page_status.append({"type":kind,"page":page+1,"offset":offset,"returned":len(entries)})
             if next_offset is None or not entries or int(next_offset) <= offset:
@@ -160,7 +160,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
     event_status = "partial" if any(p.get("status")=="error" for p in page_status) else "success"
     return {"status":event_status,"source":"Global Fishing Watch API v3 Events",
         "api_version":API_VERSION,"retrieved_at":_utc_now(),"query":{"bbox":box,
-        "start_date":start.isoformat(),"end_date_exclusive":end.isoformat()},
+        "start_date":start.isoformat(),"end_date_exclusive":(end + timedelta(days=1)).isoformat()},
         "pages":page_status,"records":all_records,"record_count":len(all_records),
         "error": next((p for p in page_status if p.get("status")=="error"),None),
         "limitations":["Events are model-derived research indicators and require contextual review.",
