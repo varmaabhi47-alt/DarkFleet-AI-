@@ -408,10 +408,9 @@ def main(argv: list[str] | None = None) -> int:
             result = fetch_all(args.bbox, args.days)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             with args.output.open("w", encoding="utf-8") as handle:
-                if not result.get("records"):
-                    handle.write(json.dumps({"_meta": True, "status": result.get("status"),
-                        "retrieved_at": result.get("retrieved_at"), "sources": result.get("sources"),
-                        "error": result.get("error")}, ensure_ascii=False) + "\\n")
+                handle.write(json.dumps({"_meta": True, "status": result.get("status"),
+                    "retrieved_at": result.get("retrieved_at"), "sources": result.get("sources"),
+                    "error": result.get("error")}, ensure_ascii=False) + "\\n")
                 for row in result.get("records", []):
                     handle.write(json.dumps(row, ensure_ascii=False) + "\\n")
             count = result.get("record_count", 0)
@@ -422,13 +421,15 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "build-report":
             from darkfleet.reports.builder import build_report
             rows = []
+            gfw_status = "not_run"
             with args.gfw_jsonl.open("r", encoding="utf-8") as handle:
                 for line in handle:
                     if line.strip():
                         row = json.loads(line)
-                        if not row.get("_meta"): rows.append(row)
+                        if row.get("_meta"): gfw_status = row.get("status", "error")
+                        else: rows.append(row)
             gee_data = json.loads(args.gee_json.read_text(encoding="utf-8")) if args.gee_json and args.gee_json.exists() else None
-            result = build_report(gfw={"status":"success","records":rows}, gee=gee_data,
+            result = build_report(gfw={"status":gfw_status,"records":rows}, gee=gee_data,
                                   sanctions_files=args.sanctions_file, output=args.output)
             count = len(rows)
         elif args.command == "resolve-identities":
