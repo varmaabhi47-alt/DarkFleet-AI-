@@ -45,6 +45,11 @@ class AISNormalizationTests(unittest.TestCase):
         result = normalize_ais_observations([row])
         self.assertIn("missing_or_invalid_source_url", result["rejected_observations"][0]["reasons"])
 
+    def test_rejects_malformed_url_authority_without_crashing(self):
+        for bad_url in ("https://[broken", "https://example.com:bad"):
+            result = normalize_ais_observations([dict(self.base, source_url=bad_url)])
+            self.assertIn("missing_or_invalid_source_url", result["rejected_observations"][0]["reasons"])
+
     def test_flags_clock_skew_without_clamping_latency(self):
         row = dict(self.base, received_at="2025-12-31T23:59:00Z")
         result = normalize_ais_observations([row])
