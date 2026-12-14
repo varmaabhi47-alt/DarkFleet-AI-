@@ -13,6 +13,9 @@ from darkfleet.satellite.gee_sar import verify_events
 from darkfleet.reports.builder import build_report
 from darkfleet.reports.ai_brief import generate_brief
 
+def stage(message: str) -> None:
+    print(f"[{datetime.now(timezone.utc).isoformat()}] {message}", flush=True)
+
 def write_json(path:Path,data:dict)->None:
     path.parent.mkdir(parents=True,exist_ok=True)
     path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -29,6 +32,7 @@ def main()->int:
         ("eu","ingest-eu-xml",data/"eu_financial_sanctions.jsonl"),
     ]
     sanction_paths=[]
+    stage("Starting four independent sanctions-feed ingestions")
     def ingest_sanction(item):
         name,command,path=item
         started_at=time.monotonic()
@@ -50,12 +54,14 @@ def main()->int:
     # keep GFW requests sequential below to respect its API quota and rate limits.
     with ThreadPoolExecutor(max_workers=4) as pool:
         sanction_results=list(pool.map(ingest_sanction,sanctions))
+    stage("Sanctions-feed workers returned; recording per-source outcomes")
     for name,path,state,detail,latency in sanction_results:
         status["sources"][name]={"status":state,"completed_at":datetime.now(timezone.utc).isoformat(),
                                  "output":str(path.relative_to(ROOT)),"detail":detail,
                                  "latency_seconds":latency}
         if state=="success": sanction_paths.append(path)
         else: status["errors"].append({"source":name,"reason":detail or "Ingestion failed or produced no data."})
+    stage("Starting bounded GFW regional collection")
     config=json.loads((ROOT/"config/maritime_regions.json").read_text(encoding="utf-8"))
     gfw_started=time.monotonic()
     gfw_results=[];gfw_sources={};gfw_states=[]
@@ -108,6 +114,7 @@ def main()->int:
         "rate_limit":gfw_rate_limits}
     if gfw_state != "success":
         status["errors"].append({"source":"gfw","detail":"Primary GFW feed is not fully available: "+gfw_state})
+    stage(f"GFW collection finished with status={gfw_state}, records={len(gfw_results)}")
     gee_started=time.monotonic()
     gee=verify_events(data/"gfw_events.jsonl",max_chips=int(os.getenv("GEE_MAX_CHIPS","10")),
         output=data/"gee_verifications.json",chip_dir=ROOT/"site/data/sar_chips")
@@ -115,8 +122,11 @@ def main()->int:
         "completed_at":gee.get("retrieved_at") or gee.get("checked_at"),"error":gee.get("error"),
         "latency_seconds":round(time.monotonic()-gee_started,2)}
     if gee.get("status") in {"error","partial"}: status["errors"].append({"source":"gee","detail":gee.get("error") or gee.get("errors")})
+    stage(f"GEE verification finished with status={gee.get('status')}")
+    stage("Building evidence report")
     report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
+    stage("Evidence report built; starting bounded AI brief enrichment")
     brief_started=time.monotonic()
     briefs=[];brief_errors=[]
     max_briefs=max(0,min(int(os.getenv("LLM_MAX_BRIEFS","10")),50))
@@ -143,13 +153,14 @@ def main()->int:
         "completed_at":datetime.now(timezone.utc).isoformat(),
         "latency_seconds":round(time.monotonic()-brief_started,2)}
     if brief_errors: status["errors"].append({"source":"ai_briefs","detail":brief_errors})
+    stage(f"AI brief enrichment finished with status={ai_status}, briefs={len(briefs)}")
     status["completed_at"]=datetime.now(timezone.utc).isoformat()
     status["overall"]="partial" if status["errors"] or any(v["status"] in {"error","partial"} for v in status["sources"].values()) else "success"
     report["pipeline_status"]={"overall":status["overall"],"sources":status["sources"],
         "errors":status["errors"],"started_at":status["started_at"],"completed_at":status["completed_at"]}
     write_json(ROOT/"site/data/latest_report.json",report)
     write_json(ROOT/"site/data/pipeline_status.json",status)
-    print(json.dumps(status,indent=2))
+    print(json.dumps(status,indent=2), flush=True)
     return 0
 
 if __name__=="__main__":
