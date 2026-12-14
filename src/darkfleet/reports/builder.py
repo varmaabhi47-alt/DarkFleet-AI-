@@ -59,13 +59,16 @@ def build_report(*,gfw:dict[str,Any]|None=None,gee:dict[str,Any]|None=None,
             "longitude":(item.get("position") or {}).get("lon"),
             "source_url":item.get("source_url"),"retrieved_at":item.get("retrieved_at"),
             "sanctions_matches":matches,
+            "evidence_links":sorted(set([item.get("source_url")] + [
+                link for match in matches for link in match.get("evidence_links",[])
+                if isinstance(link,str)]) - {None}),
             "risk_flags":["potential_sanctions_identity_match"] if matches else ["GFW_event_for_human_review"],
             "confidence_score":max([m["confidence_score"] for m in matches],default=None),
             "match_tier":matches[0]["match_tier"] if matches else None,
             "human_review_required":True})
     verifications=(gee or {}).get("verifications",[])
     report={"schema_version":"1.0","generated_at":datetime.now(timezone.utc).isoformat(),
-        "pipeline_status":{"overall":"partial" if errors or any(v not in {"success","not_run","skipped_missing_credentials"} for v in statuses.values()) else "success",
+        "pipeline_status":{"overall":"partial" if errors or any(v not in {"success","success_no_candidates","not_run","skipped_missing_credentials"} for v in statuses.values()) else "success",
             "sources":statuses,"errors":errors,"source_counts":{"gfw_records":len(records),"gee_chips":len(verifications),
             "sanctions_records":len(sanctions)}},
         "events":records,"flagged_vessels":flagged,"sar_verifications":verifications,
