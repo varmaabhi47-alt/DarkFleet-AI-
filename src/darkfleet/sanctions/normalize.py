@@ -95,8 +95,10 @@ def normalize_uk_row(
     retrieved_at: str | None = None,
 ) -> dict[str, Any]:
     """Normalize one row from the official UK Sanctions List CSV."""
-    subject_type = _first(row, "Individual, Entity, Ship")
-    is_ship = (subject_type or "").strip().lower() == "ship"
+    # Current UKSL exports use "Type of entity"; retain compatibility with
+    # older exports that used "Individual, Entity, Ship".
+    subject_type = _first(row, "Type of entity", "Individual, Entity, Ship")
+    is_ship = (subject_type or "").strip().lower() in {"ship", "vessel"}
     name = _first(row, "Name 6", "Name 1", "Name")
     if not is_ship:
         # Name 6 is a surname for individual records, not a complete name.
