@@ -46,6 +46,7 @@ class IdentityGraphTests(unittest.TestCase):
         ]
         graph = build_relationship_graph(rows)
         self.assertEqual(len(graph["unresolved_name_only_parties"]), 2)
+        self.assertNotEqual(graph["edges"][0]["to_node"], graph["edges"][1]["to_node"])
         self.assertEqual(graph["summary"]["node_count"], 1)
 
     def test_invalid_timestamp_is_rejected(self):
