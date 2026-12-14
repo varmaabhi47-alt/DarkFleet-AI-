@@ -11,7 +11,7 @@ from typing import Any, Mapping, Sequence
 from urllib.request import Request, urlopen
 
 
-CDSE_STAC_SEARCH_URL = "https://stac.opensearch.dataspace.copernicus.eu/v1/search"
+CDSE_STAC_SEARCH_URL = "https://stac.dataspace.copernicus.eu/v1/search"
 SENTINEL1_GRD_COLLECTION = "sentinel-1-grd"
 USER_AGENT = "DarkFleet-AI/0.1 (open-source maritime compliance research)"
 
