@@ -26,6 +26,7 @@ from darkfleet.satellite_match import match_ais_to_sentinel1_scenes
 from darkfleet.satellite_download import download_sentinel1_product
 from darkfleet.sar_preprocess import write_sentinel1_grd_graph
 from darkfleet.sar_execute import run_sentinel1_snap_graph
+from darkfleet.sar_qa import inspect_sentinel1_raster
 
 
 def download_text(url: str) -> str:
@@ -179,6 +180,10 @@ def main(argv: list[str] | None = None) -> int:
     sarexec.add_argument("--gpt-executable", default="gpt", help="SNAP GPT executable or absolute path")
     sarexec.add_argument("--timeout-seconds", type=int, default=7200, help="Execution timeout, 1-86400 seconds")
 
+    sarqa = sub.add_parser("inspect-sentinel1-raster", help="Inspect GeoTIFF metadata before SAR analysis; does not read pixels")
+    sarqa.add_argument("--input", type=Path, required=True, help="Processed Sentinel-1 GeoTIFF")
+    sarqa.add_argument("--output", type=Path, default=Path("data/processed/sar_raster_qa.json"))
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -255,7 +260,14 @@ def main(argv: list[str] | None = None) -> int:
                 timeout_seconds=args.timeout_seconds,
             )
             count = result["output_bytes"]
-        elif args.command == "compare-sentinel1-ais":
+        elif args.command == "inspect-sentinel1-raster":
+            result = inspect_sentinel1_raster(args.input)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = result["band_count"]
+        elif args.command == "inspect-sentinel1-raster":
+        print(f"Inspected GeoTIFF metadata ({count} bands); pixel data and scientific quality not validated; report {args.output}")
+    elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
