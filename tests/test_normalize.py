@@ -74,9 +74,9 @@ class NormalizeTests(unittest.TestCase):
 
     def test_uk_csv_ingestion_skips_report_date_preamble(self):
         csv_text = (
-            "Report Date: 14-Dec-2026\\n"
-            'Unique ID,"Individual, Entity, Ship",Name 6,IMO number,Regime Name\\n'
-            "UKTEST-003,Ship,SYNTHETIC TEST TANKER,1234567,Test Regime\\n"
+            "Report Date: 14-Dec-2026\n"
+            'Unique ID,"Individual, Entity, Ship",Name 6,IMO number,Regime Name\n'
+            "UKTEST-003,Ship,SYNTHETIC TEST TANKER,1234567,Test Regime\n"
         )
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "uk.jsonl"
@@ -92,7 +92,7 @@ class NormalizeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "uk.jsonl"
             with patch("darkfleet.sanctions.cli.download_text",
-                       return_value="Report Date: today\\nwrong,header\\nvalue,here\\n"):
+                       return_value="Report Date: today\nwrong,header\nvalue,here\n"):
                 with self.assertRaisesRegex(ValueError, "documented UKSL schema"):
                     ingest_csv("uk_sanctions_list", "GB", "https://example.invalid/uk.csv",
                         output, normalizer=normalize_uk_row, skip_report_date=True)
