@@ -308,12 +308,15 @@ def main(argv: list[str] | None = None) -> int:
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["band_count"]
         elif args.command == "detect-sentinel1-cfar":
-            result = detect_sentinel1_cfar(
-                args.input, args.output, band=args.band, pfa=args.pfa,
-                guard_cells=args.guard_cells, reference_cells=args.reference_cells,
-                max_pixels=args.max_pixels, max_candidates=args.max_candidates,
-                min_cluster_pixels=args.min_cluster_pixels, scene_id=args.scene_id,
-            )
+            detector_options = {
+                "band": args.band, "pfa": args.pfa,
+                "guard_cells": args.guard_cells, "reference_cells": args.reference_cells,
+                "max_pixels": args.max_pixels, "max_candidates": args.max_candidates,
+                "min_cluster_pixels": args.min_cluster_pixels,
+            }
+            if args.scene_id is not None:
+                detector_options["scene_id"] = args.scene_id
+            result = detect_sentinel1_cfar(args.input, args.output, **detector_options)
             count = result["cluster_count"]
         elif args.command == "evaluate-sentinel1-cfar":
             result = evaluate_sar_candidates(
