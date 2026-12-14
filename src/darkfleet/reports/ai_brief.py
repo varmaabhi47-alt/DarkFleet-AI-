@@ -1,6 +1,6 @@
 """Evidence-constrained optional AI brief with deterministic no-key fallback."""
 from __future__ import annotations
-import json, os, urllib.request
+import json, os, urllib.request, urllib.parse
 from pathlib import Path
 from typing import Any
 
@@ -29,16 +29,25 @@ def generate_brief(vessel: dict[str,Any], *, api_key: str|None=None, api_url: st
     prompt=("Write one concise paragraph using only the JSON evidence below. Do not infer missing facts. "
             "Include source URLs inline. State uncertainty. End with this exact disclaimer: "+DISCLAIMER+
             "\nEvidence JSON:\n"+evidence)
-    payload={"model":model,"messages":[{"role":"system","content":"You are a cautious maritime compliance research assistant. Never make legal determinations."},
-        {"role":"user","content":prompt}],"temperature":0}
-    req=urllib.request.Request(url,data=json.dumps(payload).encode(),headers={
-        "Authorization":"Bearer "+key,"Content-Type":"application/json","Accept":"application/json"})
+    is_gemini = "generativelanguage.googleapis.com" in url
+    if is_gemini:
+        if "{model}" in url: url=url.replace("{model}",model)
+        if "key=" not in url: url += ("&" if "?" in url else "?")+"key="+urllib.parse.quote(key)
+        payload={"system_instruction":{"parts":[{"text":"You are a cautious maritime compliance research assistant. Never make legal determinations."}]},
+            "contents":[{"role":"user","parts":[{"text":prompt}]}],"generationConfig":{"temperature":0}}
+        headers={"Content-Type":"application/json","Accept":"application/json"}
+    else:
+        payload={"model":model,"messages":[{"role":"system","content":"You are a cautious maritime compliance research assistant. Never make legal determinations."},
+            {"role":"user","content":prompt}],"temperature":0}
+        headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","Accept":"application/json"}
+    req=urllib.request.Request(url,data=json.dumps(payload).encode(),headers=headers)
     try:
         with opener(req,timeout=45) as response: data=json.loads(response.read().decode())
-        text=data.get("choices",[{}])[0].get("message",{}).get("content")
+        text=(data.get("candidates",[{}])[0].get("content",{}).get("parts",[{}])[0].get("text")
+              if is_gemini else data.get("choices",[{}])[0].get("message",{}).get("content"))
         if not isinstance(text,str) or not text.strip(): raise ValueError("LLM response has no message content")
         if DISCLAIMER not in text: text=text.rstrip()+ " "+DISCLAIMER
-        return {"status":"success","provider":"openai_compatible","brief":text}
+        return {"status":"success","provider":"gemini" if is_gemini else "openai_compatible","brief":text}
     except Exception as exc:
         return {"status":"fallback_upstream_error","provider":"deterministic",
                 "error":f"{type(exc).__name__}: {exc}","brief":deterministic_brief(vessel)}
