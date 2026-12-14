@@ -37,6 +37,7 @@ from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predic
 from darkfleet.sar_vessel_intel import associate_cfar_candidates_with_ais
 from darkfleet.sar_metadata import extract_sentinel1_acquisition_time
 from darkfleet.sar_pipeline import run_sentinel1_scene_pipeline
+from darkfleet.safe_archive import extract_sentinel1_safe_archive, write_extraction_report
 
 
 def download_text(url: str) -> str:
@@ -172,6 +173,14 @@ def main(argv: list[str] | None = None) -> int:
     satdownload.add_argument("--product-name", required=True, help="Exact product name, normally the STAC item id")
     satdownload.add_argument("--output", type=Path, required=True, help="New output path; existing files are never overwritten")
     satdownload.add_argument("--max-bytes", type=int, default=2 * 1024 * 1024 * 1024, help="Maximum download size (default 2 GiB)")
+
+    safeextract = sub.add_parser("extract-sentinel1-safe", help="Safely extract a Sentinel-1 SAFE ZIP with bounded expansion and manifest validation")
+    safeextract.add_argument("--archive", type=Path, required=True)
+    safeextract.add_argument("--output-dir", type=Path, required=True)
+    safeextract.add_argument("--max-uncompressed-bytes", type=int, default=20 * 1024 * 1024 * 1024)
+    safeextract.add_argument("--max-files", type=int, default=100000)
+    safeextract.add_argument("--max-compression-ratio", type=float, default=500.0)
+    safeextract.add_argument("--report", type=Path, default=Path("data/processed/safe_extraction.json"))
 
     sarprep = sub.add_parser("prepare-sentinel1-snap", help="Generate an ESA SNAP GPT graph for an extracted Sentinel-1 SAFE product; does not run SNAP")
     sarprep.add_argument("--manifest", type=Path, required=True, help="Path to manifest.safe inside the extracted SAFE product")
@@ -366,6 +375,15 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "download-sentinel1":
             result = download_sentinel1_product(args.product_name, args.output, max_bytes=args.max_bytes)
             count = result["bytes"]
+        elif args.command == "extract-sentinel1-safe":
+            result = extract_sentinel1_safe_archive(
+                args.archive, args.output_dir,
+                max_uncompressed_bytes=args.max_uncompressed_bytes,
+                max_files=args.max_files,
+                max_compression_ratio=args.max_compression_ratio,
+            )
+            write_extraction_report(result, args.report)
+            count = result["file_count"]
         elif args.command == "prepare-sentinel1-snap":
             result = write_sentinel1_grd_graph(
                 args.manifest, args.output_geotiff, args.graph,
@@ -612,6 +630,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Discovered {count} Sentinel-1 GRD catalogue items (metadata only) into {args.output}")
     elif args.command == "download-sentinel1":
         print(f"Downloaded {count} bytes from CDSE to {args.output}; SHA-256 {result['sha256']}")
+    elif args.command == "extract-sentinel1-safe":
+        print("Extracted " + str(count) + " files; SAFE manifest verified at " + result["manifest_path"] + "; report " + str(args.report))
     elif args.command == "prepare-sentinel1-snap":
         print(f"Created SNAP graph {args.graph}; not executed. Output target: {args.output_geotiff}")
     elif args.command == "run-sentinel1-snap":
