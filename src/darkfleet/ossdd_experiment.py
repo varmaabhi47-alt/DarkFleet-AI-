@@ -101,8 +101,20 @@ def _train_one(dataset_root: Path, train_path: Path, val_path: Path, out_dir: Pa
 
     train_doc = _read_manifest(train_path, "train", polarization)
     val_doc = _read_manifest(val_path, "val", polarization)
-    if len(train_doc["images"]) > max_images or len(val_doc["images"]) > max_images:
-        raise ValueError(f"{polarization}: image count exceeds max_images={max_images}")
+    train_available, val_available = len(train_doc["images"]), len(val_doc["images"])
+
+    def bounded_subset(doc):
+        # Deterministic, polarization-independent ordering. VV and VH have already
+        # passed paired-membership validation, so both runs select the same chips.
+        ordered = sorted(doc["images"], key=lambda item: _pair_key(item["file_name"]))
+        selected = ordered[:max_images]
+        selected_ids = {item["id"] for item in selected}
+        return {**doc, "images": selected,
+                "annotations": [a for a in doc.get("annotations", [])
+                                if a["image_id"] in selected_ids]}
+
+    train_doc = bounded_subset(train_doc)
+    val_doc = bounded_subset(val_doc)
     root = dataset_root.resolve()
     for doc in (train_doc, val_doc):
         for image in doc["images"]:
