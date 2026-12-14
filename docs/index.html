@@ -26,7 +26,7 @@ main{max-width:1050px;margin:auto;padding:0 14px 40px}.panel{background:rgba(16,
 <label class="file">Choose JSON report<input id="report" type="file" accept=".json,application/json"></label>
 <span id="filename" class="hint">Nothing loaded yet</span>
 </div>
-<p class="hint">Supported: DarkFleet SAR–AIS association JSON and OSSDD detector inference JSON. Select a report exported from the pipeline.</p>
+<p class="hint">Supported: DarkFleet SAR–AIS association JSON, OSSDD chip inference JSON, and full-scene GeoJSON candidate exports. Select a report exported from the pipeline.</p>
 <div class="notice">Files are read locally in this browser and are not uploaded to a server. Map tiles, when available, are fetched from OpenStreetMap. Pixel-space detector boxes are never plotted as geographic coordinates.</div>
 </section>
 <section class="panel">
@@ -63,6 +63,14 @@ const lyr=initMap(),bounds=[];
 rows.innerHTML=a.length?'<div class="tablewrap"><table><thead><tr><th>Candidate</th><th>Coordinates</th><th>AIS evidence</th><th>Review</th></tr></thead><tbody>'+a.map((x,i)=>{const c=x.candidate_coordinate_wgs84||[],near=x.nearby_ais_reports||[],has=near.length>0;if(c.length>=2&&Number.isFinite(+c[0])&&Number.isFinite(+c[1])){bounds.push([+c[1],+c[0]]);if(lyr)L.marker([+c[1],+c[0]]).bindPopup('Candidate '+esc(x.candidate_id||i+1)+' · '+(has?'AIS report found':'No nearby AIS report in supplied data')).addTo(lyr);}return '<tr><td>'+esc(x.candidate_id||i+1)+'</td><td>'+esc(c.map(v=>Number(v).toFixed(5)).join(', '))+'</td><td class="'+(has?'good':'warn')+'">'+(has?near.length+' nearby report(s)':'No nearby report in supplied data')+(has?'<br><span class="muted">Nearest: '+esc(near[0].mmsi)+' · '+esc(near[0].distance_m)+' m</span>':'')+'</td><td>Human review</td></tr>';}).join('')+'</tbody></table></div>':'<div class="empty">No SAR candidate observations in this report.</div>';
 if(bounds.length&&lyr){map.fitBounds(bounds,{padding:[24,24],maxZoom:10});mapnote.textContent='Pins show candidate coordinates supplied in the report. A pin is not a confirmed vessel.';}else{mapnote.textContent='No valid WGS84 candidate coordinates were present; no geographic map can be drawn.';}
 }
+function renderSceneGeoJSON(d){
+const features=Array.isArray(d.features)?d.features:[],meta=d.darkfleet_metadata||{};
+kind.textContent='Full-scene ML candidates';cards([[features.length,'Geographic candidates'],[meta.tile_count??'—','Image tiles'],[meta.checkpoint_polarization||'—','Model polarization'],[meta.status||'—','Processing status']]);
+summary.textContent='Scene: '+(meta.input_raster||'—')+' · Checkpoint: '+(meta.checkpoint||'—')+' · NMS removed '+Math.max(0,(meta.raw_candidate_count||0)-features.length)+' overlapping candidates. Experimental research output; scores are not calibrated probabilities.';
+const lyr=initMap(),bounds=[];
+rows.innerHTML=features.length?'<div class="tablewrap"><table><thead><tr><th>Candidate</th><th>WGS84 (lon, lat)</th><th>Score</th><th>Pixel box (x1, y1, x2, y2)</th></tr></thead><tbody>'+features.slice(0,500).map((f,i)=>{const c=f.geometry&&f.geometry.type==='Point'?f.geometry.coordinates:[],p=f.properties||{};if(c.length>=2&&Number.isFinite(+c[0])&&Number.isFinite(+c[1])&&Math.abs(+c[0])<=180&&Math.abs(+c[1])<=90){bounds.push([+c[1],+c[0]]);if(lyr)L.circleMarker([+c[1],+c[0]],{radius:5}).bindPopup('Candidate '+esc(p.candidate_id||i+1)+' · score '+esc(p.score)).addTo(lyr);}return '<tr><td>'+esc(p.candidate_id||i+1)+'</td><td>'+esc(c.map(v=>Number(v).toFixed(5)).join(', '))+'</td><td>'+esc(Number(p.score).toFixed(3))+'</td><td>'+esc((p.bbox_pixel_xyxy||[]).map(v=>Number(v).toFixed(1)).join(', '))+'</td></tr>';}).join('')+'</tbody></table></div>':'<div class="empty">No full-scene candidates in this report.</div>';
+if(bounds.length&&lyr){map.fitBounds(bounds,{padding:[24,24],maxZoom:11});mapnote.textContent='Pins show georeferenced detector candidate centers from the input GeoTIFF. They are not confirmed vessels.';}else{mapnote.textContent='No valid WGS84 candidate points were present.';}
+}
 function renderInference(d){
 const p=Array.isArray(d.predictions)?d.predictions:[],info=d.info||{};
 kind.textContent='OSSDD detector inference';cards([[p.length,'Pixel-space boxes'],[d.image_count??'—','SAR chips'],[info.polarization||'—','Polarization'],[info.split||'—','Dataset split']]);
@@ -72,7 +80,7 @@ rows.innerHTML=p.length?'<div class="tablewrap"><table><thead><tr><th>Chip</th><
 }
 input.addEventListener('change',async()=>{
 const f=input.files&&input.files[0];if(!f)return;filename.textContent=f.name;
-try{const d=JSON.parse(await f.text());if(d&&Array.isArray(d.associations)){renderAssociation(d);}else if(d&&Array.isArray(d.predictions)&&d.info){renderInference(d);}else{throw new Error('Unsupported report. Choose a DarkFleet SAR–AIS association or OSSDD inference JSON.');}}
+try{const d=JSON.parse(await f.text());if(d&&Array.isArray(d.associations)){renderAssociation(d);}else if(d&&Array.isArray(d.predictions)&&d.info){renderInference(d);}else if(d&&d.type==='FeatureCollection'&&d.darkfleet_metadata&&Array.isArray(d.features)){renderSceneGeoJSON(d);}else{throw new Error('Unsupported report. Choose a DarkFleet association, OSSDD inference, or full-scene GeoJSON report.');}}
 catch(e){kind.textContent='Could not read report';cards([['—','Candidate count'],['—','AIS matches'],['—','Scene / split'],['—','Model / detector']]);summary.textContent=e.message;rows.textContent='No observations displayed.';initMap();mapnote.textContent='Load a supported report with geographic coordinates to show a map.';}
 });
 })();
