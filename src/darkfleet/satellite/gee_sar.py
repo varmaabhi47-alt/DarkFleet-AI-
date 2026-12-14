@@ -159,7 +159,8 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                     "thumbnail_path":"data/sar_chips/"+filename,
                     "thumbnail_url":"data/sar_chips/"+filename,
                     "source_url":"https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
-                    "water_mask":"MODIS/006/MOD44W water_mask bit 0 (global, historical 250m)",
+                    "water_mask":"MODIS/006/MOD44W water_mask bit 0 (global, 250m; archive ends 2015)",
+                    "water_mask_source_url":"https://developers.google.com/earth-engine/datasets/catalog/MODIS_006_MOD44W",
                     "interpretation":"Water-masked local-contrast research indicator; not a confirmed vessel detection.",
                     "human_review_required":True})
         except Exception as exc:
@@ -169,7 +170,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
     result = {"status":final_status,
         "retrieved_at":datetime.now(timezone.utc).isoformat(),"dataset":"COPERNICUS/S1_GRD",
         "verifications":verifications,"errors":errors,
-        "notice":"Non-commercial research use only. GEE Sentinel-1 GRD is preprocessed by Google to Sigma0 dB and terrain corrected, but not radiometrically terrain flattened; this is not ESA SNAP processing. MOD44W is a historical coarse water mask. Bright/local-contrast targets require human review and are not legal determinations."}
+        "notice":"Non-commercial research use only. GEE Sentinel-1 GRD is preprocessed by Google to Sigma0 dB and terrain corrected, but not radiometrically terrain flattened; this is not ESA SNAP processing. MOD44W is a historical coarse water mask (2000–2015 archive). Bright/local-contrast targets require human review and are not legal determinations."}
     _write(result,output)
     return result
 
