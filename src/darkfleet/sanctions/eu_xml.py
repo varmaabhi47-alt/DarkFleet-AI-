@@ -32,6 +32,15 @@ def _first_text(entry: ET.Element, *names: str) -> str | None:
                 return item.strip()
     return None
 
+def _first_attribute(entry: ET.Element, *names: str) -> str | None:
+    wanted = {name.casefold() for name in names}
+    for node in entry.iter():
+        for key, value in _attrs(node).items():
+            if key.casefold() in wanted and value.strip():
+                return value.strip()
+    return None
+
+
 def _subject_type(entry: ET.Element) -> tuple[str, str | None]:
     value = _first_text(entry, "subjectType", "subject_type", "typeOfSubject")
     if value is None:
@@ -70,7 +79,7 @@ def _record(entry: ET.Element, source_url: str, retrieved_at: str,
         "retrieved_at": retrieved_at,
         "source_generation_date": generation_date,
         "subject": {
-            "name": _first_text(entry, "wholeName", "whole_name", "name"),
+            "name": _first_text(entry, "wholeName", "whole_name", "name") or _first_attribute(entry, "wholeName", "name"),
             "authority_subject_type": kind,
             "raw_subject_type": raw_kind,
             "eu_reference_number": eu_ref,
