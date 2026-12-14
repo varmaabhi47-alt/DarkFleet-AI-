@@ -40,6 +40,31 @@ class AISNormalizationTests(unittest.TestCase):
         self.assertIn("missing_source_id", reasons)
         self.assertIn("missing_or_invalid_source_url", reasons)
 
+    def test_rejects_malformed_http_url(self):
+        row = dict(self.base, source_url="https:///missing-host")
+        result = normalize_ais_observations([row])
+        self.assertIn("missing_or_invalid_source_url", result["rejected_observations"][0]["reasons"])
+
+    def test_flags_clock_skew_without_clamping_latency(self):
+        row = dict(self.base, received_at="2025-12-31T23:59:00Z")
+        result = normalize_ais_observations([row])
+        normalized = result["observations"][0]
+        self.assertEqual(normalized["latency_seconds"], -60)
+        self.assertEqual(normalized["latency_status"], "clock_skew_or_future_position_timestamp")
+        self.assertEqual(result["summary"]["clock_skew_count"], 1)
+
+    def test_marks_exact_duplicate_reports_but_retains_them(self):
+        result = normalize_ais_observations([self.base, dict(self.base)])
+        self.assertEqual(result["summary"]["accepted_count"], 2)
+        self.assertEqual(result["summary"]["duplicate_count"], 1)
+        self.assertFalse(result["observations"][0]["duplicate_observation"])
+        self.assertTrue(result["observations"][1]["duplicate_observation"])
+
+    def test_rejects_invalid_received_timestamp_when_supplied(self):
+        row = dict(self.base, received_at="not-a-time")
+        result = normalize_ais_observations([row])
+        self.assertIn("invalid_received_at_timestamp", result["rejected_observations"][0]["reasons"])
+
     def test_accepts_valid_longitude_boundaries(self):
         row = dict(self.base, latitude=90, longitude=180)
         self.assertEqual(normalize_ais_observations([row])["summary"]["accepted_count"], 1)
