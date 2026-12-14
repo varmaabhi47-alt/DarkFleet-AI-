@@ -61,7 +61,7 @@ function render(){
  const events=report.events||[],cells=events.filter(x=>x.record_type==='sar_unmatched_grid_cell'),vessels=report.flagged_vessels||[],chips=report.sar_verifications||[];
  $('m-events').textContent=events.length;$('m-vessels').textContent=vessels.length;$('m-sar').textContent=cells.length;$('m-chips').textContent=chips.length;
  const status=report.pipeline_status||{};$('health').replaceChildren(pill('Pipeline',status.overall||'unknown',status.overall));
- $('source-health').replaceChildren(...Object.entries(status.sources||{}).map(([k,v])=>pill(k,typeof v==='object'?v.status:v)));
+ $('source-health').replaceChildren(...Object.entries(status.sources||{}).map(([k,v])=>pill(k+(typeof v==='object'&&v.latency_seconds!=null?' · '+v.latency_seconds+'s':''),typeof v==='object'?v.status:v)));
  $('generated').textContent='Generated: '+(report.generated_at||'not available')+' · '+(status.completed_at||'completion time unavailable');
  const chipFor=e=>chips.find(c=>c.event?.id&&e.id&&c.event.id===e.id)||chips.find(c=>{
   const a=c.event||{},p=a.position||{};
