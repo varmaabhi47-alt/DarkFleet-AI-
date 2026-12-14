@@ -36,6 +36,7 @@ from darkfleet.ossdd_training import train_ossdd_detector
 from darkfleet.ossdd_inference import run_ossdd_inference, evaluate_ossdd_predictions
 from darkfleet.sar_vessel_intel import associate_cfar_candidates_with_ais
 from darkfleet.sar_metadata import extract_sentinel1_acquisition_time
+from darkfleet.sar_pipeline import run_sentinel1_scene_pipeline
 
 
 def download_text(url: str) -> str:
@@ -215,6 +216,23 @@ def main(argv: list[str] | None = None) -> int:
     sarais.add_argument("--time-tolerance-minutes", type=float, default=15.0)
     sarais.add_argument("--output", type=Path, default=Path("data/processed/sar_ais_associations.json"))
 
+    sarpipeline = sub.add_parser("run-sentinel1-scene-pipeline", help="Run local SAFE -> SNAP -> raster QA -> CFAR -> AIS association workflow")
+    sarpipeline.add_argument("--manifest", type=Path, required=True, help="Extracted Sentinel-1 SAFE manifest.safe")
+    sarpipeline.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL input")
+    sarpipeline.add_argument("--work-dir", type=Path, required=True, help="New or empty output directory")
+    sarpipeline.add_argument("--map-projection", required=True, help="Projected EPSG CRS suitable for this scene")
+    sarpipeline.add_argument("--polarizations", default="VV,VH")
+    sarpipeline.add_argument("--dem-name", default="Copernicus 30m Global DEM")
+    sarpipeline.add_argument("--gpt-executable", default="gpt")
+    sarpipeline.add_argument("--timeout-seconds", type=int, default=7200)
+    sarpipeline.add_argument("--band", type=int, default=1)
+    sarpipeline.add_argument("--pfa", type=float, default=1e-6)
+    sarpipeline.add_argument("--guard-cells", type=int, default=2)
+    sarpipeline.add_argument("--reference-cells", type=int, default=8)
+    sarpipeline.add_argument("--max-pixels", type=int, default=1000000)
+    sarpipeline.add_argument("--max-distance-m", type=float, default=1000.0)
+    sarpipeline.add_argument("--time-tolerance-minutes", type=float, default=15.0)
+
     sareval = sub.add_parser("evaluate-sentinel1-cfar", help="Evaluate one scene's GeoJSON candidates against labelled vessel-centre points")
     sareval.add_argument("--predictions", type=Path, required=True, help="CFAR candidate GeoJSON FeatureCollection")
     sareval.add_argument("--annotations", type=Path, required=True, help="Ground-truth vessel-centre GeoJSON FeatureCollection")
@@ -388,6 +406,17 @@ def main(argv: list[str] | None = None) -> int:
                 time_tolerance_minutes=args.time_tolerance_minutes,
             )
             count = result["candidate_count"]
+        elif args.command == "run-sentinel1-scene-pipeline":
+            result = run_sentinel1_scene_pipeline(
+                args.manifest, args.ais_file, args.work_dir,
+                map_projection=args.map_projection, polarizations=args.polarizations,
+                dem_name=args.dem_name, gpt_executable=args.gpt_executable,
+                timeout_seconds=args.timeout_seconds, band=args.band, pfa=args.pfa,
+                guard_cells=args.guard_cells, reference_cells=args.reference_cells,
+                max_pixels=args.max_pixels, max_distance_m=args.max_distance_m,
+                time_tolerance_minutes=args.time_tolerance_minutes,
+            )
+            count = result["steps"]["cfar_detection"]["cluster_count"]
         elif args.command == "evaluate-sentinel1-cfar":
             result = evaluate_sar_candidates(
                 args.predictions, args.annotations, scene_id=args.scene_id,
