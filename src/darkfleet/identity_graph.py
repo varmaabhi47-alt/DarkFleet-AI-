@@ -76,6 +76,7 @@ def build_relationship_graph(
             nodes.setdefault(party_key, party_node)
             source_node_id = party_key
         else:
+            party_node["node_id"] = f"unresolved_party_candidate:{index}"
             unresolved.append({
                 **party_node,
                 "source_id": observation["source_id"],
