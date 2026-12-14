@@ -58,6 +58,8 @@ class GEETests(unittest.TestCase):
             def filter(self,*args): return self
             def size(self): return Value(1)
         class Namespace:
+            def buffer(self,*args,**kwargs): return self
+            def bounds(self): return self
             @staticmethod
             def Point(coords): return Namespace()
             @staticmethod
@@ -87,7 +89,7 @@ class GEETests(unittest.TestCase):
             def read(self): return b"mock-png-bytes"
         with tempfile.TemporaryDirectory() as tmp:
             events=Path(tmp)/"events.jsonl"
-            events.write_text(json.dumps({"id":"event-1","date":"2026-12-14","lat":12.0,"lon":34.0})+"\\n",encoding="utf-8")
+            events.write_text(json.dumps({"id":"event-1","date":"2026-12-14","lat":12.0,"lon":34.0})+"\n",encoding="utf-8")
             with patch("darkfleet.satellite.gee_sar.urllib.request.urlopen",return_value=ThumbResponse()):
                 result=verify_events(events,max_chips=2,output=Path(tmp)/"out.json",
                     chip_dir=Path(tmp)/"chips",ee_module=MockEE(),
