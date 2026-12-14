@@ -84,7 +84,7 @@ def main()->int:
     status["sources"]["gee"]={"status":gee.get("status"),"chip_count":len(gee.get("verifications",[])),
         "completed_at":gee.get("retrieved_at") or gee.get("checked_at"),"error":gee.get("error"),
         "latency_seconds":round(time.monotonic()-gee_started,2)}
-    if gee.get("status")=="error": status["errors"].append({"source":"gee","detail":gee.get("error") or gee.get("errors")})
+    if gee.get("status") in {"error","partial"}: status["errors"].append({"source":"gee","detail":gee.get("error") or gee.get("errors")})
     report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
     brief_started=time.monotonic()
