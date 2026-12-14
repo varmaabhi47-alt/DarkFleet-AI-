@@ -177,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
                             raise ValueError(f"Invalid JSON on line {line_number}: {exc}") from exc
             result = validate_observations(observations)
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["summary"]["accepted_count"]
         elif args.command == "build-relationship-graph":
             observations = []
@@ -211,7 +211,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: ingestion failed: {exc}", file=sys.stderr)
         return 1
     if args.command == "validate-observations":
-        print(f"Validated {count} observations; rejected {result[\"summary\"][\"rejected_count\"]} into {args.output}")
+        rejected_count = result["summary"]["rejected_count"]
+        print(f"Validated {count} observations; rejected {rejected_count} into {args.output}")
     elif args.command == "build-relationship-graph":
         print(f"Built {count} source-backed relationship edges into {args.output}")
     elif args.command == "build-vessel-history":
