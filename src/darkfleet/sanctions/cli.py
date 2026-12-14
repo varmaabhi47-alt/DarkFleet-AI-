@@ -446,7 +446,7 @@ def main(argv: list[str] | None = None) -> int:
             from darkfleet.reports.ai_brief import write_briefs
             result = write_briefs(args.input, args.output)
             count = len(result.get("briefs", []))
-        if args.command == "ingest-uk-csv":
+        elif args.command == "ingest-uk-csv":
             count = ingest_csv("uk_sanctions_list", "GB", args.url, args.output, normalizer=normalize_uk_row)
         elif args.command == "ingest-ofac-xml":
             count = ingest_ofac_xml(args.url, args.output)
