@@ -69,6 +69,23 @@ class GFWTests(unittest.TestCase):
         result=fetch_events([1,2,3,4],days=2,token="secret",page_size=100,max_pages=1,opener=opener)
         self.assertEqual(result["status"],"partial")
         self.assertTrue(all(page.get("truncated") for page in result["pages"]))
+        self.assertTrue(all(page.get("remaining_estimate")==900 for page in result["pages"]))
+
+    def test_events_follows_next_offset_across_multiple_pages(self):
+        calls=[]
+        def opener(req,timeout=0):
+            from urllib.parse import parse_qs, urlparse
+            offset=int(parse_qs(urlparse(req.full_url).query)["offset"][0])
+            calls.append(offset)
+            if offset==0:
+                return Response({"entries":[{"id":"first"}],"nextOffset":1,"total":2})
+            return Response({"entries":[{"id":"second"}],"nextOffset":None,"total":2})
+        result=fetch_events([1,2,3,4],days=2,token="secret",page_size=1,max_pages=2,opener=opener)
+        self.assertEqual(result["status"],"success")
+        self.assertEqual(result["record_count"],6)
+        self.assertEqual(calls,[0,1,0,1,0,1])
+        self.assertTrue(all(len([p for p in result["pages"] if p["type"]==kind])==2
+                            for kind in ("encounter","loitering","ais_gap")))
 
 
     def test_429_uses_bounded_exponential_backoff(self):

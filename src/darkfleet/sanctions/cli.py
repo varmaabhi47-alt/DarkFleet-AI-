@@ -66,15 +66,34 @@ def ingest_csv(
     text = download_text(url)
     csv_text = text
     if skip_report_date:
-        first_line = text.splitlines()[0].strip() if text.splitlines() else ""
-        if first_line.lower().startswith("report date"):
-            csv_text = "\n".join(text.splitlines()[1:])
+        lines = text.splitlines()
+        first_content_index = next(
+            (index for index, line in enumerate(lines)
+             if line.lstrip("\ufeff").strip()),
+            None,
+        )
+        if first_content_index is not None:
+            first_line = lines[first_content_index].lstrip("\ufeff").strip()
+            if first_line.lower().startswith("report date"):
+                csv_text = "\n".join(lines[first_content_index + 1:])
     reader = csv.DictReader(io.StringIO(csv_text))
     if not reader.fieldnames or len(reader.fieldnames) < 2:
         raise ValueError("CSV header appears missing or malformed; refusing to ingest.")
+    # Some mirrors/proxies preserve a UTF-8 BOM in the first column name,
+    # and published CSV headers may include incidental surrounding spaces.
+    # Canonicalize only header text; preserve original row values.
+    reader.fieldnames = [
+        str(name).lstrip("\ufeff").strip() if name is not None else name
+        for name in reader.fieldnames
+    ]
     normalized_headers = {str(name).strip().lower() for name in reader.fieldnames if name}
-    if skip_report_date and not {"unique id", "individual, entity, ship"}.issubset(normalized_headers):
-        raise ValueError("UK Sanctions List CSV headers do not match the documented UKSL schema; refusing to ingest.")
+    required_headers = {"unique id", "individual, entity, ship"}
+    if skip_report_date and not required_headers.issubset(normalized_headers):
+        found = ", ".join(str(name) for name in reader.fieldnames if name)
+        raise ValueError(
+            "UK Sanctions List CSV headers do not match the documented UKSL schema; "
+            f"required {sorted(required_headers)}; found [{found}]. Refusing to ingest."
+        )
 
     retrieved_at = datetime.now(timezone.utc).isoformat()
     output.parent.mkdir(parents=True, exist_ok=True)

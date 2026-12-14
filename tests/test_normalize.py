@@ -78,8 +78,8 @@ class NormalizeTests(unittest.TestCase):
 
     def test_uk_csv_ingestion_skips_report_date_preamble(self):
         csv_text = (
-            "Report Date: 14-Dec-2026\n"
-            'Unique ID,"Individual, Entity, Ship",Name 6,IMO number,Regime Name\n'
+            "\n\ufeffReport Date: 14-Dec-2026\n"
+            '\ufeff Unique ID ,"Individual, Entity, Ship",Name 6,IMO number,Regime Name\n'
             "UKTEST-003,Ship,SYNTHETIC TEST TANKER,1234567,Test Regime\n"
         )
         with tempfile.TemporaryDirectory() as tmp:
