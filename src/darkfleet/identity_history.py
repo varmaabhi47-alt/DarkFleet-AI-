@@ -1,8 +1,8 @@
 """Auditable vessel identity and relationship history.
 
 Only observations anchored to a valid IMO are grouped as one vessel.
-Changes are recorded as source-backed observations, not treated as proof
-of evasion or wrongdoing. No effective dates are inferred.
+Changes are source-backed observations, not proof of evasion or wrongdoing.
+No effective dates are inferred.
 """
 from __future__ import annotations
 from datetime import datetime
@@ -19,8 +19,7 @@ def _timestamp(value: str) -> datetime:
 
 def build_vessel_history(observations: Iterable[Mapping[str, Any]]) -> dict[str, Any]:
     """Group source-backed observations by valid IMO and emit reported changes."""
-    accepted = []
-    rejected = []
+    accepted, rejected = [], []
     for index, item in enumerate(observations):
         imo = normalize_imo(str(item.get("imo", "")))
         if not imo or not is_valid_imo(imo):
@@ -37,8 +36,7 @@ def build_vessel_history(observations: Iterable[Mapping[str, Any]]) -> dict[str,
                              "reason": "invalid_timezone_aware_observed_at"})
             continue
         row = dict(item)
-        row["imo"] = imo
-        row["_parsed_time"] = parsed
+        row["imo"], row["_parsed_time"] = imo, parsed
         accepted.append(row)
 
     accepted.sort(key=lambda r: (r["imo"], r["_parsed_time"],
@@ -49,7 +47,7 @@ def build_vessel_history(observations: Iterable[Mapping[str, Any]]) -> dict[str,
         vessel = vessels.setdefault(imo, {
             "imo": imo, "identity_basis": "same_valid_imo",
             "observations": [], "history_events": [], "relationships": [],
-            "human_review_required": False,
+            "human_review_required": False, "_last_reported": {},
         })
         values = {field: row.get(field) for field in TRACKED_FIELDS
                   if row.get(field) is not None and str(row.get(field)).strip()}
@@ -60,43 +58,52 @@ def build_vessel_history(observations: Iterable[Mapping[str, Any]]) -> dict[str,
             "source_record_id": row.get("source_record_id"),
             "reported_values": values,
         }
-        previous = vessel["observations"][-1] if vessel["observations"] else None
         vessel["observations"].append(observation)
-        if previous:
-            for field, new_value in values.items():
-                old_value = previous["reported_values"].get(field)
-                if old_value is None or str(old_value).strip().casefold() == str(new_value).strip().casefold():
-                    continue
+        last_reported = vessel["_last_reported"]
+        for field, new_value in values.items():
+            prior = last_reported.get(field)
+            old_value = prior["value"] if prior else None
+            changed = old_value is not None and (
+                str(old_value).strip().casefold() != str(new_value).strip().casefold()
+            )
+            if changed:
                 vessel["history_events"].append({
                     "event_type": f"{field}_reported_change",
                     "field": field, "previous_value": old_value,
                     "new_value": new_value,
                     "observed_at": observation["observed_at"],
-                    "previous_observation_at": previous["observed_at"],
+                    "previous_observation_at": prior["observed_at"],
                     "source_id": observation["source_id"],
                     "source_url": observation["source_url"],
-                    "previous_source_id": previous["source_id"],
-                    "previous_source_url": previous["source_url"],
+                    "previous_source_id": prior["source_id"],
+                    "previous_source_url": prior["source_url"],
                     "effective_date": None,
                     "interpretation": "reported_change_requires_verification",
                     "human_review_required": True,
                 })
-                if field in {"owner", "operator", "manager"}:
-                    vessel["relationships"].append({
-                        "relationship_type": field, "party_name": new_value,
-                        "status": "reported_at_observation",
-                        "observed_at": observation["observed_at"],
-                        "source_id": observation["source_id"],
-                        "source_url": observation["source_url"],
-                        "supersedes_reported_party": old_value,
-                        "human_review_required": True,
-                    })
                 vessel["human_review_required"] = True
+            if field in {"owner", "operator", "manager"}:
+                vessel["relationships"].append({
+                    "relationship_type": field, "party_name": new_value,
+                    "status": "reported_at_observation",
+                    "observed_at": observation["observed_at"],
+                    "source_id": observation["source_id"],
+                    "source_url": observation["source_url"],
+                    "supersedes_reported_party": old_value if changed else None,
+                    "human_review_required": changed,
+                })
+            last_reported[field] = {
+                "value": new_value,
+                "observed_at": observation["observed_at"],
+                "source_id": observation["source_id"],
+                "source_url": observation["source_url"],
+            }
 
     result = []
     for imo in sorted(vessels):
         vessel = vessels[imo]
         vessel["observation_count"] = len(vessel["observations"])
+        vessel.pop("_last_reported", None)
         result.append(vessel)
     return {
         "schema_version": "1.0",
