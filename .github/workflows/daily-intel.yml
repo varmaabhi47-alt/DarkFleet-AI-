@@ -54,6 +54,8 @@ jobs:
           GEE_MAX_CHIPS: "10"
           LLM_MAX_BRIEFS: "10"
         run: python scripts/daily_intel.py
+      - name: Generate honest local SAR pipeline inventory
+        run: python scripts/build_research_status.py
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
