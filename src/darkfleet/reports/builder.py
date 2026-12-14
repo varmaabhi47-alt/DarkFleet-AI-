@@ -42,7 +42,7 @@ def build_report(*,gfw:dict[str,Any]|None=None,gee:dict[str,Any]|None=None,
     flagged=[]
     seen=set()
     for item in records:
-        if item.get("record_type") not in {"encounter","loitering"}: continue
+        if item.get("record_type") not in {"encounter","loitering","ais_gap"}: continue
         vessel=item.get("vessel") if isinstance(item.get("vessel"),dict) else {}
         identity={"name":vessel.get("name") or item.get("shipName"),
                   "imo":vessel.get("imo") or item.get("imo"),
