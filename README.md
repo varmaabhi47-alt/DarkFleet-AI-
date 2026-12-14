@@ -187,7 +187,15 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli inspect-ossdd \
   --max-chips 5000 --output data/processed/ossdd_val_manifest.json
 ```
 
-The command checks metadata rows, expected chip and annotation files, declared AABB counts and in-bounds pixel coordinates. It records the official split and emits an auditable manifest. Training chips are documented as 700×700 and validation/test chips as 512×512. It deliberately keeps labels in pixel coordinates: the published chip metadata does not provide a per-chip WGS84 transform, so converting centres to map coordinates would be fabricated. This is not model training or an accuracy benchmark. Keep the official split intact.
+The command checks metadata rows, expected chip and annotation files, declared AABB counts and in-bounds pixel coordinates. It records the official split and emits an auditable manifest. Training chips are documented as 700×700 and validation/test chips as 512×512. It deliberately keeps labels in pixel coordinates: the published chip metadata does not provide a per-chip WGS84 transform, so converting centres to map coordinates would be fabricated. Export validated annotations for a detector experiment with `export-ossdd-coco`:
+
+\`\`\`bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco \\
+  --dataset-root data/ossdd --split train --polarization VV \\
+  --max-chips 5000 --output data/processed/ossdd_train_coco.json
+\`\`\`
+
+The exporter creates standard COCO `images`, `annotations` and `categories` entries, preserves empty chips, records the official split and attribution, and keeps bounding boxes in pixel coordinates. Export train, val and test separately; never combine them for training. This creates model-ready labels, not trained weights or measured accuracy. Keep the official split intact.
 
 The dataset offers a ZIP archive and WebDataset shards. The full corpus is sizeable; begin with a small split/shard subset. The command does not download data automatically, so storage and download remain under your control.
 
