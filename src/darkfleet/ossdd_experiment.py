@@ -210,14 +210,25 @@ def _train_one(dataset_root: Path, train_path: Path, val_path: Path, out_dir: Pa
         for module in model.modules():
             if isinstance(module, (torch.nn.modules.batchnorm._BatchNorm, torch.nn.modules.dropout._DropoutNd)):
                 module.eval()
+        # Faster R-CNN's training-mode loss path samples proposals. Give validation
+        # a fixed epoch-specific RNG stream, then restore training RNG state.
+        cpu_rng_state = torch.random.get_rng_state()
+        cuda_rng_states = torch.cuda.get_rng_state_all() if selected == "cuda" else None
+        validation_seed = seed + 100000 + epoch
+        torch.manual_seed(validation_seed)
+        if selected == "cuda": torch.cuda.manual_seed_all(validation_seed)
         val_losses = []
-        with torch.no_grad():
-            for images, targets in val_loader:
-                images = [x.to(selected) for x in images]
-                targets = [{k: v.to(selected) for k, v in t.items()} for t in targets]
-                total = sum(model(images, targets).values())
-                if not torch.isfinite(total): raise RuntimeError(f"Non-finite validation loss at epoch {epoch}")
-                val_losses.append(float(total.detach().cpu()))
+        try:
+            with torch.no_grad():
+                for images, targets in val_loader:
+                    images = [x.to(selected) for x in images]
+                    targets = [{k: v.to(selected) for k, v in t.items()} for t in targets]
+                    total = sum(model(images, targets).values())
+                    if not torch.isfinite(total): raise RuntimeError(f"Non-finite validation loss at epoch {epoch}")
+                    val_losses.append(float(total.detach().cpu()))
+        finally:
+            torch.random.set_rng_state(cpu_rng_state)
+            if cuda_rng_states is not None: torch.cuda.set_rng_state_all(cuda_rng_states)
         train_mean = sum(train_losses) / len(train_losses)
         val_mean = sum(val_losses) / len(val_losses)
         history.append({"epoch": epoch, "train_loss": train_mean, "validation_loss": val_mean,
