@@ -169,7 +169,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
     result = {"status":final_status,
         "retrieved_at":datetime.now(timezone.utc).isoformat(),"dataset":"COPERNICUS/S1_GRD",
         "verifications":verifications,"errors":errors,
-        "notice":"Non-commercial research use only. GEE Sentinel-1 GRD is preprocessed by Google; this is not ESA SNAP processing. Bright/local-contrast targets require human review and are not legal determinations."}
+        "notice":"Non-commercial research use only. GEE Sentinel-1 GRD is preprocessed by Google to Sigma0 dB and terrain corrected, but not radiometrically terrain flattened; this is not ESA SNAP processing. MOD44W is a historical coarse water mask. Bright/local-contrast targets require human review and are not legal determinations."}
     _write(result,output)
     return result
 
