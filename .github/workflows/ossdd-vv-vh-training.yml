@@ -53,6 +53,23 @@ jobs:
             --vh-val data/processed/ossdd_val_vh.json \
             --output-dir data/experiments/vv-vh-001 \
             --epochs 5 --batch-size 2 --max-images 500 --seed 42 --device auto
+      - name: Run selected checkpoints on validation chips and calculate detection metrics
+        run: |
+          set -euo pipefail
+          for polarization in VV VH; do
+            lower=$(echo "$polarization" | tr '[:upper:]' '[:lower:]')
+            PYTHONPATH=src python -m darkfleet.sanctions.cli infer-ossdd-detector \
+              --dataset-root data/ossdd \
+              --coco "data/processed/ossdd_val_${lower}.json" \
+              --checkpoint "data/experiments/vv-vh-001/${polarization}/best.pt" \
+              --output "data/processed/ossdd_${lower}_validation_predictions.json" \
+              --batch-size 2 --device cpu --score-floor 0.001 --max-detections 300
+            PYTHONPATH=src python -m darkfleet.sanctions.cli evaluate-ossdd-detector \
+              --predictions "data/processed/ossdd_${lower}_validation_predictions.json" \
+              --annotations "data/processed/ossdd_val_${lower}.json" \
+              --score-threshold 0.5 --iou-threshold 0.5 \
+              --output "data/processed/ossdd_${lower}_validation_metrics.json"
+          done
       - name: Preserve experiment outputs
         if: always()
         uses: actions/upload-artifact@v4
