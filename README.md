@@ -17,7 +17,9 @@ DarkFleet AI is a research and compliance-support project that combines official
 
 ## Current status
 
-**Milestone 1 — sanctions data foundation (in progress).** UK Sanctions List CSV, OFAC SDN XML, UN Security Council Consolidated List XML, and EU financial-sanctions XML 1.1 adapters are implemented. Additional national adapters remain planned.
+**Milestone 1 — sanctions and vessel evidence foundation (in progress).** UK Sanctions List CSV, OFAC SDN XML, UN Security Council Consolidated List XML, and EU financial-sanctions XML 1.1 adapters are implemented. Vessel identity history, relationship graphing, decoded-AIS validation/storage, and auditable investigation reports are integrated.
+
+**Milestone 2 — satellite data integration (early).** Sentinel-1 GRD catalogue metadata discovery and conservative AIS-to-scene footprint/time overlap analysis are implemented and tested. Actual SAR raster download, preprocessing, model inference, and image-detection/AIS comparison are not yet implemented.
 
 The implementation provides a source registry, UK-specific CSV and OFAC/UN/EU XML parsers, a generic headered-CSV utility, and a Sentinel-1 GRD catalogue metadata discovery command. The satellite adapter currently discovers scene metadata only; it does not download imagery or detect vessels. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
 
