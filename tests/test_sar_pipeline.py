@@ -19,8 +19,14 @@ class Sentinel1PipelineTests(unittest.TestCase):
             aisfile=root/"ais.jsonl"; aisfile.write_text("{}\n")
             work=root/"work"
             get_time.return_value="2026-01-01T00:00:00Z"
-            graph.return_value={"status":"graph_created_not_executed"}
-            snap.return_value={"status":"processed","output_bytes":100}
+            def create_graph(*args, **kwargs):
+                Path(args[2]).write_text("<graph/>")
+                return {"status":"graph_created_not_executed"}
+            def execute_snap(*args, **kwargs):
+                Path(args[2]).write_bytes(b"II*\\x00data")
+                return {"status":"processed","output_bytes":8,"command":["/usr/bin/gpt"]}
+            graph.side_effect=create_graph
+            snap.side_effect=execute_snap
             qa.return_value={"status":"metadata_plausible_not_pixel_validated","errors":[]}
             cfar.return_value={"cluster_count":2}
             ais.return_value={"candidate_count":2}
@@ -28,6 +34,7 @@ class Sentinel1PipelineTests(unittest.TestCase):
             self.assertEqual(result["scene_id"],"scene.SAFE")
             self.assertEqual(result["scene_acquisition_time_source"],"SAFE_manifest_acquisitionPeriod_startTime")
             self.assertTrue((work/"pipeline_report.json").is_file())
+            self.assertTrue((work/"scene_provenance.json").is_file())
             self.assertEqual(cfar.call_args.kwargs["scene_id"],"scene.SAFE")
             self.assertEqual(ais.call_args.kwargs["scene_acquired_at"],"2026-01-01T00:00:00Z")
 
