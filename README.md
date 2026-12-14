@@ -213,6 +213,8 @@ The annotation file must be a GeoJSON FeatureCollection of Point features in WGS
 
 This is a **single-scene point-localisation evaluation**, not a complete detector benchmark. It does not estimate true negatives from sparse point labels, and it does not evaluate vessel-size classes, confidence calibration, or ship/non-ship classification. Keep all chips/acquisitions from the same scene in a single train/validation/test split to avoid scene leakage. Report results over multiple independently held-out scenes before drawing conclusions. The evaluator has synthetic unit fixtures only until a properly licensed labelled scene is supplied and processed.
 
+Dataset and imagery rights are tracked separately; see [SAR dataset licensing decisions](docs/sar_data_licensing.md) before using xView3, OSSDD or any third-party weights in a commercial workflow.
+
 ### Tune CFAR settings on validation scenes
 
 A bounded parameter sweep can run multiple CA-CFAR settings over labelled GeoTIFF scenes assigned to one validation split. It preserves candidate GeoJSON per scene/configuration and ranks settings by micro F1:
