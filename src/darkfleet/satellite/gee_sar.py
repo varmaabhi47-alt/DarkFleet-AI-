@@ -112,7 +112,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                 backscatter = image.select(polarization).updateMask(water)
                 local_mean = backscatter.focal_mean(radius=150, units="meters")
                 local_std = backscatter.reduceNeighborhood(ee_module.Reducer.stdDev(),
-                    ee_module.Kernel.square(radius=5,units="pixels"))
+                    ee_module.Kernel.square(radius=150,units="meters"))
                 contrast = backscatter.subtract(local_mean).divide(local_std.max(0.1)).rename("local_contrast")
                 stats = contrast.reduceRegion(reducer=ee_module.Reducer.max(),geometry=region,
                     scale=40,maxPixels=100000)
@@ -132,7 +132,7 @@ def verify_events(events_path: str | Path, *, max_chips: int = 10,
                     "orbit_pass":meta.get("orbitProperties_pass"),
                     "polarization":polarization,"scene_polarizations":meta.get("transmitterReceiverPolarisation"),
                     "ee_asset":"COPERNICUS/S1_GRD","local_contrast_peak":peak,
-                    "thumbnail_path":str(target).replace("\\\\","/"),
+                    "thumbnail_path":"data/sar_chips/"+filename,
                     "thumbnail_url":"data/sar_chips/"+filename,
                     "source_url":"https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_S1_GRD",
                     "water_mask":"MODIS/006/MOD44W water_mask bit 0 (global, historical 250m)",
