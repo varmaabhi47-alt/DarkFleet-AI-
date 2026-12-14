@@ -10,6 +10,8 @@ from math import asin, cos, radians, sin, sqrt
 from typing import Any, Iterable, Mapping
 from urllib.parse import urlsplit
 
+from .identity import is_valid_imo, normalize_imo
+
 EARTH_RADIUS_NM = 3440.065
 
 
@@ -115,8 +117,18 @@ def normalize_ais_observations(records: Iterable[Any]) -> dict[str, Any]:
             else "measured" if latency_seconds is not None else "not_available"
         )
 
+        imo_raw = raw.get("imo", raw.get("imo_number"))
+        normalized_imo = normalize_imo(str(imo_raw)) if imo_raw not in (None, "") else None
+        imo_status = (
+            "not_provided" if imo_raw in (None, "")
+            else "valid" if normalized_imo and is_valid_imo(normalized_imo)
+            else "invalid_or_bad_check_digit"
+        )
+
         accepted.append({
             "mmsi": mmsi_raw,
+            "imo": normalized_imo if imo_status == "valid" else None,
+            "imo_status": imo_status,
             "timestamp": position_time.isoformat(),
             "received_at": received_time.isoformat() if received_time else None,
             "source_id": source_id.strip(),
