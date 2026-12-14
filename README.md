@@ -21,7 +21,7 @@ DarkFleet AI is a research and compliance-support project that combines official
 
 **Milestone 2 — satellite data integration (early).** Sentinel-1 GRD catalogue metadata discovery, conservative AIS-to-scene footprint/time overlap analysis, an authenticated bounded product downloader, a SNAP graph generator, and a bounded SNAP GPT execution wrapper are implemented with synthetic tests. A real CDSE product download and real SNAP run have not yet been performed; no raster output or vessel detection has been validated.
 
-The implementation provides a source registry, UK-specific CSV and OFAC/UN/EU XML parsers, a generic headered-CSV utility, and Sentinel-1 catalogue, download and preprocessing workflow commands. The downloader and SNAP execution wrapper are not live-validated yet, and no vessel detector is integrated. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
+The implementation provides a source registry, UK-specific CSV and OFAC/UN/EU XML parsers, a generic headered-CSV utility, and Sentinel-1 catalogue, download and preprocessing workflow commands. The downloader and SNAP execution wrapper are not live-validated yet, and an experimental CA-CFAR bright-target candidate baseline is integrated. No real scene has been run through it, and it is not a validated vessel classifier. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
 
 ### Planned source coverage
 
@@ -226,3 +226,24 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli inspect-sentinel1-raster \\
 ```
 
 The report records dimensions, bands, CRS, bounds, pixel size, affine transform, data types, nodata declarations and storage blocks. Missing/invalid georeferencing is reported as an error. This check does not read pixel values and does not validate radiometric calibration, geolocation accuracy, image quality or vessel detection. A plausible metadata report is not proof that a scene is scientifically suitable.
+
+### Experimental Sentinel-1 CA-CFAR candidate baseline
+
+Install optional SAR dependencies:
+
+```bash
+pip install -e '.[sar]'
+```
+
+Run on a calibrated **linear-intensity Sigma0** GeoTIFF (not a dB image):
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli detect-sentinel1-cfar \
+  --input data/processed/scene_sigma0.tif \
+  --output data/processed/scene_cfar_candidates.geojson \
+  --band 1 --pfa 0.000001 --guard-cells 2 --reference-cells 8
+```
+
+This experimental cell-averaging CFAR implementation estimates local background from a reference ring, excludes guard cells, applies an exponential-intensity CA-CFAR threshold, and groups adjacent candidate pixels into GeoJSON point features. It reports pixel coordinates, georeferenced centroids, peak intensity and local background. Processing is bounded by a default 5-million-pixel cap and a candidate-pixel cap; crop large scenes to an area of interest first.
+
+**Interpretation limits:** theoretical PFA assumes locally homogeneous exponential clutter, which real SAR scenes often violate. Bright targets can be land, waves, infrastructure, sidelobes or noise. This is a candidate generator only—not a validated operational ship detector, a dark-vessel determination, or evidence of sanctions evasion. No real Sentinel-1 scene or labelled benchmark has yet been processed. Before operational use, evaluate precision/recall and false alarms on labelled scenes separated by acquisition scene, including coast/port clutter and open water. Every candidate requires human review and independent AIS/source evidence.
