@@ -168,6 +168,7 @@ def main(argv: list[str] | None = None) -> int:
     sarprep.add_argument("--graph", type=Path, required=True, help="New SNAP graph XML path")
     sarprep.add_argument("--map-projection", required=True, help="Explicit local projected EPSG code, e.g. EPSG:32631")
     sarprep.add_argument("--polarizations", default="VV,VH", help="Comma-separated available bands: VV,VH,HH,HV")
+    sarprep.add_argument("--dem-name", default="Copernicus 30m Global DEM", help="SNAP DEM name; choose one supported by your SNAP installation")
 
     sarexec = sub.add_parser("run-sentinel1-snap", help="Execute a prepared SNAP GPT graph and verify the GeoTIFF output")
     sarexec.add_argument("--manifest", type=Path, required=True, help="Path to manifest.safe")
@@ -243,6 +244,7 @@ def main(argv: list[str] | None = None) -> int:
             result = write_sentinel1_grd_graph(
                 args.manifest, args.output_geotiff, args.graph,
                 map_projection=args.map_projection, polarizations=args.polarizations,
+                dem_name=args.dem_name,
             )
             count = 1
         elif args.command == "run-sentinel1-snap":
