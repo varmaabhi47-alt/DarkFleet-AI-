@@ -21,6 +21,12 @@ SAR_DATASET = "public-global-sar-presence:latest"
 EVENT_DATASETS = {
     "encounter": "public-global-encounters-events:latest",
     "loitering": "public-global-loitering-events:latest",
+    "ais_gap": "public-global-gaps-events:latest",
+}
+EVENT_TYPES = {
+    "encounter": ["ENCOUNTER"],
+    "loitering": ["LOITERING"],
+    "ais_gap": ["GAP_START", "GAP"],
 }
 
 class GFWError(RuntimeError):
@@ -153,7 +159,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
         for page in range(max_pages):
             params = urllib.parse.urlencode({"offset":offset,"limit":page_size})
             url = f"{BASE_URL}/api/v3/events?{params}"
-            body = {"datasets":[dataset],"types":["ENCOUNTER" if kind=="encounter" else "LOITERING"],
+            body = {"datasets":[dataset],"types":EVENT_TYPES[kind],
                     "startDate":start.isoformat(),"endDate":(end + timedelta(days=1)).isoformat(),
                     "geometry":_polygon(box),"includes":[]}
             try:
