@@ -130,7 +130,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
         raise ValueError("days/page_size/max_pages outside safe bounds")
     box = _bbox(bbox)
     end = datetime.now(timezone.utc).date()
-    start = end - timedelta(days=int(days))
+    start = end - timedelta(days=int(days)-1)
     all_records, page_status = [], []
     for kind, dataset in EVENT_DATASETS.items():
         offset = 0
