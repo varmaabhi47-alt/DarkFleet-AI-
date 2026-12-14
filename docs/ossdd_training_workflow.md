@@ -13,7 +13,24 @@ Export four COCO manifests from the same OSSDD release and split definitions:
 
 VV and VH manifests must contain paired chip filenames using OSSDD's Chip_VV/Chip_VV_<name> and Chip_VH/Chip_VH_<name> convention, matching dimensions and identical pixel-space annotation geometry. The workflow rejects mismatched pairing, wrong polarization, wrong split and test manifests.
 
-## Export the four manifests
+## Stream a bounded dataset subset and export manifests
+
+The complete OSSDD repository is large (the Hugging Face page reports 72.3 GB total). Do not download the entire archive for the first experiment. Stream a bounded sample from the official train and validation WebDataset shards; this helper explicitly does not query or download test shards.
+
+Install the optional dependencies:
+
+```bash
+pip install -e '.[sar-ml,sar-data]'
+```
+
+Materialize 500 paired chips per official split (VV and VH are both saved, plus the shared AABB labels):
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli materialize-ossdd-webdataset \
+  --output-dir data/ossdd --train-samples 500 --val-samples 500
+```
+
+Export four COCO manifests:
 
 ```bash
 PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split train --polarization VV --max-chips 50000 --verify-raster --output data/processed/ossdd_train_vv.json
@@ -22,12 +39,14 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-roo
 PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco --dataset-root data/ossdd --split val --polarization VH --max-chips 50000 --verify-raster --output data/processed/ossdd_val_vh.json
 ```
 
+The bounded sample is selected in source shard order, not randomly re-split. The experiment independently checks that VV/VH pair membership, dimensions and annotation geometry match before selecting the same deterministic normalized chip keys. The held-out test split is not materialized or read.
+
 ## Run
 
 Install the optional ML dependencies in an environment with compatible PyTorch and torchvision wheels:
 
 ```bash
-pip install -e '.[sar-ml]'
+pip install -e '.[sar-ml,sar-data]'
 PYTHONPATH=src python -m darkfleet.ossdd_experiment \
   --dataset-root data/ossdd \
   --vv-train data/processed/ossdd_train_vv.json \
