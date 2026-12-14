@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08131f">
+<title>DarkFleet — Field Console</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{color-scheme:dark;--bg:#08131f;--panel:#101f2e;--panel2:#14283a;--line:#24394d;--text:#e8f0f7;--muted:#9bb0c2;--cyan:#65d8d0;--amber:#f4c36a;--red:#ff8d83}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#0b1b2a,var(--bg) 260px);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:24px 18px 18px;max-width:1050px;margin:auto} .eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.16em;font-weight:800}h1{font-size:26px;margin:5px 0 3px;letter-spacing:-.03em}.sub{color:var(--muted);font-size:13px}
+main{max-width:1050px;margin:auto;padding:0 14px 40px}.panel{background:rgba(16,31,46,.94);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 8px 30px #0002}
+.panel h2{font-size:15px;margin:0 0 12px}.upload{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.file{display:inline-flex;align-items:center;justify-content:center;background:#17374a;border:1px solid #2c6070;color:#e8ffff;border-radius:12px;padding:12px 15px;font-weight:700;min-height:46px;cursor:pointer}.file input{position:absolute;width:1px;height:1px;opacity:0}.hint{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}.metric b{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}.metric span{display:block;color:var(--muted);font-size:11px;margin-top:5px}.status{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:999px;color:var(--cyan);font-size:11px;font-weight:700}.notice{border-left:3px solid var(--amber);padding:9px 11px;background:#3a2d171f;color:#e9d8b4;font-size:12px;border-radius:0 9px 9px 0;margin-top:12px}
+#map{height:310px;border-radius:12px;overflow:hidden;background:#0a1723;border:1px solid var(--line)}.empty{color:var(--muted);text-align:center;padding:30px 12px;font-size:13px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:440px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}td{font-variant-numeric:tabular-nums}.good{color:var(--cyan)}.warn{color:var(--amber)}.muted{color:var(--muted)}footer{max-width:1050px;margin:20px auto;padding:0 18px;color:var(--muted);font-size:11px}
+@media(min-width:680px){header{padding-top:34px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding-left:20px;padding-right:20px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">MARITIME OBSERVATION • RESEARCH PROTOTYPE</div><h1>DarkFleet Field Console</h1><div class="sub">A lightweight evidence viewer designed for Android browsers. No account or API key required.</div></header>
+<main>
+<section class="panel">
+<h2>Open a report</h2>
+<div class="upload">
+<label class="file">Choose JSON report<input id="report" type="file" accept=".json,application/json"></label>
+<span id="filename" class="hint">Nothing loaded yet</span>
+</div>
+<p class="hint">Supported: DarkFleet SAR–AIS association JSON and OSSDD detector inference JSON. Select a report exported from the pipeline.</p>
+<div class="notice">Files are read locally in this browser and are not uploaded to a server. Map tiles, when available, are fetched from OpenStreetMap. Pixel-space detector boxes are never plotted as geographic coordinates.</div>
+</section>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0">Report summary</h2><span id="kind" class="status">Awaiting report</span></div>
+<div id="metrics" class="grid" style="margin-top:14px">
+<div class="metric"><b>—</b><span>Candidate count</span></div><div class="metric"><b>—</b><span>AIS matches</span></div><div class="metric"><b>—</b><span>Scene / split</span></div><div class="metric"><b>—</b><span>Model / detector</span></div>
+</div>
+<p id="summary" class="hint">Load a report to inspect its provenance and observations.</p>
+</section>
+<section class="panel">
+<h2>Geographic view</h2>
+<div id="map"></div>
+<div id="mapnote" class="hint" style="margin-top:9px">A map appears only when the report contains explicit WGS84 coordinates. Unreferenced SAR pixel boxes cannot be mapped.</div>
+</section>
+<section class="panel">
+<h2>Candidate observations</h2>
+<div id="rows" class="empty">No observations loaded.</div>
+</section>
+</main>
+<footer>DarkFleet is a research aid, not a vessel-identification or legal-decision system. An AIS non-match means only that no report was found in the supplied data and time window; it is not proof of AIS shutdown or wrongdoing.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+const input=document.getElementById('report'),metrics=document.getElementById('metrics'),rows=document.getElementById('rows'),kind=document.getElementById('kind'),summary=document.getElementById('summary'),filename=document.getElementById('filename'),mapnote=document.getElementById('mapnote');
+let map=null,layer=null;
+function esc(v){return String(v==null?'—':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cards(items){metrics.innerHTML=items.map(x=>'<div class="metric"><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>').join('');}
+function initMap(){if(!window.L)return null;if(!map){map=L.map('map',{zoomControl:true,scrollWheelZoom:false}).setView([15,75],3);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap'}).addTo(map);layer=L.layerGroup().addTo(map);}layer.clearLayers();return layer;}
+function renderAssociation(d){
+const a=Array.isArray(d.associations)?d.associations:[],matched=a.filter(x=>Array.isArray(x.nearby_ais_reports)&&x.nearby_ais_reports.length>0).length;
+kind.textContent='SAR–AIS association';cards([[a.length,'SAR candidates'],[matched,'Nearby AIS reports found'],[d.scene_id||'—','Scene ID'],[d.scene_acquired_at||'—','Acquisition time']]);
+summary.textContent='Valid AIS records: '+(d.valid_ais_records??'—')+' · Within time window: '+(d.ais_records_within_time_window??'—')+' · Rejected: '+(d.rejected_ais_records??'—')+'. Search radius: '+(d.max_distance_m??'—')+' m; time window: ±'+(d.time_tolerance_minutes??'—')+' min.';
+const lyr=initMap(),bounds=[];
+rows.innerHTML=a.length?'<div class="tablewrap"><table><thead><tr><th>Candidate</th><th>Coordinates</th><th>AIS evidence</th><th>Review</th></tr></thead><tbody>'+a.map((x,i)=>{const c=x.candidate_coordinate_wgs84||[],near=x.nearby_ais_reports||[],has=near.length>0;if(c.length>=2&&Number.isFinite(+c[0])&&Number.isFinite(+c[1])){bounds.push([+c[1],+c[0]]);if(lyr)L.marker([+c[1],+c[0]]).bindPopup('Candidate '+esc(x.candidate_id||i+1)+' · '+(has?'AIS report found':'No nearby AIS report in supplied data')).addTo(lyr);}return '<tr><td>'+esc(x.candidate_id||i+1)+'</td><td>'+esc(c.map(v=>Number(v).toFixed(5)).join(', '))+'</td><td class="'+(has?'good':'warn')+'">'+(has?near.length+' nearby report(s)':'No nearby report in supplied data')+(has?'<br><span class="muted">Nearest: '+esc(near[0].mmsi)+' · '+esc(near[0].distance_m)+' m</span>':'')+'</td><td>Human review</td></tr>';}).join('')+'</tbody></table></div>':'<div class="empty">No SAR candidate observations in this report.</div>';
+if(bounds.length&&lyr){map.fitBounds(bounds,{padding:[24,24],maxZoom:10});mapnote.textContent='Pins show candidate coordinates supplied in the report. A pin is not a confirmed vessel.';}else{mapnote.textContent='No valid WGS84 candidate coordinates were present; no geographic map can be drawn.';}
+}
+function renderInference(d){
+const p=Array.isArray(d.predictions)?d.predictions:[],info=d.info||{};
+kind.textContent='OSSDD detector inference';cards([[p.length,'Pixel-space boxes'],[d.image_count??'—','SAR chips'],[info.polarization||'—','Polarization'],[info.split||'—','Dataset split']]);
+summary.textContent='Checkpoint: '+(info.checkpoint||'—')+' · Score floor: '+(info.score_floor??'—')+'. These are image-pixel candidate boxes, not geographic positions.';
+initMap();mapnote.textContent='Not georeferenced: detector boxes are in image pixels. No map pins are shown.';
+rows.innerHTML=p.length?'<div class="tablewrap"><table><thead><tr><th>Chip</th><th>Pixel box (x, y, w, h)</th><th>Confidence</th></tr></thead><tbody>'+p.slice(0,300).map(x=>'<tr><td>'+esc(x.file_name||x.image_id)+'</td><td>'+esc((x.bbox||[]).map(v=>Number(v).toFixed(1)).join(', '))+'</td><td>'+esc(Number(x.score).toFixed(3))+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">No detector boxes in this report.</div>';
+}
+input.addEventListener('change',async()=>{
+const f=input.files&&input.files[0];if(!f)return;filename.textContent=f.name;
+try{const d=JSON.parse(await f.text());if(d&&Array.isArray(d.associations)){renderAssociation(d);}else if(d&&Array.isArray(d.predictions)&&d.info){renderInference(d);}else{throw new Error('Unsupported report. Choose a DarkFleet SAR–AIS association or OSSDD inference JSON.');}}
+catch(e){kind.textContent='Could not read report';cards([['—','Candidate count'],['—','AIS matches'],['—','Scene / split'],['—','Model / detector']]);summary.textContent=e.message;rows.textContent='No observations displayed.';initMap();mapnote.textContent='Load a supported report with geographic coordinates to show a map.';}
+});
+})();
+</script>
+</body></html>
