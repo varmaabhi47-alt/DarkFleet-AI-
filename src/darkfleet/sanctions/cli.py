@@ -19,7 +19,8 @@ from darkfleet.identity_history import build_vessel_history
 from darkfleet.identity_graph import build_relationship_graph
 from darkfleet.observations import validate_observations
 from darkfleet.ais import normalize_ais_observations, detect_ais_track_anomalies
-from darkfleet.track_store import store_ais_observations, get_track_store_summary
+from darkfleet.track_store import store_ais_observations, get_track_store_summary, query_ais_track
+from darkfleet.investigation import build_vessel_investigation
 
 
 def download_text(url: str) -> str:
@@ -156,6 +157,12 @@ def main(argv: list[str] | None = None) -> int:
     store_ais.add_argument("--database", type=Path, default=Path("data/darkfleet.sqlite3"))
     store_ais.add_argument("--output", type=Path, default=Path("data/processed/ais_store_report.json"))
 
+    investigate = sub.add_parser("investigate-vessel", help="Build a vessel track and sanctions evidence report by exact MMSI")
+    investigate.add_argument("--mmsi", required=True)
+    investigate.add_argument("--database", type=Path, default=Path("data/darkfleet.sqlite3"))
+    investigate.add_argument("--sanctions-file", type=Path, action="append", default=[], help="Sanctions JSONL file; may be supplied more than once")
+    investigate.add_argument("--limit", type=int, default=1000)
+    investigate.add_argument("--output", type=Path, default=Path("data/processed/vessel_investigation.json"))
     validate = sub.add_parser("validate-observations", help="Validate source provenance, timestamps and IMO identifiers in observation JSONL")
     validate.add_argument("--input", type=Path, required=True)
     validate.add_argument("--output", type=Path, default=Path("data/processed/observation_validation.json"))
@@ -179,7 +186,11 @@ def main(argv: list[str] | None = None) -> int:
             count = ingest_un_xml(args.url, args.output)
         elif args.command == "ingest-eu-xml":
             count = ingest_eu_xml(args.url, args.output)
-        elif args.command == "process-ais-jsonl":
+        elif args.command == "investigate-vessel":
+        matches = result["sanctions_screening"]["exact_match_count"]
+        candidates = result["sanctions_screening"]["name_candidate_count"]
+        print(f"Investigated MMSI {args.mmsi}: {count} stored observations; {matches} exact sanctions identifier matches; {candidates} name-only review candidates into {args.output}")
+    elif args.command == "process-ais-jsonl":
             records = []
             with args.input.open("r", encoding="utf-8") as handle:
                 for line_number, line in enumerate(handle, 1):
@@ -219,6 +230,21 @@ def main(argv: list[str] | None = None) -> int:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = stored["inserted_count"]
+        elif args.command == "investigate-vessel":
+            track = query_ais_track(args.database, args.mmsi, limit=args.limit)
+            sanctions_records = []
+            for source_file in args.sanctions_file:
+                with source_file.open("r", encoding="utf-8") as handle:
+                    for line_number, line in enumerate(handle, 1):
+                        if line.strip():
+                            try:
+                                sanctions_records.append(json.loads(line))
+                            except json.JSONDecodeError as exc:
+                                raise ValueError(f"Invalid JSON in {source_file} line {line_number}: {exc}") from exc
+            result = build_vessel_investigation(args.mmsi, track, sanctions_records)
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            count = len(track)
         elif args.command == "validate-observations":
             observations = []
             with args.input.open("r", encoding="utf-8") as handle:
