@@ -1,6 +1,6 @@
 """Evidence-constrained optional AI brief with deterministic no-key fallback."""
 from __future__ import annotations
-import json, os, urllib.request, urllib.parse
+import json, os, urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -32,10 +32,9 @@ def generate_brief(vessel: dict[str,Any], *, api_key: str|None=None, api_url: st
     is_gemini = "generativelanguage.googleapis.com" in url
     if is_gemini:
         if "{model}" in url: url=url.replace("{model}",model)
-        if "key=" not in url: url += ("&" if "?" in url else "?")+"key="+urllib.parse.quote(key)
         payload={"system_instruction":{"parts":[{"text":"You are a cautious maritime compliance research assistant. Never make legal determinations."}]},
             "contents":[{"role":"user","parts":[{"text":prompt}]}],"generationConfig":{"temperature":0}}
-        headers={"Content-Type":"application/json","Accept":"application/json"}
+        headers={"Content-Type":"application/json","Accept":"application/json","x-goog-api-key":key}
     else:
         payload={"model":model,"messages":[{"role":"system","content":"You are a cautious maritime compliance research assistant. Never make legal determinations."},
             {"role":"user","content":prompt}],"temperature":0}
