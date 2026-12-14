@@ -400,7 +400,7 @@ def main(argv: list[str] | None = None) -> int:
             )
             count = result["output_bytes"]
         elif args.command == "inspect-sentinel1-raster":
-            result = inspect_sentinel1_raster(args.input)
+            result = inspect_sentinel1_raster(args.input, max_sample_pixels=args.max_sample_pixels)
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["band_count"]
@@ -637,7 +637,7 @@ def main(argv: list[str] | None = None) -> int:
     elif args.command == "run-sentinel1-snap":
         print(f"SNAP processed {count} bytes to {args.output_geotiff}; SHA-256 {result['output_sha256']}; log {args.log}")
     elif args.command == "inspect-sentinel1-raster":
-        print(f"Inspected GeoTIFF metadata ({count} bands); pixel data and scientific quality not validated; report {args.output}")
+        print(f"Inspected GeoTIFF metadata and bounded pixel samples ({count} bands); calibration not verified; report {args.output}")
     elif args.command == "detect-sentinel1-cfar":
         print(f"CA-CFAR produced {count} experimental bright-target clusters; not confirmed vessels; GeoJSON {args.output}")
     elif args.command == "associate-sar-candidates-ais":
