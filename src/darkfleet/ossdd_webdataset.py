@@ -39,6 +39,14 @@ def _write_sample(root: Path, sample: dict, expected_split: str) -> dict:
             raise ValueError("OSSDD sample has no file_name or __key__")
         raw_name = key if key.lower().endswith(".tif") else key + ".tif"
     filename = _safe_tif_name(raw_name)
+    # meta.json may store either the source basename or the ZIP-layout filename.
+    for prefix in ("Chip_VV_", "Chip_VH_"):
+        if filename.startswith(prefix):
+            filename = filename[len(prefix):]
+            break
+    if not filename.lower().endswith(".tif"):
+        filename += ".tif"
+    filename = _safe_tif_name(filename)
     stem = Path(filename).stem
     vv_name = f"Chip_VV_{filename}"
     vh_name = f"Chip_VH_{filename}"
