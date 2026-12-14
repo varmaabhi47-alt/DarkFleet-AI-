@@ -140,7 +140,7 @@ def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | 
                        "GFW data access and use must comply with its current non-commercial research terms."]}
 
 def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = None,
-                 page_size: int = 100, max_pages: int = 5,
+                 page_size: int = 500, max_pages: int = 10,
                  opener: Callable = urllib.request.urlopen) -> dict[str, Any]:
     token = os.getenv("GFW_API_TOKEN") if token is None else token
     if not token:
@@ -172,14 +172,26 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
                         "source_url":url,"retrieved_at":_utc_now(),"api_version":API_VERSION,
                         "query_bbox":box,"query_start_date":start.isoformat(),
                         "query_end_date_exclusive":(end + timedelta(days=1)).isoformat()})
+            # GFW documents nextOffset as the authoritative cursor. If it is
+            # absent but total is present, derive the next cursor from the
+            # returned page so a valid collection is not silently truncated.
             next_offset = payload.get("nextOffset")
+            total = payload.get("total")
+            if next_offset is None and total is not None and entries:
+                candidate = offset + len(entries)
+                if candidate < int(total):
+                    next_offset = candidate
             page_status.append({"type":kind,"page":page+1,"offset":offset,"returned":len(entries),
+                "total":total,"next_offset":next_offset,
                 "rate_limit":payload.get("_darkfleet_rate_limit",{})})
             if next_offset is None or not entries or int(next_offset) <= offset:
                 break
             if page == max_pages - 1:
                 page_status[-1]["truncated"] = True
                 page_status[-1]["next_offset"] = int(next_offset)
+                page_status[-1]["remaining_estimate"] = (
+                    max(0, int(total) - int(next_offset)) if total is not None else None
+                )
                 break
             offset = int(next_offset)
     event_status = "partial" if any(p.get("status")=="error" or p.get("truncated") for p in page_status) else "success"
@@ -194,8 +206,11 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
 
 def fetch_all(bbox: str | list[float], days: int = 7, **kwargs: Any) -> dict[str, Any]:
     token = kwargs.pop("token", None)
+    page_size = kwargs.pop("page_size", 500)
+    max_pages = kwargs.pop("max_pages", 10)
     sar = fetch_sar_unmatched(bbox, days, token=token, **kwargs)
-    events = fetch_events(bbox, days, token=token, **kwargs)
+    events = fetch_events(bbox, days, token=token, page_size=page_size,
+                          max_pages=max_pages, **kwargs)
     records = sar.get("records", []) + events.get("records", [])
     statuses = [sar.get("status"), events.get("status")]
     status = "success" if all(x=="success" for x in statuses) else ("partial" if "success" in statuses else statuses[0])
