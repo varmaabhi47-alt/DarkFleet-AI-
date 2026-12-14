@@ -24,9 +24,10 @@ EVENT_DATASETS = {
 }
 
 class GFWError(RuntimeError):
-    def __init__(self, message: str, *, status: int | None = None, reason: str | None = None):
+    def __init__(self, message: str, *, status: int | None = None, reason: str | None = None,
+                 rate_limit: dict[str,int] | None = None):
         super().__init__(message)
-        self.status, self.reason = status, reason
+        self.status, self.reason, self.rate_limit = status, reason, rate_limit or {}
 
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
@@ -74,11 +75,12 @@ def _request(url: str, token: str, *, method: str = "GET", body: dict | None = N
                 return payload
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", "replace")[:1000]
+            rate_limit = _rate_limit_headers(exc.headers)
             if exc.code == 429 and attempt < 2:
                 time.sleep(2 ** attempt)
                 continue
             if exc.code == 429:
-                raise GFWError("GFW rate limit reached after bounded retries", status=429, reason=detail) from exc
+                raise GFWError("GFW rate limit reached after bounded retries", status=429, reason=detail, rate_limit=rate_limit) from exc
             raise GFWError("GFW request failed", status=exc.code, reason=detail) from exc
         except urllib.error.URLError as exc:
             raise GFWError("GFW network error", reason=str(exc.reason)) from exc
@@ -110,7 +112,7 @@ def fetch_sar_unmatched(bbox: str | list[float], days: int = 7, *, token: str | 
     except GFWError as exc:
         return {"status":"error","source":"Global Fishing Watch API v3 4Wings","api_version":API_VERSION,
                 "retrieved_at":_utc_now(),"source_url":url,"records":[],
-                "error":{"message":str(exc),"http_status":exc.status,"reason":exc.reason}}
+                "error":{"message":str(exc),"http_status":exc.status,"reason":exc.reason},"rate_limit":exc.rate_limit}
     entries = payload.get("entries", []) if isinstance(payload, dict) else []
     rows = []
     for group in entries:
@@ -157,7 +159,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
             try:
                 payload = _request(url, token, method="POST", body=body, opener=opener)
             except GFWError as exc:
-                page_status.append({"type":kind,"status":"error","http_status":exc.status,"reason":exc.reason})
+                page_status.append({"type":kind,"status":"error","http_status":exc.status,"reason":exc.reason,"rate_limit":exc.rate_limit})
                 break
             entries = payload.get("entries", []) if isinstance(payload, dict) else []
             for row in entries:
