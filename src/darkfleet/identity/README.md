@@ -11,3 +11,8 @@ The first resolver is intentionally conservative:
 The resolver returns a machine-readable result, basis, confidence label, review requirement and supporting identifier evidence. It does not infer sanctions status or wrongdoing.
 
 All tests use synthetic examples, not real vessel records.
+
+
+## Source-backed history
+
+`darkfleet.identity_history.build_vessel_history()` groups observations only by valid IMO. Every accepted observation must include a source ID, source URL and timezone-aware observation timestamp. Reported changes to name, flag, owner, operator or manager retain both the previous and new source references. The code does not infer effective dates, silently merge on names, or treat a reported change as evidence of wrongdoing. Missing fields are not interpreted as removals. Tests use synthetic examples only.
