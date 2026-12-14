@@ -198,6 +198,36 @@ PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco \\
 
 The exporter creates standard COCO `images`, `annotations` and `categories` entries, preserves empty chips, records the official split and attribution, and keeps bounding boxes in pixel coordinates. Export train, val and test separately; never combine them for training. This creates model-ready labels, not trained weights or measured accuracy. Keep the official split intact.
 
+### Optional bounded Faster R-CNN training baseline
+
+Install optional machine-learning dependencies (PyTorch and torchvision; these are large downloads and are not installed by the default test workflow):
+
+```bash
+pip install -e '.[sar-ml]'
+```
+
+Export train and validation labels separately, then start with a small experiment:
+
+```bash
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco \
+  --dataset-root data/ossdd --split train --polarization VH \
+  --output data/processed/ossdd_train_vh.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli export-ossdd-coco \
+  --dataset-root data/ossdd --split val --polarization VH \
+  --output data/processed/ossdd_val_vh.json
+PYTHONPATH=src python -m darkfleet.sanctions.cli train-ossdd-detector \
+  --dataset-root data/ossdd \
+  --train-coco data/processed/ossdd_train_vh.json \
+  --val-coco data/processed/ossdd_val_vh.json \
+  --checkpoint data/models/ossdd_vh_frcnn.pt \
+  --output data/processed/ossdd_vh_training.json \
+  --epochs 3 --batch-size 2 --max-images 500 --device auto
+```
+
+This initializes an untrained Faster R-CNN MobileNetV3-FPN model; it does not download pretrained weights. It reads single-band float32 chips, scales each chip by its 1st/99th intensity percentiles and repeats it into three channels. Before training, the command verifies official split labels, COCO boxes, image-file existence and train/validation path disjointness. It refuses to overwrite checkpoints or reports. CPU training may be slow; reduce `--max-images` and `--epochs` for a smoke test.
+
+The report contains train and validation losses only. Validation loss is not AP, precision, recall or detection accuracy. The test split is not used. This optional pipeline is experimental and intended for non-commercial research only.
+
 The dataset offers a ZIP archive and WebDataset shards. The full corpus is sizeable; begin with a small split/shard subset. The command does not download data automatically, so storage and download remain under your control.
 
 ## Repository layout
