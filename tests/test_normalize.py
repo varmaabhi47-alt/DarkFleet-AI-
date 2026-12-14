@@ -1,4 +1,4 @@
-"""Synthetic fixtures only; these are not real sanctions records."""
+""""Synthetic fixtures only; these are not real sanctions records."""
 import unittest
 import tempfile
 from pathlib import Path
@@ -64,7 +64,6 @@ class NormalizeTests(unittest.TestCase):
         self.assertIsNone(record["subject"]["imo"])
         self.assertIsNone(record["subject"]["vessel_type"])
 
-
     def test_current_uk_schema_ship_row_extracts_imo_and_attributes(self):
         record = normalize_uk_row(
             {
@@ -98,9 +97,9 @@ class NormalizeTests(unittest.TestCase):
 
     def test_uk_csv_ingestion_accepts_current_type_of_entity_header(self):
         csv_text = (
-            "Report Date: 14-Dec-2026\n"
-            "Unique ID,Type of entity,Name 1,IMO number,Regime Name\n"
-            "UKTEST-NEW-003,Ship,SYNTHETIC CURRENT-SCHEMA SHIP,7654321,Test Regime\n"
+            "Report Date: 14-Dec-2026\\n"
+            "Unique ID,Type of entity,Name 1,IMO number,Regime Name\\n"
+            "UKTEST-NEW-003,Ship,SYNTHETIC CURRENT-SCHEMA SHIP,7654321,Test Regime\\n"
         )
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "uk.jsonl"
@@ -125,12 +124,11 @@ class NormalizeTests(unittest.TestCase):
         self.assertIsNone(record["subject"]["imo"])
         self.assertIsNone(record["subject"]["mmsi"])
 
-
     def test_uk_csv_ingestion_skips_report_date_preamble(self):
         csv_text = (
-            "\n\ufeffReport Date: 14-Dec-2026\n"
-            '\ufeff Unique ID ,"Individual, Entity, Ship",Name 6,IMO number,Regime Name\n'
-            "UKTEST-003,Ship,SYNTHETIC TEST TANKER,1234567,Test Regime\n"
+            "\\n\\ufeffReport Date: 14-Dec-2026\\n"
+            '\\ufeff Unique ID ,"Individual, Entity, Ship",Name 6,IMO number,Regime Name\\n'
+            "UKTEST-003,Ship,SYNTHETIC TEST TANKER,1234567,Test Regime\\n"
         )
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "uk.jsonl"
@@ -146,8 +144,8 @@ class NormalizeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "uk.jsonl"
             with patch("darkfleet.sanctions.cli.download_text",
-                       return_value="Report Date: today\nwrong,header\nvalue,here\n"):
-                with self.assertRaisesRegex(ValueError, "documented UKSL schema"):
+                       return_value="Report Date: today\\nwrong,header\\nvalue,here\\n"):
+                with self.assertRaisesRegex(ValueError, "supported UKSL schema"):
                     ingest_csv("uk_sanctions_list", "GB", "https://example.invalid/uk.csv",
                         output, normalizer=normalize_uk_row, skip_report_date=True)
 
