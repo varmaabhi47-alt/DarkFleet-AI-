@@ -125,4 +125,3 @@ def write_sentinel1_grd_graph(
         "operator_chain": "Read -> Apply-Orbit-File -> ThermalNoiseRemoval -> Remove-GRD-Border-Noise -> Calibration -> Terrain-Correction -> Write",
         "notice": "SNAP GPT has not been run. No raster has been processed and no vessel detection has been performed.",
     }
-}
