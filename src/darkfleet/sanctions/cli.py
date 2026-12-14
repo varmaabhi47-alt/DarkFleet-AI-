@@ -24,6 +24,7 @@ from darkfleet.investigation import build_vessel_investigation
 from darkfleet.satellite import discover_sentinel1_grd
 from darkfleet.satellite_match import match_ais_to_sentinel1_scenes
 from darkfleet.satellite_download import download_sentinel1_product
+from darkfleet.sar_preprocess import write_sentinel1_grd_graph
 
 
 def download_text(url: str) -> str:
@@ -160,6 +161,13 @@ def main(argv: list[str] | None = None) -> int:
     satdownload.add_argument("--output", type=Path, required=True, help="New output path; existing files are never overwritten")
     satdownload.add_argument("--max-bytes", type=int, default=2 * 1024 * 1024 * 1024, help="Maximum download size (default 2 GiB)")
 
+    sarprep = sub.add_parser("prepare-sentinel1-snap", help="Generate an ESA SNAP GPT graph for an extracted Sentinel-1 SAFE product; does not run SNAP")
+    sarprep.add_argument("--manifest", type=Path, required=True, help="Path to manifest.safe inside the extracted SAFE product")
+    sarprep.add_argument("--output-geotiff", type=Path, required=True, help="New output GeoTIFF path for the generated graph")
+    sarprep.add_argument("--graph", type=Path, required=True, help="New SNAP graph XML path")
+    sarprep.add_argument("--map-projection", required=True, help="Explicit local projected EPSG code, e.g. EPSG:32631")
+    sarprep.add_argument("--polarizations", default="VV,VH", help="Comma-separated available bands: VV,VH,HH,HV")
+
     satmatch = sub.add_parser("compare-sentinel1-ais", help="Find AIS reports spatially/temporally overlapping Sentinel-1 scene footprints")
     satmatch.add_argument("--ais-file", type=Path, required=True, help="Normalized AIS JSONL file")
     satmatch.add_argument("--catalogue-file", type=Path, required=True, help="JSON report from discover-sentinel1")
@@ -221,6 +229,12 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "download-sentinel1":
             result = download_sentinel1_product(args.product_name, args.output, max_bytes=args.max_bytes)
             count = result["bytes"]
+        elif args.command == "prepare-sentinel1-snap":
+            result = write_sentinel1_grd_graph(
+                args.manifest, args.output_geotiff, args.graph,
+                map_projection=args.map_projection, polarizations=args.polarizations,
+            )
+            count = 1
         elif args.command == "compare-sentinel1-ais":
             ais_records = []
             with args.ais_file.open("r", encoding="utf-8") as handle:
@@ -355,6 +369,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Discovered {count} Sentinel-1 GRD catalogue items (metadata only) into {args.output}")
     elif args.command == "download-sentinel1":
         print(f"Downloaded {count} bytes from CDSE to {args.output}; SHA-256 {result['sha256']}")
+    elif args.command == "prepare-sentinel1-snap":
+        print(f"Created SNAP graph {args.graph}; not executed. Output target: {args.output_geotiff}")
     elif args.command == "compare-sentinel1-ais":
         print(f"Found {count} AIS/scene footprint-time overlap candidates; this is not SAR detection; report {args.output}")
     elif args.command == "store-ais-jsonl":
