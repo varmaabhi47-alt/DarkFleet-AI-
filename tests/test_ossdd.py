@@ -1,7 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
-from darkfleet.ossdd import inspect_ossdd_dataset
+from darkfleet.ossdd import inspect_ossdd_dataset, build_ossdd_coco
 
 
 class OssddTests(unittest.TestCase):
@@ -20,6 +20,27 @@ class OssddTests(unittest.TestCase):
         self.assertEqual(result["inspected_box_count"],1)
         self.assertEqual(result["records"][0]["boxes"][0]["center_x"],20)
         self.assertIn("not geographic",result["coordinate_system"])
+
+    def test_exports_coco_with_pixel_boxes_and_empty_chips(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.make_dataset(root)
+            (root/"Chip_VV"/"Chip_VV_empty.tif").write_bytes(b"fixture")
+            (root/"Metadata_aabb"/"Metadata_aabb_empty.txt").write_text("0\\n",encoding="utf-8")
+            with (root/"metadata.csv").open("a",encoding="utf-8") as handle:
+                handle.write("empty.tif,val,water\\n")
+            result=build_ossdd_coco(root,split="val")
+        self.assertEqual(len(result["images"]),2)
+        self.assertEqual(len(result["annotations"]),1)
+        self.assertEqual(result["annotations"][0]["bbox"],[10.0,20.0,20.0,20.0])
+        self.assertTrue(result["darkfleet_validation"]["not_georeferenced"])
+
+    def test_supports_annotation_filename_with_tif_suffix(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); self.make_dataset(root)
+            old=root/"Metadata_aabb"/"Metadata_aabb_sample.txt"
+            old.rename(root/"Metadata_aabb"/"Metadata_aabb_sample.tif.txt")
+            result=inspect_ossdd_dataset(root,split="val")
+        self.assertEqual(result["inspected_box_count"],1)
 
     def test_rejects_out_of_bounds_box(self):
         with tempfile.TemporaryDirectory() as tmp:
