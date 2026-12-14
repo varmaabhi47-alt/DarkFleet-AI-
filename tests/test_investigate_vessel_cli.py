@@ -16,6 +16,7 @@ class InvestigateVesselCLITests(unittest.TestCase):
             root = Path(directory)
             database = root / "tracks.sqlite3"
             sanctions = root / "sanctions.jsonl"
+            identity = root / "identity.jsonl"
             report = root / "investigation.json"
             track = {
                 "mmsi": "123456789",
@@ -42,11 +43,19 @@ class InvestigateVesselCLITests(unittest.TestCase):
                 "designation": {"reference": "TEST-1"},
             }
             sanctions.write_text(json.dumps(designation) + "\n", encoding="utf-8")
+            identity_rows = [
+                {"imo": "1234567", "name": "Old Vessel Name", "observed_at": "2026-01-01T00:00:00Z",
+                 "source_id": "registry_a", "source_url": "https://example.invalid/a"},
+                {"imo": "1234567", "name": "New Vessel Name", "observed_at": "2026-02-01T00:00:00Z",
+                 "source_id": "registry_b", "source_url": "https://example.invalid/b"},
+            ]
+            identity.write_text("".join(json.dumps(row) + "\n" for row in identity_rows), encoding="utf-8")
 
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(main([
                     "investigate-vessel", "--mmsi", "123456789",
                     "--database", str(database), "--sanctions-file", str(sanctions),
+                    "--imo", "1234567", "--identity-history-file", str(identity),
                     "--output", str(report),
                 ]), 0)
 
@@ -54,6 +63,7 @@ class InvestigateVesselCLITests(unittest.TestCase):
             self.assertEqual(result["track"]["observation_count"], 1)
             self.assertEqual(result["sanctions_screening"]["exact_match_count"], 1)
             self.assertEqual(result["sanctions_screening"]["exact_identifier_matches"][0]["source_id"], "fixture_sanctions")
+            self.assertEqual(result["identity_history"]["summary"]["reported_changes_requiring_review"], 1)
 
 
 if __name__ == "__main__":
