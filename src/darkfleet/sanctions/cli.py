@@ -203,7 +203,7 @@ def main(argv: list[str] | None = None) -> int:
                 raise ValueError("--bbox must be four comma-separated numeric coordinates") from exc
             result = discover_sentinel1_grd(bbox, args.datetime, limit=args.limit)
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+            args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             count = result["returned_count"]
         elif args.command == "process-ais-jsonl":
             records = []
