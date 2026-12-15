@@ -1,7 +1,31 @@
 import unittest
-from scripts.daily_intel import compact_source_diagnostics
+from scripts.daily_intel import compact_source_diagnostics, summarize_gfw_regions
 
 class DailyIntelDiagnosticsTests(unittest.TestCase):
+    def test_gfw_region_summary_keeps_stats_but_drops_grid_rows(self):
+        regions = {
+            "Test region": {
+                "event_stats": {
+                    "status": "success", "record_count": 1,
+                    "data": {"numEvents": 12, "numVessels": 4,
+                             "timeseries": [{"date": "2026-12-01", "value": 12}],
+                             "raw_large_field": [{"x": "large"}]},
+                    "records": [{"raw": "omit"}],
+                },
+                "fourwings_extra": {
+                    "ais_presence": {"status": "success", "record_count": 9000,
+                                     "records": [{"grid": "omit"}]},
+                },
+            }
+        }
+        result = summarize_gfw_regions(regions)
+        stats = result["Test region"]["event_stats"]
+        self.assertEqual(stats["data"]["numEvents"], 12)
+        self.assertEqual(stats["data"]["numVessels"], 4)
+        self.assertNotIn("records", stats)
+        self.assertNotIn("raw_large_field", stats["data"])
+        self.assertNotIn("records", result["Test region"]["fourwings_extra"]["ais_presence"])
+
     def test_compact_diagnostics_exclude_raw_records(self):
         source = {
             "status": "partial",
