@@ -61,7 +61,11 @@ def normalize_rows(rows:list[list[str]],source_url:str=SOURCE_URL,retrieved_at:s
     if header_at is None: raise ValueError("Unrecognized DFAT workbook schema; required Reference, Type, IMO Number and Maritime Restriction headers missing.")
     pos={h.casefold():i for i,h in enumerate(headers) if h}
     def get(row:list[str],key:str)->str|None:
-        i=pos.get(key.casefold());\n        if i is None: return None\n        v=row[i].strip() if i<len(row) else ""; return v or None
+        i = pos.get(key.casefold())
+        if i is None:
+            return None
+        value = row[i].strip() if i < len(row) else ""
+        return value or None
     stamp=retrieved_at or datetime.now(timezone.utc).isoformat(); out=[]
     for rowno,row in enumerate(rows[header_at+1:],header_at+2):
         if not any(str(x).strip() for x in row): continue
