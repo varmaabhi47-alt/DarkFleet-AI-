@@ -1,0 +1,40 @@
+{
+  "started_at": null,
+  "completed_at": "2026-12-15T02:08:35.441928+00:00",
+  "overall": "partial",
+  "errors": [
+    {
+      "source": "pipeline",
+      "detail": "Daily pipeline exited or exceeded its 8-minute budget (exit code 1). Unfinished sources are marked not completed."
+    }
+  ],
+  "sources": {
+    "uk": {
+      "status": "not_completed_or_partial",
+      "detail": "Daily pipeline exited or exceeded its 8-minute budget (exit code 1). Unfinished sources are marked not completed."
+    },
+    "ofac": {
+      "status": "not_completed_or_partial",
+      "detail": "Daily pipeline exited or exceeded its 8-minute budget (exit code 1). Unfinished sources are marked not completed."
+    },
+    "un": {
+      "status": "not_completed_or_partial",
+      "detail": "Daily pipeline exited or exceeded its 8-minute budget (exit code 1). Unfinished sources are marked not completed."
+    },
+    "eu": {
+      "status": "not_completed_or_partial",
+      "detail": "Daily pipeline exited or exceeded its 8-minute budget (exit code 1). Unfinished sources are marked not completed."
+    },
+    "gfw": {
+      "status": "not_completed"
+    },
+    "gee": {
+      "status": "not_completed"
+    },
+    "ai_briefs": {
+      "status": "not_completed_or_partial",
+      "detail": "Daily pipeline exited or exceeded its 8-minute budget (exit code 1). Unfinished sources are marked not completed."
+    }
+  },
+  "notice": "This is a degraded, partial report. Missing sources were not treated as successful."
+}

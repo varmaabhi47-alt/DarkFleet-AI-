@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-15T02:08:35.049066+00:00",
+  "pipeline_status": {
+    "overall": "partial",
+    "sources": {
+      "uk": "not_completed_or_partial",
+      "ofac": "not_completed_or_partial",
+      "un": "not_completed_or_partial",
+      "eu": "not_completed_or_partial",
+      "gfw": "not_completed",
+      "gee": "not_completed",
+      "ai_briefs": "not_completed_or_partial"
+    },
+    "errors": [
+      {
+        "source": "pipeline",
+        "detail": "Daily pipeline exited or exceeded its 8-minute budget (exit code 1). Unfinished sources are marked not completed."
+      }
+    ],
+    "notice": "This is a degraded, partial report. Missing sources were not treated as successful."
+  },
+  "events": [],
+  "flagged_vessels": [],
+  "sar_verifications": [],
+  "disclaimer": "All risk flags, identity matches, event records and SAR bright-target indications are explainable research indicators for human review, not legal determinations or proof of sanctions evasion. An AIS-gap event is not proof of intentional disabling; gaps can have multiple causes. Absence of an AIS match is not proof that AIS was disabled.",
+  "research_use": "GFW and Google Earth Engine integrations are intended for eligible non-commercial research use; users must review current provider terms and quotas."
+}
