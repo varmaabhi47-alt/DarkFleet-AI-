@@ -55,9 +55,9 @@ class GFWIntelligenceTests(unittest.TestCase):
         result = fetch_event_stats([1, 2, 3, 4], token="test", opener=opener)
         self.assertTrue(seen["url"].endswith("/v3/events/stats"))
         self.assertEqual(seen["body"]["timeseriesInterval"], "DAY")
-        self.assertIn("start-date", seen["body"])
-        self.assertIn("end-date", seen["body"])
-        self.assertNotIn("startDate", seen["body"])
+        self.assertIn("startDate", seen["body"])
+        self.assertIn("endDate", seen["body"])
+        self.assertNotIn("start-date", seen["body"])
         self.assertIn("public-global-port-visits-events:latest", seen["body"]["datasets"])
         self.assertIn("public-global-encounters-events:latest", seen["body"]["datasets"])
         self.assertEqual(result["data"]["numVessels"], 3)
@@ -127,6 +127,8 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest", seen["url"])
         self.assertIn("OWNERSHIP", seen["url"])
         self.assertIn("AUTHORIZATIONS", seen["url"])
+        self.assertIn("includes%5B0%5D=MATCH_CRITERIA", seen["url"])
+        self.assertIn("includes%5B1%5D=OWNERSHIP", seen["url"])
         self.assertIn("MATCH_CRITERIA", seen["url"])
 
     def test_insights_uses_documented_get_query_contract(self):
@@ -144,9 +146,9 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertTrue(seen["url"].startswith("https://gateway.api.globalfishingwatch.org/api/v3/insights/vessels?"))
         self.assertEqual(seen["method"], "GET")
         self.assertIsNone(seen["data"])
-        self.assertIn("datasets=public-global-vessel-identity%3Alatest", seen["url"])
-        self.assertIn("vessels=v-1", seen["url"])
-        self.assertIn("includes=VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["url"])
+        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest", seen["url"])
+        self.assertIn("vessels%5B0%5D=v-1", seen["url"])
+        self.assertIn("includes%5B5%5D=VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["url"])
         self.assertIn("startDate=2026-01-01", seen["url"])
         self.assertEqual(result["record_count"], 1)
 
@@ -182,6 +184,7 @@ class GFWIntelligenceTests(unittest.TestCase):
             [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
             token="test", opener=opener)
         self.assertIn("registries-info-data=ALL", seen["url"])
+        self.assertIn("includes%5B0%5D=POTENTIAL_RELATED_SELF_REPORTED_INFO", seen["url"])
         self.assertEqual(result["records"][0]["registryOwners"][0]["name"], "Owner")
 
     def test_registry_candidate_links_only_on_exact_identifiers(self):
