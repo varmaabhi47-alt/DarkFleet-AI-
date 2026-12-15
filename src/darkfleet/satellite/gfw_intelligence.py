@@ -17,7 +17,8 @@ VESSEL_DATASET = "public-global-vessel-identity:latest"
 EVENT_DATASETS = {
     "apparent_fishing": ("public-global-fishing-events:latest", ["FISHING"]),
     "port_visit": ("public-global-port-visits-events:latest", ["PORT_VISIT"]),
-    "longline_set": ("public-global-longline-fishing-events:latest", ["LONG_LINE_FISHING"]),
+    "longline_set": ("public-global-longline-fishing-events:latest", ["FISHING"]),
+    "dark_rendezvous": ("public-global-encounters-events:latest", ["DARK_RENDEZVOUS"]),
 }
 FOURWINGS_DATASETS = {
     "sentinel2_unmatched": ("public-global-sentinel2-presence:latest", "matched='false'"),
@@ -56,7 +57,7 @@ def fetch_extended_events(
         offset = 0
         for page in range(max_pages):
             params = urllib.parse.urlencode({"offset": offset, "limit": page_size})
-            url = f"{BASE_URL}/v3/events?{params}"
+            url = f"{BASE_URL}/api/v3/events?{params}"
             body = {"datasets": [dataset], "types": types,
                     "startDate": start.isoformat(),
                     "endDate": (end + timedelta(days=1)).isoformat(),
