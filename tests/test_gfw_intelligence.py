@@ -2,7 +2,7 @@ import json
 import unittest
 from darkfleet.satellite.gfw_intelligence import (
     fetch_extended_events, fetch_4wings_dataset, search_vessels,
-    fetch_vessel_insights, collect_vessel_intelligence,
+    fetch_vessel_insights, collect_vessel_intelligence, fetch_event_stats,
 )
 
 class Response:
@@ -43,6 +43,19 @@ class GFWIntelligenceTests(unittest.TestCase):
                          "aggregated_grid_cell_centre")
         self.assertEqual(result["records"][0]["source_dataset"],
                          "public-global-presence:latest")
+
+    def test_event_stats_requests_regional_time_series(self):
+        seen = {}
+        def opener(req, timeout=0):
+            seen["url"] = req.full_url
+            seen["body"] = json.loads(req.data)
+            return Response({"numEvents": 8, "numVessels": 3,
+                             "timeseries": [{"date": "2026-12-01", "value": 8}]})
+        result = fetch_event_stats([1, 2, 3, 4], token="test", opener=opener)
+        self.assertTrue(seen["url"].endswith("/api/v3/events/stats"))
+        self.assertEqual(seen["body"]["timeseriesInterval"], "DAY")
+        self.assertIn("public-global-port-visits-events:latest", seen["body"]["datasets"])
+        self.assertEqual(result["data"]["numVessels"], 3)
 
     def test_vessel_search_requests_registry_ownership_and_authorizations(self):
         seen = {}
