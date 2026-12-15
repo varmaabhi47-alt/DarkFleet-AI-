@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 from darkfleet.satellite.gfw import fetch_all
+from darkfleet.satellite.gfw_intelligence import collect_vessel_intelligence
 from darkfleet.satellite.gee_sar import verify_events
 from darkfleet.reports.builder import build_report
 from darkfleet.reports.ai_brief import generate_brief
@@ -126,6 +127,35 @@ def main()->int:
         "rate_limit":gfw_rate_limits}
     if gfw_state != "success":
         status["errors"].append({"source":"gfw","detail":"Primary GFW feed is not fully available: "+gfw_state})
+    # Resolve event-linked vessel identities against GFW registry records and
+    # collect provider-produced vessel insights. This is deliberately bounded.
+    identity_started=time.monotonic()
+    if os.getenv("GFW_API_TOKEN"):
+        try:
+            gfw_vessel_intel=collect_vessel_intelligence(
+                gfw_results, max_vessels=max(1,min(int(os.getenv("GFW_MAX_VESSEL_LOOKUPS","20")),50)))
+        except Exception as exc:
+            gfw_vessel_intel={"status":"error","searches":[],"vessel_records":[],
+                "insights":{"status":"error","records":[]},
+                "errors":[{"error":f"{type(exc).__name__}: {exc}"}]}
+    else:
+        gfw_vessel_intel={"status":"skipped_missing_credentials","searches":[],
+            "vessel_records":[],"insights":{"status":"skipped_missing_credentials","records":[]},
+            "error":{"reason":"GFW_API_TOKEN is not configured"}}
+    write_json(data/"gfw_vessel_intelligence.json",gfw_vessel_intel)
+    write_json(site/"gfw_vessel_intelligence.json",gfw_vessel_intel)
+    status["sources"]["gfw_vessel_intelligence"]={
+        "status":gfw_vessel_intel.get("status","error"),
+        "candidate_search_count":gfw_vessel_intel.get("candidate_search_count",0),
+        "unique_gfw_vessel_ids":gfw_vessel_intel.get("unique_gfw_vessel_ids",0),
+        "registry_records":len(gfw_vessel_intel.get("vessel_records",[])),
+        "insight_records":gfw_vessel_intel.get("insights",{}).get("record_count",0),
+        "completed_at":datetime.now(timezone.utc).isoformat(),
+        "latency_seconds":round(time.monotonic()-identity_started,2),
+        "errors":gfw_vessel_intel.get("errors",[])}
+    if gfw_vessel_intel.get("status") not in {"success","success_no_candidates","skipped_missing_credentials"}:
+        status["errors"].append({"source":"gfw_vessel_intelligence",
+            "detail":gfw_vessel_intel.get("errors") or gfw_vessel_intel.get("error")})
     stage(f"GFW collection finished with status={gfw_state}, records={len(gfw_results)}")
     print("STAGE GFW: regional collection finished", flush=True)
     gee_started=time.monotonic()
