@@ -16,6 +16,7 @@ from .gfw import BASE_URL, API_VERSION, GFWError, _bbox, _polygon, _request, _ut
 from ..identity import is_valid_imo
 
 VESSEL_DATASET = "public-global-vessel-identity:latest"
+INSIGHTS_VESSEL_DATASET = "public-global-vessel-identity:v3"
 EVENT_DATASETS = {
     "apparent_fishing": ("public-global-fishing-events:latest", ["FISHING"]),
     "port_visit": ("public-global-port-visits-events:latest", ["PORT_VISIT"]),
@@ -319,7 +320,10 @@ def fetch_vessel_insights(
         return _unavailable("GFW_API_TOKEN is not configured", "GFW Insights API v3")
     clean = []
     for vessel in vessels[:50]:
-        dataset_id = str(vessel.get("datasetId") or VESSEL_DATASET).strip()
+        dataset_id = str(vessel.get("datasetId") or INSIGHTS_VESSEL_DATASET).strip()
+        # The live Insights endpoint currently advertises only the v3 vessel-identity dataset.
+        if dataset_id.startswith("public-global-vessel-identity:"):
+            dataset_id = INSIGHTS_VESSEL_DATASET
         vessel_id = str(vessel.get("vesselId") or "").strip()
         if vessel_id:
             clean.append({"datasetId": dataset_id, "vesselId": vessel_id})
