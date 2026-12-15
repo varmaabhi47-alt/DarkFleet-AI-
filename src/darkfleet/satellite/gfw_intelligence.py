@@ -352,27 +352,50 @@ def fetch_vessel_insights(
     if end < start:
         raise ValueError("GFW Insights end_date must be on or after start_date")
 
-    body = {
-        "includes": INSIGHT_TYPES,
-        "startDate": start.isoformat(),
-        "endDate": end.isoformat(),
-        "vessels": clean,
-    }
     url = f"{BASE_URL}/v3/insights/vessels"
-    try:
-        kwargs = {"method": "POST", "body": body}
-        if opener is not None:
-            kwargs["opener"] = opener
-        payload = _request(url, token, **kwargs)
-    except GFWError as exc:
-        return {"status": "error", "source": "GFW Insights API v3",
+    requested_includes = list(INSIGHT_TYPES)
+    denied_includes: list[str] = []
+    while requested_includes:
+        body = {
+            "includes": requested_includes,
+            "startDate": start.isoformat(),
+            "endDate": end.isoformat(),
+            "vessels": clean,
+        }
+        try:
+            kwargs = {"method": "POST", "body": body}
+            if opener is not None:
+                kwargs["opener"] = opener
+            payload = _request(url, token, **kwargs)
+            break
+        except GFWError as exc:
+            # GFW rejects the entire Insights request when even one requested
+            # include is not enabled for the token. Remove only the include
+            # names explicitly identified by the provider and retry once with
+            # the remaining permitted products; never guess permissions.
+            reason = str(exc.reason or "")
+            denied_now = [name for name in requested_includes if name in reason]
+            if exc.status != 403 or not denied_now:
+                return {"status": "error", "source": "GFW Insights API v3",
+                        "source_url": url, "records": [], "record_count": 0,
+                        "error": {"message": str(exc), "http_status": exc.status,
+                                  "reason": exc.reason, "rate_limit": exc.rate_limit},
+                        "query": {"requested_includes": INSIGHT_TYPES,
+                                  "denied_includes": denied_includes}}
+            denied_includes.extend(denied_now)
+            requested_includes = [name for name in requested_includes if name not in denied_now]
+    else:
+        return {"status": "permission_denied", "source": "GFW Insights API v3",
                 "source_url": url, "records": [], "record_count": 0,
-                "error": {"message": str(exc), "http_status": exc.status,
-                          "reason": exc.reason, "rate_limit": exc.rate_limit}}
+                "query": {"requested_includes": INSIGHT_TYPES, "denied_includes": denied_includes},
+                "notice": "GFW denied every requested Insights product for this token."}
+
     records = [payload] if isinstance(payload, dict) and payload else []
-    return {"status": "success", "source": "GFW Insights API v3",
+    return {"status": "partial_permissions" if denied_includes else "success",
+            "source": "GFW Insights API v3",
             "source_url": url, "retrieved_at": _utc_now(),
-            "query": {"vessel_count": len(clean), "includes": INSIGHT_TYPES,
+            "query": {"vessel_count": len(clean), "includes": requested_includes,
+                      "requested_includes": INSIGHT_TYPES, "denied_includes": denied_includes,
                       "start_date": start.isoformat(), "end_date": end.isoformat(),
                       "request_method": "POST"},
             "records": records, "record_count": len(records), "data": payload,
