@@ -1,45 +1,45 @@
 {
-  "started_at": "2026-12-15T16:08:18.276247+00:00",
+  "started_at": "2026-12-15T16:14:53.971852+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-15T16:08:53.228692+00:00",
+      "completed_at": "2026-12-15T16:15:26.867216+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
       "detail": "Ingested 59082 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 10.24
+      "latency_seconds": 10.3
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-15T16:08:53.228737+00:00",
+      "completed_at": "2026-12-15T16:15:26.867256+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19643 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 2.42
+      "latency_seconds": 2.46
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-15T16:08:53.228747+00:00",
+      "completed_at": "2026-12-15T16:15:26.867266+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 1.71
+      "latency_seconds": 1.9
     },
     "eu": {
       "status": "success",
-      "completed_at": "2026-12-15T16:08:53.228755+00:00",
+      "completed_at": "2026-12-15T16:15:26.867273+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
       "detail": "Ingested 6443 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 34.95
+      "latency_seconds": 32.89
     },
     "gfw_ais_presence_vessels": {
       "status": "success",
       "record_count": 11288,
-      "completed_at": "2026-12-15T16:09:45.400404+00:00",
-      "latency_seconds": 4.28
+      "completed_at": "2026-12-15T16:16:19.544167+00:00",
+      "latency_seconds": 4.23
     },
     "gfw": {
       "status": "success",
       "record_count": 283426,
-      "completed_at": "2026-12-15T16:09:45.469757+00:00",
-      "latency_seconds": 64.36,
+      "completed_at": "2026-12-15T16:16:19.611743+00:00",
+      "latency_seconds": 64.93,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
@@ -120,25 +120,25 @@
       "candidate_search_count": 20,
       "unique_gfw_vessel_ids": 50,
       "registry_records": 41,
-      "insight_records": 0,
-      "completed_at": "2026-12-15T16:10:02.224490+00:00",
-      "latency_seconds": 4.63,
+      "insight_records": 1,
+      "completed_at": "2026-12-15T16:16:39.309983+00:00",
+      "latency_seconds": 7.52,
       "errors": [
         {
           "source": "insights",
-          "error": {
-            "message": "GFW request failed",
-            "http_status": 404,
-            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Vessels with id [dde36b3b8840220210e8cf2c207a2400,b06e18ad186080eb6e6ba36dcb0cd78c,2b5ed37e50fbae62e4f90ec2c7002f30,487fba4e7872dba2644991d2e96d14be,b6643e18b4f11243f9de161f44bc6436,8018688c2901beb082bb018a082eb94f,b677347293bc963b38ce8f63f9278f8f] not found\",\"metadata\":{}}]}",
-            "rate_limit": {}
-          }
+          "status": "partial_permissions",
+          "denied_includes": [
+            "VESSEL-IDENTITY-FLAG-CHANGES",
+            "VESSEL-IDENTITY-MOU-LIST"
+          ],
+          "notice": "Some GFW Insights products are not enabled for this API token; permitted products were still retrieved."
         }
       ]
     },
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-15T16:10:02.224555+00:00",
+      "completed_at": "2026-12-15T16:16:39.310113+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -147,7 +147,7 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-15T16:10:34.818369+00:00",
+      "completed_at": "2026-12-15T16:17:12.231945+00:00",
       "latency_seconds": 0.0
     }
   },
@@ -157,16 +157,16 @@
       "detail": [
         {
           "source": "insights",
-          "error": {
-            "message": "GFW request failed",
-            "http_status": 404,
-            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Vessels with id [dde36b3b8840220210e8cf2c207a2400,b06e18ad186080eb6e6ba36dcb0cd78c,2b5ed37e50fbae62e4f90ec2c7002f30,487fba4e7872dba2644991d2e96d14be,b6643e18b4f11243f9de161f44bc6436,8018688c2901beb082bb018a082eb94f,b677347293bc963b38ce8f63f9278f8f] not found\",\"metadata\":{}}]}",
-            "rate_limit": {}
-          }
+          "status": "partial_permissions",
+          "denied_includes": [
+            "VESSEL-IDENTITY-FLAG-CHANGES",
+            "VESSEL-IDENTITY-MOU-LIST"
+          ],
+          "notice": "Some GFW Insights products are not enabled for this API token; permitted products were still retrieved."
         }
       ]
     }
   ],
-  "completed_at": "2026-12-15T16:10:34.818420+00:00",
+  "completed_at": "2026-12-15T16:17:12.231992+00:00",
   "overall": "partial"
 }
