@@ -1,60 +1,60 @@
 {
-  "started_at": "2026-12-15T15:59:22.844884+00:00",
+  "started_at": "2026-12-15T16:08:18.276247+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-15T15:59:54.503159+00:00",
+      "completed_at": "2026-12-15T16:08:53.228692+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
       "detail": "Ingested 59082 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 11.88
+      "latency_seconds": 10.24
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-15T15:59:54.503192+00:00",
+      "completed_at": "2026-12-15T16:08:53.228737+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19643 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 3.16
+      "latency_seconds": 2.42
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-15T15:59:54.503209+00:00",
+      "completed_at": "2026-12-15T16:08:53.228747+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 1.05
+      "latency_seconds": 1.71
     },
     "eu": {
       "status": "success",
-      "completed_at": "2026-12-15T15:59:54.503221+00:00",
+      "completed_at": "2026-12-15T16:08:53.228755+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
       "detail": "Ingested 6443 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 31.66
+      "latency_seconds": 34.95
     },
     "gfw_ais_presence_vessels": {
       "status": "success",
       "record_count": 11288,
-      "completed_at": "2026-12-15T16:01:00.936595+00:00",
-      "latency_seconds": 4.89
+      "completed_at": "2026-12-15T16:09:45.400404+00:00",
+      "latency_seconds": 4.28
     },
     "gfw": {
       "status": "success",
       "record_count": 283426,
-      "completed_at": "2026-12-15T16:01:01.033603+00:00",
-      "latency_seconds": 80.41,
+      "completed_at": "2026-12-15T16:09:45.469757+00:00",
+      "latency_seconds": 64.36,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48909,
-            "x-ratelimit-monthly-remaining-requests": 1498649,
+            "x-ratelimit-daily-remaining-requests": 48777,
+            "x-ratelimit-monthly-remaining-requests": 1498517,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48909,
-            "x-ratelimit-monthly-remaining-requests": 1498649,
+            "x-ratelimit-daily-remaining-requests": 48777,
+            "x-ratelimit-monthly-remaining-requests": 1498517,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -63,16 +63,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48909,
-            "x-ratelimit-monthly-remaining-requests": 1498649,
+            "x-ratelimit-daily-remaining-requests": 48777,
+            "x-ratelimit-monthly-remaining-requests": 1498517,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48909,
-            "x-ratelimit-monthly-remaining-requests": 1498649,
+            "x-ratelimit-daily-remaining-requests": 48777,
+            "x-ratelimit-monthly-remaining-requests": 1498517,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -81,16 +81,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48909,
-            "x-ratelimit-monthly-remaining-requests": 1498649,
+            "x-ratelimit-daily-remaining-requests": 48777,
+            "x-ratelimit-monthly-remaining-requests": 1498517,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48909,
-            "x-ratelimit-monthly-remaining-requests": 1498649,
+            "x-ratelimit-daily-remaining-requests": 48777,
+            "x-ratelimit-monthly-remaining-requests": 1498517,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -99,16 +99,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48909,
-            "x-ratelimit-monthly-remaining-requests": 1498649,
+            "x-ratelimit-daily-remaining-requests": 48777,
+            "x-ratelimit-monthly-remaining-requests": 1498517,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48909,
-            "x-ratelimit-monthly-remaining-requests": 1498649,
+            "x-ratelimit-daily-remaining-requests": 48777,
+            "x-ratelimit-monthly-remaining-requests": 1498517,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -121,15 +121,15 @@
       "unique_gfw_vessel_ids": 50,
       "registry_records": 41,
       "insight_records": 0,
-      "completed_at": "2026-12-15T16:01:16.628860+00:00",
-      "latency_seconds": 1.72,
+      "completed_at": "2026-12-15T16:10:02.224490+00:00",
+      "latency_seconds": 4.63,
       "errors": [
         {
           "source": "insights",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"statusCode\":403,\"error\":\"Forbidden\",\"messages\":[{\"title\":\"Forbidden\",\"detail\":\"You do not have permissions to request the [VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-MOU-LIST] insights\",\"metadata\":{}}]}",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Vessels with id [dde36b3b8840220210e8cf2c207a2400,b06e18ad186080eb6e6ba36dcb0cd78c,2b5ed37e50fbae62e4f90ec2c7002f30,487fba4e7872dba2644991d2e96d14be,b6643e18b4f11243f9de161f44bc6436,8018688c2901beb082bb018a082eb94f,b677347293bc963b38ce8f63f9278f8f] not found\",\"metadata\":{}}]}",
             "rate_limit": {}
           }
         }
@@ -138,7 +138,7 @@
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-15T16:01:16.628918+00:00",
+      "completed_at": "2026-12-15T16:10:02.224555+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -147,7 +147,7 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-15T16:01:53.311454+00:00",
+      "completed_at": "2026-12-15T16:10:34.818369+00:00",
       "latency_seconds": 0.0
     }
   },
@@ -159,14 +159,14 @@
           "source": "insights",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"statusCode\":403,\"error\":\"Forbidden\",\"messages\":[{\"title\":\"Forbidden\",\"detail\":\"You do not have permissions to request the [VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-MOU-LIST] insights\",\"metadata\":{}}]}",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Vessels with id [dde36b3b8840220210e8cf2c207a2400,b06e18ad186080eb6e6ba36dcb0cd78c,2b5ed37e50fbae62e4f90ec2c7002f30,487fba4e7872dba2644991d2e96d14be,b6643e18b4f11243f9de161f44bc6436,8018688c2901beb082bb018a082eb94f,b677347293bc963b38ce8f63f9278f8f] not found\",\"metadata\":{}}]}",
             "rate_limit": {}
           }
         }
       ]
     }
   ],
-  "completed_at": "2026-12-15T16:01:53.311483+00:00",
+  "completed_at": "2026-12-15T16:10:34.818420+00:00",
   "overall": "partial"
 }
