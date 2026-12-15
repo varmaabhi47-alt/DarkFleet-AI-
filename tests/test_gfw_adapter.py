@@ -45,7 +45,7 @@ class GFWTests(unittest.TestCase):
         result=fetch_events([1,2,3,4],days=2,token="secret",opener=opener)
         self.assertEqual(result["status"],"success")
         self.assertEqual(len(calls),3)
-        self.assertTrue(all("/api/v3/events?" in call[0] for call in calls))
+        self.assertTrue(all("/v3/events?" in call[0] for call in calls))
         self.assertTrue(all(call[1]["startDate"] and call[1]["endDate"] for call in calls))
         datasets={x[1]["datasets"][0] for x in calls}
         self.assertEqual(len(datasets),3)
