@@ -93,6 +93,39 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertEqual(mocked.call_count, 1)
         self.assertEqual(result["candidate_search_count"], 1)
 
+    def test_collector_uses_self_reported_vessel_ids_not_registry_row_ids(self):
+        from unittest.mock import patch
+        search_result = {
+            "status": "success", "query": "1234567",
+            "source_url": "https://example.test/search",
+            "retrieved_at": "2026-12-15T00:00:00Z",
+            "records": [{
+                "dataset": "public-global-vessel-identity:latest",
+                "selfReportedInfo": [{"id": "gfw-vessel-id", "ssvid": "211307720"}],
+                "registryInfo": [{"id": "registry-row-id", "ssvid": "211307720"}],
+            }],
+        }
+        captured = {}
+        def fake_details(vessels, **kwargs):
+            captured["details"] = vessels
+            return {"status": "success", "records": [], "record_count": 0}
+        def fake_insights(vessels, **kwargs):
+            captured["insights"] = vessels
+            return {"status": "success", "records": [], "record_count": 0}
+        with patch("darkfleet.satellite.gfw_intelligence.search_vessels",
+                   return_value=search_result), \\
+             patch("darkfleet.satellite.gfw_intelligence.fetch_vessels_by_ids",
+                   side_effect=fake_details), \\
+             patch("darkfleet.satellite.gfw_intelligence.fetch_vessel_insights",
+                   side_effect=fake_insights):
+            result = collect_vessel_intelligence(
+                [{"vessel": {"imo": "1234567"}}], token="test")
+        expected = [{"datasetId": "public-global-vessel-identity:latest",
+                     "vesselId": "gfw-vessel-id"}]
+        self.assertEqual(captured["details"], expected)
+        self.assertEqual(captured["insights"], expected)
+        self.assertEqual(result["unique_gfw_vessel_ids"], 1)
+
     def test_ais_presence_identity_links_by_exact_mmsi(self):
         from darkfleet.satellite.gfw_intelligence import link_gfw_ais_presence_candidates
         report = {"flagged_vessels": [{"mmsi": "211307720", "imo": "1234567",
