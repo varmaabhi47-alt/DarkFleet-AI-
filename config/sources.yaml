@@ -57,6 +57,17 @@ sources:
     status: xml_adapter_integrated
     legal_note: "The UN Consolidated List covers individuals and entities; preserve committee-specific measures. It is not a vessel designation list."
 
+  - id: aisstream_live_candidate
+    authority: AISStream
+    jurisdiction: global_network_claim
+    list_name: AISStream real-time WebSocket feed
+    format: websocket_json
+    url: wss://stream.aisstream.io/v0/stream
+    landing_page: https://aisstream.io/
+    includes_vessel_designations: false
+    status: existing_key_required_signup_disabled
+    legal_note: "The provider page describes a persistent real-time AIS WebSocket and a global receiver network, but as checked 2026-12-15 it states new account sign-ups and API-key creation are disabled. No DarkFleet access or worldwide completeness is claimed. Requires an existing valid API key, documented coverage validation, server-side secret storage and a persistent collector."
+
   - id: open_ais_contributor_stream_candidate
     authority: Open AIS
     jurisdiction: global
