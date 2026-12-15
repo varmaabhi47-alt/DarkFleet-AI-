@@ -313,7 +313,7 @@ def fetch_vessel_insights(
     start_date: str | None = None, end_date: str | None = None,
     opener: Callable | None = None,
 ) -> dict[str, Any]:
-    """Fetch insight indicators for known GFW vessel IDs using the documented POST form."""
+    """Fetch vessel insights using the documented GET query contract."""
     token = os.getenv("GFW_API_TOKEN") if token is None else token
     if not token:
         return _unavailable("GFW_API_TOKEN is not configured", "GFW Insights API v3")
@@ -327,14 +327,19 @@ def fetch_vessel_insights(
         return {"status": "success_no_candidates", "source": "GFW Insights API v3",
                 "records": [], "record_count": 0,
                 "notice": "No GFW vessel IDs were available for insights lookup."}
-    body: dict[str, Any] = {"vessels": clean, "includes": INSIGHT_TYPES}
+    params = []
+    for vessel in clean:
+        params.append(("datasets", vessel["datasetId"]))
+        params.append(("vessels", vessel["vesselId"]))
+    for include in INSIGHT_TYPES:
+        params.append(("includes", include))
     if start_date:
-        body["startDate"] = start_date
+        params.append(("startDate", start_date))
     if end_date:
-        body["endDate"] = end_date
-    url = f"{BASE_URL}/v3/insights/vessels"
+        params.append(("endDate", end_date))
+    url = f"{BASE_URL}/api/v3/insights/vessels?{urllib.parse.urlencode(params)}"
     try:
-        kwargs = {"method": "POST", "body": body}
+        kwargs = {}
         if opener is not None:
             kwargs["opener"] = opener
         payload = _request(url, token, **kwargs)
@@ -343,7 +348,6 @@ def fetch_vessel_insights(
                 "source_url": url, "records": [], "record_count": 0,
                 "error": {"message": str(exc), "http_status": exc.status,
                           "reason": exc.reason, "rate_limit": exc.rate_limit}}
-    # Insights response is an object keyed by insight family (not an entries array).
     records = [payload] if isinstance(payload, dict) and payload else []
     return {"status": "success", "source": "GFW Insights API v3",
             "source_url": url, "retrieved_at": _utc_now(),
@@ -351,25 +355,6 @@ def fetch_vessel_insights(
                       "start_date": start_date, "end_date": end_date},
             "records": records, "record_count": len(records), "data": payload,
             "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {}}
-
-
-def _candidate_queries(records: Iterable[Mapping[str, Any]], max_vessels: int) -> list[str]:
-    candidates: list[str] = []
-    seen: set[str] = set()
-    for row in records:
-        vessel = row.get("vessel") if isinstance(row.get("vessel"), Mapping) else {}
-        for key in ("imo", "ssvid", "mmsi", "callsign", "name", "shipname"):
-            value = vessel.get(key) or row.get(key)
-            if value is None:
-                continue
-            term = str(value).strip()
-            if len(term) >= 3 and term.casefold() not in seen:
-                seen.add(term.casefold())
-                candidates.append(term)
-                break
-        if len(candidates) >= max_vessels:
-            break
-    return candidates
 
 
 def _identity_values(row: Mapping[str, Any]) -> dict[str, str]:
