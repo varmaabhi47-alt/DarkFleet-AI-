@@ -177,7 +177,7 @@ def fetch_event_stats(
     start = end - timedelta(days=int(days) - 1)
     datasets = [
         "public-global-fishing-events:latest",
-        "public-global-encounters-events:latest",
+        "public-global-encounter-events:latest",
         "public-global-loitering-events:latest",
         "public-global-gaps-events:latest",
         "public-global-port-visits-events:latest",
