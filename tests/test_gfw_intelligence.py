@@ -104,6 +104,39 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIn("registries-info-data=ALL", seen["url"])
         self.assertEqual(result["records"][0]["registryOwners"][0]["name"], "Owner")
 
+    def test_registry_candidate_links_only_on_exact_identifiers(self):
+        from darkfleet.satellite.gfw_intelligence import link_gfw_registry_candidates
+        report = {"flagged_vessels": [{"imo": "1234567", "mmsi": "211307720",
+                                       "name": "Example Vessel"}]}
+        intel = {"vessel_records": [{
+            "source_url": "https://example.test/gfw",
+            "raw_entry": {
+                "dataset": "public-global-vessel-identity:latest",
+                "selfReportedInfo": [{"id": "gfw-id", "imo": "1234567",
+                                      "ssvid": "211307720", "shipname": "Example Vessel"}],
+                "registryInfo": [{"id": "gfw-id", "imo": "1234567",
+                                  "ssvid": "211307720", "shipname": "Example Vessel"}],
+                "registryOwners": [{"name": "Example Owner"}],
+                "registryPublicAuthorizations": [{"sourceCode": "REGISTRY"}]
+            }
+        }]}
+        result = link_gfw_registry_candidates(report, intel)
+        link = result["flagged_vessels"][0]["gfw_registry_link"]
+        self.assertEqual(link["status"], "unique_exact_identifier_candidate")
+        self.assertIn("exact_imo", link["match_basis"])
+        self.assertTrue(link["human_review_required"])
+        self.assertEqual(link["registry_owners"][0]["name"], "Example Owner")
+
+    def test_registry_name_only_is_not_an_exact_identity_link(self):
+        from darkfleet.satellite.gfw_intelligence import link_gfw_registry_candidates
+        report = {"flagged_vessels": [{"name": "Example Vessel"}]}
+        intel = {"vessel_records": [{
+            "raw_entry": {"selfReportedInfo": [{"id": "gfw-id", "shipname": "Example Vessel"}]}
+        }]}
+        result = link_gfw_registry_candidates(report, intel)
+        self.assertEqual(result["flagged_vessels"][0]["gfw_registry_link"]["status"],
+                         "name_only_candidate")
+
     def test_missing_credentials_are_explicit(self):
         self.assertEqual(fetch_extended_events([1,2,3,4], token="")["status"],
                          "skipped_missing_credentials")
