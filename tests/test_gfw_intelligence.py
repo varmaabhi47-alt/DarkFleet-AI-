@@ -143,7 +143,7 @@ class GFWIntelligenceTests(unittest.TestCase):
             [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
             token="test", start_date="2026-01-01", end_date="2026-12-01",
             opener=opener)
-        self.assertTrue(seen["url"].startswith("https://gateway.api.globalfishingwatch.org/api/v3/insights/vessels?"))
+        self.assertTrue(seen["url"].startswith("https://gateway.api.globalfishingwatch.org/v3/insights/vessels?"))
         self.assertEqual(seen["method"], "GET")
         self.assertIsNone(seen["data"])
         self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest", seen["url"])
@@ -161,10 +161,8 @@ class GFWIntelligenceTests(unittest.TestCase):
             if "/insights/vessels" in req.full_url:
                 insights_url["value"] = req.full_url
             if "/vessels/search" in req.full_url:
-                is_insights_dataset = "public-global-vessel-identity%3Av3" in req.full_url
-                seen_search_datasets.append("v3" if is_insights_dataset else "latest")
-                dataset = ("public-global-vessel-identity:v3" if is_insights_dataset
-                           else "public-global-vessel-identity:latest")
+                seen_search_datasets.append("latest" if "public-global-vessel-identity%3Alatest" in req.full_url else "unexpected")
+                dataset = "public-global-vessel-identity:latest"
                 return Response({"entries": [{
                     "dataset": dataset,
                     "selfReportedInfo": [{"id": "gfw-id-1", "imo": "1234567"}],
@@ -178,11 +176,11 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["status"], "success")
         self.assertEqual(result["unique_gfw_vessel_ids"], 1)
         self.assertEqual(len(result["vessel_records"]), 1)
-        self.assertEqual(calls["count"], 4)
+        self.assertEqual(calls["count"], 3)
         self.assertIn("latest", seen_search_datasets)
-        self.assertIn("v3", seen_search_datasets)
+        self.assertNotIn("unexpected", seen_search_datasets)
         self.assertEqual(result["insight_candidate_count"], 1)
-        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Av3",
+        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest",
                       insights_url["value"])
         self.assertIn("candidate", result["notice"])
 
