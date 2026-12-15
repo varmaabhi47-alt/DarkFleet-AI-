@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 from darkfleet.satellite.gfw import fetch_all
-from darkfleet.satellite.gfw_intelligence import fetch_extended_events, fetch_4wings_dataset, FOURWINGS_DATASETS
+from darkfleet.satellite.gfw_intelligence import fetch_extended_events, fetch_4wings_dataset, collect_vessel_intelligence, FOURWINGS_DATASETS
 
 def main() -> int:
     parser=argparse.ArgumentParser()
