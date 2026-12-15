@@ -44,6 +44,8 @@ jobs:
             export DARKFLEET_PIPELINE_ABORT_REASON="No completed intelligence report is available in this commit. Sources are marked not completed."
             python scripts/write_degraded_report.py
           fi
+      - name: Validate dashboard application syntax
+        run: node --check site/app.js
       - name: Confirm report artifacts exist
         run: test -s site/data/latest_report.json && test -s site/data/pipeline_status.json
       - name: Configure GitHub Pages
