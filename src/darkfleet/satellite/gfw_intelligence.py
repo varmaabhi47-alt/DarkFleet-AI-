@@ -494,7 +494,12 @@ def link_gfw_ais_presence_candidates(
         for field in ("entryTimestamp", "exitTimestamp", "firstTransmissionDate",
                       "lastTransmissionDate"):
             current, incoming = item["row"].get(field), row.get(field)
-            if incoming and (not current or str(incoming) > str(current)):
+            if not incoming:
+                continue
+            if field in {"entryTimestamp", "firstTransmissionDate"}:
+                if not current or str(incoming) < str(current):
+                    item["row"][field] = incoming
+            elif not current or str(incoming) > str(current):
                 item["row"][field] = incoming
 
     linked = ambiguous = name_only = 0
