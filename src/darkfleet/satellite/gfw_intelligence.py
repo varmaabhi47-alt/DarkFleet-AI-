@@ -183,8 +183,8 @@ def fetch_event_stats(
         "public-global-port-visits-events:latest",
     ]
     body = {"datasets": datasets, "geometry": _polygon(box),
-            "startDate": start.isoformat(),
-            "endDate": (end + timedelta(days=1)).isoformat(),
+            "start-date": start.isoformat(),
+            "end-date": (end + timedelta(days=1)).isoformat(),
             "timeseriesInterval": interval,
             "includes": ["TOTAL_COUNT", "TIME_SERIES"]}
     url = f"{BASE_URL}/api/v3/events/stats"
