@@ -106,7 +106,7 @@ sources:
     jurisdiction: AU
     list_name: Consolidated List
     format: xlsx
-    url: https://www.dfat.gov.au/sites/default/files/consolidated-list.xlsx
+    url: https://www.dfat.gov.au/international-relations/security/sanctions/consolidated-list
     landing_page: https://www.dfat.gov.au/international-relations/security/sanctions/consolidated-list
     includes_vessel_designations: true
     status: parser_validation_required
