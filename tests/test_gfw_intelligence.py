@@ -1,4 +1,5 @@
 import json
+import os
 import unittest
 from darkfleet.satellite.gfw_intelligence import (
     fetch_extended_events, fetch_4wings_dataset, search_vessels,
@@ -173,10 +174,12 @@ class GFWIntelligenceTests(unittest.TestCase):
             seen["body"] = json.loads(req.data.decode("utf-8"))
             return Response({"apparentFishing": {"vesselId": "v-1"},
                              "vesselIdentity": {"vesselId": "v-1"}})
-        result = fetch_vessel_insights(
-            [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
-            token="test", start_date="2026-01-01", end_date="2026-12-01",
-            opener=opener)
+        from unittest.mock import patch
+        with patch.dict(os.environ, {"GFW_ENABLE_RESTRICTED_INSIGHTS": "true"}):
+            result = fetch_vessel_insights(
+                [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
+                token="test", start_date="2026-01-01", end_date="2026-12-01",
+                opener=opener)
         self.assertEqual(seen["url"], "https://gateway.api.globalfishingwatch.org/v3/insights/vessels")
         self.assertEqual(seen["method"], "POST")
         self.assertEqual(seen["headers"]["Content-type"], "application/json")
@@ -201,7 +204,7 @@ class GFWIntelligenceTests(unittest.TestCase):
                 raise GFWError("GFW request failed", status=403,
                     reason='{"messages":[{"detail":"You do not have permissions to request the [VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-MOU-LIST] insights"}]}')
             return Response({"fishing": [{"vesselId": "v-1"}]})
-        with patch.dict("os.environ", {"GFW_ENABLE_RESTRICTED_INSIGHTS": "true"}):
+        with patch.dict(os.environ, {"GFW_ENABLE_RESTRICTED_INSIGHTS": "true"}):
             result = fetch_vessel_insights(
                 [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
                 token="test", opener=opener)
