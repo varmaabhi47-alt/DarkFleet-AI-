@@ -1,0 +1,160 @@
+import json
+import unittest
+from darkfleet.satellite.gfw_intelligence import (
+    fetch_extended_events, fetch_4wings_dataset, search_vessels,
+    fetch_vessel_insights, collect_vessel_intelligence, fetch_event_stats,
+)
+
+class Response:
+    def __init__(self, data, headers=None):
+        self.data = json.dumps(data).encode()
+        self.headers = headers or {}
+    def __enter__(self): return self
+    def __exit__(self, *args): return False
+    def read(self): return self.data
+
+class GFWIntelligenceTests(unittest.TestCase):
+    def test_extended_events_collects_fishing_port_and_longline(self):
+        calls = []
+        def opener(req, timeout=0):
+            calls.append((req.full_url, json.loads(req.data)))
+            return Response({"entries": [], "nextOffset": None, "total": 0})
+        result = fetch_extended_events([1, 2, 3, 4], token="test", opener=opener)
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["record_count"], 0)
+        datasets = {body["datasets"][0] for _, body in calls}
+        self.assertEqual(datasets, {
+            "public-global-fishing-events:latest",
+            "public-global-port-visits-events:latest",
+            "public-global-longline-fishing-events:latest",
+            "public-global-encounters-events:latest",
+        })
+        self.assertTrue(all("/api/v3/events?" in url for url, _ in calls))
+
+    def test_4wings_dataset_preserves_grid_semantics(self):
+        def opener(req, timeout=0):
+            return Response({"entries": [{"dataset": [
+                {"lat": 2.5, "lon": 1.5, "hours": 3}
+            ]}]})
+        result = fetch_4wings_dataset([1, 2, 3, 4],
+            "public-global-presence:latest", token="test", opener=opener)
+        self.assertEqual(result["record_count"], 1)
+        self.assertEqual(result["records"][0]["coordinate_semantics"],
+                         "aggregated_grid_cell_centre")
+        self.assertEqual(result["records"][0]["source_dataset"],
+                         "public-global-presence:latest")
+
+    def test_event_stats_requests_regional_time_series(self):
+        seen = {}
+        def opener(req, timeout=0):
+            seen["url"] = req.full_url
+            seen["body"] = json.loads(req.data)
+            return Response({"numEvents": 8, "numVessels": 3,
+                             "timeseries": [{"date": "2026-12-01", "value": 8}]})
+        result = fetch_event_stats([1, 2, 3, 4], token="test", opener=opener)
+        self.assertTrue(seen["url"].endswith("/api/v3/events/stats"))
+        self.assertEqual(seen["body"]["timeseriesInterval"], "DAY")
+        self.assertIn("public-global-port-visits-events:latest", seen["body"]["datasets"])
+        self.assertEqual(result["data"]["numVessels"], 3)
+
+    def test_vessel_search_requests_registry_ownership_and_authorizations(self):
+        seen = {}
+        def opener(req, timeout=0):
+            seen["url"] = req.full_url
+            return Response({"entries": [{"dataset": "public-global-vessel-identity:latest"}],
+                             "total": 1, "since": "cursor"})
+        result = search_vessels("1234567", token="test", opener=opener)
+        self.assertEqual(result["record_count"], 1)
+        self.assertIn("OWNERSHIP", seen["url"])
+        self.assertIn("AUTHORIZATIONS", seen["url"])
+        self.assertIn("MATCH_CRITERIA", seen["url"])
+
+    def test_insights_uses_documented_post_body_and_endpoint(self):
+        seen = {}
+        def opener(req, timeout=0):
+            seen["url"] = req.full_url
+            seen["body"] = json.loads(req.data)
+            return Response({"entries": [{"vesselId": "v-1", "insight": "GAP"}]})
+        result = fetch_vessel_insights(
+            [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
+            token="test", opener=opener)
+        self.assertTrue(seen["url"].endswith("/api/v3/insights/vessels"))
+        self.assertEqual(seen["body"]["vessels"][0]["vesselId"], "v-1")
+        self.assertIn("VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["body"]["includes"])
+        self.assertEqual(result["record_count"], 1)
+
+    def test_collection_keeps_search_hits_as_candidates_and_calls_insights(self):
+        calls = {"count": 0}
+        def opener(req, timeout=0):
+            calls["count"] += 1
+            if "/vessels/search" in req.full_url:
+                return Response({"entries": [{
+                    "dataset": "public-global-vessel-identity:latest",
+                    "selfReportedInfo": [{"id": "gfw-id-1", "imo": "1234567"}],
+                    "registryInfo": [{"id": "gfw-id-1", "imo": "1234567"}],
+                    "registryOwners": [{"name": "Example Owner"}],
+                }]})
+            return Response({"entries": [{"vesselId": "gfw-id-1"}]})
+        result = collect_vessel_intelligence(
+            [{"record_type": "ais_gap", "vessel": {"imo": "1234567"}}],
+            token="test", opener=opener)
+        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["unique_gfw_vessel_ids"], 1)
+        self.assertEqual(len(result["vessel_records"]), 1)
+        self.assertEqual(calls["count"], 3)
+        self.assertIn("candidate", result["notice"])
+
+    def test_full_vessel_details_include_registry_history(self):
+        seen = {}
+        def opener(req, timeout=0):
+            seen["url"] = req.full_url
+            return Response({"entries": [{"registryInfo": [{"imo": "1234567"}],
+                                          "registryOwners": [{"name": "Owner"}]}]})
+        from darkfleet.satellite.gfw_intelligence import fetch_vessels_by_ids
+        result = fetch_vessels_by_ids(
+            [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
+            token="test", opener=opener)
+        self.assertIn("registries-info-data=ALL", seen["url"])
+        self.assertEqual(result["records"][0]["registryOwners"][0]["name"], "Owner")
+
+    def test_registry_candidate_links_only_on_exact_identifiers(self):
+        from darkfleet.satellite.gfw_intelligence import link_gfw_registry_candidates
+        report = {"flagged_vessels": [{"imo": "1234567", "mmsi": "211307720",
+                                       "name": "Example Vessel"}]}
+        intel = {"vessel_records": [{
+            "source_url": "https://example.test/gfw",
+            "raw_entry": {
+                "dataset": "public-global-vessel-identity:latest",
+                "selfReportedInfo": [{"id": "gfw-id", "imo": "1234567",
+                                      "ssvid": "211307720", "shipname": "Example Vessel"}],
+                "registryInfo": [{"id": "gfw-id", "imo": "1234567",
+                                  "ssvid": "211307720", "shipname": "Example Vessel"}],
+                "registryOwners": [{"name": "Example Owner"}],
+                "registryPublicAuthorizations": [{"sourceCode": "REGISTRY"}]
+            }
+        }]}
+        result = link_gfw_registry_candidates(report, intel)
+        link = result["flagged_vessels"][0]["gfw_registry_link"]
+        self.assertEqual(link["status"], "unique_exact_identifier_candidate")
+        self.assertIn("exact_imo", link["match_basis"])
+        self.assertTrue(link["human_review_required"])
+        self.assertEqual(link["registry_owners"][0]["name"], "Example Owner")
+
+    def test_registry_name_only_is_not_an_exact_identity_link(self):
+        from darkfleet.satellite.gfw_intelligence import link_gfw_registry_candidates
+        report = {"flagged_vessels": [{"name": "Example Vessel"}]}
+        intel = {"vessel_records": [{
+            "raw_entry": {"selfReportedInfo": [{"id": "gfw-id", "shipname": "Example Vessel"}]}
+        }]}
+        result = link_gfw_registry_candidates(report, intel)
+        self.assertEqual(result["flagged_vessels"][0]["gfw_registry_link"]["status"],
+                         "name_only_candidate")
+
+    def test_missing_credentials_are_explicit(self):
+        self.assertEqual(fetch_extended_events([1,2,3,4], token="")["status"],
+                         "skipped_missing_credentials")
+        self.assertEqual(search_vessels("1234567", token="")["status"],
+                         "skipped_missing_credentials")
+
+if __name__ == "__main__":
+    unittest.main()

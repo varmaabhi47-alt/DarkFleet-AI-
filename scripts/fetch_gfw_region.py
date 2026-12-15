@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 from darkfleet.satellite.gfw import fetch_all
+from darkfleet.satellite.gfw_intelligence import fetch_extended_events, fetch_4wings_dataset, fetch_event_stats, FOURWINGS_DATASETS
 
 def main() -> int:
     parser=argparse.ArgumentParser()
@@ -14,6 +15,29 @@ def main() -> int:
     parser.add_argument("--output",required=True)
     args=parser.parse_args()
     result=fetch_all(json.loads(args.bbox),args.days,page_size=args.page_size,max_pages=args.max_pages)
+    # Add event classes omitted by the initial collector.
+    extended = fetch_extended_events(json.loads(args.bbox), args.days,
+        page_size=min(args.page_size, 250), max_pages=min(args.max_pages, 3))
+    result.setdefault("sources", {})["extended_events"] = extended
+    result.setdefault("records", []).extend(extended.get("records", []))
+    result["record_count"] = len(result["records"])
+    # Keep each 4Wings product as an explicitly aggregated grid layer.
+    extra_layers = {}
+    for layer, (dataset, filters) in FOURWINGS_DATASETS.items():
+        layer_result = fetch_4wings_dataset(json.loads(args.bbox), dataset,
+            args.days, filters=filters)
+        extra_layers[layer] = layer_result
+        result["records"].extend(layer_result.get("records", []))
+    result["sources"]["fourwings_extra"] = extra_layers
+    event_stats = fetch_event_stats(json.loads(args.bbox), args.days)
+    result["sources"]["event_stats"] = event_stats
+    result["record_count"] = len(result["records"])
+    all_new_sources = [extended, event_stats] + list(extra_layers.values())
+    new_states = [source.get("status") for source in all_new_sources]
+    if any(state in {"error", "partial"} for state in new_states) or (
+        "success" in new_states and any(state not in {"success", "success_no_candidates"} for state in new_states)
+    ):
+        result["status"] = "partial"
     result["region"]=args.name
     target=Path(args.output)
     target.parent.mkdir(parents=True,exist_ok=True)

@@ -22,5 +22,7 @@ def score_vessel(event_type: str, matches: list[dict[str,Any]]) -> dict[str,Any]
         components.append({"signal":"GFW_loitering_event","points":15})
     elif event_type=="ais_gap":
         components.append({"signal":"GFW_AIS_gap_event","points":20})
+    elif event_type=="dark_rendezvous":
+        components.append({"signal":"GFW_dark_rendezvous_event","points":15})
     score=min(100,sum(item["points"] for item in components))
     return {"triage_score":score,"triage_components":components,"triage_score_notice":NOTICE}
