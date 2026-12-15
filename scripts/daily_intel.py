@@ -341,6 +341,10 @@ def main()->int:
     link_gfw_registry_candidates(report, gfw_vessel_intel)
     link_gfw_ais_presence_candidates(report, gfw_ais_presence_records)
     compact_report_for_dashboard(report,dashboard_records,unresolved_limit=2000,related_limit=20)
+    source_counts=report.get("pipeline_status",{}).get("source_counts",{})
+    source_counts["gfw_records"]=len(gfw_results)
+    source_counts["gfw_event_records_screened"]=event_record_count
+    source_counts["gfw_aggregated_grid_records_archived"]=max(0,len(gfw_results)-event_record_count)
     gfw_region_summary=summarize_gfw_regions(gfw_sources)
     report["gfw_vessel_intelligence_summary"]={
         "status":gfw_vessel_intel.get("status","unknown"),
@@ -352,6 +356,8 @@ def main()->int:
         "dashboard_record_count":len(dashboard_records),
         "event_records_received":event_record_count,
         "event_records_in_dashboard":min(2000,event_record_count),
+        "unresolved_events_total":report.get("unresolved_events_total",0),
+        "unresolved_events_in_dashboard":len(report.get("unresolved_events",[])),
         "sar_unmatched_grid_count":sar_unmatched_grid_count,
         "sar_grid_rows_in_dashboard":min(500,sar_unmatched_grid_count),
         "aggregated_4wings_grid_count":sum(
