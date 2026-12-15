@@ -339,7 +339,7 @@ def fetch_vessel_insights(
         params.append(("startDate", start_date))
     if end_date:
         params.append(("endDate", end_date))
-    url = f"{BASE_URL}/api/v3/insights/vessels?{urllib.parse.urlencode(params)}"
+    url = f"{BASE_URL}/v3/insights/vessels?{urllib.parse.urlencode(params)}"
     try:
         kwargs = {}
         if opener is not None:
@@ -653,8 +653,7 @@ def collect_vessel_intelligence(
                     seen_ids.add(vessel_id)
                     insight_ids.append({"datasetId": VESSEL_DATASET,
                                         "vesselId": vessel_id})
-    # Registry details use the latest Vessels API identity dataset.
-    # Insights use IDs independently resolved against the endpoint-compatible v3 dataset.
+    # Registry details and Insights both use the current latest identity dataset.
     registry_ids = insight_ids[:50]
     details = fetch_vessels_by_ids(registry_ids, token=token, opener=opener)
     # The vessel IDs above were resolved against the current identity dataset,
