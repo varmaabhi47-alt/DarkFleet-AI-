@@ -223,9 +223,7 @@ def fetch_event_stats(
                       "end_date_exclusive": (end + timedelta(days=1)).isoformat(),
                       "datasets": datasets, "interval": interval},
             "records": records, "record_count": len(records), "data": payload,
-            "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {},
-            "notice": ("Restricted identity-history products are excluded until GFW grants access; set GFW_ENABLE_RESTRICTED_INSIGHTS=true after approval."
-                       if not_requested_includes else None)}
+            "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {}}
 
 
 def search_vessels(
@@ -409,7 +407,9 @@ def fetch_vessel_insights(
                       "start_date": start.isoformat(), "end_date": end.isoformat(),
                       "request_method": "POST"},
             "records": records, "record_count": len(records), "data": payload,
-            "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {}}
+            "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {},
+            "notice": ("Restricted identity-history products are excluded until GFW grants access; set GFW_ENABLE_RESTRICTED_INSIGHTS=true after approval."
+                       if not_requested_includes else None)}
 
 
 def _candidate_queries(records: Iterable[Mapping[str, Any]], max_vessels: int) -> list[str]:
