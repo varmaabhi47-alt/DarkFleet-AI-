@@ -73,7 +73,7 @@ def main()->int:
             "--name",label,"--bbox",json.dumps(region["bbox"]),
             "--days",str(int(os.getenv("GFW_DAYS","7"))),
             "--page-size",str(int(os.getenv("GFW_EVENTS_PAGE_SIZE","500"))),
-            "--max-pages",str(int(os.getenv("GFW_EVENTS_MAX_PAGES","1"))),
+            "--max-pages",str(int(os.getenv("GFW_EVENTS_MAX_PAGES","5"))),
             "--output",str(output)]
         started_at=time.monotonic()
         try:
