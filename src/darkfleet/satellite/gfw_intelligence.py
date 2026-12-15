@@ -177,14 +177,14 @@ def fetch_event_stats(
     start = end - timedelta(days=int(days) - 1)
     datasets = [
         "public-global-fishing-events:latest",
-        "public-global-encounters-events:latest",
+        "public-global-encounter-events:latest",
         "public-global-loitering-events:latest",
         "public-global-gaps-events:latest",
         "public-global-port-visits-events:latest",
     ]
     body = {"datasets": datasets, "geometry": _polygon(box),
-            "startDate": start.isoformat(),
-            "endDate": (end + timedelta(days=1)).isoformat(),
+            "start-date": start.isoformat(),
+            "end-date": (end + timedelta(days=1)).isoformat(),
             "timeseriesInterval": interval,
             "includes": ["TOTAL_COUNT", "TIME_SERIES"]}
     url = f"{BASE_URL}/api/v3/events/stats"
