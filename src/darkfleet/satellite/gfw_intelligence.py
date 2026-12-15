@@ -709,7 +709,11 @@ def collect_vessel_intelligence(
         errors.append({"source": "vessel_details", "error": details.get("error")})
     if insights.get("status") == "error":
         errors.append({"source": "insights", "error": insights.get("error")})
-    state = "partial" if errors or any(x.get("status") != "success" for x in searches) else "success"
+    elif insights.get("status") == "partial_permissions":
+        errors.append({"source": "insights", "status": "partial_permissions",
+                       "denied_includes": insights.get("query", {}).get("denied_includes", []),
+                       "notice": "Some GFW Insights products are not enabled for this API token; permitted products were still retrieved."})
+    state = "partial" if errors or insights.get("status") == "partial_permissions" or any(x.get("status") != "success" for x in searches) else "success"
     return {"schema_version": "1.0", "status": state, "retrieved_at": _utc_now(),
             "searches": searches, "insights_searches": insight_searches,
             "vessel_records": vessel_records,
