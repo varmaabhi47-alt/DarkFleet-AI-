@@ -2,7 +2,7 @@ import json
 import unittest
 from darkfleet.satellite.gfw_intelligence import (
     fetch_extended_events, fetch_4wings_dataset, search_vessels,
-    fetch_vessel_insights, collect_vessel_intelligence, fetch_event_stats,
+    fetch_vessel_insights, collect_vessel_intelligence, fetch_event_stats, GFWError,
 )
 
 class Response:
@@ -152,9 +152,31 @@ class GFWIntelligenceTests(unittest.TestCase):
             "datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"
         }])
         self.assertIn("FISHING", seen["body"]["includes"])
+        self.assertIn("VESSEL-IDENTITY-FLAG-CHANGES", seen["body"]["includes"])
         self.assertEqual(seen["body"]["startDate"], "2026-01-01")
         self.assertEqual(seen["body"]["endDate"], "2026-12-01")
         self.assertEqual(result["query"]["request_method"], "POST")
+        self.assertEqual(result["record_count"], 1)
+
+    def test_insights_retries_only_after_provider_names_denied_includes(self):
+        seen = []
+        def opener(req, timeout=0):
+            body = json.loads(req.data.decode("utf-8"))
+            seen.append(body["includes"])
+            if len(seen) == 1:
+                raise GFWError("GFW request failed", status=403,
+                    reason='{"messages":[{"detail":"You do not have permissions to request the [VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-MOU-LIST] insights"}]}')
+            return Response({"fishing": [{"vesselId": "v-1"}]})
+        result = fetch_vessel_insights(
+            [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
+            token="test", opener=opener)
+        self.assertEqual(len(seen), 2)
+        self.assertIn("FISHING", seen[1])
+        self.assertNotIn("VESSEL-IDENTITY-FLAG-CHANGES", seen[1])
+        self.assertNotIn("VESSEL-IDENTITY-MOU-LIST", seen[1])
+        self.assertEqual(result["status"], "partial_permissions")
+        self.assertEqual(result["query"]["denied_includes"], [
+            "VESSEL-IDENTITY-FLAG-CHANGES", "VESSEL-IDENTITY-MOU-LIST"])
         self.assertEqual(result["record_count"], 1)
 
     def test_insights_defaults_to_valid_seven_day_date_range(self):
@@ -220,6 +242,25 @@ class GFWIntelligenceTests(unittest.TestCase):
             "datasetId": "public-global-vessel-identity:latest", "vesselId": "gfw-id-1"
         }])
         self.assertIn("candidate", result["notice"])
+
+    def test_collection_reports_partial_when_some_insight_permissions_are_denied(self):
+        from unittest.mock import patch
+        search_result = {"status": "success", "query": "1234567",
+            "records": [{"dataset": "public-global-vessel-identity:latest",
+                         "selfReportedInfo": [{"id": "gfw-id-1", "imo": "1234567"}],
+                         "registryInfo": [{"id": "gfw-id-1", "imo": "1234567"}]}]}
+        partial_insights = {"status": "partial_permissions", "records": [{"fishing": []}],
+            "record_count": 1, "query": {"denied_includes": ["VESSEL-IDENTITY-MOU-LIST"]}}
+        with patch("darkfleet.satellite.gfw_intelligence.search_vessels", return_value=search_result), \
+             patch("darkfleet.satellite.gfw_intelligence.fetch_vessels_by_ids",
+                   return_value={"status": "success", "records": [], "record_count": 0}), \
+             patch("darkfleet.satellite.gfw_intelligence.fetch_vessel_insights",
+                   return_value=partial_insights):
+            result = collect_vessel_intelligence(
+                [{"vessel": {"imo": "1234567"}}], token="test")
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["insights"]["status"], "partial_permissions")
+        self.assertEqual(result["errors"][0]["denied_includes"], ["VESSEL-IDENTITY-MOU-LIST"])
 
     def test_full_vessel_details_include_registry_history(self):
         seen = {}
