@@ -17,7 +17,7 @@ def main() -> int:
     result=fetch_all(json.loads(args.bbox),args.days,page_size=args.page_size,max_pages=args.max_pages)
     # Add event classes omitted by the initial collector.
     extended = fetch_extended_events(json.loads(args.bbox), args.days,
-        page_size=min(args.page_size, 250), max_pages=min(args.max_pages, 3))
+        page_size=1000, max_pages=10)
     result.setdefault("sources", {})["extended_events"] = extended
     result.setdefault("records", []).extend(extended.get("records", []))
     result["record_count"] = len(result["records"])
@@ -28,6 +28,13 @@ def main() -> int:
             args.days, filters=filters)
         extra_layers[layer] = layer_result
         result["records"].extend(layer_result.get("records", []))
+    # A second AIS-presence report uses spatial aggregation and VESSEL_ID
+    # grouping to expose exact MMSI/IMO/name/flag identifiers for each vessel.
+    vessel_presence = fetch_4wings_dataset(json.loads(args.bbox),
+        "public-global-presence:latest", args.days, spatial_aggregation=True,
+        group_by="VESSEL_ID", temporal_resolution="ENTIRE")
+    extra_layers["ais_presence_vessels"] = vessel_presence
+    result["records"].extend(vessel_presence.get("records", []))
     result["sources"]["fourwings_extra"] = extra_layers
     event_stats = fetch_event_stats(json.loads(args.bbox), args.days)
     result["sources"]["event_stats"] = event_stats
