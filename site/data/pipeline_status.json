@@ -1,45 +1,45 @@
 {
-  "started_at": "2026-12-15T15:35:53.317704+00:00",
+  "started_at": "2026-12-15T15:59:22.844884+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-15T15:36:29.661354+00:00",
+      "completed_at": "2026-12-15T15:59:54.503159+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
       "detail": "Ingested 59082 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 10.22
+      "latency_seconds": 11.88
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-15T15:36:29.661393+00:00",
+      "completed_at": "2026-12-15T15:59:54.503192+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19643 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 4.88
+      "latency_seconds": 3.16
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-15T15:36:29.661401+00:00",
+      "completed_at": "2026-12-15T15:59:54.503209+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 1.86
+      "latency_seconds": 1.05
     },
     "eu": {
       "status": "success",
-      "completed_at": "2026-12-15T15:36:29.661407+00:00",
+      "completed_at": "2026-12-15T15:59:54.503221+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
       "detail": "Ingested 6443 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 36.34
+      "latency_seconds": 31.66
     },
     "gfw_ais_presence_vessels": {
       "status": "success",
       "record_count": 11288,
-      "completed_at": "2026-12-15T15:37:27.094651+00:00",
-      "latency_seconds": 5.17
+      "completed_at": "2026-12-15T16:01:00.936595+00:00",
+      "latency_seconds": 4.89
     },
     "gfw": {
       "status": "success",
       "record_count": 283426,
-      "completed_at": "2026-12-15T15:37:27.157811+00:00",
-      "latency_seconds": 69.57,
+      "completed_at": "2026-12-15T16:01:01.033603+00:00",
+      "latency_seconds": 80.41,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
@@ -121,15 +121,15 @@
       "unique_gfw_vessel_ids": 50,
       "registry_records": 41,
       "insight_records": 0,
-      "completed_at": "2026-12-15T15:37:40.893410+00:00",
-      "latency_seconds": 1.67,
+      "completed_at": "2026-12-15T16:01:16.628860+00:00",
+      "latency_seconds": 1.72,
       "errors": [
         {
           "source": "insights",
           "error": {
             "message": "GFW request failed",
-            "http_status": 422,
-            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"startDate\",\"detail\":\"startDate must be on or after January 1, 2020\"},{\"title\":\"If\",\"detail\":\"If you send the startDate property then the endDate property is required\"},{\"title\":\"startDate\",\"detail\":\"startDate must be a valid ISO 8601 date string\"},{\"title\":\"endDate\",\"detail\":\"endDate must be greater than to startDate\"},{\"title\":\"endDate\",\"detail\":\"endDate must be on or after January 1, 2020\"},{\"title\":\"If\",\"detail\":\"If you send the endDate property then the startDate property is required\"},{\"title\":\"endDate\",\"detail\":\"endDate must be a valid ISO 8601 date string\"},{\"title\":\"each\",\"detail\":\"each value in vessels must be a string\"},{\"title\":\"vessels\",\"detail\":\"vessels array must contain at least 1 element\"},{\"title\":\"vessels\",\"detail\":\"vessels must be an array\"}]}",
+            "http_status": 403,
+            "reason": "{\"statusCode\":403,\"error\":\"Forbidden\",\"messages\":[{\"title\":\"Forbidden\",\"detail\":\"You do not have permissions to request the [VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-MOU-LIST] insights\",\"metadata\":{}}]}",
             "rate_limit": {}
           }
         }
@@ -138,7 +138,7 @@
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-15T15:37:40.893465+00:00",
+      "completed_at": "2026-12-15T16:01:16.628918+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -147,8 +147,8 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-15T15:38:13.547659+00:00",
-      "latency_seconds": 0.01
+      "completed_at": "2026-12-15T16:01:53.311454+00:00",
+      "latency_seconds": 0.0
     }
   },
   "errors": [
@@ -159,14 +159,14 @@
           "source": "insights",
           "error": {
             "message": "GFW request failed",
-            "http_status": 422,
-            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"startDate\",\"detail\":\"startDate must be on or after January 1, 2020\"},{\"title\":\"If\",\"detail\":\"If you send the startDate property then the endDate property is required\"},{\"title\":\"startDate\",\"detail\":\"startDate must be a valid ISO 8601 date string\"},{\"title\":\"endDate\",\"detail\":\"endDate must be greater than to startDate\"},{\"title\":\"endDate\",\"detail\":\"endDate must be on or after January 1, 2020\"},{\"title\":\"If\",\"detail\":\"If you send the endDate property then the startDate property is required\"},{\"title\":\"endDate\",\"detail\":\"endDate must be a valid ISO 8601 date string\"},{\"title\":\"each\",\"detail\":\"each value in vessels must be a string\"},{\"title\":\"vessels\",\"detail\":\"vessels array must contain at least 1 element\"},{\"title\":\"vessels\",\"detail\":\"vessels must be an array\"}]}",
+            "http_status": 403,
+            "reason": "{\"statusCode\":403,\"error\":\"Forbidden\",\"messages\":[{\"title\":\"Forbidden\",\"detail\":\"You do not have permissions to request the [VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-MOU-LIST] insights\",\"metadata\":{}}]}",
             "rate_limit": {}
           }
         }
       ]
     }
   ],
-  "completed_at": "2026-12-15T15:38:13.547703+00:00",
+  "completed_at": "2026-12-15T16:01:53.311483+00:00",
   "overall": "partial"
 }
