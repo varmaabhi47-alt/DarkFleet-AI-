@@ -201,6 +201,47 @@ def search_vessels(
             "rate_limit": payload.get("_darkfleet_rate_limit", {})}
 
 
+def fetch_vessels_by_ids(
+    vessels: list[dict[str, str]], *, token: str | None = None,
+    opener: Callable | None = None,
+) -> dict[str, Any]:
+    """Retrieve full registry identity, ownership and authorization snapshots."""
+    token = os.getenv("GFW_API_TOKEN") if token is None else token
+    if not token:
+        return _unavailable("GFW_API_TOKEN is not configured", "GFW Vessels API v3")
+    pairs = []
+    for item in vessels[:50]:
+        vessel_id = str(item.get("vesselId") or "").strip()
+        dataset_id = str(item.get("datasetId") or VESSEL_DATASET).strip()
+        if vessel_id:
+            pairs.append((dataset_id, vessel_id))
+    if not pairs:
+        return {"status": "success_no_candidates", "source": "GFW Vessels API v3",
+                "records": [], "record_count": 0}
+    params = [("registries-info-data", "ALL"),
+              ("includes", "POTENTIAL_RELATED_SELF_REPORTED_INFO")]
+    for index, (dataset_id, vessel_id) in enumerate(pairs):
+        params.extend([(f"datasets[{index}]", dataset_id), (f"ids[{index}]", vessel_id)])
+    url = f"{BASE_URL}/v3/vessels?{urllib.parse.urlencode(params)}"
+    try:
+        kwargs = {}
+        if opener is not None:
+            kwargs["opener"] = opener
+        payload = _request(url, token, **kwargs)
+    except GFWError as exc:
+        return {"status": "error", "source": "GFW Vessels API v3",
+                "source_url": url, "records": [], "record_count": 0,
+                "error": {"message": str(exc), "http_status": exc.status,
+                          "reason": exc.reason, "rate_limit": exc.rate_limit}}
+    entries = payload.get("entries", []) if isinstance(payload, dict) else []
+    return {"status": "success", "source": "GFW Vessels API v3",
+            "source_url": url, "retrieved_at": _utc_now(),
+            "requested_vessel_ids": [v for _, v in pairs],
+            "records": entries, "record_count": len(entries),
+            "metadata": payload.get("metadata", {}),
+            "rate_limit": payload.get("_darkfleet_rate_limit", {})}
+
+
 def fetch_vessel_insights(
     vessels: list[dict[str, str]], *, token: str | None = None,
     start_date: str | None = None, end_date: str | None = None,
@@ -236,14 +277,14 @@ def fetch_vessel_insights(
                 "source_url": url, "records": [], "record_count": 0,
                 "error": {"message": str(exc), "http_status": exc.status,
                           "reason": exc.reason, "rate_limit": exc.rate_limit}}
-    entries = payload.get("entries", []) if isinstance(payload, dict) else []
+    # Insights response is an object keyed by insight family (not an entries array).
+    records = [payload] if isinstance(payload, dict) and payload else []
     return {"status": "success", "source": "GFW Insights API v3",
             "source_url": url, "retrieved_at": _utc_now(),
             "query": {"vessel_count": len(clean), "includes": INSIGHT_TYPES,
                       "start_date": start_date, "end_date": end_date},
-            "records": entries, "record_count": len(entries),
-            "metadata": payload.get("metadata", {}),
-            "rate_limit": payload.get("_darkfleet_rate_limit", {})}
+            "records": records, "record_count": len(records), "data": payload,
+            "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {}}
 
 
 def _candidate_queries(records: Iterable[Mapping[str, Any]], max_vessels: int) -> list[str]:
@@ -311,14 +352,17 @@ def collect_vessel_intelligence(
                     seen_ids.add(vessel_id)
                     insight_ids.append({"datasetId": entry.get("dataset", VESSEL_DATASET),
                                         "vesselId": vessel_id})
+    details = fetch_vessels_by_ids(insight_ids, token=token, opener=opener)
     insights = fetch_vessel_insights(insight_ids, token=token, opener=opener)
     errors = [{"query": x.get("query"), "error": x.get("error")}
               for x in searches if x.get("status") == "error"]
+    if details.get("status") == "error":
+        errors.append({"source": "vessel_details", "error": details.get("error")})
     if insights.get("status") == "error":
         errors.append({"source": "insights", "error": insights.get("error")})
     state = "partial" if errors or any(x.get("status") != "success" for x in searches) else "success"
     return {"schema_version": "1.0", "status": state, "retrieved_at": _utc_now(),
             "searches": searches, "vessel_records": vessel_records,
-            "insights": insights, "candidate_search_count": len(searches),
+            "vessel_details": details, "insights": insights, "candidate_search_count": len(searches),
             "unique_gfw_vessel_ids": len(insight_ids), "errors": errors,
             "notice": "Registry and AIS identity records are source-reported. Search hits are candidates, not confirmed identity merges. Ownership and authorization fields may be incomplete or historical; verify source dates and jurisdiction."}
