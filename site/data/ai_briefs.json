@@ -1,10 +1,67 @@
 {
-  "status": "not_completed",
-  "briefs": [],
-  "errors": [
+  "status": "success",
+  "briefs": [
     {
-      "source": "ai_briefs",
-      "detail": "Daily pipeline exited or exceeded its 8-minute budget (exit code 1). Unfinished sources are marked not completed."
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": null,
+      "status": "fallback_no_api_key",
+      "brief": "Unidentified vessel record: GFW_event_for_human_review. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
     }
-  ]
+  ],
+  "errors": [],
+  "notice": "AI summaries are constrained to structured evidence and are not legal determinations."
 }
