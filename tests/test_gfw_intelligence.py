@@ -143,7 +143,7 @@ class GFWIntelligenceTests(unittest.TestCase):
             [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
             token="test", start_date="2026-01-01", end_date="2026-12-01",
             opener=opener)
-        self.assertTrue(seen["url"].startswith("https://gateway.api.globalfishingwatch.org/api/v3/insights/vessels?"))
+        self.assertTrue(seen["url"].startswith("https://gateway.api.globalfishingwatch.org/v3/insights/vessels?"))
         self.assertEqual(seen["method"], "GET")
         self.assertIsNone(seen["data"])
         self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest", seen["url"])
