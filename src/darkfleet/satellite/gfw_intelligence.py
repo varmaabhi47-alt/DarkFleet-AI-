@@ -16,7 +16,7 @@ from .gfw import BASE_URL, API_VERSION, GFWError, _bbox, _polygon, _request, _ut
 from ..identity import is_valid_imo
 
 VESSEL_DATASET = "public-global-vessel-identity:latest"
-INSIGHTS_VESSEL_DATASET = "public-global-vessel-identity:v3.0"
+INSIGHTS_VESSEL_DATASET = "public-global-vessel-identity:v3"
 EVENT_DATASETS = {
     "apparent_fishing": ("public-global-fishing-events:latest", ["FISHING"]),
     "port_visit": ("public-global-port-visits-events:latest", ["PORT_VISIT"]),
@@ -315,7 +315,7 @@ def fetch_vessel_insights(
     start_date: str | None = None, end_date: str | None = None,
     opener: Callable | None = None,
 ) -> dict[str, Any]:
-    """Fetch vessel insights using the documented GET query contract (identity v3.0 by default)."""
+    """Fetch vessel insights using the documented GET query contract (identity v3 by default)."""
     token = os.getenv("GFW_API_TOKEN") if token is None else token
     if not token:
         return _unavailable("GFW_API_TOKEN is not configured", "GFW Insights API v3")
@@ -621,9 +621,9 @@ def collect_vessel_intelligence(
             searches.extend(batch_results)
             if any(x.get("error", {}).get("http_status") == 403 for x in batch_results):
                 break
-    # The Insights endpoint currently supports vessel-identity dataset v3.0,
+    # The Insights endpoint currently supports vessel-identity dataset v3,
     # while the Vessels registry search uses the latest v5.0 alias. Search the
-    # same bounded identity terms against v3.0 so every insight vessel ID is
+    # same bounded identity terms against v3 so every insight vessel ID is
     # paired with the dataset version that the Insights service accepts.
     insight_searches = []
     for term in terms:
@@ -661,7 +661,7 @@ def collect_vessel_intelligence(
                     insight_ids.append({"datasetId": VESSEL_DATASET,
                                         "vesselId": vessel_id})
     # Registry details use the latest Vessels API identity dataset.
-    # Insights use IDs independently resolved against the endpoint-compatible v3.0 dataset.
+    # Insights use IDs independently resolved against the endpoint-compatible v3 dataset.
     registry_ids = insight_ids[:50]
     details = fetch_vessels_by_ids(registry_ids, token=token, opener=opener)
     insight_ids = []
