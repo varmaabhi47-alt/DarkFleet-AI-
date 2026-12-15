@@ -1,45 +1,45 @@
 {
-  "started_at": "2026-12-15T15:13:39.356370+00:00",
+  "started_at": "2026-12-15T15:28:29.755046+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-15T15:14:19.694215+00:00",
+      "completed_at": "2026-12-15T15:29:04.942300+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
       "detail": "Ingested 59082 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 10.12
+      "latency_seconds": 10.24
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-15T15:14:19.694263+00:00",
+      "completed_at": "2026-12-15T15:29:04.942341+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19643 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 2.4
+      "latency_seconds": 2.32
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-15T15:14:19.694274+00:00",
+      "completed_at": "2026-12-15T15:29:04.942350+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 1.83
+      "latency_seconds": 2.05
     },
     "eu": {
       "status": "success",
-      "completed_at": "2026-12-15T15:14:19.694281+00:00",
+      "completed_at": "2026-12-15T15:29:04.942359+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
       "detail": "Ingested 6443 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 40.34
+      "latency_seconds": 35.19
     },
     "gfw_ais_presence_vessels": {
       "status": "success",
       "record_count": 11288,
-      "completed_at": "2026-12-15T15:15:10.485029+00:00",
-      "latency_seconds": 4.53
+      "completed_at": "2026-12-15T15:30:02.766923+00:00",
+      "latency_seconds": 4.77
     },
     "gfw": {
       "status": "success",
       "record_count": 283426,
-      "completed_at": "2026-12-15T15:15:10.553538+00:00",
-      "latency_seconds": 62.97,
+      "completed_at": "2026-12-15T15:30:02.836850+00:00",
+      "latency_seconds": 69.97,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
@@ -121,15 +121,206 @@
       "unique_gfw_vessel_ids": 50,
       "registry_records": 41,
       "insight_records": 0,
-      "completed_at": "2026-12-15T15:15:33.929721+00:00",
-      "latency_seconds": 11.26,
+      "completed_at": "2026-12-15T15:30:33.568073+00:00",
+      "latency_seconds": 18.66,
       "errors": [
         {
-          "source": "insights",
+          "source": "insights_vessel_search",
+          "query": "123020218",
           "error": {
             "message": "GFW request failed",
-            "http_status": 422,
-            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"Dataset incompatible\",\"detail\":\"Dataset with id [public-global-vessel-identity:v3.0] is not compatible with endpoint [/api/v3/insights/vessels]. Available versions [v3]\"}]}",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "305002600",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "668116593",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "311002400",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "352986141",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "649130000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "636017022",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "538006182",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "636020216",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "241689000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "339301880",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "306835000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "677068300",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "256676000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "470462000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "351168000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "219274000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "477312400",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "357413000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "314001097",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
             "rate_limit": {}
           }
         }
@@ -138,7 +329,7 @@
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-15T15:15:33.929832+00:00",
+      "completed_at": "2026-12-15T15:30:33.568139+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -147,7 +338,7 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-15T15:16:06.688585+00:00",
+      "completed_at": "2026-12-15T15:31:07.219738+00:00",
       "latency_seconds": 0.0
     }
   },
@@ -156,17 +347,208 @@
       "source": "gfw_vessel_intelligence",
       "detail": [
         {
-          "source": "insights",
+          "source": "insights_vessel_search",
+          "query": "123020218",
           "error": {
             "message": "GFW request failed",
-            "http_status": 422,
-            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"Dataset incompatible\",\"detail\":\"Dataset with id [public-global-vessel-identity:v3.0] is not compatible with endpoint [/api/v3/insights/vessels]. Available versions [v3]\"}]}",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "305002600",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "668116593",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "311002400",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "352986141",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "649130000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "636017022",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "538006182",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "636020216",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "241689000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "339301880",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "306835000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "677068300",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "256676000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "470462000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "351168000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "219274000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "477312400",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "357413000",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+            "rate_limit": {}
+          }
+        },
+        {
+          "source": "insights_vessel_search",
+          "query": "314001097",
+          "error": {
+            "message": "GFW request failed",
+            "http_status": 404,
+            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
             "rate_limit": {}
           }
         }
       ]
     }
   ],
-  "completed_at": "2026-12-15T15:16:06.688641+00:00",
+  "completed_at": "2026-12-15T15:31:07.219782+00:00",
   "overall": "partial"
 }
