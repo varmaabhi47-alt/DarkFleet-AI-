@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 from darkfleet.satellite.gfw import fetch_all
-from darkfleet.satellite.gfw_intelligence import collect_vessel_intelligence, link_gfw_registry_candidates
+from darkfleet.satellite.gfw_intelligence import collect_vessel_intelligence, link_gfw_registry_candidates, link_gfw_ais_presence_candidates
 from darkfleet.satellite.gee_sar import verify_events
 from darkfleet.reports.builder import build_report
 from darkfleet.reports.ai_brief import generate_brief
@@ -204,6 +204,8 @@ def main()->int:
         gfw_vessel_intel={"status":"skipped_missing_credentials","searches":[],
             "vessel_records":[],"insights":{"status":"skipped_missing_credentials","records":[]},
             "error":{"reason":"GFW_API_TOKEN is not configured"}}
+    gfw_ais_presence_records=[row for row in gfw_results if row.get("record_type")=="gfw_ais_presence_vessel"]
+    write_json(data/"gfw_ais_presence_vessels.json",gfw_ais_presence_records)
     write_json(data/"gfw_vessel_intelligence.json",gfw_vessel_intel)
     write_json(site/"gfw_vessel_intelligence.json",gfw_vessel_intel)
     status["sources"]["gfw_vessel_intelligence"]={
@@ -241,7 +243,7 @@ def main()->int:
     # Keep the dashboard report small: publish vessel events and the existing
     # SAR review cells, while archiving complete regional 4Wings grids separately.
     report_records=[row for row in gfw_results
-        if row.get("record_type")!="gfw_4wings_grid_cell"]
+        if row.get("record_type") not in {"gfw_4wings_grid_cell","gfw_ais_presence_vessel"}]
     gfw_report={"status":gfw_state,"records":report_records,
         "sources":summarize_gfw_regions(gfw_sources),
         "retrieved_at":gfw.get("retrieved_at"),"record_count":len(gfw_results)}
@@ -249,6 +251,7 @@ def main()->int:
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
     # Publish compact GFW summaries and a separate identity payload for the dashboard.
     link_gfw_registry_candidates(report, gfw_vessel_intel)
+    link_gfw_ais_presence_candidates(report, gfw_ais_presence_records)
     gfw_region_summary=summarize_gfw_regions(gfw_sources)
     report["gfw_vessel_intelligence_summary"]={
         "status":gfw_vessel_intel.get("status","unknown"),
@@ -260,7 +263,10 @@ def main()->int:
         "dashboard_record_count":len(report_records),
         "aggregated_4wings_grid_count":sum(
             layer.get("record_count",0) for sources in gfw_sources.values()
-            for layer in (sources.get("fourwings_extra",{}).values() if isinstance(sources.get("fourwings_extra"),dict) else [])),
+            for layer_name,layer in (sources.get("fourwings_extra",{}).items() if isinstance(sources.get("fourwings_extra"),dict) else [])
+            if layer_name!="ais_presence_vessels"),
+        "ais_presence_vessel_records":len(gfw_ais_presence_records),
+        "ais_presence_link_summary":report.get("gfw_ais_presence_link_summary",{}),
         "retrieved_at":gfw.get("retrieved_at"),"regions":gfw_region_summary,
         "notice":"Full raw regional GFW payloads are archived as a workflow artifact. The dashboard report excludes additional 4Wings grid rows to keep the published JSON bounded; aggregate cell centres are not individual vessel positions."}
     write_json(site/"gfw_activity_summary.json",report["gfw_collection"])
