@@ -30,6 +30,9 @@ def main() -> int:
         result["records"].extend(layer_result.get("records", []))
     result["sources"]["fourwings_extra"] = extra_layers
     result["record_count"] = len(result["records"])
+    all_new_sources = [extended] + list(extra_layers.values())
+    if any(source.get("status") not in {"success", "success_no_candidates"} for source in all_new_sources):
+        result["status"] = "partial"
     result["region"]=args.name
     target=Path(args.output)
     target.parent.mkdir(parents=True,exist_ok=True)
