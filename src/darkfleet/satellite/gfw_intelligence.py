@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Iterable, Mapping
 
 from .gfw import BASE_URL, API_VERSION, GFWError, _bbox, _polygon, _request, _utc_now
+from ..identity import is_valid_imo
 
 VESSEL_DATASET = "public-global-vessel-identity:latest"
 EVENT_DATASETS = {
@@ -310,7 +311,7 @@ def _identity_values(row: Mapping[str, Any]) -> dict[str, str]:
     def clean(value: Any) -> str:
         return "".join(ch for ch in str(value or "").upper() if ch.isalnum())
     return {
-        "imo": "".join(ch for ch in str(row.get("imo") or "") if ch.isdigit()),
+        "imo": (digits if is_valid_imo(digits := "".join(ch for ch in str(row.get("imo") or "") if ch.isdigit())) else ""),
         "mmsi": "".join(ch for ch in str(row.get("mmsi") or row.get("ssvid") or "") if ch.isdigit()),
         "callsign": clean(row.get("callsign")),
         "name": clean(row.get("name") or row.get("shipname") or row.get("nShipname")),
