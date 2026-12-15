@@ -108,6 +108,15 @@ DarkFleet is not called operational until all of these are demonstrated:
 6. A real case can be reproduced from stored source observations and raw evidence.
 7. Source failure, stale data, missing coverage and API permission errors are visible rather than hidden.
 
+## Live-feed source evaluation (checked 2026-12-15)
+
+- **GFW global AIS presence:** available globally, but hourly vessel-presence data is delayed by approximately 96 hours and is distributed as gridded/aggregated presence. It is valuable for broad context and historical cross-checking, not a live vessel-position stream.
+- **AISStream:** its official website describes a persistent real-time WebSocket feed and a global receiver network, but currently states that new account sign-ups and API-key creation are disabled. It is a candidate only if the user already has a valid key or the provider reopens access. Do not claim full worldwide completeness from the phrase "global network."
+- **Open AIS:** contributor-gated access. Its current data license allows qualifying derived products, but use of its feed depends on contribution eligibility and service access; certain raw tracking/rebroadcast uses require both Open AIS written permission and each contributing provider's opt-in. DarkFleet must be treated as an independent analytical product, not a repackaged raw AIS service.
+- **AIS Trail:** the configured candidate is documented as a limited historical free plan, not live global tracking.
+
+No candidate has been connected or validated as DarkFleet's primary operational feed. Record exact coverage, latency, licensing and quota before selection.
+
 ## Human dependency that cannot be bypassed
 
 A genuinely live global AIS feed may require provider approval, API credentials, written licensing permission, or a persistent runtime. Do not substitute mock positions or quietly use delayed/limited regional data. Continue all code, tests, dashboard simplification and free-source evaluation independently; request the user's action only when a real credential, provider approval, or account-side permission is strictly required.
