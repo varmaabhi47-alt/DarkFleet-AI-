@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "status": "partial",
-  "retrieved_at": "2026-12-15T15:30:33.333395+00:00",
+  "retrieved_at": "2026-12-15T15:37:40.663388+00:00",
   "searches": [
     {
       "status": "success",
       "source": "GFW Vessels API v3",
       "query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1236,8 +1236,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -1247,7 +1247,7 @@
       "source": "GFW Vessels API v3",
       "query": "305002600",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=305002600&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.428436+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.450641+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1388,8 +1388,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -1399,7 +1399,7 @@
       "source": "GFW Vessels API v3",
       "query": "668116593",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=668116593&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.409459+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.449543+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1540,8 +1540,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -1551,7 +1551,7 @@
       "source": "GFW Vessels API v3",
       "query": "311002400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=311002400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.429503+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.452543+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1922,8 +1922,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -1933,7 +1933,7 @@
       "source": "GFW Vessels API v3",
       "query": "352986141",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=352986141&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.412031+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.451185+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2074,8 +2074,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -2085,7 +2085,7 @@
       "source": "GFW Vessels API v3",
       "query": "649130000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=649130000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.407327+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.453548+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2226,8 +2226,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -2237,7 +2237,7 @@
       "source": "GFW Vessels API v3",
       "query": "636017022",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636017022&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.633363+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.552046+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2520,8 +2520,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -2531,7 +2531,7 @@
       "source": "GFW Vessels API v3",
       "query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.688120+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.553667+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2935,8 +2935,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -2946,7 +2946,7 @@
       "source": "GFW Vessels API v3",
       "query": "636020216",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636020216&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.705461+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.573264+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3087,8 +3087,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -3098,7 +3098,7 @@
       "source": "GFW Vessels API v3",
       "query": "241689000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=241689000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.625045+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.560104+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3239,8 +3239,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -3250,7 +3250,7 @@
       "source": "GFW Vessels API v3",
       "query": "339301880",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=339301880&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.626221+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.567981+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3391,8 +3391,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -3402,7 +3402,7 @@
       "source": "GFW Vessels API v3",
       "query": "306835000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.114398+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.675189+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3847,8 +3847,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -3858,7 +3858,7 @@
       "source": "GFW Vessels API v3",
       "query": "677068300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677068300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.108593+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.664695+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -4363,8 +4363,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -4374,7 +4374,7 @@
       "source": "GFW Vessels API v3",
       "query": "256676000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=256676000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.238112+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.685191+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -5012,8 +5012,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -5023,7 +5023,7 @@
       "source": "GFW Vessels API v3",
       "query": "470462000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.067051+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.689788+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6070,8 +6070,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -6081,7 +6081,7 @@
       "source": "GFW Vessels API v3",
       "query": "351168000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=351168000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.056959+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.670986+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6395,8 +6395,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -6406,7 +6406,7 @@
       "source": "GFW Vessels API v3",
       "query": "219274000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219274000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.409815+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.817884+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6668,8 +6668,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -6679,7 +6679,7 @@
       "source": "GFW Vessels API v3",
       "query": "477312400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=477312400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.399606+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.785078+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6820,8 +6820,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -6831,7 +6831,7 @@
       "source": "GFW Vessels API v3",
       "query": "357413000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.417861+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.794023+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -7456,8 +7456,8 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
@@ -7467,7 +7467,7 @@
       "source": "GFW Vessels API v3",
       "query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.466316+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.783211+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -7729,300 +7729,19 @@
       "rate_limit": {
         "x-ratelimit-daily-limit-requests": 50000,
         "x-ratelimit-monthly-limit-requests": 1500000,
-        "x-ratelimit-daily-remaining-requests": 49304,
-        "x-ratelimit-monthly-remaining-requests": 1499044,
+        "x-ratelimit-daily-remaining-requests": 48909,
+        "x-ratelimit-monthly-remaining-requests": 1498649,
         "x-ratelimit-daily-reset-hours": 0,
         "x-ratelimit-monthly-reset-days": 0
       }
     }
   ],
-  "insights_searches": [
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "123020218",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "305002600",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=305002600&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "668116593",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=668116593&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "311002400",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=311002400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "352986141",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=352986141&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "649130000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=649130000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "636017022",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=636017022&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "538006182",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "636020216",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=636020216&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "241689000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=241689000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "339301880",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=339301880&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "306835000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "677068300",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=677068300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "256676000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=256676000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "470462000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "351168000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=351168000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "219274000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=219274000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "477312400",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=477312400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "357413000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "status": "error",
-      "source": "GFW Vessels API v3",
-      "query": "314001097",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Av3&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "records": [],
-      "record_count": 0,
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    }
-  ],
+  "insights_searches": [],
   "vessel_records": [
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8189,7 +7908,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8356,7 +8075,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8523,7 +8242,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8690,7 +8409,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8857,7 +8576,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9024,7 +8743,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9191,7 +8910,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9358,7 +9077,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9525,7 +9244,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.149467+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.342439+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9692,7 +9411,7 @@
     {
       "search_query": "305002600",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=305002600&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.428436+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.450641+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9859,7 +9578,7 @@
     {
       "search_query": "668116593",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=668116593&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.409459+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.449543+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10026,7 +9745,7 @@
     {
       "search_query": "311002400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=311002400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.429503+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.452543+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10503,7 +10222,7 @@
     {
       "search_query": "352986141",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=352986141&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.412031+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.451185+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10670,7 +10389,7 @@
     {
       "search_query": "649130000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=649130000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.407327+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.453548+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10837,7 +10556,7 @@
     {
       "search_query": "636017022",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636017022&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.633363+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.552046+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11213,7 +10932,7 @@
     {
       "search_query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.688120+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.553667+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11380,7 +11099,7 @@
     {
       "search_query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.688120+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.553667+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11756,7 +11475,7 @@
     {
       "search_query": "636020216",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636020216&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.705461+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.573264+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11923,7 +11642,7 @@
     {
       "search_query": "241689000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=241689000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.625045+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.560104+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12090,7 +11809,7 @@
     {
       "search_query": "339301880",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=339301880&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:15.626221+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.567981+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12257,7 +11976,7 @@
     {
       "search_query": "306835000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.114398+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.675189+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12424,7 +12143,7 @@
     {
       "search_query": "306835000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.114398+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.675189+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12591,7 +12310,7 @@
     {
       "search_query": "306835000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.114398+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.675189+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12886,7 +12605,7 @@
     {
       "search_query": "677068300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677068300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.108593+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.664695+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13389,7 +13108,7 @@
     {
       "search_query": "677068300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677068300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.108593+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.664695+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13556,7 +13275,7 @@
     {
       "search_query": "256676000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=256676000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.238112+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.685191+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -14193,7 +13912,7 @@
     {
       "search_query": "256676000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=256676000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.238112+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.685191+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -14360,7 +14079,7 @@
     {
       "search_query": "470462000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.067051+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.689788+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -14885,7 +14604,7 @@
     {
       "search_query": "470462000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.067051+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.689788+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -15519,7 +15238,7 @@
     {
       "search_query": "470462000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.067051+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.689788+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -15752,7 +15471,7 @@
     {
       "search_query": "351168000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=351168000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.056959+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.670986+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16023,7 +15742,7 @@
     {
       "search_query": "351168000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=351168000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.056959+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.670986+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16190,7 +15909,7 @@
     {
       "search_query": "219274000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219274000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.409815+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.817884+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16357,7 +16076,7 @@
     {
       "search_query": "219274000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219274000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.409815+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.817884+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16524,7 +16243,7 @@
     {
       "search_query": "477312400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=477312400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.399606+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.785078+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16691,7 +16410,7 @@
     {
       "search_query": "357413000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.417861+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.794023+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16858,7 +16577,7 @@
     {
       "search_query": "357413000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.417861+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.794023+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -17025,7 +16744,7 @@
     {
       "search_query": "357413000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.417861+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.794023+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -17530,7 +17249,7 @@
     {
       "search_query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.466316+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.783211+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -17697,7 +17416,7 @@
     {
       "search_query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:30:16.466316+00:00",
+      "retrieved_at": "2026-12-15T15:37:39.783211+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -17866,7 +17585,7 @@
     "status": "success",
     "source": "GFW Vessels API v3",
     "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels?registries-info-data=ALL&includes%5B0%5D=POTENTIAL_RELATED_SELF_REPORTED_INFO&datasets%5B0%5D=public-global-vessel-identity%3Alatest&ids%5B0%5D=5fa6e43a4-4357-5905-7bd8-d0ddd90d0035&datasets%5B1%5D=public-global-vessel-identity%3Alatest&ids%5B1%5D=492721871-1286-ef23-a674-32ff0d79dd8b&datasets%5B2%5D=public-global-vessel-identity%3Alatest&ids%5B2%5D=51659cd70-0f4e-53e2-75f4-c0cdd0175ed4&datasets%5B3%5D=public-global-vessel-identity%3Alatest&ids%5B3%5D=69392c8c8-84dd-c7a4-e3e9-cda4ae4cf0d1&datasets%5B4%5D=public-global-vessel-identity%3Alatest&ids%5B4%5D=8ec8aa7ac-c855-55b6-84e0-1d88ee174d40&datasets%5B5%5D=public-global-vessel-identity%3Alatest&ids%5B5%5D=5fa2b47de-eb78-1e26-df0e-04ddb29323fa&datasets%5B6%5D=public-global-vessel-identity%3Alatest&ids%5B6%5D=3b1a6bd73-39c7-ad4d-3a85-99c4771fb98a&datasets%5B7%5D=public-global-vessel-identity%3Alatest&ids%5B7%5D=f736fe831-14d4-c88b-e3dd-a6e81f58624f&datasets%5B8%5D=public-global-vessel-identity%3Alatest&ids%5B8%5D=3facba7f7-70f3-bea3-6782-4abd42083d2d&datasets%5B9%5D=public-global-vessel-identity%3Alatest&ids%5B9%5D=e99811687-7f16-0e28-b06e-8376fd4d5f66&datasets%5B10%5D=public-global-vessel-identity%3Alatest&ids%5B10%5D=62896d268-840f-e654-2973-d2b4a8d30f72&datasets%5B11%5D=public-global-vessel-identity%3Alatest&ids%5B11%5D=b72bd3c4a-a336-2bca-0657-78587a8a01c8&datasets%5B12%5D=public-global-vessel-identity%3Alatest&ids%5B12%5D=88e045cb7-709a-9a76-9bbe-ae586eaa2bfa&datasets%5B13%5D=public-global-vessel-identity%3Alatest&ids%5B13%5D=a20d48ed9-91b2-0e5d-4492-3d853f3a1252&datasets%5B14%5D=public-global-vessel-identity%3Alatest&ids%5B14%5D=bff5b8dbd-db2e-2745-a758-a20c6ee8effe&datasets%5B15%5D=public-global-vessel-identity%3Alatest&ids%5B15%5D=dde36b3b8840220210e8cf2c207a2400&datasets%5B16%5D=public-global-vessel-identity%3Alatest&ids%5B16%5D=31b278966-631b-2581-7161-b3c69c36b554&datasets%5B17%5D=public-global-vessel-identity%3Alatest&ids%5B17%5D=351032949-989d-18f0-afcc-8e96d850dfe4&datasets%5B18%5D=public-global-vessel-identity%3Alatest&ids%5B18%5D=fc76a159e-e0d9-6f5f-a0a8-fc0c59ecb036&datasets%5B19%5D=public-global-vessel-identity%3Alatest&ids%5B19%5D=3be4d3da3-3649-868c-1f97-222eb8d2cdf7&datasets%5B20%5D=public-global-vessel-identity%3Alatest&ids%5B20%5D=b06e18ad186080eb6e6ba36dcb0cd78c&datasets%5B21%5D=public-global-vessel-identity%3Alatest&ids%5B21%5D=1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c&datasets%5B22%5D=public-global-vessel-identity%3Alatest&ids%5B22%5D=4fde3022d-de25-644a-8621-7dcaaa2eb4da&datasets%5B23%5D=public-global-vessel-identity%3Alatest&ids%5B23%5D=c3b156efb-bef2-c6ce-db32-aa14d98edac0&datasets%5B24%5D=public-global-vessel-identity%3Alatest&ids%5B24%5D=2b5ed37e50fbae62e4f90ec2c7002f30&datasets%5B25%5D=public-global-vessel-identity%3Alatest&ids%5B25%5D=76aa17627-7475-a83b-784a-134d30c57f53&datasets%5B26%5D=public-global-vessel-identity%3Alatest&ids%5B26%5D=a3013886e-e5df-790e-a710-70bc2496e290&datasets%5B27%5D=public-global-vessel-identity%3Alatest&ids%5B27%5D=bfc9b7ebd-d911-a83d-baa1-c4f4a1edf310&datasets%5B28%5D=public-global-vessel-identity%3Alatest&ids%5B28%5D=2fef05b15-599f-f37f-2978-ddd9e812e54c&datasets%5B29%5D=public-global-vessel-identity%3Alatest&ids%5B29%5D=6adddab88-8e12-d76a-f54c-943ada0cf4ca&datasets%5B30%5D=public-global-vessel-identity%3Alatest&ids%5B30%5D=c303eb321-1bd9-c122-cf3a-05312d8bb7eb&datasets%5B31%5D=public-global-vessel-identity%3Alatest&ids%5B31%5D=487fba4e7872dba2644991d2e96d14be&datasets%5B32%5D=public-global-vessel-identity%3Alatest&ids%5B32%5D=c9cbd33fb-b08d-031d-dcb5-4c39842255b3&datasets%5B33%5D=public-global-vessel-identity%3Alatest&ids%5B33%5D=4b3658ef5-5f95-5799-340c-7ea81d7f3ca9&datasets%5B34%5D=public-global-vessel-identity%3Alatest&ids%5B34%5D=3a2d4df59-9fce-ddd7-118c-0c554f501158&datasets%5B35%5D=public-global-vessel-identity%3Alatest&ids%5B35%5D=b6643e18b4f11243f9de161f44bc6436&datasets%5B36%5D=public-global-vessel-identity%3Alatest&ids%5B36%5D=cfe759eee-e286-f12a-c63c-83660824e1ca&datasets%5B37%5D=public-global-vessel-identity%3Alatest&ids%5B37%5D=9f341b843-3a54-a798-06b2-34663f6b9df7&datasets%5B38%5D=public-global-vessel-identity%3Alatest&ids%5B38%5D=bd6fb252d-d4c9-3aaf-d11b-420cb5317351&datasets%5B39%5D=public-global-vessel-identity%3Alatest&ids%5B39%5D=38d92967b-b070-003b-83d3-4cb36289d9b6&datasets%5B40%5D=public-global-vessel-identity%3Alatest&ids%5B40%5D=8018688c2901beb082bb018a082eb94f&datasets%5B41%5D=public-global-vessel-identity%3Alatest&ids%5B41%5D=cc9e3ac2e-e4c0-0be6-7995-720863112f68&datasets%5B42%5D=public-global-vessel-identity%3Alatest&ids%5B42%5D=c47d68090-0c58-9018-1e2e-122ef3cf66a5&datasets%5B43%5D=public-global-vessel-identity%3Alatest&ids%5B43%5D=d2f1ed358-88cf-f9d7-d956-28d702357151&datasets%5B44%5D=public-global-vessel-identity%3Alatest&ids%5B44%5D=dc6adce4c-c77f-6e93-9d50-301ba84daba6&datasets%5B45%5D=public-global-vessel-identity%3Alatest&ids%5B45%5D=b677347293bc963b38ce8f63f9278f8f&datasets%5B46%5D=public-global-vessel-identity%3Alatest&ids%5B46%5D=01e557e60-0b4e-60a5-e3a3-051e242f4b30&datasets%5B47%5D=public-global-vessel-identity%3Alatest&ids%5B47%5D=695022397-7a21-512a-322f-667df1e4eb6d&datasets%5B48%5D=public-global-vessel-identity%3Alatest&ids%5B48%5D=31c91eb05-533f-ff6b-a9d7-5c85fd00271f&datasets%5B49%5D=public-global-vessel-identity%3Alatest&ids%5B49%5D=eb028aba9-96dd-3c40-8bf5-aa00ae04c15e",
-    "retrieved_at": "2026-12-15T15:30:33.333341+00:00",
+    "retrieved_at": "2026-12-15T15:37:40.531520+00:00",
     "requested_vessel_ids": [
       "5fa6e43a4-4357-5905-7bd8-d0ddd90d0035",
       "492721871-1286-ef23-a674-32ff0d79dd8b",
@@ -22950,220 +22669,36 @@
     "rate_limit": {
       "x-ratelimit-daily-limit-requests": 50000,
       "x-ratelimit-monthly-limit-requests": 1500000,
-      "x-ratelimit-daily-remaining-requests": 49304,
-      "x-ratelimit-monthly-remaining-requests": 1499044,
+      "x-ratelimit-daily-remaining-requests": 48909,
+      "x-ratelimit-monthly-remaining-requests": 1498649,
       "x-ratelimit-daily-reset-hours": 0,
       "x-ratelimit-monthly-reset-days": 0
     }
   },
   "insights": {
-    "status": "success_no_candidates",
+    "status": "error",
     "source": "GFW Insights API v3",
+    "source_url": "https://gateway.api.globalfishingwatch.org/v3/insights/vessels?datasets%5B0%5D=public-global-vessel-identity%3Alatest&vessels%5B0%5D=5fa6e43a4-4357-5905-7bd8-d0ddd90d0035&datasets%5B1%5D=public-global-vessel-identity%3Alatest&vessels%5B1%5D=492721871-1286-ef23-a674-32ff0d79dd8b&datasets%5B2%5D=public-global-vessel-identity%3Alatest&vessels%5B2%5D=51659cd70-0f4e-53e2-75f4-c0cdd0175ed4&datasets%5B3%5D=public-global-vessel-identity%3Alatest&vessels%5B3%5D=69392c8c8-84dd-c7a4-e3e9-cda4ae4cf0d1&datasets%5B4%5D=public-global-vessel-identity%3Alatest&vessels%5B4%5D=8ec8aa7ac-c855-55b6-84e0-1d88ee174d40&datasets%5B5%5D=public-global-vessel-identity%3Alatest&vessels%5B5%5D=5fa2b47de-eb78-1e26-df0e-04ddb29323fa&datasets%5B6%5D=public-global-vessel-identity%3Alatest&vessels%5B6%5D=3b1a6bd73-39c7-ad4d-3a85-99c4771fb98a&datasets%5B7%5D=public-global-vessel-identity%3Alatest&vessels%5B7%5D=f736fe831-14d4-c88b-e3dd-a6e81f58624f&datasets%5B8%5D=public-global-vessel-identity%3Alatest&vessels%5B8%5D=3facba7f7-70f3-bea3-6782-4abd42083d2d&datasets%5B9%5D=public-global-vessel-identity%3Alatest&vessels%5B9%5D=e99811687-7f16-0e28-b06e-8376fd4d5f66&datasets%5B10%5D=public-global-vessel-identity%3Alatest&vessels%5B10%5D=62896d268-840f-e654-2973-d2b4a8d30f72&datasets%5B11%5D=public-global-vessel-identity%3Alatest&vessels%5B11%5D=b72bd3c4a-a336-2bca-0657-78587a8a01c8&datasets%5B12%5D=public-global-vessel-identity%3Alatest&vessels%5B12%5D=88e045cb7-709a-9a76-9bbe-ae586eaa2bfa&datasets%5B13%5D=public-global-vessel-identity%3Alatest&vessels%5B13%5D=a20d48ed9-91b2-0e5d-4492-3d853f3a1252&datasets%5B14%5D=public-global-vessel-identity%3Alatest&vessels%5B14%5D=bff5b8dbd-db2e-2745-a758-a20c6ee8effe&datasets%5B15%5D=public-global-vessel-identity%3Alatest&vessels%5B15%5D=dde36b3b8840220210e8cf2c207a2400&datasets%5B16%5D=public-global-vessel-identity%3Alatest&vessels%5B16%5D=31b278966-631b-2581-7161-b3c69c36b554&datasets%5B17%5D=public-global-vessel-identity%3Alatest&vessels%5B17%5D=351032949-989d-18f0-afcc-8e96d850dfe4&datasets%5B18%5D=public-global-vessel-identity%3Alatest&vessels%5B18%5D=fc76a159e-e0d9-6f5f-a0a8-fc0c59ecb036&datasets%5B19%5D=public-global-vessel-identity%3Alatest&vessels%5B19%5D=3be4d3da3-3649-868c-1f97-222eb8d2cdf7&datasets%5B20%5D=public-global-vessel-identity%3Alatest&vessels%5B20%5D=b06e18ad186080eb6e6ba36dcb0cd78c&datasets%5B21%5D=public-global-vessel-identity%3Alatest&vessels%5B21%5D=1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c&datasets%5B22%5D=public-global-vessel-identity%3Alatest&vessels%5B22%5D=4fde3022d-de25-644a-8621-7dcaaa2eb4da&datasets%5B23%5D=public-global-vessel-identity%3Alatest&vessels%5B23%5D=c3b156efb-bef2-c6ce-db32-aa14d98edac0&datasets%5B24%5D=public-global-vessel-identity%3Alatest&vessels%5B24%5D=2b5ed37e50fbae62e4f90ec2c7002f30&datasets%5B25%5D=public-global-vessel-identity%3Alatest&vessels%5B25%5D=76aa17627-7475-a83b-784a-134d30c57f53&datasets%5B26%5D=public-global-vessel-identity%3Alatest&vessels%5B26%5D=a3013886e-e5df-790e-a710-70bc2496e290&datasets%5B27%5D=public-global-vessel-identity%3Alatest&vessels%5B27%5D=bfc9b7ebd-d911-a83d-baa1-c4f4a1edf310&datasets%5B28%5D=public-global-vessel-identity%3Alatest&vessels%5B28%5D=2fef05b15-599f-f37f-2978-ddd9e812e54c&datasets%5B29%5D=public-global-vessel-identity%3Alatest&vessels%5B29%5D=6adddab88-8e12-d76a-f54c-943ada0cf4ca&datasets%5B30%5D=public-global-vessel-identity%3Alatest&vessels%5B30%5D=c303eb321-1bd9-c122-cf3a-05312d8bb7eb&datasets%5B31%5D=public-global-vessel-identity%3Alatest&vessels%5B31%5D=487fba4e7872dba2644991d2e96d14be&datasets%5B32%5D=public-global-vessel-identity%3Alatest&vessels%5B32%5D=c9cbd33fb-b08d-031d-dcb5-4c39842255b3&datasets%5B33%5D=public-global-vessel-identity%3Alatest&vessels%5B33%5D=4b3658ef5-5f95-5799-340c-7ea81d7f3ca9&datasets%5B34%5D=public-global-vessel-identity%3Alatest&vessels%5B34%5D=3a2d4df59-9fce-ddd7-118c-0c554f501158&datasets%5B35%5D=public-global-vessel-identity%3Alatest&vessels%5B35%5D=b6643e18b4f11243f9de161f44bc6436&datasets%5B36%5D=public-global-vessel-identity%3Alatest&vessels%5B36%5D=cfe759eee-e286-f12a-c63c-83660824e1ca&datasets%5B37%5D=public-global-vessel-identity%3Alatest&vessels%5B37%5D=9f341b843-3a54-a798-06b2-34663f6b9df7&datasets%5B38%5D=public-global-vessel-identity%3Alatest&vessels%5B38%5D=bd6fb252d-d4c9-3aaf-d11b-420cb5317351&datasets%5B39%5D=public-global-vessel-identity%3Alatest&vessels%5B39%5D=38d92967b-b070-003b-83d3-4cb36289d9b6&datasets%5B40%5D=public-global-vessel-identity%3Alatest&vessels%5B40%5D=8018688c2901beb082bb018a082eb94f&datasets%5B41%5D=public-global-vessel-identity%3Alatest&vessels%5B41%5D=cc9e3ac2e-e4c0-0be6-7995-720863112f68&datasets%5B42%5D=public-global-vessel-identity%3Alatest&vessels%5B42%5D=c47d68090-0c58-9018-1e2e-122ef3cf66a5&datasets%5B43%5D=public-global-vessel-identity%3Alatest&vessels%5B43%5D=d2f1ed358-88cf-f9d7-d956-28d702357151&datasets%5B44%5D=public-global-vessel-identity%3Alatest&vessels%5B44%5D=dc6adce4c-c77f-6e93-9d50-301ba84daba6&datasets%5B45%5D=public-global-vessel-identity%3Alatest&vessels%5B45%5D=b677347293bc963b38ce8f63f9278f8f&datasets%5B46%5D=public-global-vessel-identity%3Alatest&vessels%5B46%5D=01e557e60-0b4e-60a5-e3a3-051e242f4b30&datasets%5B47%5D=public-global-vessel-identity%3Alatest&vessels%5B47%5D=695022397-7a21-512a-322f-667df1e4eb6d&datasets%5B48%5D=public-global-vessel-identity%3Alatest&vessels%5B48%5D=31c91eb05-533f-ff6b-a9d7-5c85fd00271f&datasets%5B49%5D=public-global-vessel-identity%3Alatest&vessels%5B49%5D=eb028aba9-96dd-3c40-8bf5-aa00ae04c15e&includes%5B0%5D=FISHING&includes%5B1%5D=GAP&includes%5B2%5D=COVERAGE&includes%5B3%5D=VESSEL-IDENTITY-FLAG-CHANGES&includes%5B4%5D=VESSEL-IDENTITY-IUU-VESSEL-LIST&includes%5B5%5D=VESSEL-IDENTITY-MOU-LIST&includes%5B6%5D=LONGLINE-SETS",
     "records": [],
     "record_count": 0,
-    "notice": "No GFW vessel IDs were available for insights lookup."
+    "error": {
+      "message": "GFW request failed",
+      "http_status": 422,
+      "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"startDate\",\"detail\":\"startDate must be on or after January 1, 2020\"},{\"title\":\"If\",\"detail\":\"If you send the startDate property then the endDate property is required\"},{\"title\":\"startDate\",\"detail\":\"startDate must be a valid ISO 8601 date string\"},{\"title\":\"endDate\",\"detail\":\"endDate must be greater than to startDate\"},{\"title\":\"endDate\",\"detail\":\"endDate must be on or after January 1, 2020\"},{\"title\":\"If\",\"detail\":\"If you send the endDate property then the startDate property is required\"},{\"title\":\"endDate\",\"detail\":\"endDate must be a valid ISO 8601 date string\"},{\"title\":\"each\",\"detail\":\"each value in vessels must be a string\"},{\"title\":\"vessels\",\"detail\":\"vessels array must contain at least 1 element\"},{\"title\":\"vessels\",\"detail\":\"vessels must be an array\"}]}",
+      "rate_limit": {}
+    }
   },
   "candidate_search_count": 20,
   "unique_gfw_vessel_ids": 50,
-  "insight_candidate_count": 0,
+  "insight_candidate_count": 50,
+  "insights_search_strategy": "reused_latest_vessel_identity_searches",
   "errors": [
     {
-      "source": "insights_vessel_search",
-      "query": "123020218",
+      "source": "insights",
       "error": {
         "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "305002600",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "668116593",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "311002400",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "352986141",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "649130000",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "636017022",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "538006182",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "636020216",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "241689000",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "339301880",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "306835000",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "677068300",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "256676000",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "470462000",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "351168000",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "219274000",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "477312400",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "357413000",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
-        "rate_limit": {}
-      }
-    },
-    {
-      "source": "insights_vessel_search",
-      "query": "314001097",
-      "error": {
-        "message": "GFW request failed",
-        "http_status": 404,
-        "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Request failed with status code 404\",\"metadata\":{}}]}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"startDate\",\"detail\":\"startDate must be on or after January 1, 2020\"},{\"title\":\"If\",\"detail\":\"If you send the startDate property then the endDate property is required\"},{\"title\":\"startDate\",\"detail\":\"startDate must be a valid ISO 8601 date string\"},{\"title\":\"endDate\",\"detail\":\"endDate must be greater than to startDate\"},{\"title\":\"endDate\",\"detail\":\"endDate must be on or after January 1, 2020\"},{\"title\":\"If\",\"detail\":\"If you send the endDate property then the startDate property is required\"},{\"title\":\"endDate\",\"detail\":\"endDate must be a valid ISO 8601 date string\"},{\"title\":\"each\",\"detail\":\"each value in vessels must be a string\"},{\"title\":\"vessels\",\"detail\":\"vessels array must contain at least 1 element\"},{\"title\":\"vessels\",\"detail\":\"vessels must be an array\"}]}",
         "rate_limit": {}
       }
     }
