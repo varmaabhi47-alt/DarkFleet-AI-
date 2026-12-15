@@ -41,7 +41,7 @@ def _unavailable(reason: str, source: str) -> dict[str, Any]:
 
 def fetch_extended_events(
     bbox: str | list[float], days: int = 7, *, token: str | None = None,
-    page_size: int = 250, max_pages: int = 3,
+    page_size: int = 1000, max_pages: int = 10,
     opener: Callable | None = None,
 ) -> dict[str, Any]:
     """Collect apparent fishing, port-visit and longline-set events."""
@@ -113,9 +113,10 @@ def fetch_extended_events(
 def fetch_4wings_dataset(
     bbox: str | list[float], dataset: str, days: int = 7, *,
     filters: str | None = None, token: str | None = None,
-    opener: Callable | None = None,
+    spatial_aggregation: bool = False, group_by: str | None = None,
+    temporal_resolution: str = "HOURLY", opener: Callable | None = None,
 ) -> dict[str, Any]:
-    """Fetch one bounded 4Wings aggregate report; rows remain grid aggregates."""
+    """Fetch one bounded 4Wings report, either grid cells or region-aggregated vessel rows."""
     token = os.getenv("GFW_API_TOKEN") if token is None else token
     if not token:
         return _unavailable("GFW_API_TOKEN is not configured", "GFW 4Wings API v3")
@@ -124,15 +125,29 @@ def fetch_4wings_dataset(
     box = _bbox(bbox)
     end = datetime.now(timezone.utc).date()
     start = end - timedelta(days=int(days) - 1)
-    query = [("spatial-resolution", "HIGH"), ("temporal-resolution", "HOURLY"),
+    if temporal_resolution not in {"HOURLY", "DAILY", "MONTHLY", "YEARLY", "ENTIRE"}:
+        raise ValueError("unsupported 4Wings temporal resolution")
+    if group_by not in {None, "VESSEL_ID", "MMSI", "FLAG", "GEARTYPE", "FLAGANDGEARTYPE", "DETECT_ID"}:
+        raise ValueError("unsupported 4Wings group_by")
+    if spatial_aggregation and group_by not in {"VESSEL_ID", "MMSI", "FLAG", "GEARTYPE", "FLAGANDGEARTYPE"}:
+        raise ValueError("spatial aggregation requires a supported group_by")
+    query = [("temporal-resolution", temporal_resolution),
              ("datasets[0]", dataset),
              ("date-range", f"{start.isoformat()},{(end + timedelta(days=1)).isoformat()}"),
              ("format", "JSON")]
+    if not spatial_aggregation:
+        query.append(("spatial-resolution", "HIGH"))
+    else:
+        query.append(("spatial-aggregation", "true"))
+    if group_by:
+        query.append(("group-by", group_by))
     if filters:
         query.append(("filters[0]", filters))
     url = f"{BASE_URL}/v3/4wings/report?{urllib.parse.urlencode(query)}"
     try:
         kwargs = {"method": "POST", "body": {"geojson": _polygon(box)}}
+        if spatial_aggregation:
+            kwargs["timeout"] = 90
         if opener is not None:
             kwargs["opener"] = opener
         payload = _request(url, token, **kwargs)
@@ -149,18 +164,21 @@ def fetch_4wings_dataset(
                 if isinstance(values, list):
                     for row in values:
                         if isinstance(row, dict):
-                            rows.append({**row, "record_type": "gfw_4wings_grid_cell",
+                            rows.append({**row, "record_type": "gfw_ais_presence_vessel" if spatial_aggregation and group_by == "VESSEL_ID" else "gfw_4wings_grid_cell",
                                 "dataset": dataset, "source_dataset": dataset,
-                                "coordinate_semantics": "aggregated_grid_cell_centre",
+                                "coordinate_semantics": "region_aggregated_vessel_presence" if spatial_aggregation else "aggregated_grid_cell_centre",
                                 "source_url": url, "retrieved_at": _utc_now(),
                                 "query_bbox": box})
     return {"status": "success", "source": "Global Fishing Watch API v3 4Wings",
             "dataset": dataset, "source_url": url, "retrieved_at": _utc_now(),
             "query": {"bbox": box, "start_date": start.isoformat(),
                       "end_date_exclusive": (end + timedelta(days=1)).isoformat(),
-                      "filters": filters}, "records": rows, "record_count": len(rows),
+                      "filters": filters, "spatial_aggregation": spatial_aggregation,
+                      "group_by": group_by, "temporal_resolution": temporal_resolution},
+            "records": rows, "record_count": len(rows),
             "rate_limit": payload.get("_darkfleet_rate_limit", {}),
-            "limitations": ["4Wings report rows are spatial-temporal aggregates, not individual vessel tracks or exact detections."]}
+            "limitations": ["4Wings report rows are spatial-temporal aggregates, not continuous vessel tracks.",
+                            "Region-aggregated vessel presence rows are AIS-reported identities and require cross-checking."]}
 
 
 def fetch_event_stats(
@@ -178,7 +196,7 @@ def fetch_event_stats(
     start = end - timedelta(days=int(days) - 1)
     datasets = [
         "public-global-fishing-events:latest",
-        "public-global-encounter-events:latest",
+        "public-global-encounters-events:latest",
         "public-global-loitering-events:latest",
         "public-global-gaps-events:latest",
         "public-global-port-visits-events:latest",
@@ -361,7 +379,7 @@ def _identity_values(row: Mapping[str, Any]) -> dict[str, str]:
         "imo": (digits if is_valid_imo(digits := "".join(ch for ch in str(row.get("imo") or "") if ch.isdigit())) else ""),
         "mmsi": "".join(ch for ch in str(row.get("mmsi") or row.get("ssvid") or "") if ch.isdigit()),
         "callsign": clean(row.get("callsign")),
-        "name": clean(row.get("name") or row.get("shipname") or row.get("nShipname")),
+        "name": clean(row.get("name") or row.get("shipname") or row.get("shipName") or row.get("nShipname")),
     }
 
 
@@ -456,6 +474,101 @@ def link_gfw_registry_candidates(report: dict[str, Any], intelligence: Mapping[s
     return report
 
 
+def link_gfw_ais_presence_candidates(
+    report: dict[str, Any], ais_rows: Iterable[Mapping[str, Any]]
+) -> dict[str, Any]:
+    """Attach region-aggregated AIS presence evidence using exact identifiers only."""
+    grouped: dict[str, dict[str, Any]] = {}
+    for row in ais_rows:
+        values = _identity_values(row)
+        vessel_id = str(row.get("vesselId") or row.get("vessel_id") or "").strip()
+        key = vessel_id or values["mmsi"] or values["imo"]
+        if not key:
+            continue
+        item = grouped.setdefault(key, {"row": dict(row), "match_values": values,
+                                        "presence_hours": 0.0})
+        try:
+            item["presence_hours"] += float(row.get("hours") or 0)
+        except (TypeError, ValueError):
+            pass
+        for field in ("entryTimestamp", "exitTimestamp", "firstTransmissionDate",
+                      "lastTransmissionDate"):
+            current, incoming = item["row"].get(field), row.get(field)
+            if not incoming:
+                continue
+            if field in {"entryTimestamp", "firstTransmissionDate"}:
+                if not current or str(incoming) < str(current):
+                    item["row"][field] = incoming
+            elif not current or str(incoming) > str(current):
+                item["row"][field] = incoming
+
+    linked = ambiguous = name_only = 0
+    for candidate in report.get("flagged_vessels", []):
+        target = _identity_values(candidate)
+        matches: dict[str, dict[str, Any]] = {}
+        name_matches = []
+        for key, item in grouped.items():
+            values = item["match_values"]
+            bases = []
+            if target["imo"] and values["imo"] and target["imo"] == values["imo"]:
+                bases.append("exact_imo")
+            if target["mmsi"] and values["mmsi"] and target["mmsi"] == values["mmsi"]:
+                bases.append("exact_mmsi")
+            if target["callsign"] and values["callsign"] and target["callsign"] == values["callsign"]:
+                bases.append("exact_callsign")
+            if bases:
+                matches[key] = {"item": item, "bases": bases}
+            elif target["name"] and values["name"] and target["name"] == values["name"]:
+                name_matches.append(key)
+        if len(matches) == 1:
+            match = next(iter(matches.values()))
+            row, bases = match["item"]["row"], match["bases"]
+            candidate["gfw_ais_presence"] = {
+                "status": "unique_exact_identifier_candidate",
+                "match_basis": bases,
+                "gfw_vessel_id": row.get("vesselId") or row.get("vessel_id"),
+                "mmsi": row.get("mmsi"), "imo": row.get("imo"),
+                "callsign": row.get("callsign"), "name": row.get("shipName") or row.get("shipname"),
+                "flag": row.get("flag"), "vessel_type": row.get("vesselType") or row.get("vessel_type"),
+                "presence_hours": round(match["item"]["presence_hours"], 2),
+                "entry_timestamp": row.get("entryTimestamp"),
+                "exit_timestamp": row.get("exitTimestamp"),
+                "first_transmission": row.get("firstTransmissionDate"),
+                "last_transmission": row.get("lastTransmissionDate"),
+                "source_url": row.get("source_url"), "retrieved_at": row.get("retrieved_at"),
+                "coordinate_semantics": "region_aggregated_presence_no_continuous_track",
+                "human_review_required": True,
+                "notice": "GFW AIS presence identity candidate. Region-level aggregate, not a continuous track or proof of current position."
+            }
+            linked += 1
+        elif len(matches) > 1:
+            candidate["gfw_ais_presence"] = {
+                "status": "ambiguous_multiple_ais_identities",
+                "candidate_count": len(matches), "human_review_required": True,
+                "notice": "Multiple GFW AIS presence identities share an exact identifier; no automatic merge performed."
+            }
+            ambiguous += 1
+        elif name_matches:
+            candidate["gfw_ais_presence"] = {
+                "status": "name_only_candidate", "candidate_count": len(name_matches),
+                "human_review_required": True,
+                "notice": "Name-only AIS presence match is insufficient for automatic identity resolution."
+            }
+            name_only += 1
+        else:
+            candidate["gfw_ais_presence"] = {
+                "status": "no_exact_ais_presence_match", "human_review_required": True
+            }
+    report["gfw_ais_presence_link_summary"] = {
+        "ais_presence_rows": len(grouped),
+        "vessel_candidates": len(report.get("flagged_vessels", [])),
+        "unique_exact_identifier_candidates": linked,
+        "ambiguous_candidates": ambiguous, "name_only_candidates": name_only,
+        "notice": "AIS identity matches are research candidates and require human review."
+    }
+    return report
+
+
 def collect_vessel_intelligence(
     event_records: Iterable[Mapping[str, Any]], *, token: str | None = None,
     max_vessels: int = 20, opener: Callable | None = None,
@@ -473,13 +586,34 @@ def collect_vessel_intelligence(
     if not 1 <= int(max_vessels) <= 50:
         raise ValueError("max_vessels must be between 1 and 50")
     terms = _candidate_queries(event_records, max_vessels)
-    # Search terms are independent. A small bounded pool keeps the daily job
-    # within its wall-clock budget without creating an unbounded API burst.
-    workers = min(5, len(terms)) if terms else 1
-    with ThreadPoolExecutor(max_workers=workers) as pool:
-        searches = list(pool.map(
-            lambda term: search_vessels(term, token=token, limit=10, opener=opener),
-            terms))
+    searches = []
+    if terms:
+        # Check permissions with one request before issuing a bounded search batch.
+        first = search_vessels(terms[0], token=token, limit=10, opener=opener)
+        searches.append(first)
+        if first.get("error", {}).get("http_status") == 403:
+            error = {"source": "vessels_api", "error": first.get("error"),
+                     "notice": "The configured GFW token is not authorized for the Vessels API."}
+            return {"schema_version": "1.0", "status": "permission_denied",
+                    "retrieved_at": _utc_now(), "searches": searches,
+                    "vessel_records": [], "vessel_details": {
+                        "status": "skipped_permission_denied", "records": [], "record_count": 0},
+                    "insights": {"status": "skipped_permission_denied", "records": [], "record_count": 0},
+                    "candidate_search_count": 1, "unique_gfw_vessel_ids": 0,
+                    "errors": [error],
+                    "notice": "Enable Vessels API permissions on GFW_API_TOKEN to retrieve registry ownership and vessel insights. AIS presence fallback may still provide exact MMSI/IMO candidates."}
+        # Remaining independent terms are queried in small batches. Stop at a
+        # permission failure rather than repeating 403s for every term.
+        remaining = terms[1:]
+        for start_index in range(0, len(remaining), 5):
+            batch = remaining[start_index:start_index + 5]
+            with ThreadPoolExecutor(max_workers=len(batch)) as pool:
+                batch_results = list(pool.map(
+                    lambda term: search_vessels(term, token=token, limit=10, opener=opener),
+                    batch))
+            searches.extend(batch_results)
+            if any(x.get("error", {}).get("http_status") == 403 for x in batch_results):
+                break
     vessel_records = []
     insight_ids = []
     seen_ids: set[str] = set()

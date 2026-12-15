@@ -17,7 +17,7 @@ def main() -> int:
     result=fetch_all(json.loads(args.bbox),args.days,page_size=args.page_size,max_pages=args.max_pages)
     # Add event classes omitted by the initial collector.
     extended = fetch_extended_events(json.loads(args.bbox), args.days,
-        page_size=min(args.page_size, 250), max_pages=min(args.max_pages, 3))
+        page_size=1000, max_pages=10)
     result.setdefault("sources", {})["extended_events"] = extended
     result.setdefault("records", []).extend(extended.get("records", []))
     result["record_count"] = len(result["records"])
