@@ -68,12 +68,66 @@ main{padding:clamp(20px,3vw,42px) clamp(14px,3vw,42px) 70px}
 .ops-card span{display:block;color:#9bb2c4;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.ops-card b{display:block;font-size:24px;letter-spacing:-.04em;margin:5px 0;color:#eff8fc}.ops-card small{font-size:9px;color:#7893a8}
 .ops-foot{font-size:10px;color:#9bb1c1;margin-top:12px;padding-top:10px;border-top:1px solid #20394c}
 @media(max-width:700px){.ops-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ops-strip{padding:13px}.ops-card b{font-size:21px}.ops-head{align-items:flex-start}}
+
+/* DARKFLEET COMMAND CENTRE — structural dashboard refresh */
+:root{--bg:#050a12;--panel:#0a1724;--panel2:#102438;--line:#1c394c;--text:#eaf4fa;--muted:#8ba5b8;--cyan:#5de2d1;--amber:#ffc56e;--red:#ff858b;--green:#80dfb2;--shadow:0 18px 55px #0006}
+html{background:#050a12}body{background:radial-gradient(ellipse at 78% 0%,#164653 0,transparent 27%),radial-gradient(ellipse at 0% 35%,#102b49 0,transparent 36%),#050a12;color:var(--text);font-size:13px}
+.topbar{height:66px;padding:0 clamp(14px,3vw,42px);background:#050b14f2;border-bottom:1px solid #244657}
+.mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#15505a,#102338);border-color:#45b6ad;box-shadow:0 0 24px #4bd9c522}
+.brand strong{font-size:14px;letter-spacing:.24em}.brand small{font-size:9px;letter-spacing:.2em}
+.refresh{border:1px solid #347c7c;background:#0c2a35;border-radius:9px;padding:9px 14px}
+.shell{max-width:1900px;grid-template-columns:224px minmax(0,1fr);min-height:calc(100vh - 66px)}
+aside{background:#071321e8;border-right:1px solid #1d394c;padding:23px 13px}
+.navlabel{font-size:9px;letter-spacing:.22em;color:#66859b}.nav{font-size:11px;padding:12px 11px;border-radius:9px;margin:3px 0;color:#9bb2c3}
+.nav.active,.nav:hover{background:linear-gradient(100deg,#123c48,#0d2233);border-color:#2d6671;box-shadow:inset 3px 0 var(--cyan)}
+.side-note{background:#0b1d2b;border-color:#254459;line-height:1.7}
+main{padding:22px clamp(13px,2.6vw,38px) 72px;max-width:1660px;width:100%;margin:0 auto}
+.command-deck{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(240px,.8fr);gap:18px;align-items:end;padding:clamp(20px,3vw,34px);margin:0 0 18px;border:1px solid #28576a;border-radius:18px;background:linear-gradient(112deg,#0e3441f5 0%,#0b1d2d 56%,#102b3b 100%);box-shadow:0 20px 55px #0005}
+.command-deck:after{content:"";position:absolute;width:310px;height:310px;right:12%;top:-205px;border:1px solid #65e3d21c;border-radius:50%;box-shadow:0 0 0 32px #65e3d20a,0 0 0 68px #65e3d208,0 0 0 108px #65e3d206;pointer-events:none}
+.deck-kicker{font-size:9px;font-weight:800;letter-spacing:.24em;color:#72e5d7;text-transform:uppercase}
+.deck-title{font-size:clamp(25px,4vw,43px);line-height:1.03;letter-spacing:-.055em;font-weight:760;margin:11px 0 10px;max-width:720px}
+.deck-copy{font-size:12px;color:#a9c0cf;max-width:620px;line-height:1.7}
+.deck-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.deck-tag{font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:7px 9px;border:1px solid #31576a;border-radius:6px;background:#071925a8;color:#c5d8e4}
+.deck-side{position:relative;z-index:1;border-left:1px solid #315366;padding:5px 0 5px 18px}
+.deck-side-label{font-size:9px;letter-spacing:.18em;color:#87a6b8;text-transform:uppercase}
+.deck-side-value{font-size:17px;font-weight:700;letter-spacing:-.02em;margin:7px 0;color:#f2f8fb}
+.deck-side-note{font-size:10px;color:#91aabd;line-height:1.65}
+.pagehead{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;padding:0 2px}
+.eyebrow{font-size:9px;letter-spacing:.2em;font-weight:750}.pagehead h1{font-size:19px;letter-spacing:-.035em;margin:3px 0}.pagehead p{font-size:10px;margin:2px 0}
+.stamp{background:#091a28;border:1px solid #254358;border-radius:9px;padding:8px 11px;text-align:left;font-size:9px}.stamp b{font-size:11px}
+.banner{border-radius:10px;padding:11px 14px;background:linear-gradient(100deg,#272116,#171b20);border-color:#71582f;font-size:11px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.metric,.panel{border:1px solid #203d52;background:linear-gradient(145deg,#0d2031f2,#091522f7);border-radius:13px;box-shadow:0 10px 30px #0003}
+.metric{padding:14px 15px;position:relative;overflow:hidden}.metric:after{content:"";position:absolute;right:-26px;top:-35px;width:86px;height:86px;border:1px solid #5de2d117;border-radius:50%;box-shadow:0 0 0 13px #5de2d10a}
+.metric .label{font-size:9px;letter-spacing:.13em;text-transform:uppercase}.metric .value{font-size:28px;letter-spacing:-.055em}.metric .hint{font-size:9px}
+.ops-strip{margin:0 0 13px;padding:15px 16px;border-radius:13px;background:linear-gradient(110deg,#0c2834,#0a1725 65%,#102638);border-color:#285064}
+.ops-head{margin-bottom:10px}.ops-head h2{font-size:14px}.ops-head p{font-size:9px}.ops-pill{font-size:8px;padding:6px 9px}
+.ops-grid{gap:8px}.ops-card{padding:10px 11px;border-radius:9px;background:#061522;border-color:#244458}.ops-card span{font-size:8px}.ops-card b{font-size:21px}.ops-card small{font-size:8px}
+.columns{grid-template-columns:minmax(0,1.7fr) minmax(260px,.8fr);gap:12px}
+.panel{padding:15px;margin-bottom:12px}.panelhead{margin-bottom:11px}.panel h2{font-size:12px;letter-spacing:.04em;text-transform:uppercase}.panelhead p{font-size:9px}
+#map{height:460px;border:1px solid #28475b;border-radius:10px;filter:saturate(.75) contrast(1.08)}
+.map-controls{margin:7px 0}.toggle{font-size:9px;padding:6px 8px;border-radius:6px}
+.source{background:#071725;border-color:#203d52;border-radius:8px;padding:9px}.source-name{font-size:10px}.source-meta{font-size:9px}.state{font-size:8px}
+.event-card,.brief-card,.chip,.sar-stage{background:#081827;border-color:#244256;border-radius:10px}
+.controls input,.controls select,.searchbox{background:#061522;border-color:#29475c;border-radius:8px;font-size:11px}
+.btn{background:#103844;border-color:#34747a;border-radius:7px;font-size:10px}.btn.secondary{background:#091a29;border-color:#29475c}
+.table-wrap{border-color:#29475c;border-radius:9px}table{font-size:10px}th{font-size:8px}td,th{padding:10px}
+.notice{font-size:9px;line-height:1.7;border-radius:0 8px 8px 0}
+footer{font-size:9px;color:#718da2;padding:16px 3px}
+.mobile-nav{background:#050e19f5;border-top:1px solid #29495b;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px #0005}
+.mobile-nav button{font-size:8px;letter-spacing:.02em}.mobile-nav span{font-size:16px}
+.detail .drawer{background:#071725;border-color:#29475c}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{display:none}.command-deck{grid-template-columns:1fr;gap:14px}.deck-side{border-left:0;border-top:1px solid #315366;padding:12px 0 0}.deck-side-value{font-size:15px}.columns{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#map{height:350px}}
+@media(max-width:520px){.topbar{height:58px}.brand strong{font-size:12px}.brand small{font-size:8px}.command-deck{padding:19px 17px;margin-bottom:14px;border-radius:14px}.deck-title{font-size:31px}.deck-copy{font-size:11px}.deck-tags{gap:5px}.deck-tag{font-size:8px;padding:6px 7px}.deck-side-value{font-size:14px}.pagehead{display:flex;gap:8px;align-items:flex-start}.pagehead h1{font-size:16px}.pagehead p{max-width:210px}.stamp{margin:0;padding:7px 8px;font-size:8px}.stamp b{font-size:9px}.metric{padding:12px}.metric .value{font-size:23px}.ops-strip{padding:12px}.ops-card{padding:9px}.ops-card b{font-size:19px}.panel{padding:12px}#map{height:315px}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="brand"><div class="mark">DF</div><div><strong>DARKFLEET</strong><small>MARITIME RESEARCH INTELLIGENCE</small></div></div><div class="topright"><span class="live-label subtle" style="font-size:11px"><i class="status-dot"></i><span id="connection">REPORT NOT LOADED</span></span><button class="refresh" id="refresh">↻ Refresh data</button></div></header>
 <div class="shell"><aside><div class="navlabel">WORKSPACE</div><a class="nav active" href="#overview" data-page="overview"><span class="ico">◫</span>Overview</a><a class="nav" href="#events" data-page="events"><span class="ico">⌁</span>Event explorer</a><a class="nav" href="#vessels" data-page="vessels"><span class="ico">◉</span>Vessel candidates</a><a class="nav" href="#satellite" data-page="satellite"><span class="ico">▧</span>GEE satellite review</a><a class="nav" href="#sar-lab" data-page="sar-lab"><span class="ico">⌁</span>Local SNAP / CFAR lab</a><a class="nav" href="#briefs" data-page="briefs"><span class="ico">✧</span>Research briefs</a><a class="nav" href="#sources" data-page="sources"><span class="ico">⌘</span>Source health</a><div class="navlabel" style="margin-top:18px">PROJECT</div><a class="nav" href="https://github.com/varmaabhi47-alt/DarkFleet-AI-" target="_blank" rel="noopener"><span class="ico">↗</span>GitHub repository</a><div class="side-note">Evidence-first research. Every flag is a lead for human review—not a legal finding.</div></aside>
 <main>
+<section class="command-deck" aria-label="DarkFleet command centre"><div><div class="deck-kicker">DarkFleet / Maritime intelligence system</div><div class="deck-title">See the signals.<br>Trace the evidence.</div><div class="deck-copy">A source-backed workspace for maritime event research, vessel identity review, sanctions screening and satellite evidence. Every result remains traceable to its source.</div><div class="deck-tags"><span class="deck-tag">Evidence first</span><span class="deck-tag">Human review required</span><span class="deck-tag">No synthetic observations</span></div></div><div class="deck-side"><div class="deck-side-label">Operating principle</div><div class="deck-side-value">Research leads, not accusations.</div><div class="deck-side-note">AIS gaps, event flags and identity candidates are indicators for investigation—not proof of wrongdoing. Satellite detections and model outputs remain unvalidated unless explicitly reported otherwise.</div></div></section>
 <div class="pagehead"><div><div class="eyebrow">Research workspace / <span id="page-kicker">Overview</span></div><h1 id="page-title">Maritime intelligence overview</h1><p id="page-desc">A source-backed view of events, identity candidates and satellite review.</p></div><div class="stamp">LATEST REPORT<b id="report-time">Waiting for report…</b><span id="report-age"></span></div></div>
 <div class="banner" id="health-banner"><strong>DATA STATUS</strong><span>Loading the latest published report. No synthetic records are used.</span></div>
 <div class="metrics"><div class="metric"><div class="label">GFW event records</div><div class="value" id="m-events">—</div><div class="hint">Encounter · loitering · AIS gap</div></div><div class="metric"><div class="label">Vessel candidates</div><div class="value" id="m-vessels">—</div><div class="hint">Deduplicated event identities</div></div><div class="metric"><div class="label">SAR aggregate cells</div><div class="value" id="m-sar">—</div><div class="hint">Not individual vessel detections</div></div><div class="metric"><div class="label">Sentinel-1 review chips</div><div class="value" id="m-chips">—</div><div class="hint">Optional GEE local-contrast review</div></div></div>
