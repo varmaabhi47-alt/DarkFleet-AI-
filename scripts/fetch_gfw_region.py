@@ -17,7 +17,7 @@ def main() -> int:
     result["region"]=args.name
     target=Path(args.output)
     target.parent.mkdir(parents=True,exist_ok=True)
-    target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    target.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"region":args.name,"status":result.get("status"),"record_count":result.get("record_count")}),flush=True)
     return 0
 
