@@ -18,13 +18,15 @@ DarkFleet consumes GFW API v3 as an evidence source. Collection is bounded by re
 ## Output
 - data/processed/gfw_region_*.json, gfw_events.jsonl and gfw_status.json retain the complete regional event and 4Wings responses in the runner workspace.
 - site/data/gfw_vessel_intelligence.json contains the separate registry and insights payload consumed by the dashboard.
-- site/data/latest_report.json contains compact event records, registry-link summaries and regional source diagnostics; additional 4Wings grid rows are excluded from this dashboard JSON.
+- site/data/latest_report.json contains up to 2,000 prioritized vessel events, up to 500 highest-detection SAR grid cells, up to 2,000 unresolved events, and at most 20 related-event summaries per vessel. All eligible events are screened before the dashboard arrays are bounded; full source evidence remains in the workflow artifact.
 - The workflow uploads the complete raw GFW research payloads as the GitHub Actions artifact named darkfleet-gfw-research-<run_id> for 14 days.
 
 ## Interpretation and safety
 GFW event classes are model-derived indicators and may be delayed. AIS gaps are not proof of intentional disabling. Apparent fishing is not a legal finding. Port-visit confidence is meaningful and should be retained when available. SAR and Sentinel-2 4Wings report outputs are spatial-temporal aggregates: cell-centre coordinates are not individual vessel positions. AIS vessel presence is gridded presence, not a continuous track.
 
 The configured GFW token must have explicit Vessels API permission for registry search, ownership and Insights requests. A 403 response is recorded as permission_denied and repeated requests are stopped. The 4Wings AIS-presence report remains a fallback identity source when that permission is unavailable.
+
+Vessel search and detail array parameters use indexed query keys (for example datasets[0] and includes[0]); the Insights API uses GET with indexed datasets, vessels and includes arrays. The Events Stats request uses camelCase startDate/endDate fields and the plural encounters dataset ID.
 
 Vessel search results remain candidate identities. DarkFleet does not silently merge search results into a vessel case based on fuzzy names. Registry ownership and authorization records can be incomplete or historical; source dates and jurisdiction must be checked. A GFW IUU/MOU insight is a provider-reported indicator, not a substitute for checking the current primary list.
 

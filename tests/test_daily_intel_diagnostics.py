@@ -1,5 +1,6 @@
 import unittest
-from scripts.daily_intel import compact_source_diagnostics, summarize_gfw_regions
+from scripts.daily_intel import (compact_source_diagnostics, summarize_gfw_regions,
+                                 select_dashboard_gfw_records, compact_report_for_dashboard)
 
 class DailyIntelDiagnosticsTests(unittest.TestCase):
     def test_gfw_region_summary_keeps_stats_but_drops_grid_rows(self):
@@ -25,6 +26,43 @@ class DailyIntelDiagnosticsTests(unittest.TestCase):
         self.assertNotIn("records", stats)
         self.assertNotIn("raw_large_field", stats["data"])
         self.assertNotIn("records", result["Test region"]["fourwings_extra"]["ais_presence"])
+
+    def test_dashboard_gfw_record_selection_caps_sar_and_excludes_aggregate_layers(self):
+        from scripts.daily_intel import select_dashboard_gfw_records
+        rows = [{"record_type": "ais_gap", "id": "event-1"}]
+        rows.extend({"record_type": "sar_unmatched_grid_cell",
+                     "detections": i, "id": f"sar-{i}"} for i in range(600))
+        rows.extend([
+            {"record_type": "gfw_4wings_grid_cell", "id": "grid"},
+            {"record_type": "gfw_ais_presence_vessel", "id": "presence"},
+        ])
+        selected, total_events, total_sar = select_dashboard_gfw_records(
+            rows, event_limit=1, sar_limit=500)
+        self.assertEqual(total_events, 1)
+        self.assertEqual(total_sar, 600)
+        self.assertEqual(len(selected), 501)
+        self.assertEqual(selected[0]["record_type"], "ais_gap")
+        self.assertEqual(selected[1]["detections"], 599)
+        self.assertEqual(selected[-1]["detections"], 100)
+        self.assertNotIn("gfw_4wings_grid_cell", {x["record_type"] for x in selected})
+        self.assertNotIn("gfw_ais_presence_vessel", {x["record_type"] for x in selected})
+
+    def test_compact_report_bounds_unresolved_and_related_event_arrays(self):
+        report = {
+            "events": [{"id": "full"}],
+            "unresolved_events": [{"id": str(i), "start": f"2026-12-{i+1:02d}"} for i in range(5)],
+            "flagged_vessels": [{"related_events": [
+                {"event_id": str(i), "event_start": f"2026-12-{i+1:02d}"} for i in range(10)
+            ]}],
+        }
+        compact = compact_report_for_dashboard(
+            report, [{"id": "sample"}], unresolved_limit=2, related_limit=3)
+        self.assertEqual(compact["events"], [{"id": "sample"}])
+        self.assertEqual(compact["unresolved_events_total"], 5)
+        self.assertEqual(len(compact["unresolved_events"]), 2)
+        self.assertEqual(compact["flagged_vessels"][0]["related_events_total"], 10)
+        self.assertEqual(len(compact["flagged_vessels"][0]["related_events"]), 3)
+        self.assertEqual(compact["dashboard_limits"]["related_event_evidence_shown"], 3)
 
     def test_compact_diagnostics_exclude_raw_records(self):
         source = {
