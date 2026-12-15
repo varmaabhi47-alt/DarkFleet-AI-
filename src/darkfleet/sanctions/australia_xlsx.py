@@ -54,14 +54,14 @@ def read_first_sheet(payload:bytes)->list[list[str]]:
 
 def normalize_rows(rows:list[list[str]],source_url:str=SOURCE_URL,retrieved_at:str|None=None)->list[dict[str,Any]]:
     header_at=None; headers=[]
-    required={"reference","type","imo number","maritime restriction"}
+    required={"reference","type","name of individual or entity","imo number","maritime restriction"}
     for i,row in enumerate(rows[:30]):
         candidate=[str(x).strip() for x in row]
         if required <= {x.casefold() for x in candidate if x}: header_at=i; headers=candidate; break
     if header_at is None: raise ValueError("Unrecognized DFAT workbook schema; required Reference, Type, IMO Number and Maritime Restriction headers missing.")
     pos={h.casefold():i for i,h in enumerate(headers) if h}
     def get(row:list[str],key:str)->str|None:
-        i=pos[key.casefold()]; v=row[i].strip() if i<len(row) else ""; return v or None
+        i=pos.get(key.casefold());\n        if i is None: return None\n        v=row[i].strip() if i<len(row) else ""; return v or None
     stamp=retrieved_at or datetime.now(timezone.utc).isoformat(); out=[]
     for rowno,row in enumerate(rows[header_at+1:],header_at+2):
         if not any(str(x).strip() for x in row): continue
