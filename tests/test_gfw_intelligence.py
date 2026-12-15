@@ -86,8 +86,21 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["status"], "success")
         self.assertEqual(result["unique_gfw_vessel_ids"], 1)
         self.assertEqual(len(result["vessel_records"]), 1)
-        self.assertEqual(calls["count"], 2)
+        self.assertEqual(calls["count"], 3)
         self.assertIn("candidate", result["notice"])
+
+    def test_full_vessel_details_include_registry_history(self):
+        seen = {}
+        def opener(req, timeout=0):
+            seen["url"] = req.full_url
+            return Response({"entries": [{"registryInfo": [{"imo": "1234567"}],
+                                          "registryOwners": [{"name": "Owner"}]}]})
+        from darkfleet.satellite.gfw_intelligence import fetch_vessels_by_ids
+        result = fetch_vessels_by_ids(
+            [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
+            token="test", opener=opener)
+        self.assertIn("registries-info-data=ALL", seen["url"])
+        self.assertEqual(result["records"][0]["registryOwners"][0]["name"], "Owner")
 
     def test_missing_credentials_are_explicit(self):
         self.assertEqual(fetch_extended_events([1,2,3,4], token="")["status"],
