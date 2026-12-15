@@ -103,32 +103,76 @@ def select_dashboard_gfw_records(records, event_limit=2000, sar_limit=500):
     return selected, len(events), len(sar)
 
 
+def compact_sanctions_match(match):
+    """Retain decision-useful sanctions evidence without duplicating full source records."""
+    record=match.get("sanctions_record") if isinstance(match.get("sanctions_record"),dict) else {}
+    raw=match.get("raw_authority_fields") if isinstance(match.get("raw_authority_fields"),dict) else {}
+    aliases=raw.get("aliases") if isinstance(raw.get("aliases"),list) else []
+    identifiers=raw.get("identifiers") if isinstance(raw.get("identifiers"),list) else []
+    vessel_info=raw.get("vessel_info") if isinstance(raw.get("vessel_info"),dict) else {}
+    match["sanctions_record"]={k:record[k] for k in
+        ("record_type","source_id","jurisdiction","source_url","retrieved_at","subject","designation")
+        if k in record}
+    match["raw_authority_fields"]={
+        k:raw[k] for k in ("uid","first_name","last_name","sdn_type","programs") if k in raw}
+    if aliases:
+        match["raw_authority_fields"]["aliases"]=[
+            {k:item[k] for k in ("first_name","last_name","name","type","category") if k in item}
+            for item in aliases[:5] if isinstance(item,dict)]
+    if identifiers:
+        match["raw_authority_fields"]["identifiers"]=[
+            {k:item[k] for k in ("type","number") if k in item}
+            for item in identifiers[:8] if isinstance(item,dict)]
+    if vessel_info:
+        match["raw_authority_fields"]["vessel_info"]={
+            k:vessel_info[k] for k in
+            ("callSign","vesselType","vesselFlag","tonnage","grossRegisteredTonnage") if k in vessel_info}
+    return {k:match[k] for k in
+        ("match_tier","confidence_score","matched_fields","sanctions_record",
+         "raw_authority_fields","evidence_links","human_review_required","notice") if k in match}
+
+
 def compact_report_for_dashboard(report, dashboard_records, unresolved_limit=2000,
-                                 related_limit=20):
-    """Keep screening counts complete while bounding large nested dashboard evidence."""
+                                 related_limit=10, flagged_limit=5000,
+                                 sanctions_match_limit=5):
+    """Keep screening counts complete while bounding nested dashboard evidence."""
     report["events"]=dashboard_records
     unresolved=report.get("unresolved_events",[])
     report["unresolved_events_total"]=len(unresolved)
     unresolved.sort(key=lambda row:str(row.get("end") or row.get("start") or ""),reverse=True)
     report["unresolved_events"]=unresolved[:max(0,int(unresolved_limit))]
     related_total=related_shown=0
-    for vessel in report.get("flagged_vessels",[]):
+    flagged=report.get("flagged_vessels",[])
+    report["flagged_vessels_total"]=len(flagged)
+    flagged.sort(key=lambda v:(v.get("triage_score",0),v.get("confidence_score") or 0),reverse=True)
+    for vessel in flagged:
         related=vessel.get("related_events",[])
         related_total+=len(related)
         related.sort(key=lambda row:str(row.get("event_start") or ""),reverse=True)
         vessel["related_events_total"]=len(related)
         vessel["related_events"]=related[:max(0,int(related_limit))]
         related_shown+=len(vessel["related_events"])
+        matches=vessel.get("sanctions_matches",[])
+        vessel["sanctions_matches_total"]=len(matches)
+        vessel["sanctions_matches"]=[
+            compact_sanctions_match(match) for match in matches[:max(0,int(sanctions_match_limit))]
+            if isinstance(match,dict)]
+    report["flagged_vessels"]=flagged[:max(0,int(flagged_limit))]
+    report["flagged_vessels_shown"]=len(report["flagged_vessels"])
     report["dashboard_limits"]={
         "event_records_shown":len(dashboard_records),
         "unresolved_events_shown":len(report["unresolved_events"]),
         "unresolved_events_total":report["unresolved_events_total"],
+        "flagged_vessels_shown":report["flagged_vessels_shown"],
+        "flagged_vessels_total":report["flagged_vessels_total"],
         "related_events_per_vessel_limit":int(related_limit),
         "related_event_evidence_total":related_total,
         "related_event_evidence_shown":related_shown,
-        "notice":"Full source event records are preserved in the GFW research artifact; dashboard arrays are bounded for responsive loading."
+        "sanctions_matches_per_vessel_limit":int(sanctions_match_limit),
+        "notice":"All candidates are screened. Dashboard case arrays are bounded; full screening results and source evidence are preserved in the GFW research artifact."
     }
     return report
+
 
 
 
@@ -340,7 +384,18 @@ def main()->int:
     # Link all screened candidates before compacting nested evidence for the dashboard.
     link_gfw_registry_candidates(report, gfw_vessel_intel)
     link_gfw_ais_presence_candidates(report, gfw_ais_presence_records)
-    compact_report_for_dashboard(report,dashboard_records,unresolved_limit=2000,related_limit=20)
+    # Archive full screening candidates before compacting their dashboard representation.
+    write_json(data/"full_screening_results.json",{
+        "schema_version":"1.0","generated_at":datetime.now(timezone.utc).isoformat(),
+        "screening_summary":report.get("screening_summary",{}),
+        "flagged_vessels":report.get("flagged_vessels",[]),
+        "unresolved_events":report.get("unresolved_events",[]),
+        "gfw_registry_link_summary":report.get("gfw_registry_link_summary",{}),
+        "gfw_ais_presence_link_summary":report.get("gfw_ais_presence_link_summary",{}),
+        "notice":"Full evidence for all screened candidates. Dashboard output is a bounded representation."
+    })
+    compact_report_for_dashboard(report,dashboard_records,unresolved_limit=2000,
+        related_limit=10,flagged_limit=5000,sanctions_match_limit=5)
     source_counts=report.get("pipeline_status",{}).get("source_counts",{})
     source_counts["gfw_records"]=len(gfw_results)
     source_counts["gfw_event_records_screened"]=event_record_count
@@ -358,6 +413,8 @@ def main()->int:
         "event_records_in_dashboard":min(2000,event_record_count),
         "unresolved_events_total":report.get("unresolved_events_total",0),
         "unresolved_events_in_dashboard":len(report.get("unresolved_events",[])),
+        "flagged_vessels_total":report.get("flagged_vessels_total",0),
+        "flagged_vessels_shown":report.get("flagged_vessels_shown",0),
         "sar_unmatched_grid_count":sar_unmatched_grid_count,
         "sar_grid_rows_in_dashboard":min(500,sar_unmatched_grid_count),
         "aggregated_4wings_grid_count":sum(
