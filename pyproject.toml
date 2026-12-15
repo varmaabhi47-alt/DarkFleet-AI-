@@ -7,7 +7,7 @@ name = "darkfleet-ai"
 version = "0.1.0"
 description = "Open-source maritime sanctions-risk research and compliance support"
 requires-python = ">=3.10"
-dependencies = []
+dependencies = ["rapidfuzz>=3.0,<4"]
 
 
 [project.scripts]
