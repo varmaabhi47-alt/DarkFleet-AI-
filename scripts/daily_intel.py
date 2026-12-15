@@ -68,18 +68,29 @@ def main()->int:
     gfw_results=[];gfw_sources={};gfw_states=[]
     def fetch_region(region):
         label=region["name"]
+        output=data/("gfw_region_"+str(config.get("regions",[]).index(region))+".json")
+        command=[sys.executable,str(ROOT/"scripts/fetch_gfw_region.py"),
+            "--name",label,"--bbox",json.dumps(region["bbox"]),
+            "--days",str(int(os.getenv("GFW_DAYS","7"))),
+            "--page-size",str(int(os.getenv("GFW_EVENTS_PAGE_SIZE","500"))),
+            "--max-pages",str(int(os.getenv("GFW_EVENTS_MAX_PAGES","1"))),
+            "--output",str(output)]
+        started_at=time.monotonic()
         try:
-            result=fetch_all(
-                region["bbox"],
-                int(os.getenv("GFW_DAYS","7")),
-                page_size=int(os.getenv("GFW_EVENTS_PAGE_SIZE","500")),
-                max_pages=int(os.getenv("GFW_EVENTS_MAX_PAGES","1")),
-            )
-            return label,result,None
+            result=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,
+                timeout=180,check=False)
+            if result.returncode != 0:
+                detail=(result.stderr or result.stdout or "GFW region process failed")[-2000:]
+                return label,None,detail,round(time.monotonic()-started_at,2)
+            if not output.exists() or output.stat().st_size == 0:
+                return label,None,"GFW region process returned no output file",round(time.monotonic()-started_at,2)
+            return label,json.loads(output.read_text(encoding="utf-8")),None,round(time.monotonic()-started_at,2)
+        except subprocess.TimeoutExpired:
+            return label,None,"GFW region exceeded its hard 180-second process deadline",round(time.monotonic()-started_at,2)
         except Exception as exc:
-            return label,None,f"{type(exc).__name__}: {exc}"
-    # Four configured AOIs are independent. Bound concurrency to four requests
-    # streams; each stream paginates sequentially and the GFW adapter retries 429s.
+            return label,None,f"{type(exc).__name__}: {exc}",round(time.monotonic()-started_at,2)
+    # Each region is a separate OS process. A stalled socket/response is killed
+    # at 180 seconds; other regions continue and their results are retained.
     with ThreadPoolExecutor(max_workers=min(4,len(config.get("regions",[])) or 1)) as pool:
         region_results=list(pool.map(fetch_region,config.get("regions",[])))
     for label,result,error in region_results:
