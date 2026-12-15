@@ -350,7 +350,7 @@ def collect_vessel_intelligence(
             for vessel_id in vessel_ids:
                 if vessel_id not in seen_ids:
                     seen_ids.add(vessel_id)
-                    insight_ids.append({"datasetId": entry.get("dataset", VESSEL_DATASET),
+                    insight_ids.append({"datasetId": VESSEL_DATASET,
                                         "vesselId": vessel_id})
     details = fetch_vessels_by_ids(insight_ids, token=token, opener=opener)
     insights = fetch_vessel_insights(insight_ids, token=token, opener=opener)
