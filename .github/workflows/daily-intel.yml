@@ -77,6 +77,7 @@ jobs:
             data/processed/gfw_events.jsonl
             data/processed/gfw_status.json
             data/processed/gfw_vessel_intelligence.json
+            data/processed/gfw_ais_presence_vessels.json
           if-no-files-found: warn
           retention-days: 14
       - name: Validate generated report files
