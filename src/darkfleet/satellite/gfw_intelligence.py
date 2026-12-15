@@ -306,6 +306,108 @@ def _candidate_queries(records: Iterable[Mapping[str, Any]], max_vessels: int) -
     return candidates
 
 
+def _identity_values(row: Mapping[str, Any]) -> dict[str, str]:
+    def clean(value: Any) -> str:
+        return "".join(ch for ch in str(value or "").upper() if ch.isalnum())
+    return {
+        "imo": "".join(ch for ch in str(row.get("imo") or "") if ch.isdigit()),
+        "mmsi": "".join(ch for ch in str(row.get("mmsi") or row.get("ssvid") or "") if ch.isdigit()),
+        "callsign": clean(row.get("callsign")),
+        "name": clean(row.get("name") or row.get("shipname") or row.get("nShipname")),
+    }
+
+
+def link_gfw_registry_candidates(report: dict[str, Any], intelligence: Mapping[str, Any]) -> dict[str, Any]:
+    """Attach exact-identifier GFW registry candidates without auto-merging identities."""
+    registry_rows = intelligence.get("vessel_records", [])
+    index = []
+    for record in registry_rows:
+        raw = record.get("raw_entry") if isinstance(record, Mapping) else None
+        if not isinstance(raw, Mapping):
+            continue
+        identities = []
+        for key in ("selfReportedInfo", "registryInfo"):
+            values = raw.get(key, [])
+            if isinstance(values, list):
+                identities.extend(dict(v) for v in values if isinstance(v, Mapping))
+        if not identities:
+            continue
+        entry_ids = sorted({str(v.get("id")) for v in identities if v.get("id")})
+        index.append({"record": record, "raw": raw, "identities": identities,
+                      "entry_key": "|".join(entry_ids) or str(record.get("source_url"))})
+
+    linked = 0
+    ambiguous = 0
+    for candidate in report.get("flagged_vessels", []):
+        target = _identity_values(candidate)
+        exact_matches = []
+        name_matches = []
+        for item in index:
+            bases = set()
+            for identity in item["identities"]:
+                values = _identity_values(identity)
+                if target["imo"] and values["imo"] and target["imo"] == values["imo"]:
+                    bases.add("exact_imo")
+                if target["mmsi"] and values["mmsi"] and target["mmsi"] == values["mmsi"]:
+                    bases.add("exact_mmsi")
+                if target["callsign"] and values["callsign"] and target["callsign"] == values["callsign"]:
+                    bases.add("exact_callsign")
+                if target["name"] and values["name"] and target["name"] == values["name"]:
+                    name_matches.append((item, {"exact_name_only"}))
+            if bases:
+                exact_matches.append((item, bases))
+        # Deduplicate repeat search hits for the same GFW vessel ID.
+        dedup = {}
+        for item, bases in exact_matches:
+            key = item["entry_key"]
+            dedup.setdefault(key, {"item": item, "bases": set()})["bases"].update(bases)
+        if len(dedup) == 1:
+            item = next(iter(dedup.values()))
+            raw = item["item"]["raw"]
+            ids = [str(v.get("id")) for v in item["item"]["identities"] if v.get("id")]
+            vessel_id = ids[0] if ids else None
+            candidate["gfw_registry_link"] = {
+                "status": "unique_exact_identifier_candidate",
+                "match_basis": sorted(item["bases"]),
+                "gfw_vessel_id": vessel_id,
+                "dataset": raw.get("dataset", VESSEL_DATASET),
+                "source_url": item["item"]["record"].get("source_url"),
+                "registry_info": raw.get("registryInfo", []),
+                "registry_owners": raw.get("registryOwners", []),
+                "registry_authorizations": raw.get("registryPublicAuthorizations", raw.get("registryAuthorizations", [])),
+                "self_reported_info": raw.get("selfReportedInfo", []),
+                "human_review_required": True,
+                "notice": "Exact identifier candidate only; verify identity and source history before merging."
+            }
+            linked += 1
+        elif len(dedup) > 1:
+            candidate["gfw_registry_link"] = {
+                "status": "ambiguous_multiple_registry_candidates",
+                "candidate_count": len(dedup), "human_review_required": True,
+                "notice": "Multiple GFW registry records share an exact identifier; no automatic merge performed."
+            }
+            ambiguous += 1
+        elif name_matches:
+            unique_names = {item["entry_key"]: item for item, _ in name_matches}
+            candidate["gfw_registry_link"] = {
+                "status": "name_only_candidate",
+                "candidate_count": len(unique_names), "human_review_required": True,
+                "notice": "Name-only match is insufficient for automatic identity resolution."
+            }
+        else:
+            candidate["gfw_registry_link"] = {
+                "status": "no_exact_registry_match", "human_review_required": True,
+                "notice": "No exact IMO, MMSI or callsign match was found in retrieved GFW registry candidates."
+            }
+    report["gfw_registry_link_summary"] = {
+        "vessel_candidates": len(report.get("flagged_vessels", [])),
+        "unique_exact_identifier_candidates": linked,
+        "ambiguous_candidates": ambiguous,
+        "notice": "Registry links are evidence candidates and are not legal identity determinations."
+    }
+    return report
+
+
 def collect_vessel_intelligence(
     event_records: Iterable[Mapping[str, Any]], *, token: str | None = None,
     max_vessels: int = 20, opener: Callable | None = None,
