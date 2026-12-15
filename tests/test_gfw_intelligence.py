@@ -29,7 +29,7 @@ class GFWIntelligenceTests(unittest.TestCase):
             "public-global-longline-fishing-events:latest",
             "public-global-encounters-events:latest",
         })
-        self.assertTrue(all("/api/v3/events?" in url for url, _ in calls))
+        self.assertTrue(all("/v3/events?" in url for url, _ in calls))
 
     def test_4wings_dataset_preserves_grid_semantics(self):
         def opener(req, timeout=0):
@@ -52,7 +52,7 @@ class GFWIntelligenceTests(unittest.TestCase):
             return Response({"numEvents": 8, "numVessels": 3,
                              "timeseries": [{"date": "2026-12-01", "value": 8}]})
         result = fetch_event_stats([1, 2, 3, 4], token="test", opener=opener)
-        self.assertTrue(seen["url"].endswith("/api/v3/events/stats"))
+        self.assertTrue(seen["url"].endswith("/v3/events/stats"))
         self.assertEqual(seen["body"]["timeseriesInterval"], "DAY")
         self.assertIn("start-date", seen["body"])
         self.assertIn("end-date", seen["body"])
@@ -82,7 +82,7 @@ class GFWIntelligenceTests(unittest.TestCase):
         result = fetch_vessel_insights(
             [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
             token="test", opener=opener)
-        self.assertTrue(seen["url"].endswith("/api/v3/insights/vessels"))
+        self.assertTrue(seen["url"].endswith("/v3/insights/vessels"))
         self.assertEqual(seen["body"]["vessels"][0]["vesselId"], "v-1")
         self.assertIn("VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["body"]["includes"])
         self.assertEqual(result["record_count"], 1)
