@@ -161,9 +161,9 @@ class GFWIntelligenceTests(unittest.TestCase):
             if "/insights/vessels" in req.full_url:
                 insights_url["value"] = req.full_url
             if "/vessels/search" in req.full_url:
-                is_insights_dataset = "public-global-vessel-identity%3Av3.0" in req.full_url
-                seen_search_datasets.append("v3.0" if is_insights_dataset else "latest")
-                dataset = ("public-global-vessel-identity:v3.0" if is_insights_dataset
+                is_insights_dataset = "public-global-vessel-identity%3Av3" in req.full_url
+                seen_search_datasets.append("v3" if is_insights_dataset else "latest")
+                dataset = ("public-global-vessel-identity:v3" if is_insights_dataset
                            else "public-global-vessel-identity:latest")
                 return Response({"entries": [{
                     "dataset": dataset,
@@ -180,9 +180,9 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertEqual(len(result["vessel_records"]), 1)
         self.assertEqual(calls["count"], 4)
         self.assertIn("latest", seen_search_datasets)
-        self.assertIn("v3.0", seen_search_datasets)
+        self.assertIn("v3", seen_search_datasets)
         self.assertEqual(result["insight_candidate_count"], 1)
-        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Av3.0",
+        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Av3",
                       insights_url["value"])
         self.assertIn("candidate", result["notice"])
 
