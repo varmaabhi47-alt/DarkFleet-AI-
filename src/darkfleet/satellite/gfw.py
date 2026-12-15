@@ -156,7 +156,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
         offset = 0
         for page in range(max_pages):
             params = urllib.parse.urlencode({"offset":offset,"limit":page_size})
-            url = f"{BASE_URL}/v3/events?{params}"
+            url = f"{BASE_URL}/api/v3/events?{params}"
             body = {"datasets":[dataset],"types":EVENT_TYPES[kind],
                     "startDate":start.isoformat(),"endDate":(end + timedelta(days=1)).isoformat(),
                     "geometry":_polygon(box)}
