@@ -64,6 +64,40 @@ class DailyIntelDiagnosticsTests(unittest.TestCase):
         self.assertEqual(len(compact["flagged_vessels"][0]["related_events"]), 3)
         self.assertEqual(compact["dashboard_limits"]["related_event_evidence_shown"], 3)
 
+    def test_compact_report_limits_flagged_vessels_and_sanctions_payloads(self):
+        from scripts.daily_intel import compact_report_for_dashboard
+        report = {
+            "events": [],
+            "unresolved_events": [],
+            "flagged_vessels": [
+                {"triage_score": i, "confidence_score": 0.5,
+                 "sanctions_matches": [{
+                     "match_tier": "review", "confidence_score": 0.7,
+                     "matched_fields": ["name"],
+                     "sanctions_record": {"record_type": "vessel", "source_id": "x",
+                         "jurisdiction": "US", "source_url": "https://example.test",
+                         "raw_source_record": {"huge": "remove"}},
+                     "raw_authority_fields": {
+                         "uid": "1", "programs": ["P1"],
+                         "aliases": [{"last_name": "Alias", "type": "aka"}],
+                         "identifiers": [{"type": "MMSI", "number": "123456789"}],
+                         "unused_large_field": "remove"},
+                     "evidence_links": ["https://example.test"],
+                     "human_review_required": True,
+                 }]}
+                for i in range(10)
+            ],
+        }
+        compact = compact_report_for_dashboard(
+            report, [], unresolved_limit=2, related_limit=2,
+            flagged_limit=3, sanctions_match_limit=1)
+        self.assertEqual(compact["flagged_vessels_total"], 10)
+        self.assertEqual(compact["flagged_vessels_shown"], 3)
+        match = compact["flagged_vessels"][0]["sanctions_matches"][0]
+        self.assertNotIn("raw_source_record", match["sanctions_record"])
+        self.assertNotIn("unused_large_field", match["raw_authority_fields"])
+        self.assertEqual(match["raw_authority_fields"]["identifiers"][0]["number"], "123456789")
+
     def test_compact_diagnostics_exclude_raw_records(self):
         source = {
             "status": "partial",
