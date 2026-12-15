@@ -131,35 +131,68 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIn("includes%5B1%5D=OWNERSHIP", seen["url"])
         self.assertIn("MATCH_CRITERIA", seen["url"])
 
-    def test_insights_uses_documented_get_query_contract(self):
+    def test_insights_uses_documented_post_json_contract(self):
         seen = {}
         def opener(req, timeout=0):
             seen["url"] = req.full_url
             seen["method"] = req.get_method()
-            seen["data"] = req.data
+            seen["headers"] = dict(req.header_items())
+            seen["body"] = json.loads(req.data.decode("utf-8"))
             return Response({"apparentFishing": {"vesselId": "v-1"},
                              "vesselIdentity": {"vesselId": "v-1"}})
         result = fetch_vessel_insights(
             [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
             token="test", start_date="2026-01-01", end_date="2026-12-01",
             opener=opener)
-        self.assertTrue(seen["url"].startswith("https://gateway.api.globalfishingwatch.org/v3/insights/vessels?"))
-        self.assertEqual(seen["method"], "GET")
-        self.assertIsNone(seen["data"])
-        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest", seen["url"])
-        self.assertIn("vessels%5B0%5D=v-1", seen["url"])
-        self.assertIn("includes%5B4%5D=VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["url"])
-        self.assertIn("startDate=2026-01-01", seen["url"])
+        self.assertEqual(seen["url"], "https://gateway.api.globalfishingwatch.org/v3/insights/vessels")
+        self.assertEqual(seen["method"], "POST")
+        self.assertEqual(seen["headers"]["Content-type"], "application/json")
+        self.assertEqual(seen["headers"]["Authorization"], "Bearer test")
+        self.assertEqual(seen["body"]["vessels"], [{
+            "datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"
+        }])
+        self.assertIn("FISHING", seen["body"]["includes"])
+        self.assertEqual(seen["body"]["startDate"], "2026-01-01")
+        self.assertEqual(seen["body"]["endDate"], "2026-12-01")
+        self.assertEqual(result["query"]["request_method"], "POST")
         self.assertEqual(result["record_count"], 1)
+
+    def test_insights_defaults_to_valid_seven_day_date_range(self):
+        seen = {}
+        def opener(req, timeout=0):
+            seen["body"] = json.loads(req.data.decode("utf-8"))
+            return Response({"vesselIdentity": {"vesselId": "v-1"}})
+        result = fetch_vessel_insights(
+            [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
+            token="test", opener=opener)
+        from datetime import date
+        start = date.fromisoformat(seen["body"]["startDate"])
+        end = date.fromisoformat(seen["body"]["endDate"])
+        self.assertEqual((end - start).days, 6)
+        self.assertEqual(result["status"], "success")
+
+    def test_insights_rejects_invalid_date_range_before_request(self):
+        called = []
+        def opener(req, timeout=0):
+            called.append(req.full_url)
+            return Response({})
+        with self.assertRaises(ValueError):
+            fetch_vessel_insights(
+                [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
+                token="test", start_date="2019-12-31", end_date="2020-01-02",
+                opener=opener)
+        self.assertEqual(called, [])
 
     def test_collection_keeps_search_hits_as_candidates_and_calls_insights(self):
         calls = {"count": 0}
         seen_search_datasets = []
-        insights_url = {}
+        insights_request = {}
         def opener(req, timeout=0):
             calls["count"] += 1
             if "/insights/vessels" in req.full_url:
-                insights_url["value"] = req.full_url
+                insights_request["url"] = req.full_url
+                insights_request["method"] = req.get_method()
+                insights_request["body"] = json.loads(req.data.decode("utf-8"))
             if "/vessels/search" in req.full_url:
                 seen_search_datasets.append("latest" if "public-global-vessel-identity%3Alatest" in req.full_url else "unexpected")
                 dataset = "public-global-vessel-identity:latest"
@@ -180,8 +213,12 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIn("latest", seen_search_datasets)
         self.assertNotIn("unexpected", seen_search_datasets)
         self.assertEqual(result["insight_candidate_count"], 1)
-        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest",
-                      insights_url["value"])
+        self.assertEqual(insights_request["url"],
+                         "https://gateway.api.globalfishingwatch.org/v3/insights/vessels")
+        self.assertEqual(insights_request["method"], "POST")
+        self.assertEqual(insights_request["body"]["vessels"], [{
+            "datasetId": "public-global-vessel-identity:latest", "vesselId": "gfw-id-1"
+        }])
         self.assertIn("candidate", result["notice"])
 
     def test_full_vessel_details_include_registry_history(self):

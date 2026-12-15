@@ -315,10 +315,11 @@ def fetch_vessel_insights(
     start_date: str | None = None, end_date: str | None = None,
     opener: Callable | None = None,
 ) -> dict[str, Any]:
-    """Fetch vessel insights using the documented GET query contract (identity v3 by default)."""
+    """Fetch vessel insights with GFW's documented POST JSON contract."""
     token = os.getenv("GFW_API_TOKEN") if token is None else token
     if not token:
         return _unavailable("GFW_API_TOKEN is not configured", "GFW Insights API v3")
+
     clean = []
     for vessel in vessels[:50]:
         dataset_id = str(vessel.get("datasetId") or INSIGHTS_VESSEL_DATASET).strip()
@@ -329,19 +330,37 @@ def fetch_vessel_insights(
         return {"status": "success_no_candidates", "source": "GFW Insights API v3",
                 "records": [], "record_count": 0,
                 "notice": "No GFW vessel IDs were available for insights lookup."}
-    params = []
-    for index, vessel in enumerate(clean):
-        params.append((f"datasets[{index}]", vessel["datasetId"]))
-        params.append((f"vessels[{index}]", vessel["vesselId"]))
-    for index, include in enumerate(INSIGHT_TYPES):
-        params.append((f"includes[{index}]", include))
-    if start_date:
-        params.append(("startDate", start_date))
-    if end_date:
-        params.append(("endDate", end_date))
-    url = f"{BASE_URL}/v3/insights/vessels?{urllib.parse.urlencode(params)}"
+
+    # GFW requires a valid ISO-8601 date range when date filters are supplied.
+    # Default to the most recent seven calendar days so scheduled runs never
+    # submit an empty/partial date range.
+    today = datetime.now(timezone.utc).date()
+
+    def parse_date(value: str | None, fallback):
+        if value is None:
+            return fallback
+        try:
+            return datetime.fromisoformat(str(value).strip().replace("Z", "+00:00")).date()
+        except (TypeError, ValueError):
+            raise ValueError(f"Invalid GFW Insights date {value!r}; use ISO-8601 YYYY-MM-DD")
+
+    end = parse_date(end_date, today)
+    start = parse_date(start_date, end - timedelta(days=6))
+    earliest = datetime(2020, 1, 1, tzinfo=timezone.utc).date()
+    if start < earliest or end < earliest:
+        raise ValueError("GFW Insights dates must be on or after 2020-01-01")
+    if end < start:
+        raise ValueError("GFW Insights end_date must be on or after start_date")
+
+    body = {
+        "includes": INSIGHT_TYPES,
+        "startDate": start.isoformat(),
+        "endDate": end.isoformat(),
+        "vessels": clean,
+    }
+    url = f"{BASE_URL}/v3/insights/vessels"
     try:
-        kwargs = {}
+        kwargs = {"method": "POST", "body": body}
         if opener is not None:
             kwargs["opener"] = opener
         payload = _request(url, token, **kwargs)
@@ -354,7 +373,8 @@ def fetch_vessel_insights(
     return {"status": "success", "source": "GFW Insights API v3",
             "source_url": url, "retrieved_at": _utc_now(),
             "query": {"vessel_count": len(clean), "includes": INSIGHT_TYPES,
-                      "start_date": start_date, "end_date": end_date},
+                      "start_date": start.isoformat(), "end_date": end.isoformat(),
+                      "request_method": "POST"},
             "records": records, "record_count": len(records), "data": payload,
             "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {}}
 
