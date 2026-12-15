@@ -1,45 +1,45 @@
 {
-  "started_at": "2026-12-15T15:09:57.566131+00:00",
+  "started_at": "2026-12-15T15:13:39.356370+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-15T15:10:28.457831+00:00",
+      "completed_at": "2026-12-15T15:14:19.694215+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
       "detail": "Ingested 59082 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 13.46
+      "latency_seconds": 10.12
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-15T15:10:28.457872+00:00",
+      "completed_at": "2026-12-15T15:14:19.694263+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19643 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 3.17
+      "latency_seconds": 2.4
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-15T15:10:28.457882+00:00",
+      "completed_at": "2026-12-15T15:14:19.694274+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 1.15
+      "latency_seconds": 1.83
     },
     "eu": {
       "status": "success",
-      "completed_at": "2026-12-15T15:10:28.457893+00:00",
+      "completed_at": "2026-12-15T15:14:19.694281+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
       "detail": "Ingested 6443 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 30.89
+      "latency_seconds": 40.34
     },
     "gfw_ais_presence_vessels": {
       "status": "success",
       "record_count": 11288,
-      "completed_at": "2026-12-15T15:11:05.528113+00:00",
-      "latency_seconds": 4.64
+      "completed_at": "2026-12-15T15:15:10.485029+00:00",
+      "latency_seconds": 4.53
     },
     "gfw": {
-      "status": "partial",
-      "record_count": 282717,
-      "completed_at": "2026-12-15T15:11:05.612499+00:00",
-      "latency_seconds": 52.13,
+      "status": "success",
+      "record_count": 283426,
+      "completed_at": "2026-12-15T15:15:10.553538+00:00",
+      "latency_seconds": 62.97,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
@@ -121,15 +121,15 @@
       "unique_gfw_vessel_ids": 50,
       "registry_records": 41,
       "insight_records": 0,
-      "completed_at": "2026-12-15T15:11:22.068211+00:00",
-      "latency_seconds": 1.48,
+      "completed_at": "2026-12-15T15:15:33.929721+00:00",
+      "latency_seconds": 11.26,
       "errors": [
         {
           "source": "insights",
           "error": {
             "message": "GFW request failed",
             "http_status": 422,
-            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"Dataset incompatible\",\"detail\":\"Dataset with id [public-global-vessel-identity:v5.0] is not compatible with endpoint [/api/v3/insights/vessels]. Available versions [v3]\"}]}",
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"Dataset incompatible\",\"detail\":\"Dataset with id [public-global-vessel-identity:v3.0] is not compatible with endpoint [/api/v3/insights/vessels]. Available versions [v3]\"}]}",
             "rate_limit": {}
           }
         }
@@ -138,7 +138,7 @@
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-15T15:11:22.068285+00:00",
+      "completed_at": "2026-12-15T15:15:33.929832+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -147,271 +147,11 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-15T15:12:02.940825+00:00",
+      "completed_at": "2026-12-15T15:16:06.688585+00:00",
       "latency_seconds": 0.0
     }
   },
   "errors": [
-    {
-      "source": "gfw:Strait of Malacca",
-      "detail": {
-        "sar": {
-          "status": "error",
-          "source": "Global Fishing Watch API v3 4Wings",
-          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
-          "error": {
-            "message": "GFW rate limit reached after bounded retries",
-            "http_status": 429,
-            "reason": "{\"statusCode\":429,\"error\":\"Too Many Requests\",\"messages\":[{\"title\":\"Too Many Requests\",\"detail\":\"Your application token is not currently enabled to perform more than one concurrent report. If you need to generate more than one report concurrently, contact us at apis@globalfishingwatch.org\",\"metadata\":{\"currentReportBody\":{\"geojson\":{\"coordinates\":[[[35,44],[38.5,44],[38.5,47],[35,47],[35,44]]],\"type\":\"Polygon\"},\"region\":null},\"currentReportUrl\":\"/v3/4wings/report?spatial-resolution=HIGH\\u0026temporal-resolution=HOURLY\\u0026datasets%5B0%5D=public-global-sar-presence%3Alatest\\u0026date-range=2026-12-09%2C2026-12-16\\u0026format=JSON\\u0026filters%5B0%5D=matched%3D'false'\"}}]}"
-          }
-        },
-        "events": {
-          "status": "success",
-          "record_count": 741,
-          "source": "Global Fishing Watch API v3 Events",
-          "pages": [
-            {
-              "event_type": null,
-              "type": "encounter",
-              "page": 1,
-              "offset": 0,
-              "returned": 12,
-              "total": 12,
-              "next_offset": null,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": null,
-              "type": "loitering",
-              "page": 1,
-              "offset": 0,
-              "returned": 500,
-              "total": 728,
-              "next_offset": 500,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": null,
-              "type": "loitering",
-              "page": 2,
-              "offset": 500,
-              "returned": 228,
-              "total": 728,
-              "next_offset": null,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": null,
-              "type": "ais_gap",
-              "page": 1,
-              "offset": 0,
-              "returned": 1,
-              "total": 1,
-              "next_offset": null,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            }
-          ],
-          "query": {}
-        },
-        "extended_events": {
-          "status": "success",
-          "record_count": 8677,
-          "source": "Global Fishing Watch API v3 Events",
-          "pages": [
-            {
-              "event_type": "apparent_fishing",
-              "type": null,
-              "page": 1,
-              "offset": 0,
-              "returned": 925,
-              "total": 925,
-              "next_offset": null,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "port_visit",
-              "type": null,
-              "page": 1,
-              "offset": 0,
-              "returned": 1000,
-              "total": 7752,
-              "next_offset": 1000,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "port_visit",
-              "type": null,
-              "page": 2,
-              "offset": 1000,
-              "returned": 1000,
-              "total": 7752,
-              "next_offset": 2000,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "port_visit",
-              "type": null,
-              "page": 3,
-              "offset": 2000,
-              "returned": 1000,
-              "total": 7752,
-              "next_offset": 3000,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "port_visit",
-              "type": null,
-              "page": 4,
-              "offset": 3000,
-              "returned": 1000,
-              "total": 7752,
-              "next_offset": 4000,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "port_visit",
-              "type": null,
-              "page": 5,
-              "offset": 4000,
-              "returned": 1000,
-              "total": 7752,
-              "next_offset": 5000,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "port_visit",
-              "type": null,
-              "page": 6,
-              "offset": 5000,
-              "returned": 1000,
-              "total": 7752,
-              "next_offset": 6000,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "port_visit",
-              "type": null,
-              "page": 7,
-              "offset": 6000,
-              "returned": 1000,
-              "total": 7752,
-              "next_offset": 7000,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "port_visit",
-              "type": null,
-              "page": 8,
-              "offset": 7000,
-              "returned": 752,
-              "total": 7752,
-              "next_offset": null,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "longline_set",
-              "type": null,
-              "page": 1,
-              "offset": 0,
-              "returned": 0,
-              "total": 0,
-              "next_offset": null,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "dark_rendezvous",
-              "type": null,
-              "page": 1,
-              "offset": 0,
-              "returned": 0,
-              "total": 0,
-              "next_offset": null,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            }
-          ],
-          "query": {}
-        },
-        "fourwings_extra": {
-          "sentinel2_unmatched": {
-            "status": "success",
-            "record_count": 1047,
-            "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
-            "query": {}
-          },
-          "ais_presence": {
-            "status": "success",
-            "record_count": 138779,
-            "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
-            "query": {}
-          },
-          "apparent_fishing_effort": {
-            "status": "success",
-            "record_count": 4422,
-            "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
-            "query": {}
-          }
-        },
-        "event_stats": {
-          "status": "success",
-          "record_count": 1,
-          "source": "GFW Events Stats API v3",
-          "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
-          "query": {}
-        }
-      }
-    },
-    {
-      "source": "gfw",
-      "detail": "Primary GFW feed is not fully available: partial"
-    },
     {
       "source": "gfw_vessel_intelligence",
       "detail": [
@@ -420,13 +160,13 @@
           "error": {
             "message": "GFW request failed",
             "http_status": 422,
-            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"Dataset incompatible\",\"detail\":\"Dataset with id [public-global-vessel-identity:v5.0] is not compatible with endpoint [/api/v3/insights/vessels]. Available versions [v3]\"}]}",
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"Dataset incompatible\",\"detail\":\"Dataset with id [public-global-vessel-identity:v3.0] is not compatible with endpoint [/api/v3/insights/vessels]. Available versions [v3]\"}]}",
             "rate_limit": {}
           }
         }
       ]
     }
   ],
-  "completed_at": "2026-12-15T15:12:02.940863+00:00",
+  "completed_at": "2026-12-15T15:16:06.688641+00:00",
   "overall": "partial"
 }
