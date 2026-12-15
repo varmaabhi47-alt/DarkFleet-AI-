@@ -1,0 +1,31 @@
+# Global Fishing Watch intelligence integration
+
+DarkFleet consumes GFW API v3 as an evidence source. Collection is bounded by region, date window, pagination limits and a cap on vessel lookups. Provider responses are preserved with dataset IDs, source URLs and retrieval timestamps.
+
+## Integrated products
+- Events: encounters, loitering, AIS gaps, apparent fishing, port visits, longline-set events and dark-rendezvous event type.
+- Vessel identity search: AIS identity and registry search using IMO, MMSI, callsign or vessel name, requesting match criteria, ownership and authorizations.
+- Vessel details: full registry information (registries-info-data=ALL) and potential related self-reported identity records for returned GFW vessel IDs.
+- Vessel insights: fishing in no-take MPAs, fishing where known RFMO authorization is absent, AIS coverage, AIS-off events, flag changes, RFMO IUU list presence, MOU-list indicators and longline-set indicators.
+- 4Wings: SAR unmatched grid cells, Sentinel-2 unmatched grid cells, AIS vessel presence and AIS apparent-fishing effort.
+
+## Runtime controls
+- GFW_API_TOKEN is required for authenticated GFW API access.
+- GFW_DAYS controls the regional lookback window (1-30 days).
+- GFW_EVENTS_PAGE_SIZE and GFW_EVENTS_MAX_PAGES bound existing event pagination.
+- GFW_MAX_VESSEL_LOOKUPS caps the number of identity search terms per daily run (clamped to 1-50; default 20).
+
+## Output
+- data/processed/gfw_region_*.json stores regional event and 4Wings responses.
+- data/processed/gfw_vessel_intelligence.json stores registry and insights responses.
+- site/data/gfw_vessel_intelligence.json exposes the same evidence to the dashboard.
+- site/data/latest_report.json contains GFW collection status, regional source diagnostics, and vessel-intelligence payload.
+
+## Interpretation and safety
+GFW event classes are model-derived indicators and may be delayed. AIS gaps are not proof of intentional disabling. Apparent fishing is not a legal finding. Port-visit confidence is meaningful and should be retained when available. SAR and Sentinel-2 4Wings report outputs are spatial-temporal aggregates: cell-centre coordinates are not individual vessel positions. AIS vessel presence is gridded presence, not a continuous track.
+
+Vessel search results remain candidate identities. DarkFleet does not silently merge search results into a vessel case based on fuzzy names. Registry ownership and authorization records can be incomplete or historical; source dates and jurisdiction must be checked. A GFW IUU/MOU insight is a provider-reported indicator, not a substitute for checking the current primary list.
+
+The Interaction API requires tile z/x/y and cell indices. This pipeline does not invent those inputs from report grid centroids, so per-cell interaction requests remain a separate follow-on integration until tile/cell identifiers are obtained from the matching MVT tile flow.
+
+GFW data use is subject to the provider's current terms and quotas. This project is configured for non-commercial research use; review terms before any other use.
