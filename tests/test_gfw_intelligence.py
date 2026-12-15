@@ -136,6 +136,7 @@ class GFWIntelligenceTests(unittest.TestCase):
         def opener(req, timeout=0):
             seen["url"] = req.full_url
             seen["method"] = req.get_method()
+            seen["headers"] = dict(req.header_items())
             seen["body"] = json.loads(req.data.decode("utf-8"))
             return Response({"apparentFishing": {"vesselId": "v-1"},
                              "vesselIdentity": {"vesselId": "v-1"}})
@@ -145,6 +146,8 @@ class GFWIntelligenceTests(unittest.TestCase):
             opener=opener)
         self.assertEqual(seen["url"], "https://gateway.api.globalfishingwatch.org/v3/insights/vessels")
         self.assertEqual(seen["method"], "POST")
+        self.assertEqual(seen["headers"]["Content-type"], "application/json")
+        self.assertEqual(seen["headers"]["Authorization"], "Bearer test")
         self.assertEqual(seen["body"]["vessels"], [{
             "datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"
         }])
