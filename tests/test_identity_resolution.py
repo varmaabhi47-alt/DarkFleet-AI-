@@ -3,8 +3,8 @@ from darkfleet.identity_resolution import match_vessel_to_sanctions
 
 class IdentityResolutionTests(unittest.TestCase):
     def test_exact_imo_match_is_tier_one(self):
-        vessel={"imo":"1234560","name":"SEA EXAMPLE"}
-        sanction={"source_url":"https://authority.example/list","subject":{"imo":"1234560","name":"SEA EXAMPLE","authority_subject_type":"Ship"}}
+        vessel={"imo":"1234567","name":"SEA EXAMPLE"}
+        sanction={"source_url":"https://authority.example/list","subject":{"imo":"1234567","name":"SEA EXAMPLE","authority_subject_type":"Ship"}}
         result=match_vessel_to_sanctions(vessel,[sanction])
         self.assertEqual(result[0]["match_tier"],"exact")
         self.assertEqual(result[0]["confidence_score"],1.0)
@@ -46,9 +46,9 @@ class IdentityResolutionTests(unittest.TestCase):
         self.assertEqual(match_vessel_to_sanctions(vessel,[person]),[])
 
     def test_formatted_imo_and_mmsi_are_normalized_before_exact_matching(self):
-        vessel={"imo":"IMO 1234560","mmsi":"MMSI: 123 456 789"}
+        vessel={"imo":"IMO 1234567","mmsi":"MMSI: 123 456 789"}
         sanction={"subject":{"authority_subject_type":"Vessel",
-                            "imo":"IMO-1234560","mmsi":"123456789"}}
+                            "imo":"IMO-1234567","mmsi":"123456789"}}
         result=match_vessel_to_sanctions(vessel,[sanction])
         self.assertEqual(len(result),1)
         self.assertEqual(result[0]["match_tier"],"exact")
