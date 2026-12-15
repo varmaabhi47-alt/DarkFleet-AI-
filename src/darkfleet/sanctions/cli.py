@@ -15,6 +15,7 @@ from .normalize import normalize_csv_row, normalize_uk_row
 from .ofac_xml import iter_ofac_sdn_xml
 from .un_xml import iter_un_consolidated_xml
 from .eu_xml import iter_eu_financial_sanctions_xml
+from .australia_xlsx import ingest_australia_xlsx
 from darkfleet.identity_history import build_vessel_history
 from darkfleet.identity_graph import build_relationship_graph
 from darkfleet.observations import validate_observations
@@ -194,6 +195,10 @@ def main(argv: list[str] | None = None) -> int:
     un = sub.add_parser("ingest-un-xml", help="Ingest UN Security Council Consolidated List XML")
     un.add_argument("--url", default="https://scsanctions.un.org/resources/xml/en/consolidated.xml")
     un.add_argument("--output", type=Path, default=Path("data/processed/un_sc_consolidated.jsonl"))
+
+    australia = sub.add_parser("ingest-australia-xlsx", help="Ingest official Australian DFAT vessel designations")
+    australia.add_argument("--url", default="https://www.dfat.gov.au/sites/default/files/Australian_Sanctions_Consolidated_List.xlsx")
+    australia.add_argument("--output", type=Path, default=Path("data/processed/australia_sanctions_vessels.jsonl"))
 
     eu = sub.add_parser("ingest-eu-xml", help="Ingest the European Commission financial-sanctions XML 1.1")
     eu.add_argument("--url", default="https://webgate.ec.europa.eu/fsd/fsf/public/files/xmlFullSanctionsList_1_1/content?token=dG9rZW4tMjAxNw")
@@ -437,7 +442,9 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     try:
-        if args.command == "fetch-gfw":
+        if args.command == "ingest-australia-xlsx":
+            count = ingest_australia_xlsx(args.url, args.output)
+        elif args.command == "fetch-gfw":
             from darkfleet.satellite.gfw import fetch_all
             result = fetch_all(args.bbox, args.days)
             args.output.parent.mkdir(parents=True, exist_ok=True)
