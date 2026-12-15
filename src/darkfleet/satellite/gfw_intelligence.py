@@ -59,7 +59,7 @@ def fetch_extended_events(
         offset = 0
         for page in range(max_pages):
             params = urllib.parse.urlencode({"offset": offset, "limit": page_size})
-            url = f"{BASE_URL}/api/v3/events?{params}"
+            url = f"{BASE_URL}/v3/events?{params}"
             body = {"datasets": [dataset], "types": types,
                     "startDate": start.isoformat(),
                     "endDate": (end + timedelta(days=1)).isoformat(),
@@ -188,7 +188,7 @@ def fetch_event_stats(
             "end-date": (end + timedelta(days=1)).isoformat(),
             "timeseriesInterval": interval,
             "includes": ["TOTAL_COUNT", "TIME_SERIES"]}
-    url = f"{BASE_URL}/api/v3/events/stats"
+    url = f"{BASE_URL}/v3/events/stats"
     try:
         kwargs = {"method": "POST", "body": body}
         if opener is not None:
@@ -314,7 +314,7 @@ def fetch_vessel_insights(
         body["startDate"] = start_date
     if end_date:
         body["endDate"] = end_date
-    url = f"{BASE_URL}/api/v3/insights/vessels"
+    url = f"{BASE_URL}/v3/insights/vessels"
     try:
         kwargs = {"method": "POST", "body": body}
         if opener is not None:
