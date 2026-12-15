@@ -147,14 +147,16 @@ class SanctionsMatcher:
             if not is_ship:
                 continue
             exact_mmsis = s_mmsis.intersection(v_mmsis)
-            if exact_mmsis:
-                matches.append(_result(record, "exact", 1.0, ["mmsi"]))
-                continue
             exact_imos = s_imos.intersection(v_imos)
             valid_imos = {value for value in exact_imos if _imo_valid(value)}
             invalid_imos = exact_imos - valid_imos
+            exact_fields = []
+            if exact_mmsis:
+                exact_fields.append("mmsi")
             if valid_imos:
-                matches.append(_result(record, "exact", 1.0, ["imo"]))
+                exact_fields.append("imo")
+            if exact_fields:
+                matches.append(_result(record, "exact", 1.0, exact_fields))
                 continue
             if invalid_imos:
                 matches.append(_result(record, "review", 0.4, ["imo", "imo_checksum_invalid"]))
