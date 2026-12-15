@@ -30,6 +30,7 @@ class GFWIntelligenceTests(unittest.TestCase):
             "public-global-encounters-events:latest",
         })
         self.assertTrue(all("/v3/events?" in url for url, _ in calls))
+        self.assertTrue(all("limit=1000" in url for url, _ in calls))
 
     def test_4wings_dataset_preserves_grid_semantics(self):
         def opener(req, timeout=0):
@@ -58,8 +59,62 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIn("end-date", seen["body"])
         self.assertNotIn("startDate", seen["body"])
         self.assertIn("public-global-port-visits-events:latest", seen["body"]["datasets"])
-        self.assertIn("public-global-encounter-events:latest", seen["body"]["datasets"])
+        self.assertIn("public-global-encounters-events:latest", seen["body"]["datasets"])
         self.assertEqual(result["data"]["numVessels"], 3)
+
+    def test_4wings_vessel_presence_uses_spatial_aggregation_and_vessel_id(self):
+        seen = {}
+        def opener(req, timeout=0):
+            seen["url"] = req.full_url
+            return Response({"entries": [{"public-global-presence": [
+                {"vesselId": "gfw-1", "mmsi": "211307720", "imo": "1234567",
+                 "shipName": "Example Vessel", "hours": 5}
+            ]}]})
+        result = fetch_4wings_dataset([1, 2, 3, 4],
+            "public-global-presence:latest", token="test",
+            spatial_aggregation=True, group_by="VESSEL_ID",
+            temporal_resolution="ENTIRE", opener=opener)
+        self.assertIn("spatial-aggregation=true", seen["url"])
+        self.assertIn("group-by=VESSEL_ID", seen["url"])
+        self.assertNotIn("spatial-resolution", seen["url"])
+        self.assertEqual(result["records"][0]["record_type"], "gfw_ais_presence_vessel")
+        self.assertEqual(result["records"][0]["coordinate_semantics"],
+                         "region_aggregated_vessel_presence")
+
+    def test_vessel_search_permission_denied_stops_repeated_requests(self):
+        from unittest.mock import patch
+        with patch("darkfleet.satellite.gfw_intelligence.search_vessels",
+                   return_value={"status": "error", "query": "1234567",
+                                 "error": {"http_status": 403, "reason": "forbidden"}}) as mocked:
+            result = collect_vessel_intelligence(
+                [{"vessel": {"imo": "1234567"}}, {"vessel": {"mmsi": "211307720"}}],
+                token="test")
+        self.assertEqual(result["status"], "permission_denied")
+        self.assertEqual(mocked.call_count, 1)
+        self.assertEqual(result["candidate_search_count"], 1)
+
+    def test_ais_presence_identity_links_by_exact_mmsi(self):
+        from darkfleet.satellite.gfw_intelligence import link_gfw_ais_presence_candidates
+        report = {"flagged_vessels": [{"mmsi": "211307720", "imo": "1234567",
+                                       "name": "Example Vessel"}]}
+        rows = [
+            {"vesselId": "gfw-presence-1", "mmsi": "211307720", "imo": "1234567",
+             "shipName": "Example Vessel", "hours": 4, "entryTimestamp": "2026-12-02T00:00:00Z",
+             "exitTimestamp": "2026-12-02T04:00:00Z", "firstTransmissionDate": "2010-01-01",
+             "lastTransmissionDate": "2026-12-02T04:00:00Z"},
+            {"vesselId": "gfw-presence-1", "mmsi": "211307720", "imo": "1234567",
+             "shipName": "Example Vessel", "hours": 3, "entryTimestamp": "2026-12-01T00:00:00Z",
+             "exitTimestamp": "2026-12-01T03:00:00Z", "firstTransmissionDate": "2009-01-01",
+             "lastTransmissionDate": "2026-12-01T03:00:00Z"},
+        ]
+        result = link_gfw_ais_presence_candidates(report, rows)
+        link = result["flagged_vessels"][0]["gfw_ais_presence"]
+        self.assertEqual(link["status"], "unique_exact_identifier_candidate")
+        self.assertEqual(link["presence_hours"], 7)
+        self.assertEqual(link["entry_timestamp"], "2026-12-01T00:00:00Z")
+        self.assertEqual(link["first_transmission"], "2009-01-01")
+        self.assertEqual(link["exit_timestamp"], "2026-12-02T04:00:00Z")
+        self.assertTrue(link["human_review_required"])
 
     def test_vessel_search_requests_registry_ownership_and_authorizations(self):
         seen = {}
