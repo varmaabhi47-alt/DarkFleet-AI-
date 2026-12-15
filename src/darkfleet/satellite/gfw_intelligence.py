@@ -352,6 +352,9 @@ def collect_vessel_intelligence(
                     seen_ids.add(vessel_id)
                     insight_ids.append({"datasetId": VESSEL_DATASET,
                                         "vesselId": vessel_id})
+    # Bound detail/insight requests to the API client maximum, and report the
+    # number actually requested rather than the pre-cap candidate count.
+    insight_ids = insight_ids[:50]
     details = fetch_vessels_by_ids(insight_ids, token=token, opener=opener)
     insights = fetch_vessel_insights(insight_ids, token=token, opener=opener)
     errors = [{"query": x.get("query"), "error": x.get("error")}
