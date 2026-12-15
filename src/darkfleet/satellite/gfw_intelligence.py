@@ -178,7 +178,7 @@ def fetch_event_stats(
     start = end - timedelta(days=int(days) - 1)
     datasets = [
         "public-global-fishing-events:latest",
-        "public-global-encounter-events:latest",
+        "public-global-encounters-events:latest",
         "public-global-loitering-events:latest",
         "public-global-gaps-events:latest",
         "public-global-port-visits-events:latest",
@@ -225,7 +225,7 @@ def search_vessels(
                 "error": {"reason": "GFW vessel search requires at least 3 characters"}}
     if not 1 <= int(limit) <= 50:
         raise ValueError("limit must be between 1 and 50")
-    params = [("datasets", VESSEL_DATASET), ("query", term), ("limit", str(limit))]
+    params = [("datasets[0]", VESSEL_DATASET), ("query", term), ("limit", str(limit))]
     for include in includes:
         params.append(("includes", str(include)))
     url = f"{BASE_URL}/v3/vessels/search?{urllib.parse.urlencode(params)}"
