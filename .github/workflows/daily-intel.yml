@@ -74,8 +74,6 @@ jobs:
           name: darkfleet-gfw-research-${{ github.run_id }}
           path: |
             data/processed/gfw_region_*.json
-            data/processed/gfw_events.jsonl
-            data/processed/gfw_status.json
             data/processed/gfw_vessel_intelligence.json
             data/processed/gfw_ais_presence_vessels.json
           if-no-files-found: warn
