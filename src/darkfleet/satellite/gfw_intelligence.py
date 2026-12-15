@@ -315,7 +315,7 @@ def fetch_vessel_insights(
     start_date: str | None = None, end_date: str | None = None,
     opener: Callable | None = None,
 ) -> dict[str, Any]:
-    """Fetch vessel insights using the documented GET query contract."""
+    """Fetch vessel insights using the documented GET query contract (identity v3.0 by default)."""
     token = os.getenv("GFW_API_TOKEN") if token is None else token
     if not token:
         return _unavailable("GFW_API_TOKEN is not configured", "GFW Insights API v3")
