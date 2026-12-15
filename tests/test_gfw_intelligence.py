@@ -113,13 +113,13 @@ class GFWIntelligenceTests(unittest.TestCase):
             captured["insights"] = vessels
             return {"status": "success", "records": [], "record_count": 0}
         with patch("darkfleet.satellite.gfw_intelligence.search_vessels",
-                   return_value=search_result), \\
-             patch("darkfleet.satellite.gfw_intelligence.fetch_vessels_by_ids",
-                   side_effect=fake_details), \\
-             patch("darkfleet.satellite.gfw_intelligence.fetch_vessel_insights",
-                   side_effect=fake_insights):
-            result = collect_vessel_intelligence(
-                [{"vessel": {"imo": "1234567"}}], token="test")
+                   return_value=search_result):
+            with patch("darkfleet.satellite.gfw_intelligence.fetch_vessels_by_ids",
+                       side_effect=fake_details):
+                with patch("darkfleet.satellite.gfw_intelligence.fetch_vessel_insights",
+                           side_effect=fake_insights):
+                    result = collect_vessel_intelligence(
+                        [{"vessel": {"imo": "1234567"}}], token="test")
         expected = [{"datasetId": "public-global-vessel-identity:latest",
                      "vesselId": "gfw-vessel-id"}]
         self.assertEqual(captured["details"], expected)
