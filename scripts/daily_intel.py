@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 from darkfleet.satellite.gfw import fetch_all
-from darkfleet.satellite.gfw_intelligence import collect_vessel_intelligence, link_gfw_registry_candidates, link_gfw_ais_presence_candidates
+from darkfleet.satellite.gfw_intelligence import collect_vessel_intelligence, link_gfw_registry_candidates, link_gfw_ais_presence_candidates, fetch_4wings_dataset
 from darkfleet.satellite.gee_sar import verify_events
 from darkfleet.reports.builder import build_report
 from darkfleet.reports.ai_brief import generate_brief
@@ -169,6 +169,35 @@ def main()->int:
         gfw_states.append(result.get("status","error"))
         if result.get("status") not in {"success","skipped_missing_credentials"}:
             status["errors"].append({"source":f"gfw:{label}","detail":compact_source_diagnostics(result.get("sources",{}))})
+    # 4Wings permits one report per token at a time. Fetch per-vessel presence
+    # sequentially, separate from the parallel regional event collectors.
+    vessel_presence_started=time.monotonic()
+    for region in config.get("regions",[]):
+        label=region["name"]
+        try:
+            presence=fetch_4wings_dataset(region["bbox"],"public-global-presence:latest",
+                int(os.getenv("GFW_DAYS","7")),spatial_aggregation=True,
+                group_by="VESSEL_ID",temporal_resolution="ENTIRE")
+        except Exception as exc:
+            presence={"status":"error","source":"GFW 4Wings vessel presence",
+                "records":[],"record_count":0,
+                "error":{"message":f"{type(exc).__name__}: {exc}"}}
+        presence["region"]=label
+        gfw_sources.setdefault(label,{}).setdefault("fourwings_extra",{})["ais_presence_vessels"]=presence
+        for row in presence.get("records",[]):
+            row["query_region"]=label
+            gfw_results.append(row)
+        gfw_states.append(presence.get("status","error"))
+        if presence.get("status") not in {"success","skipped_missing_credentials"}:
+            status["errors"].append({"source":f"gfw_ais_presence:{label}",
+                "detail":compact_source_diagnostics(presence)})
+    status["sources"]["gfw_ais_presence_vessels"]={
+        "status":"success" if all(s.get("fourwings_extra",{}).get("ais_presence_vessels",{}).get("status")=="success" for s in gfw_sources.values()) else
+                 "partial" if any(s.get("fourwings_extra",{}).get("ais_presence_vessels",{}).get("status")=="success" for s in gfw_sources.values()) else
+                 "error",
+        "record_count":sum(s.get("fourwings_extra",{}).get("ais_presence_vessels",{}).get("record_count",0) for s in gfw_sources.values()),
+        "completed_at":datetime.now(timezone.utc).isoformat(),
+        "latency_seconds":round(time.monotonic()-vessel_presence_started,2)}
     gfw_priority={"ais_gap":0,"loitering":1,"encounter":2,"sar_unmatched_grid_cell":3}
     gfw_results.sort(key=lambda row:(gfw_priority.get(row.get("record_type"),9),
         -float(row.get("detections",0) or 0)))
