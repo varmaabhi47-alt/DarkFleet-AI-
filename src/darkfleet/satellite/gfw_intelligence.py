@@ -243,7 +243,7 @@ def search_vessels(
                 "error": {"reason": "GFW vessel search requires at least 3 characters"}}
     if not 1 <= int(limit) <= 50:
         raise ValueError("limit must be between 1 and 50")
-    params = [("datasets", VESSEL_DATASET), ("query", term), ("limit", str(limit))]
+    params = [("datasets[0]", VESSEL_DATASET), ("query", term), ("limit", str(limit))]
     for include in includes:
         params.append(("includes", str(include)))
     url = f"{BASE_URL}/v3/vessels/search?{urllib.parse.urlencode(params)}"
