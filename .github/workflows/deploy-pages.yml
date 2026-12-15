@@ -52,6 +52,8 @@ jobs:
         run: test -s site/data/latest_report.json && test -s site/data/pipeline_status.json
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Upload dashboard and report
         uses: actions/upload-pages-artifact@v3
         with:
