@@ -29,3 +29,6 @@ Vessel search results remain candidate identities. DarkFleet does not silently m
 The Interaction API requires tile z/x/y and cell indices. This pipeline does not invent those inputs from report grid centroids, so per-cell interaction requests remain a separate follow-on integration until tile/cell identifiers are obtained from the matching MVT tile flow.
 
 GFW data use is subject to the provider's current terms and quotas. This project is configured for non-commercial research use; review terms before any other use.
+
+## Regional activity baselines
+The regional Events Stats API adds event totals, distinct vessel/flag counts and a time series for fishing, encounters, loitering, AIS-off and port-visit products. It is aggregate context for comparing regions and time windows, not a vessel-level signal.
