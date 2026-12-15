@@ -31,7 +31,10 @@ def main() -> int:
     result["sources"]["fourwings_extra"] = extra_layers
     result["record_count"] = len(result["records"])
     all_new_sources = [extended] + list(extra_layers.values())
-    if any(source.get("status") not in {"success", "success_no_candidates"} for source in all_new_sources):
+    new_states = [source.get("status") for source in all_new_sources]
+    if any(state in {"error", "partial"} for state in new_states) or (
+        "success" in new_states and any(state not in {"success", "success_no_candidates"} for state in new_states)
+    ):
         result["status"] = "partial"
     result["region"]=args.name
     target=Path(args.output)
