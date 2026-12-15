@@ -1,19 +1,19 @@
 {
   "schema_version": "1.0",
   "status": "partial",
-  "retrieved_at": "2026-12-15T14:46:15.860293+00:00",
+  "retrieved_at": "2026-12-15T14:58:28.054116+00:00",
   "searches": [
     {
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "123020218",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -21,13 +21,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "305002600",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=305002600&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=305002600&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -35,13 +35,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "668116593",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=668116593&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=668116593&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -49,13 +49,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "311002400",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=311002400&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=311002400&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -63,13 +63,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "352986141",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=352986141&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=352986141&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -77,13 +77,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "649130000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=649130000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=649130000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -91,13 +91,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "636017022",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=636017022&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636017022&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -105,13 +105,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "538006182",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -119,13 +119,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "636020216",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=636020216&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636020216&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -133,13 +133,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "241689000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=241689000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=241689000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -147,13 +147,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "339301880",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=339301880&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=339301880&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -161,13 +161,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "306835000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -175,13 +175,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "677068300",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=677068300&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677068300&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -189,13 +189,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "256676000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=256676000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=256676000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -203,13 +203,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "470462000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -217,13 +217,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "351168000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=351168000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=351168000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -231,13 +231,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "219274000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=219274000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219274000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -245,13 +245,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "477312400",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=477312400&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=477312400&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -259,13 +259,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "357413000",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -273,13 +273,13 @@
       "status": "error",
       "source": "GFW Vessels API v3",
       "query": "314001097",
-      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
+      "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes=MATCH_CRITERIA&includes=OWNERSHIP&includes=AUTHORIZATIONS",
       "records": [],
       "record_count": 0,
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     }
@@ -305,8 +305,8 @@
       "query": "123020218",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -314,8 +314,8 @@
       "query": "305002600",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -323,8 +323,8 @@
       "query": "668116593",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -332,8 +332,8 @@
       "query": "311002400",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -341,8 +341,8 @@
       "query": "352986141",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -350,8 +350,8 @@
       "query": "649130000",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -359,8 +359,8 @@
       "query": "636017022",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -368,8 +368,8 @@
       "query": "538006182",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -377,8 +377,8 @@
       "query": "636020216",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -386,8 +386,8 @@
       "query": "241689000",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -395,8 +395,8 @@
       "query": "339301880",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -404,8 +404,8 @@
       "query": "306835000",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -413,8 +413,8 @@
       "query": "677068300",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -422,8 +422,8 @@
       "query": "256676000",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -431,8 +431,8 @@
       "query": "470462000",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -440,8 +440,8 @@
       "query": "351168000",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -449,8 +449,8 @@
       "query": "219274000",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -458,8 +458,8 @@
       "query": "477312400",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -467,8 +467,8 @@
       "query": "357413000",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     },
@@ -476,8 +476,8 @@
       "query": "314001097",
       "error": {
         "message": "GFW request failed",
-        "http_status": 403,
-        "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+        "http_status": 422,
+        "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
         "rate_limit": {}
       }
     }

@@ -16,49 +16,49 @@
     {
       "vessel_key": "470132000",
       "status": "fallback_no_api_key",
-      "brief": "SPEARFISH ANN 2: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=250&limit=250 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "brief": "SPEARFISH ANN 2: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=1000 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
       "provider": "deterministic"
     },
     {
       "vessel_key": "422044900",
       "status": "fallback_no_api_key",
-      "brief": "ATEELA 2: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=500&limit=250 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "brief": "ATEELA 2: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=1000 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": "352002555",
+      "status": "fallback_no_api_key",
+      "brief": "FORTUNE GAS: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=1000 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": "356634000",
+      "status": "fallback_no_api_key",
+      "brief": "ULLSWATER: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=1000&limit=1000 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "provider": "deterministic"
+    },
+    {
+      "vessel_key": "525018442",
+      "status": "fallback_no_api_key",
+      "brief": "MALILI: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=1000&limit=1000 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
       "provider": "deterministic"
     },
     {
       "vessel_key": "352002704",
       "status": "fallback_no_api_key",
-      "brief": "TORNADO A: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=250&limit=250 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "brief": "TORNADO A: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=1000 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
       "provider": "deterministic"
     },
     {
       "vessel_key": "352002355",
       "status": "fallback_no_api_key",
-      "brief": "GAS RIVER: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=250&limit=250 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
+      "brief": "GAS RIVER: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=1000 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
       "provider": "deterministic"
     },
     {
       "vessel_key": "305026400",
       "status": "fallback_no_api_key",
       "brief": "ATLAS: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500 https://sanctionslist.fcdo.gov.uk/docs/UK-Sanctions-List.csv https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
-      "provider": "deterministic"
-    },
-    {
-      "vessel_key": "611000248",
-      "status": "fallback_no_api_key",
-      "brief": "VORAS: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
-      "provider": "deterministic"
-    },
-    {
-      "vessel_key": "636022837",
-      "status": "fallback_no_api_key",
-      "brief": "HARMONY: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
-      "provider": "deterministic"
-    },
-    {
-      "vessel_key": "477223500",
-      "status": "fallback_no_api_key",
-      "brief": "ALEXANDRA: potential_sanctions_identity_candidate. Evidence sources: https://gateway.api.globalfishingwatch.org/v3/events?offset=0&limit=500 https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.XML. Research indicator only. This is not a legal determination, a finding of sanctions evasion, or legal advice. Human review and verification against the issuing authority are required.",
       "provider": "deterministic"
     }
   ],

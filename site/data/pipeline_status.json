@@ -1,39 +1,45 @@
 {
-  "started_at": "2026-12-15T14:45:03.275576+00:00",
+  "started_at": "2026-12-15T14:57:25.564374+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-15T14:45:33.554974+00:00",
+      "completed_at": "2026-12-15T14:57:43.007574+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
       "detail": "Ingested 59082 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 12.02
+      "latency_seconds": 10.04
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-15T14:45:33.555013+00:00",
+      "completed_at": "2026-12-15T14:57:43.007618+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19635 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 2.71
+      "latency_seconds": 2.51
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-15T14:45:33.555027+00:00",
+      "completed_at": "2026-12-15T14:57:43.007628+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 1.06
+      "latency_seconds": 0.38
     },
     "eu": {
       "status": "success",
-      "completed_at": "2026-12-15T14:45:33.555038+00:00",
+      "completed_at": "2026-12-15T14:57:43.007636+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
       "detail": "Ingested 6443 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 30.28
+      "latency_seconds": 17.44
+    },
+    "gfw_ais_presence_vessels": {
+      "status": "success",
+      "record_count": 11288,
+      "completed_at": "2026-12-15T14:58:14.612282+00:00",
+      "latency_seconds": 4.23
     },
     "gfw": {
-      "status": "error",
-      "record_count": 261345,
-      "completed_at": "2026-12-15T14:45:58.613421+00:00",
-      "latency_seconds": 35.91,
+      "status": "partial",
+      "record_count": 283426,
+      "completed_at": "2026-12-15T14:58:14.682639+00:00",
+      "latency_seconds": 43.76,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
@@ -115,15 +121,15 @@
       "unique_gfw_vessel_ids": 0,
       "registry_records": 0,
       "insight_records": 0,
-      "completed_at": "2026-12-15T14:46:15.861292+00:00",
-      "latency_seconds": 6.4,
+      "completed_at": "2026-12-15T14:58:28.261805+00:00",
+      "latency_seconds": 1.49,
       "errors": [
         {
           "query": "123020218",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -131,8 +137,8 @@
           "query": "305002600",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -140,8 +146,8 @@
           "query": "668116593",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -149,8 +155,8 @@
           "query": "311002400",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -158,8 +164,8 @@
           "query": "352986141",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -167,8 +173,8 @@
           "query": "649130000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -176,8 +182,8 @@
           "query": "636017022",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -185,8 +191,8 @@
           "query": "538006182",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -194,8 +200,8 @@
           "query": "636020216",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -203,8 +209,8 @@
           "query": "241689000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -212,8 +218,8 @@
           "query": "339301880",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -221,8 +227,8 @@
           "query": "306835000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -230,8 +236,8 @@
           "query": "677068300",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -239,8 +245,8 @@
           "query": "256676000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -248,8 +254,8 @@
           "query": "470462000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -257,8 +263,8 @@
           "query": "351168000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -266,8 +272,8 @@
           "query": "219274000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -275,8 +281,8 @@
           "query": "477312400",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -284,8 +290,8 @@
           "query": "357413000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -293,8 +299,8 @@
           "query": "314001097",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         }
@@ -303,7 +309,7 @@
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-15T14:46:15.861333+00:00",
+      "completed_at": "2026-12-15T14:58:28.261936+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -312,7 +318,7 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-15T14:46:23.675666+00:00",
+      "completed_at": "2026-12-15T14:58:58.726789+00:00",
       "latency_seconds": 0.0
     }
   },
@@ -375,8 +381,8 @@
           "query": {}
         },
         "extended_events": {
-          "status": "partial",
-          "record_count": 751,
+          "status": "success",
+          "record_count": 2232,
           "source": "Global Fishing Watch API v3 Events",
           "pages": [
             {
@@ -397,9 +403,9 @@
               "type": null,
               "page": 1,
               "offset": 0,
-              "returned": 250,
+              "returned": 1000,
               "total": 2231,
-              "next_offset": 250,
+              "next_offset": 1000,
               "truncated": null,
               "status": null,
               "http_status": null,
@@ -409,10 +415,10 @@
               "event_type": "port_visit",
               "type": null,
               "page": 2,
-              "offset": 250,
-              "returned": 250,
+              "offset": 1000,
+              "returned": 1000,
               "total": 2231,
-              "next_offset": 500,
+              "next_offset": 2000,
               "truncated": null,
               "status": null,
               "http_status": null,
@@ -422,11 +428,11 @@
               "event_type": "port_visit",
               "type": null,
               "page": 3,
-              "offset": 500,
-              "returned": 250,
+              "offset": 2000,
+              "returned": 231,
               "total": 2231,
-              "next_offset": 750,
-              "truncated": true,
+              "next_offset": null,
+              "truncated": null,
               "status": null,
               "http_status": null,
               "reason": null
@@ -465,21 +471,21 @@
             "status": "success",
             "record_count": 223,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
             "query": {}
           },
           "ais_presence": {
             "status": "success",
             "record_count": 39700,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
             "query": {}
           },
           "apparent_fishing_effort": {
             "status": "success",
             "record_count": 5,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
             "query": {}
           }
         },
@@ -490,8 +496,8 @@
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
           "error": {
             "message": "GFW request failed",
-            "http_status": 404,
-            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Dataset with id public-global-encounter-events:latest not found\",\"metadata\":{}}]}"
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"property\",\"detail\":\"property start-date should not exist\"},{\"title\":\"property\",\"detail\":\"property end-date should not exist\"}]}"
           }
         }
       }
@@ -618,21 +624,21 @@
             "status": "success",
             "record_count": 27,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
             "query": {}
           },
           "ais_presence": {
             "status": "success",
             "record_count": 333,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
             "query": {}
           },
           "apparent_fishing_effort": {
             "status": "success",
             "record_count": 5,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
             "query": {}
           }
         },
@@ -643,8 +649,8 @@
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
           "error": {
             "message": "GFW request failed",
-            "http_status": 404,
-            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Dataset with id public-global-encounter-events:latest not found\",\"metadata\":{}}]}"
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"property\",\"detail\":\"property start-date should not exist\"},{\"title\":\"property\",\"detail\":\"property end-date should not exist\"}]}"
           }
         }
       }
@@ -720,8 +726,8 @@
           "query": {}
         },
         "extended_events": {
-          "status": "partial",
-          "record_count": 1500,
+          "status": "success",
+          "record_count": 8677,
           "source": "Global Fishing Watch API v3 Events",
           "pages": [
             {
@@ -729,36 +735,10 @@
               "type": null,
               "page": 1,
               "offset": 0,
-              "returned": 250,
+              "returned": 925,
               "total": 925,
-              "next_offset": 250,
+              "next_offset": null,
               "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "apparent_fishing",
-              "type": null,
-              "page": 2,
-              "offset": 250,
-              "returned": 250,
-              "total": 925,
-              "next_offset": 500,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "apparent_fishing",
-              "type": null,
-              "page": 3,
-              "offset": 500,
-              "returned": 250,
-              "total": 925,
-              "next_offset": 750,
-              "truncated": true,
               "status": null,
               "http_status": null,
               "reason": null
@@ -768,9 +748,9 @@
               "type": null,
               "page": 1,
               "offset": 0,
-              "returned": 250,
+              "returned": 1000,
               "total": 7752,
-              "next_offset": 250,
+              "next_offset": 1000,
               "truncated": null,
               "status": null,
               "http_status": null,
@@ -780,10 +760,10 @@
               "event_type": "port_visit",
               "type": null,
               "page": 2,
-              "offset": 250,
-              "returned": 250,
+              "offset": 1000,
+              "returned": 1000,
               "total": 7752,
-              "next_offset": 500,
+              "next_offset": 2000,
               "truncated": null,
               "status": null,
               "http_status": null,
@@ -793,11 +773,76 @@
               "event_type": "port_visit",
               "type": null,
               "page": 3,
-              "offset": 500,
-              "returned": 250,
+              "offset": 2000,
+              "returned": 1000,
               "total": 7752,
-              "next_offset": 750,
-              "truncated": true,
+              "next_offset": 3000,
+              "truncated": null,
+              "status": null,
+              "http_status": null,
+              "reason": null
+            },
+            {
+              "event_type": "port_visit",
+              "type": null,
+              "page": 4,
+              "offset": 3000,
+              "returned": 1000,
+              "total": 7752,
+              "next_offset": 4000,
+              "truncated": null,
+              "status": null,
+              "http_status": null,
+              "reason": null
+            },
+            {
+              "event_type": "port_visit",
+              "type": null,
+              "page": 5,
+              "offset": 4000,
+              "returned": 1000,
+              "total": 7752,
+              "next_offset": 5000,
+              "truncated": null,
+              "status": null,
+              "http_status": null,
+              "reason": null
+            },
+            {
+              "event_type": "port_visit",
+              "type": null,
+              "page": 6,
+              "offset": 5000,
+              "returned": 1000,
+              "total": 7752,
+              "next_offset": 6000,
+              "truncated": null,
+              "status": null,
+              "http_status": null,
+              "reason": null
+            },
+            {
+              "event_type": "port_visit",
+              "type": null,
+              "page": 7,
+              "offset": 6000,
+              "returned": 1000,
+              "total": 7752,
+              "next_offset": 7000,
+              "truncated": null,
+              "status": null,
+              "http_status": null,
+              "reason": null
+            },
+            {
+              "event_type": "port_visit",
+              "type": null,
+              "page": 8,
+              "offset": 7000,
+              "returned": 752,
+              "total": 7752,
+              "next_offset": null,
+              "truncated": null,
               "status": null,
               "http_status": null,
               "reason": null
@@ -836,21 +881,21 @@
             "status": "success",
             "record_count": 1047,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
             "query": {}
           },
           "ais_presence": {
             "status": "success",
             "record_count": 138779,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
             "query": {}
           },
           "apparent_fishing_effort": {
             "status": "success",
             "record_count": 4422,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
             "query": {}
           }
         },
@@ -861,8 +906,8 @@
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
           "error": {
             "message": "GFW request failed",
-            "http_status": 404,
-            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Dataset with id public-global-encounter-events:latest not found\",\"metadata\":{}}]}"
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"property\",\"detail\":\"property start-date should not exist\"},{\"title\":\"property\",\"detail\":\"property end-date should not exist\"}]}"
           }
         }
       }
@@ -925,8 +970,8 @@
           "query": {}
         },
         "extended_events": {
-          "status": "partial",
-          "record_count": 1089,
+          "status": "success",
+          "record_count": 3224,
           "source": "Global Fishing Watch API v3 Events",
           "pages": [
             {
@@ -934,20 +979,7 @@
               "type": null,
               "page": 1,
               "offset": 0,
-              "returned": 250,
-              "total": 339,
-              "next_offset": 250,
-              "truncated": null,
-              "status": null,
-              "http_status": null,
-              "reason": null
-            },
-            {
-              "event_type": "apparent_fishing",
-              "type": null,
-              "page": 2,
-              "offset": 250,
-              "returned": 89,
+              "returned": 339,
               "total": 339,
               "next_offset": null,
               "truncated": null,
@@ -960,9 +992,9 @@
               "type": null,
               "page": 1,
               "offset": 0,
-              "returned": 250,
+              "returned": 1000,
               "total": 2885,
-              "next_offset": 250,
+              "next_offset": 1000,
               "truncated": null,
               "status": null,
               "http_status": null,
@@ -972,10 +1004,10 @@
               "event_type": "port_visit",
               "type": null,
               "page": 2,
-              "offset": 250,
-              "returned": 250,
+              "offset": 1000,
+              "returned": 1000,
               "total": 2885,
-              "next_offset": 500,
+              "next_offset": 2000,
               "truncated": null,
               "status": null,
               "http_status": null,
@@ -985,11 +1017,11 @@
               "event_type": "port_visit",
               "type": null,
               "page": 3,
-              "offset": 500,
-              "returned": 250,
+              "offset": 2000,
+              "returned": 885,
               "total": 2885,
-              "next_offset": 750,
-              "truncated": true,
+              "next_offset": null,
+              "truncated": null,
               "status": null,
               "http_status": null,
               "reason": null
@@ -1028,21 +1060,21 @@
             "status": "success",
             "record_count": 435,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
             "query": {}
           },
           "ais_presence": {
             "status": "success",
             "record_count": 67483,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
             "query": {}
           },
           "apparent_fishing_effort": {
             "status": "success",
             "record_count": 1526,
             "source": "Global Fishing Watch API v3 4Wings",
-            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+            "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&spatial-resolution=HIGH",
             "query": {}
           }
         },
@@ -1053,15 +1085,15 @@
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
           "error": {
             "message": "GFW request failed",
-            "http_status": 404,
-            "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Dataset with id public-global-encounter-events:latest not found\",\"metadata\":{}}]}"
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"property\",\"detail\":\"property start-date should not exist\"},{\"title\":\"property\",\"detail\":\"property end-date should not exist\"}]}"
           }
         }
       }
     },
     {
       "source": "gfw",
-      "detail": "Primary GFW feed is not fully available: error"
+      "detail": "Primary GFW feed is not fully available: partial"
     },
     {
       "source": "gfw_vessel_intelligence",
@@ -1070,8 +1102,8 @@
           "query": "123020218",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1079,8 +1111,8 @@
           "query": "305002600",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1088,8 +1120,8 @@
           "query": "668116593",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1097,8 +1129,8 @@
           "query": "311002400",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1106,8 +1138,8 @@
           "query": "352986141",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1115,8 +1147,8 @@
           "query": "649130000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1124,8 +1156,8 @@
           "query": "636017022",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1133,8 +1165,8 @@
           "query": "538006182",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1142,8 +1174,8 @@
           "query": "636020216",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1151,8 +1183,8 @@
           "query": "241689000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1160,8 +1192,8 @@
           "query": "339301880",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1169,8 +1201,8 @@
           "query": "306835000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1178,8 +1210,8 @@
           "query": "677068300",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1187,8 +1219,8 @@
           "query": "256676000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1196,8 +1228,8 @@
           "query": "470462000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1205,8 +1237,8 @@
           "query": "351168000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1214,8 +1246,8 @@
           "query": "219274000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1223,8 +1255,8 @@
           "query": "477312400",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1232,8 +1264,8 @@
           "query": "357413000",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         },
@@ -1241,14 +1273,14 @@
           "query": "314001097",
           "error": {
             "message": "GFW request failed",
-            "http_status": 403,
-            "reason": "{\"message\":\"Not authorized by permissions\",\"error\":\"Forbidden\",\"statusCode\":403}",
+            "http_status": 422,
+            "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"includes\",\"detail\":\"includes must be an array\"},{\"title\":\"each\",\"detail\":\"each value in includes must be one of the following values: \"}]}",
             "rate_limit": {}
           }
         }
       ]
     }
   ],
-  "completed_at": "2026-12-15T14:46:23.675694+00:00",
+  "completed_at": "2026-12-15T14:58:58.726838+00:00",
   "overall": "partial"
 }
