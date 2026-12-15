@@ -58,6 +58,7 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIn("end-date", seen["body"])
         self.assertNotIn("startDate", seen["body"])
         self.assertIn("public-global-port-visits-events:latest", seen["body"]["datasets"])
+        self.assertIn("public-global-encounter-events:latest", seen["body"]["datasets"])
         self.assertEqual(result["data"]["numVessels"], 3)
 
     def test_vessel_search_requests_registry_ownership_and_authorizations(self):
