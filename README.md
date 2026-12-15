@@ -15,13 +15,24 @@ DarkFleet AI is a research and compliance-support project that combines official
 - Preserve timestamps, source links, raw evidence, and confidence for every finding.
 - Provide a research dashboard and auditable investigation reports.
 
-## Current status
+## Current status — honest baseline (15 December 2026)
 
-**Milestone 1 — sanctions and vessel evidence foundation (in progress).** UK Sanctions List CSV, OFAC SDN XML, UN Security Council Consolidated List XML, and EU financial-sanctions XML 1.1 adapters are implemented. Vessel identity history, relationship graphing, decoded-AIS validation/storage, and auditable investigation reports are integrated.
+**The original product target is global maritime surveillance and autonomous vessel investigation. The current deployment is not there yet.** The current scheduled workflow runs once daily and queries GFW data for four configured areas: Strait of Hormuz, Kerch Strait/Sea of Azov approach, Strait of Malacca and Eastern Mediterranean. It is not monitoring every vessel worldwide continuously.
 
-**Milestone 2 — satellite data integration (early).** Sentinel-1 GRD catalogue metadata discovery, conservative AIS-to-scene footprint/time overlap analysis, an authenticated bounded product downloader, a SNAP graph generator, and a bounded SNAP GPT execution wrapper are implemented with synthetic tests. A real CDSE product download and real SNAP run have not yet been performed; no raster output or vessel detection has been validated.
+The latest committed pipeline report records:
+- UK, OFAC SDN, UN Security Council and EU financial-sanctions source retrieval succeeded. Their legal subject types remain distinct; not all records are vessel designations.
+- GFW returned 283,426 records, including 15,483 event records and 11,288 AIS-presence vessel rows across the configured regional collection.
+- GFW vessel enrichment was partial: 20 candidate searches, 41 registry records and one insight record. Two GFW identity-history products are unavailable to the configured token.
+- Earth Engine satellite verification was disabled in that run.
+- The 9,777 flagged candidates are event-derived research candidates, **not** confirmed sanctioned vessels and not a count of all ships currently at sea.
 
-The implementation provides a source registry, UK-specific CSV and OFAC/UN/EU XML parsers, a generic headered-CSV utility, and Sentinel-1 catalogue, download and preprocessing workflow commands. The downloader and SNAP execution wrapper are not live-validated yet, and an experimental CA-CFAR bright-target candidate baseline is integrated. No real scene has been run through it, and it is not a validated vessel classifier. Additional jurisdiction-specific adapters will be added only after their current formats and legal semantics are validated.
+GFW's global AIS vessel-presence dataset is useful for broad context, but its documented data availability is delayed by approximately 96 hours; it cannot be represented as live tracking. See the [GFW dataset documentation](https://globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/key-concepts/).
+
+**Immediate engineering priority:** establish a lawful, sufficiently fresh global AIS feed and a persistent collector; then screen every observed vessel against current official vessel designations, enrich alerts, and generate evidence-backed dossiers. Do not display a live global map until a real worldwide feed is connected and freshness is verified.
+
+The production dashboard is being simplified to the operational workflow: collected vessel activity, event review, vessel investigation candidates, satellite evidence and source health. Experimental SAR/CFAR/model training work is retained as research, not presented as a deployed operational capability.
+
+See [the product reset and delivery criteria](docs/product-reset-global-maritime-intelligence.md) for the architecture, limitations and acceptance tests.
 
 ### Planned source coverage
 
