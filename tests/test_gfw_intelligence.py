@@ -269,7 +269,8 @@ class GFWIntelligenceTests(unittest.TestCase):
         result = collect_vessel_intelligence(
             [{"record_type": "ais_gap", "vessel": {"imo": "1234567"}}],
             token="test", opener=opener)
-        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["insights"]["status"], "partial_configured_scope")
         self.assertEqual(result["unique_gfw_vessel_ids"], 1)
         self.assertEqual(len(result["vessel_records"]), 1)
         self.assertEqual(calls["count"], 3)
