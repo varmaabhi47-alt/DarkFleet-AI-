@@ -37,7 +37,26 @@ function renderVesselProfile(v){
  $("vessel-profile").className="";
  $("vessel-profile").innerHTML='<div class="profile-grid">'+field("Vessel name",v.name||ais.shipname||reg.shipname)+field("IMO",v.imo||ais.imo||reg.imo)+field("MMSI / SSVID",v.mmsi||ais.ssvid||reg.ssvid)+field("Reported flag",v.flag||ais.flag||reg.flag)+field("Vessel type",ais.vesselType||reg.vesselType)+field("Identity basis",v.match_tier||"Event candidate")+field("Sanctions match",tier(v))+field("Match confidence",v.confidence_score==null?"Not scored":Number(v.confidence_score).toFixed(2))+field("Research priority",v.triage_score??"Not scored")+field("GFW registry link",linked.status||"No linked registry candidate")+field("GFW vessel ID",targetId)+field("GFW AIS presence",v.gfw_ais_presence?.status||"Not linked")+'</div><div class="profile-block"><h3>Identity and source assessment</h3>'+evidence("Identity match",((v.sanctions_matches||[])[0]?.matched_fields||[]).join(", ")||"No matched fields supplied",null)+evidence("GFW registry match",((linked.match_basis||[]).join(", "))||"No registry match basis supplied",registry?.source_url)+evidence("AIS presence match",(v.gfw_ais_presence?.match_basis||[]).join(", ")||"No AIS-presence link supplied",null)+'</div><div class="profile-block"><h3>Reported ownership and authorizations</h3>'+(ownerHtml||'<div class="empty-state">No owner records supplied by the returned registry response.</div>')+(authHtml||'<div class="empty-state">No authorization records supplied by the returned registry response.</div>')+'</div><div class="profile-block"><h3>Related GFW event evidence · '+num(events.length)+' matched records</h3>'+(evHtml||'<div class="empty-state">No event records in this dashboard sample match the vessel identifiers. This is not proof of no activity.</div>')+'</div><div class="profile-block"><h3>Provenance</h3>'+urls.map(u=>'<div class="profile-evidence">'+link(u,u)+'</div>').join("")+'<div class="notice">This profile combines only evidence present in the published report. Missing registry fields are not inferred. Candidate links are not guaranteed identity matches; aggregated AIS presence is not a continuous track. Human review is required.</div></div>';
 }
-"Event type",v.event_type],["IMO",v.imo],["MMSI",v.mmsi],["Flag",v.flag],["Identity match",tier(v)],["Match confidence",v.confidence_score],["Research priority",v.triage_score],["Human review required",v.human_review_required],["Event start",v.event_start],["Latitude",v.latitude],["Longitude",v.longitude],["GFW registry link",v.gfw_registry_link?.status],["GFW match basis",(v.gfw_registry_link?.match_basis||[]).join(", ")],["GFW vessel ID",v.gfw_registry_link?.gfw_vessel_id],["GFW registry owners",(v.gfw_registry_link?.registry_owners||[]).map(x=>x.name||x.owner||"").filter(Boolean).join("; ")],["GFW authorization records",(v.gfw_registry_link?.registry_authorizations||[]).length],["GFW AIS presence link",v.gfw_ais_presence?.status],["GFW AIS match basis",(v.gfw_ais_presence?.match_basis||[]).join(", ")],["GFW AIS vessel ID",v.gfw_ais_presence?.gfw_vessel_id],["GFW AIS vessel type",v.gfw_ais_presence?.vessel_type],["GFW AIS flag",v.gfw_ais_presence?.flag],["GFW regional presence hours",v.gfw_ais_presence?.presence_hours],["GFW first AIS transmission",v.gfw_ais_presence?.first_transmission],["GFW last AIS transmission",v.gfw_ais_presence?.last_transmission]],(v.evidence_links||[]).filter(x=>String(x).startsWith("https://")))}))}
+function eventFields(v){return [
+ ["Event type",v.record_type||v.event_type],["Vessel name",v.vessel?.name||v.name],
+ ["IMO",v.vessel?.imo||v.imo],["MMSI",v.vessel?.ssvid||v.vessel?.mmsi||v.mmsi],
+ ["Flag",v.vessel?.flag||v.flag],["Identity match",tier(v)],
+ ["Match confidence",v.confidence_score],["Research priority",v.triage_score],
+ ["Human review required",v.human_review_required],["Event start",v.start||v.event_start],
+ ["Latitude",v.position?.lat??v.latitude??v.lat],["Longitude",v.position?.lon??v.longitude??v.lon],
+ ["GFW registry link",v.gfw_registry_link?.status],
+ ["GFW match basis",(v.gfw_registry_link?.match_basis||[]).join(", ")],
+ ["GFW vessel ID",v.gfw_registry_link?.gfw_vessel_id],
+ ["GFW registry owners",(v.gfw_registry_link?.registry_owners||[]).map(x=>x.name||x.owner||"").filter(Boolean).join("; ")],
+ ["GFW authorization records",(v.gfw_registry_link?.registry_authorizations||[]).length],
+ ["GFW AIS presence link",v.gfw_ais_presence?.status],
+ ["GFW AIS match basis",(v.gfw_ais_presence?.match_basis||[]).join(", ")],
+ ["GFW AIS vessel ID",v.gfw_ais_presence?.gfw_vessel_id],
+ ["GFW AIS vessel type",v.gfw_ais_presence?.vessel_type],["GFW AIS flag",v.gfw_ais_presence?.flag],
+ ["GFW regional presence hours",v.gfw_ais_presence?.presence_hours],
+ ["GFW first AIS transmission",v.gfw_ais_presence?.first_transmission],
+ ["GFW last AIS transmission",v.gfw_ais_presence?.last_transmission]
+]}
 function renderGfwIntel(){
  const gi=report.gfw_vessel_intelligence||{}, records=gi.vessel_records||[], details=gi.vessel_details?.records||[], insight=gi.insights?.data||{}, regions=report.gfw_collection?.regions||{};
  const status=gi.status||"not_run";$("gfw-intel-status").textContent=statusLabel(status);
