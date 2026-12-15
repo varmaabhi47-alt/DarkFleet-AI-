@@ -151,7 +151,8 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertEqual(seen["body"]["vessels"], [{
             "datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"
         }])
-        self.assertIn("FISHING", seen["body"]["includes"])\n        self.assertIn("VESSEL-IDENTITY-FLAG-CHANGES", seen["body"]["includes"])
+        self.assertIn("FISHING", seen["body"]["includes"])
+        self.assertIn("VESSEL-IDENTITY-FLAG-CHANGES", seen["body"]["includes"])
         self.assertEqual(seen["body"]["startDate"], "2026-01-01")
         self.assertEqual(seen["body"]["endDate"], "2026-12-01")
         self.assertEqual(result["query"]["request_method"], "POST")
