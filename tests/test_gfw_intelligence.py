@@ -166,6 +166,7 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIn("MATCH_CRITERIA", seen["url"])
 
     def test_insights_uses_documented_post_json_contract(self):
+        from unittest.mock import patch
         seen = {}
         def opener(req, timeout=0):
             seen["url"] = req.full_url
@@ -174,7 +175,6 @@ class GFWIntelligenceTests(unittest.TestCase):
             seen["body"] = json.loads(req.data.decode("utf-8"))
             return Response({"apparentFishing": {"vesselId": "v-1"},
                              "vesselIdentity": {"vesselId": "v-1"}})
-        from unittest.mock import patch
         with patch.dict(os.environ, {"GFW_ENABLE_RESTRICTED_INSIGHTS": "true"}):
             result = fetch_vessel_insights(
                 [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
