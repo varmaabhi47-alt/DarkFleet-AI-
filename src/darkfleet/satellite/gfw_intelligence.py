@@ -202,8 +202,8 @@ def fetch_event_stats(
         "public-global-port-visits-events:latest",
     ]
     body = {"datasets": datasets, "geometry": _polygon(box),
-            "start-date": start.isoformat(),
-            "end-date": (end + timedelta(days=1)).isoformat(),
+            "startDate": start.isoformat(),
+            "endDate": (end + timedelta(days=1)).isoformat(),
             "timeseriesInterval": interval,
             "includes": ["TOTAL_COUNT", "TIME_SERIES"]}
     url = f"{BASE_URL}/v3/events/stats"
@@ -244,8 +244,8 @@ def search_vessels(
     if not 1 <= int(limit) <= 50:
         raise ValueError("limit must be between 1 and 50")
     params = [("datasets[0]", VESSEL_DATASET), ("query", term), ("limit", str(limit))]
-    for include in includes:
-        params.append(("includes", str(include)))
+    for index, include in enumerate(includes):
+        params.append((f"includes[{index}]", str(include)))
     url = f"{BASE_URL}/v3/vessels/search?{urllib.parse.urlencode(params)}"
     try:
         kwargs = {}
@@ -285,7 +285,7 @@ def fetch_vessels_by_ids(
         return {"status": "success_no_candidates", "source": "GFW Vessels API v3",
                 "records": [], "record_count": 0}
     params = [("registries-info-data", "ALL"),
-              ("includes", "POTENTIAL_RELATED_SELF_REPORTED_INFO")]
+              ("includes[0]", "POTENTIAL_RELATED_SELF_REPORTED_INFO")]
     for index, (dataset_id, vessel_id) in enumerate(pairs):
         params.extend([(f"datasets[{index}]", dataset_id), (f"ids[{index}]", vessel_id)])
     url = f"{BASE_URL}/v3/vessels?{urllib.parse.urlencode(params)}"
@@ -328,11 +328,11 @@ def fetch_vessel_insights(
                 "records": [], "record_count": 0,
                 "notice": "No GFW vessel IDs were available for insights lookup."}
     params = []
-    for vessel in clean:
-        params.append(("datasets", vessel["datasetId"]))
-        params.append(("vessels", vessel["vesselId"]))
-    for include in INSIGHT_TYPES:
-        params.append(("includes", include))
+    for index, vessel in enumerate(clean):
+        params.append((f"datasets[{index}]", vessel["datasetId"]))
+        params.append((f"vessels[{index}]", vessel["vesselId"]))
+    for index, include in enumerate(INSIGHT_TYPES):
+        params.append((f"includes[{index}]", include))
     if start_date:
         params.append(("startDate", start_date))
     if end_date:
