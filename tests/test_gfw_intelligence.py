@@ -54,6 +54,9 @@ class GFWIntelligenceTests(unittest.TestCase):
         result = fetch_event_stats([1, 2, 3, 4], token="test", opener=opener)
         self.assertTrue(seen["url"].endswith("/api/v3/events/stats"))
         self.assertEqual(seen["body"]["timeseriesInterval"], "DAY")
+        self.assertIn("start-date", seen["body"])
+        self.assertIn("end-date", seen["body"])
+        self.assertNotIn("startDate", seen["body"])
         self.assertIn("public-global-port-visits-events:latest", seen["body"]["datasets"])
         self.assertEqual(result["data"]["numVessels"], 3)
 
