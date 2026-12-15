@@ -111,7 +111,7 @@ def build_report(*, gfw: dict[str, Any] | None = None, gee: dict[str, Any] | Non
     seen: set[str] = set()
     eligible = 0
     for item in records:
-        if not isinstance(item, Mapping) or item.get("record_type") not in {"encounter", "loitering", "ais_gap"}:
+        if not isinstance(item, Mapping) or item.get("record_type") not in {"encounter", "loitering", "ais_gap", "apparent_fishing", "port_visit", "longline_set"}:
             continue
         eligible += 1
         identity = _event_identity(item)
