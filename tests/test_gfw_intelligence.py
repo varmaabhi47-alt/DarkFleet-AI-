@@ -192,6 +192,7 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["record_count"], 1)
 
     def test_insights_retries_only_after_provider_names_denied_includes(self):
+        from unittest.mock import patch
         seen = []
         def opener(req, timeout=0):
             body = json.loads(req.data.decode("utf-8"))
@@ -200,9 +201,10 @@ class GFWIntelligenceTests(unittest.TestCase):
                 raise GFWError("GFW request failed", status=403,
                     reason='{"messages":[{"detail":"You do not have permissions to request the [VESSEL-IDENTITY-FLAG-CHANGES, VESSEL-IDENTITY-MOU-LIST] insights"}]}')
             return Response({"fishing": [{"vesselId": "v-1"}]})
-        result = fetch_vessel_insights(
-            [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
-            token="test", opener=opener)
+        with patch.dict("os.environ", {"GFW_ENABLE_RESTRICTED_INSIGHTS": "true"}):
+            result = fetch_vessel_insights(
+                [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
+                token="test", opener=opener)
         self.assertEqual(len(seen), 2)
         self.assertIn("FISHING", seen[1])
         self.assertNotIn("VESSEL-IDENTITY-FLAG-CHANGES", seen[1])
@@ -224,7 +226,10 @@ class GFWIntelligenceTests(unittest.TestCase):
         start = date.fromisoformat(seen["body"]["startDate"])
         end = date.fromisoformat(seen["body"]["endDate"])
         self.assertEqual((end - start).days, 6)
-        self.assertEqual(result["status"], "success")
+        self.assertEqual(result["status"], "partial_configured_scope")
+        self.assertEqual(result["query"]["not_requested_includes"], [
+            "VESSEL-IDENTITY-FLAG-CHANGES", "VESSEL-IDENTITY-MOU-LIST"])
+        self.assertNotIn("VESSEL-IDENTITY-FLAG-CHANGES", seen["body"]["includes"])
 
     def test_insights_rejects_invalid_date_range_before_request(self):
         called = []
