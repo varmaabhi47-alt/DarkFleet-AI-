@@ -178,6 +178,12 @@ def main()->int:
     print("STAGE GEE: verification finished", flush=True)
     report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
+    # Publish raw GFW registry/insight evidence and per-region product status
+    # alongside the screening report; never merge ambiguous search hits silently.
+    report["gfw_vessel_intelligence"]=gfw_vessel_intel
+    report["gfw_collection"]={"status":gfw_state,"record_count":len(gfw_results),
+        "retrieved_at":gfw.get("retrieved_at"),"regions":gfw_sources,
+        "notice":"GFW events and 4Wings products retain source provenance. Grid-cell coordinates are aggregate cell centres, not individual vessel positions."}
     stage("Evidence report built; starting bounded AI brief enrichment")
     brief_started=time.monotonic()
     print("STAGE AI briefs: starting bounded enrichment", flush=True)
