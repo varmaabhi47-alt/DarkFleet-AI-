@@ -74,6 +74,25 @@ def summarize_gfw_regions(regions):
     return result
 
 
+DASHBOARD_GFW_EVENT_TYPES = {
+    "encounter", "loitering", "ais_gap", "apparent_fishing",
+    "port_visit", "longline_set", "dark_rendezvous",
+}
+
+
+def select_dashboard_gfw_records(records, sar_limit=500):
+    """Keep vessel events and a bounded SAR sample in the dashboard JSON."""
+    events=[row for row in records if row.get("record_type") in DASHBOARD_GFW_EVENT_TYPES]
+    sar=[row for row in records if row.get("record_type")=="sar_unmatched_grid_cell"]
+    def detections(row):
+        try:
+            return float(row.get("detections",0) or 0)
+        except (TypeError,ValueError):
+            return 0.0
+    sar.sort(key=detections,reverse=True)
+    return events + sar[:max(0,int(sar_limit))], len(sar)
+
+
 def stage(message: str) -> None:
     print(f"[{datetime.now(timezone.utc).isoformat()}] {message}", flush=True)
 
@@ -271,8 +290,7 @@ def main()->int:
     print("STAGE GEE: verification finished", flush=True)
     # Keep the dashboard report small: publish vessel events and the existing
     # SAR review cells, while archiving complete regional 4Wings grids separately.
-    report_records=[row for row in gfw_results
-        if row.get("record_type") not in {"gfw_4wings_grid_cell","gfw_ais_presence_vessel"}]
+    report_records,sar_unmatched_grid_count=select_dashboard_gfw_records(gfw_results,sar_limit=500)
     gfw_report={"status":gfw_state,"records":report_records,
         "sources":summarize_gfw_regions(gfw_sources),
         "retrieved_at":gfw.get("retrieved_at"),"record_count":len(gfw_results)}
@@ -290,6 +308,8 @@ def main()->int:
         "insight_records":gfw_vessel_intel.get("insights",{}).get("record_count",0)}
     report["gfw_collection"]={"status":gfw_state,"record_count":len(gfw_results),
         "dashboard_record_count":len(report_records),
+        "sar_unmatched_grid_count":sar_unmatched_grid_count,
+        "sar_grid_rows_in_dashboard":min(500,sar_unmatched_grid_count),
         "aggregated_4wings_grid_count":sum(
             layer.get("record_count",0) for sources in gfw_sources.values()
             for layer_name,layer in (sources.get("fourwings_extra",{}).items() if isinstance(sources.get("fourwings_extra"),dict) else [])
@@ -297,7 +317,7 @@ def main()->int:
         "ais_presence_vessel_records":len(gfw_ais_presence_records),
         "ais_presence_link_summary":report.get("gfw_ais_presence_link_summary",{}),
         "retrieved_at":gfw.get("retrieved_at"),"regions":gfw_region_summary,
-        "notice":"Full raw regional GFW payloads are archived as a workflow artifact. The dashboard report excludes additional 4Wings grid rows to keep the published JSON bounded; aggregate cell centres are not individual vessel positions. Vessel-level AIS presence rows are region aggregates, not continuous tracks."}
+        "notice":"Full raw regional GFW payloads are archived as a workflow artifact. The dashboard report contains vessel events and at most 500 highest-detection SAR grid cells. Full SAR, Sentinel-2, AIS-presence and fishing-effort grid rows are archived in the workflow artifact; aggregate cell centres are not individual vessel positions. Vessel-level AIS presence rows are region aggregates, not continuous tracks."}
     write_json(site/"gfw_activity_summary.json",report["gfw_collection"])
     write_json(data/"gfw_activity_summary.json",report["gfw_collection"])
     stage("Evidence report built; starting bounded AI brief enrichment")
