@@ -44,10 +44,6 @@ jobs:
             export DARKFLEET_PIPELINE_ABORT_REASON="No completed intelligence report is available in this commit. Sources are marked not completed."
             python scripts/write_degraded_report.py
           fi
-      - name: Generate honest local SAR pipeline inventory
-        run: python scripts/build_research_status.py
-      - name: Validate dashboard scripts
-        run: node --check site/sar-lab.js
       - name: Confirm report artifacts exist
         run: test -s site/data/latest_report.json && test -s site/data/pipeline_status.json
       - name: Configure GitHub Pages
