@@ -674,11 +674,18 @@ def collect_vessel_intelligence(
     seen_ids: set[str] = set()
     for result in searches:
         for entry in result.get("records", []):
+            # GFW vessel IDs are the IDs inside selfReportedInfo. IDs in
+            # registryInfo identify source registry rows, not GFW vessel
+            # identities, and cause Insights to return 404 when submitted.
             vessel_ids = []
-            for group in ("selfReportedInfo", "registryInfo"):
-                for identity in entry.get(group, []) if isinstance(entry.get(group), list) else []:
-                    if isinstance(identity, Mapping) and identity.get("id"):
-                        vessel_ids.append(str(identity["id"]))
+            self_reported = entry.get("selfReportedInfo", [])
+            if isinstance(self_reported, Mapping):
+                self_reported = [self_reported]
+            for identity in self_reported if isinstance(self_reported, list) else []:
+                if isinstance(identity, Mapping) and identity.get("id"):
+                    vessel_ids.append(str(identity["id"]))
+            # Some response shapes expose a top-level GFW vessel id. Use it
+            # only when no self-reported identity ID is present.
             if not vessel_ids and entry.get("id"):
                 vessel_ids.append(str(entry["id"]))
             vessel_records.append({"search_query": result.get("query"),
