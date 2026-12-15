@@ -124,6 +124,7 @@ class GFWIntelligenceTests(unittest.TestCase):
                              "total": 1, "since": "cursor"})
         result = search_vessels("1234567", token="test", opener=opener)
         self.assertEqual(result["record_count"], 1)
+        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest", seen["url"])
         self.assertIn("OWNERSHIP", seen["url"])
         self.assertIn("AUTHORIZATIONS", seen["url"])
         self.assertIn("MATCH_CRITERIA", seen["url"])
