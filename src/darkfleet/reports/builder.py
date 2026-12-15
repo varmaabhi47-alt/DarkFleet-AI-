@@ -44,7 +44,9 @@ def build_report(*,gfw:dict[str,Any]|None=None,gee:dict[str,Any]|None=None,
         loaded=_read_jsonl(path)
         sanctions.extend(loaded)
         print(f"REPORT: loaded {len(loaded)} sanctions rows from {path} in {time.monotonic()-read_started:.1f}s (total={len(sanctions)})",flush=True)
-    print(f"REPORT: starting identity review for {len(sanctions)} sanctions rows",flush=True)
+    print(f"REPORT: building sanctions identity index for {len(sanctions)} rows",flush=True)
+    matcher=SanctionsMatcher(sanctions) if sanctions else None
+    print(f"REPORT: sanctions identity index ready in {time.monotonic()-build_started:.1f}s",flush=True)
     flagged=[]
     seen=set()
     eligible=0
