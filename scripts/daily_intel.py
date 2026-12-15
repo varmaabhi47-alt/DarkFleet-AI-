@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 from darkfleet.satellite.gfw import fetch_all
-from darkfleet.satellite.gfw_intelligence import collect_vessel_intelligence
+from darkfleet.satellite.gfw_intelligence import collect_vessel_intelligence, link_gfw_registry_candidates
 from darkfleet.satellite.gee_sar import verify_events
 from darkfleet.reports.builder import build_report
 from darkfleet.reports.ai_brief import generate_brief
@@ -180,6 +180,7 @@ def main()->int:
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
     # Publish raw GFW registry/insight evidence and per-region product status
     # alongside the screening report; never merge ambiguous search hits silently.
+    link_gfw_registry_candidates(report, gfw_vessel_intel)
     report["gfw_vessel_intelligence"]=gfw_vessel_intel
     report["gfw_collection"]={"status":gfw_state,"record_count":len(gfw_results),
         "retrieved_at":gfw.get("retrieved_at"),"regions":gfw_sources,
