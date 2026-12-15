@@ -16,7 +16,7 @@ from .gfw import BASE_URL, API_VERSION, GFWError, _bbox, _polygon, _request, _ut
 from ..identity import is_valid_imo
 
 VESSEL_DATASET = "public-global-vessel-identity:latest"
-INSIGHTS_VESSEL_DATASET = "public-global-vessel-identity:v3"
+INSIGHTS_VESSEL_DATASET = VESSEL_DATASET
 EVENT_DATASETS = {
     "apparent_fishing": ("public-global-fishing-events:latest", ["FISHING"]),
     "port_visit": ("public-global-port-visits-events:latest", ["PORT_VISIT"]),
@@ -621,17 +621,10 @@ def collect_vessel_intelligence(
             searches.extend(batch_results)
             if any(x.get("error", {}).get("http_status") == 403 for x in batch_results):
                 break
-    # The Insights endpoint currently supports vessel-identity dataset v3,
-    # while the Vessels registry search uses the latest v5.0 alias. Search the
-    # same bounded identity terms against v3 so every insight vessel ID is
-    # paired with the dataset version that the Insights service accepts.
+    # GFW's current Vessel API identity dataset is the latest alias (v5.0).
+    # The Insights API accepts that same dataset ID; reuse the vessel search
+    # results instead of issuing a second, stale-version search batch.
     insight_searches = []
-    for term in terms:
-        result = search_vessels(term, token=token, limit=10,
-                                dataset_id=INSIGHTS_VESSEL_DATASET, opener=opener)
-        insight_searches.append(result)
-        if result.get("error", {}).get("http_status") == 403:
-            break
 
     vessel_records = []
     insight_ids = []
@@ -664,24 +657,12 @@ def collect_vessel_intelligence(
     # Insights use IDs independently resolved against the endpoint-compatible v3 dataset.
     registry_ids = insight_ids[:50]
     details = fetch_vessels_by_ids(registry_ids, token=token, opener=opener)
-    insight_ids = []
-    seen_insight_ids: set[str] = set()
-    for result in insight_searches:
-        for entry in result.get("records", []):
-            for group in ("selfReportedInfo", "registryInfo"):
-                for identity in entry.get(group, []) if isinstance(entry.get(group), list) else []:
-                    vessel_id = str(identity.get("id") or "").strip() if isinstance(identity, Mapping) else ""
-                    if vessel_id and vessel_id not in seen_insight_ids:
-                        seen_insight_ids.add(vessel_id)
-                        insight_ids.append({"datasetId": INSIGHTS_VESSEL_DATASET,
-                                            "vesselId": vessel_id})
-    insight_ids = insight_ids[:50]
+    # The vessel IDs above were resolved against the current identity dataset,
+    # so they can be passed directly to Insights with the same dataset ID.
+    insight_ids = registry_ids
     insights = fetch_vessel_insights(insight_ids, token=token, opener=opener)
     errors = [{"query": x.get("query"), "error": x.get("error")}
               for x in searches if x.get("status") == "error"]
-    errors.extend({"source": "insights_vessel_search", "query": x.get("query"),
-                   "error": x.get("error")}
-                  for x in insight_searches if x.get("status") == "error")
     if details.get("status") == "error":
         errors.append({"source": "vessel_details", "error": details.get("error")})
     if insights.get("status") == "error":
@@ -692,5 +673,5 @@ def collect_vessel_intelligence(
             "vessel_records": vessel_records,
             "vessel_details": details, "insights": insights, "candidate_search_count": len(searches),
             "unique_gfw_vessel_ids": len(registry_ids),
-            "insight_candidate_count": len(insight_ids), "errors": errors,
+            "insight_candidate_count": len(insight_ids), "insights_search_strategy": "reused_latest_vessel_identity_searches", "errors": errors,
             "notice": "Registry and AIS identity records are source-reported. Search hits are candidates, not confirmed identity merges. Ownership and authorization fields may be incomplete or historical; verify source dates and jurisdiction."}
