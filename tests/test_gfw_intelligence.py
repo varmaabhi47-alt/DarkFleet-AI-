@@ -154,11 +154,19 @@ class GFWIntelligenceTests(unittest.TestCase):
 
     def test_collection_keeps_search_hits_as_candidates_and_calls_insights(self):
         calls = {"count": 0}
+        seen_search_datasets = []
+        insights_url = {}
         def opener(req, timeout=0):
             calls["count"] += 1
+            if "/insights/vessels" in req.full_url:
+                insights_url["value"] = req.full_url
             if "/vessels/search" in req.full_url:
+                is_insights_dataset = "public-global-vessel-identity%3Av3.0" in req.full_url
+                seen_search_datasets.append("v3.0" if is_insights_dataset else "latest")
+                dataset = ("public-global-vessel-identity:v3.0" if is_insights_dataset
+                           else "public-global-vessel-identity:latest")
                 return Response({"entries": [{
-                    "dataset": "public-global-vessel-identity:latest",
+                    "dataset": dataset,
                     "selfReportedInfo": [{"id": "gfw-id-1", "imo": "1234567"}],
                     "registryInfo": [{"id": "gfw-id-1", "imo": "1234567"}],
                     "registryOwners": [{"name": "Example Owner"}],
@@ -170,7 +178,12 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["status"], "success")
         self.assertEqual(result["unique_gfw_vessel_ids"], 1)
         self.assertEqual(len(result["vessel_records"]), 1)
-        self.assertEqual(calls["count"], 3)
+        self.assertEqual(calls["count"], 4)
+        self.assertIn("latest", seen_search_datasets)
+        self.assertIn("v3.0", seen_search_datasets)
+        self.assertEqual(result["insight_candidate_count"], 1)
+        self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Av3.0",
+                      insights_url["value"])
         self.assertIn("candidate", result["notice"])
 
     def test_full_vessel_details_include_registry_history(self):
