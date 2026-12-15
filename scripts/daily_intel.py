@@ -12,6 +12,33 @@ from darkfleet.satellite.gee_sar import verify_events
 from darkfleet.reports.builder import build_report
 from darkfleet.reports.ai_brief import generate_brief
 
+def compact_source_diagnostics(value):
+    """Keep failure logs bounded; never dump full GFW result payloads into Actions logs."""
+    if not isinstance(value,dict):
+        return {"detail":str(value)[:500]}
+    summary={}
+    for key in ("status","record_count","http_status","source","source_url"):
+        if key in value:
+            summary[key]=value[key]
+    error=value.get("error")
+    if error:
+        summary["error"]=error if isinstance(error,(str,int,float,bool)) else {
+            k:v for k,v in error.items() if k in {"message","reason","http_status","status"}
+        } if isinstance(error,dict) else str(error)[:500]
+    pages=value.get("pages")
+    if isinstance(pages,list):
+        summary["pages"]=[{k:p.get(k) for k in
+            ("event_type","type","page","offset","returned","total","next_offset",
+             "truncated","status","http_status","reason")}
+            for p in pages if isinstance(p,dict)]
+    for key,child in value.items():
+        if key in {"records","entries","data","raw_entry","metadata","rate_limit"}:
+            continue
+        if isinstance(child,dict) and key not in summary:
+            summary[key]=compact_source_diagnostics(child)
+    return summary
+
+
 def stage(message: str) -> None:
     print(f"[{datetime.now(timezone.utc).isoformat()}] {message}", flush=True)
 
@@ -106,7 +133,7 @@ def main()->int:
         gfw_sources[label]=result.get("sources",{})
         gfw_states.append(result.get("status","error"))
         if result.get("status") not in {"success","skipped_missing_credentials"}:
-            status["errors"].append({"source":f"gfw:{label}","detail":result.get("sources")})
+            status["errors"].append({"source":f"gfw:{label}","detail":compact_source_diagnostics(result.get("sources",{}))})
     gfw_priority={"ais_gap":0,"loitering":1,"encounter":2,"sar_unmatched_grid_cell":3}
     gfw_results.sort(key=lambda row:(gfw_priority.get(row.get("record_type"),9),
         -float(row.get("detections",0) or 0)))
