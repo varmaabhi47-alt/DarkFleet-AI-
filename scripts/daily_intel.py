@@ -297,7 +297,7 @@ def main()->int:
         "ais_presence_vessel_records":len(gfw_ais_presence_records),
         "ais_presence_link_summary":report.get("gfw_ais_presence_link_summary",{}),
         "retrieved_at":gfw.get("retrieved_at"),"regions":gfw_region_summary,
-        "notice":"Full raw regional GFW payloads are archived as a workflow artifact. The dashboard report excludes additional 4Wings grid rows to keep the published JSON bounded; aggregate cell centres are not individual vessel positions."}
+        "notice":"Full raw regional GFW payloads are archived as a workflow artifact. The dashboard report excludes additional 4Wings grid rows to keep the published JSON bounded; aggregate cell centres are not individual vessel positions. Vessel-level AIS presence rows are region aggregates, not continuous tracks."}
     write_json(site/"gfw_activity_summary.json",report["gfw_collection"])
     write_json(data/"gfw_activity_summary.json",report["gfw_collection"])
     stage("Evidence report built; starting bounded AI brief enrichment")
