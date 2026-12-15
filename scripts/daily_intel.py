@@ -39,6 +39,41 @@ def compact_source_diagnostics(value):
     return summary
 
 
+def summarize_gfw_source(value, *, keep_stats=False):
+    """Retain provenance and compact diagnostics, not raw grid/event rows."""
+    if not isinstance(value,dict):
+        return {}
+    out={}
+    for key in ("status","source","dataset","api_version","record_count",
+                "retrieved_at","source_url","query","pagination","rate_limit","error"):
+        if key in value:
+            out[key]=value[key]
+    if isinstance(value.get("pages"),list):
+        out["pages"]=[{k:p.get(k) for k in
+            ("event_type","type","page","offset","returned","total","next_offset",
+             "truncated","status","http_status","reason")}
+            for p in value["pages"] if isinstance(p,dict)]
+    if keep_stats and isinstance(value.get("data"),dict):
+        data=value["data"]
+        out["data"]={k:data[k] for k in ("numEvents","numVessels","numFlags","flags","timeseries","groups") if k in data}
+    return out
+
+
+def summarize_gfw_regions(regions):
+    result={}
+    for region, sources in regions.items():
+        if not isinstance(sources,dict):
+            continue
+        summary={}
+        for key,value in sources.items():
+            if key=="fourwings_extra" and isinstance(value,dict):
+                summary[key]={name:summarize_gfw_source(item) for name,item in value.items()}
+            else:
+                summary[key]=summarize_gfw_source(value,keep_stats=(key=="event_stats"))
+        result[region]=summary
+    return result
+
+
 def stage(message: str) -> None:
     print(f"[{datetime.now(timezone.utc).isoformat()}] {message}", flush=True)
 
@@ -203,15 +238,33 @@ def main()->int:
     stage(f"GEE verification finished with status={gee.get('status')}")
     stage("Building evidence report")
     print("STAGE GEE: verification finished", flush=True)
-    report=build_report(gfw=gfw,gee=gee,sanctions_files=sanction_paths,
+    # Keep the dashboard report small: publish vessel events and the existing
+    # SAR review cells, while archiving complete regional 4Wings grids separately.
+    report_records=[row for row in gfw_results
+        if row.get("record_type")!="gfw_4wings_grid_cell"]
+    gfw_report={"status":gfw_state,"records":report_records,
+        "sources":summarize_gfw_regions(gfw_sources),
+        "retrieved_at":gfw.get("retrieved_at"),"record_count":len(gfw_results)}
+    report=build_report(gfw=gfw_report,gee=gee,sanctions_files=sanction_paths,
         output=ROOT/"site/data/latest_report.json",source_status={k:v["status"] for k,v in status["sources"].items()})
-    # Publish raw GFW registry/insight evidence and per-region product status
-    # alongside the screening report; never merge ambiguous search hits silently.
+    # Publish compact GFW summaries and a separate identity payload for the dashboard.
     link_gfw_registry_candidates(report, gfw_vessel_intel)
-    report["gfw_vessel_intelligence"]=gfw_vessel_intel
+    gfw_region_summary=summarize_gfw_regions(gfw_sources)
+    report["gfw_vessel_intelligence_summary"]={
+        "status":gfw_vessel_intel.get("status","unknown"),
+        "candidate_search_count":gfw_vessel_intel.get("candidate_search_count",0),
+        "unique_gfw_vessel_ids":gfw_vessel_intel.get("unique_gfw_vessel_ids",0),
+        "registry_records":len(gfw_vessel_intel.get("vessel_records",[])),
+        "insight_records":gfw_vessel_intel.get("insights",{}).get("record_count",0)}
     report["gfw_collection"]={"status":gfw_state,"record_count":len(gfw_results),
-        "retrieved_at":gfw.get("retrieved_at"),"regions":gfw_sources,
-        "notice":"GFW events and 4Wings products retain source provenance. Grid-cell coordinates are aggregate cell centres, not individual vessel positions."}
+        "dashboard_record_count":len(report_records),
+        "aggregated_4wings_grid_count":sum(
+            layer.get("record_count",0) for sources in gfw_sources.values()
+            for layer in (sources.get("fourwings_extra",{}).values() if isinstance(sources.get("fourwings_extra"),dict) else [])),
+        "retrieved_at":gfw.get("retrieved_at"),"regions":gfw_region_summary,
+        "notice":"Full raw regional GFW payloads are archived as a workflow artifact. The dashboard report excludes additional 4Wings grid rows to keep the published JSON bounded; aggregate cell centres are not individual vessel positions."}
+    write_json(site/"gfw_activity_summary.json",report["gfw_collection"])
+    write_json(data/"gfw_activity_summary.json",report["gfw_collection"])
     stage("Evidence report built; starting bounded AI brief enrichment")
     brief_started=time.monotonic()
     print("STAGE AI briefs: starting bounded enrichment", flush=True)
