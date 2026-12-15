@@ -1,0 +1,1196 @@
+{
+  "status": "error",
+  "record_count": 261345,
+  "dashboard_record_count": 7360,
+  "aggregated_4wings_grid_count": 253985,
+  "retrieved_at": "2026-12-15T14:45:58.613421+00:00",
+  "regions": {
+    "Strait of Hormuz": {
+      "sar": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 4Wings",
+        "api_version": "v3",
+        "record_count": 1217,
+        "retrieved_at": "2026-12-15T14:45:35.597080+00:00",
+        "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+        "query": {
+          "bbox": [
+            55.0,
+            23.0,
+            58.5,
+            27.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16",
+          "filter": "matched='false'",
+          "spatial_resolution": "HIGH",
+          "temporal_resolution": "HOURLY"
+        },
+        "rate_limit": {
+          "x-ratelimit-daily-limit-requests": 50000,
+          "x-ratelimit-monthly-limit-requests": 1500000,
+          "x-ratelimit-daily-remaining-requests": 49756,
+          "x-ratelimit-monthly-remaining-requests": 1499496,
+          "x-ratelimit-daily-reset-hours": 0,
+          "x-ratelimit-monthly-reset-days": 0
+        }
+      },
+      "events": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 Events",
+        "api_version": "v3",
+        "record_count": 305,
+        "retrieved_at": "2026-12-15T14:45:36.525257+00:00",
+        "query": {
+          "bbox": [
+            55.0,
+            23.0,
+            58.5,
+            27.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16"
+        },
+        "rate_limit": {
+          "x-ratelimit-daily-limit-requests": 50000,
+          "x-ratelimit-monthly-limit-requests": 1500000,
+          "x-ratelimit-daily-remaining-requests": 49756,
+          "x-ratelimit-monthly-remaining-requests": 1499496,
+          "x-ratelimit-daily-reset-hours": 0,
+          "x-ratelimit-monthly-reset-days": 0
+        },
+        "error": null,
+        "pages": [
+          {
+            "event_type": null,
+            "type": "encounter",
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "loitering",
+            "page": 1,
+            "offset": 0,
+            "returned": 305,
+            "total": 305,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "ais_gap",
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          }
+        ]
+      },
+      "extended_events": {
+        "status": "partial",
+        "source": "Global Fishing Watch API v3 Events",
+        "api_version": "v3",
+        "record_count": 751,
+        "retrieved_at": "2026-12-15T14:45:41.850040+00:00",
+        "query": {
+          "bbox": [
+            55.0,
+            23.0,
+            58.5,
+            27.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16"
+        },
+        "pages": [
+          {
+            "event_type": "apparent_fishing",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 1,
+            "total": 1,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 250,
+            "total": 2231,
+            "next_offset": 250,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 2,
+            "offset": 250,
+            "returned": 250,
+            "total": 2231,
+            "next_offset": 500,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 3,
+            "offset": 500,
+            "returned": 250,
+            "total": 2231,
+            "next_offset": 750,
+            "truncated": true,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "longline_set",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "dark_rendezvous",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          }
+        ]
+      },
+      "fourwings_extra": {
+        "sentinel2_unmatched": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-sentinel2-presence:latest",
+          "record_count": 223,
+          "retrieved_at": "2026-12-15T14:45:42.273209+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+          "query": {
+            "bbox": [
+              55.0,
+              23.0,
+              58.5,
+              27.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": "matched='false'"
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        },
+        "ais_presence": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-presence:latest",
+          "record_count": 39700,
+          "retrieved_at": "2026-12-15T14:45:43.322776+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+          "query": {
+            "bbox": [
+              55.0,
+              23.0,
+              58.5,
+              27.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": null
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        },
+        "apparent_fishing_effort": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-fishing-effort:latest",
+          "record_count": 5,
+          "retrieved_at": "2026-12-15T14:45:43.865903+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+          "query": {
+            "bbox": [
+              55.0,
+              23.0,
+              58.5,
+              27.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": null
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        }
+      },
+      "event_stats": {
+        "status": "error",
+        "source": "GFW Events Stats API v3",
+        "record_count": 0,
+        "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
+        "error": {
+          "message": "GFW request failed",
+          "http_status": 404,
+          "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Dataset with id public-global-encounter-events:latest not found\",\"metadata\":{}}]}",
+          "rate_limit": {}
+        }
+      }
+    },
+    "Kerch Strait and Sea of Azov approach": {
+      "sar": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 4Wings",
+        "api_version": "v3",
+        "record_count": 54,
+        "retrieved_at": "2026-12-15T14:45:37.769636+00:00",
+        "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+        "query": {
+          "bbox": [
+            35.0,
+            44.0,
+            38.5,
+            47.0
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16",
+          "filter": "matched='false'",
+          "spatial_resolution": "HIGH",
+          "temporal_resolution": "HOURLY"
+        },
+        "rate_limit": {
+          "x-ratelimit-daily-limit-requests": 50000,
+          "x-ratelimit-monthly-limit-requests": 1500000,
+          "x-ratelimit-daily-remaining-requests": 49756,
+          "x-ratelimit-monthly-remaining-requests": 1499496,
+          "x-ratelimit-daily-reset-hours": 0,
+          "x-ratelimit-monthly-reset-days": 0
+        }
+      },
+      "events": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 Events",
+        "api_version": "v3",
+        "record_count": 2,
+        "retrieved_at": "2026-12-15T14:45:38.518650+00:00",
+        "query": {
+          "bbox": [
+            35.0,
+            44.0,
+            38.5,
+            47.0
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16"
+        },
+        "rate_limit": {
+          "x-ratelimit-daily-limit-requests": 50000,
+          "x-ratelimit-monthly-limit-requests": 1500000,
+          "x-ratelimit-daily-remaining-requests": 49756,
+          "x-ratelimit-monthly-remaining-requests": 1499496,
+          "x-ratelimit-daily-reset-hours": 0,
+          "x-ratelimit-monthly-reset-days": 0
+        },
+        "error": null,
+        "pages": [
+          {
+            "event_type": null,
+            "type": "encounter",
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "loitering",
+            "page": 1,
+            "offset": 0,
+            "returned": 2,
+            "total": 2,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "ais_gap",
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          }
+        ]
+      },
+      "extended_events": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 Events",
+        "api_version": "v3",
+        "record_count": 76,
+        "retrieved_at": "2026-12-15T14:45:40.065317+00:00",
+        "query": {
+          "bbox": [
+            35.0,
+            44.0,
+            38.5,
+            47.0
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16"
+        },
+        "pages": [
+          {
+            "event_type": "apparent_fishing",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 76,
+            "total": 76,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "longline_set",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "dark_rendezvous",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          }
+        ]
+      },
+      "fourwings_extra": {
+        "sentinel2_unmatched": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-sentinel2-presence:latest",
+          "record_count": 27,
+          "retrieved_at": "2026-12-15T14:45:40.575069+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+          "query": {
+            "bbox": [
+              35.0,
+              44.0,
+              38.5,
+              47.0
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": "matched='false'"
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        },
+        "ais_presence": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-presence:latest",
+          "record_count": 333,
+          "retrieved_at": "2026-12-15T14:45:41.114241+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+          "query": {
+            "bbox": [
+              35.0,
+              44.0,
+              38.5,
+              47.0
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": null
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        },
+        "apparent_fishing_effort": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-fishing-effort:latest",
+          "record_count": 5,
+          "retrieved_at": "2026-12-15T14:45:41.587270+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+          "query": {
+            "bbox": [
+              35.0,
+              44.0,
+              38.5,
+              47.0
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": null
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        }
+      },
+      "event_stats": {
+        "status": "error",
+        "source": "GFW Events Stats API v3",
+        "record_count": 0,
+        "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
+        "error": {
+          "message": "GFW request failed",
+          "http_status": 404,
+          "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Dataset with id public-global-encounter-events:latest not found\",\"metadata\":{}}]}",
+          "rate_limit": {}
+        }
+      }
+    },
+    "Strait of Malacca": {
+      "sar": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 4Wings",
+        "api_version": "v3",
+        "record_count": 709,
+        "retrieved_at": "2026-12-15T14:45:35.545856+00:00",
+        "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+        "query": {
+          "bbox": [
+            98.0,
+            -1.5,
+            104.5,
+            6.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16",
+          "filter": "matched='false'",
+          "spatial_resolution": "HIGH",
+          "temporal_resolution": "HOURLY"
+        },
+        "rate_limit": {
+          "x-ratelimit-daily-limit-requests": 50000,
+          "x-ratelimit-monthly-limit-requests": 1500000,
+          "x-ratelimit-daily-remaining-requests": 49756,
+          "x-ratelimit-monthly-remaining-requests": 1499496,
+          "x-ratelimit-daily-reset-hours": 0,
+          "x-ratelimit-monthly-reset-days": 0
+        }
+      },
+      "events": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 Events",
+        "api_version": "v3",
+        "record_count": 741,
+        "retrieved_at": "2026-12-15T14:45:37.117057+00:00",
+        "query": {
+          "bbox": [
+            98.0,
+            -1.5,
+            104.5,
+            6.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16"
+        },
+        "rate_limit": {
+          "x-ratelimit-daily-limit-requests": 50000,
+          "x-ratelimit-monthly-limit-requests": 1500000,
+          "x-ratelimit-daily-remaining-requests": 49756,
+          "x-ratelimit-monthly-remaining-requests": 1499496,
+          "x-ratelimit-daily-reset-hours": 0,
+          "x-ratelimit-monthly-reset-days": 0
+        },
+        "error": null,
+        "pages": [
+          {
+            "event_type": null,
+            "type": "encounter",
+            "page": 1,
+            "offset": 0,
+            "returned": 12,
+            "total": 12,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "loitering",
+            "page": 1,
+            "offset": 0,
+            "returned": 500,
+            "total": 728,
+            "next_offset": 500,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "loitering",
+            "page": 2,
+            "offset": 500,
+            "returned": 228,
+            "total": 728,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "ais_gap",
+            "page": 1,
+            "offset": 0,
+            "returned": 1,
+            "total": 1,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          }
+        ]
+      },
+      "extended_events": {
+        "status": "partial",
+        "source": "Global Fishing Watch API v3 Events",
+        "api_version": "v3",
+        "record_count": 1500,
+        "retrieved_at": "2026-12-15T14:45:44.338009+00:00",
+        "query": {
+          "bbox": [
+            98.0,
+            -1.5,
+            104.5,
+            6.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16"
+        },
+        "pages": [
+          {
+            "event_type": "apparent_fishing",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 250,
+            "total": 925,
+            "next_offset": 250,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "apparent_fishing",
+            "type": null,
+            "page": 2,
+            "offset": 250,
+            "returned": 250,
+            "total": 925,
+            "next_offset": 500,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "apparent_fishing",
+            "type": null,
+            "page": 3,
+            "offset": 500,
+            "returned": 250,
+            "total": 925,
+            "next_offset": 750,
+            "truncated": true,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 250,
+            "total": 7752,
+            "next_offset": 250,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 2,
+            "offset": 250,
+            "returned": 250,
+            "total": 7752,
+            "next_offset": 500,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 3,
+            "offset": 500,
+            "returned": 250,
+            "total": 7752,
+            "next_offset": 750,
+            "truncated": true,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "longline_set",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "dark_rendezvous",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          }
+        ]
+      },
+      "fourwings_extra": {
+        "sentinel2_unmatched": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-sentinel2-presence:latest",
+          "record_count": 1047,
+          "retrieved_at": "2026-12-15T14:45:48.220649+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+          "query": {
+            "bbox": [
+              98.0,
+              -1.5,
+              104.5,
+              6.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": "matched='false'"
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        },
+        "ais_presence": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-presence:latest",
+          "record_count": 138779,
+          "retrieved_at": "2026-12-15T14:45:50.432630+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+          "query": {
+            "bbox": [
+              98.0,
+              -1.5,
+              104.5,
+              6.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": null
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        },
+        "apparent_fishing_effort": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-fishing-effort:latest",
+          "record_count": 4422,
+          "retrieved_at": "2026-12-15T14:45:50.981141+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+          "query": {
+            "bbox": [
+              98.0,
+              -1.5,
+              104.5,
+              6.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": null
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        }
+      },
+      "event_stats": {
+        "status": "error",
+        "source": "GFW Events Stats API v3",
+        "record_count": 0,
+        "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
+        "error": {
+          "message": "GFW request failed",
+          "http_status": 404,
+          "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Dataset with id public-global-encounter-events:latest not found\",\"metadata\":{}}]}",
+          "rate_limit": {}
+        }
+      }
+    },
+    "Eastern Mediterranean": {
+      "sar": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 4Wings",
+        "api_version": "v3",
+        "record_count": 690,
+        "retrieved_at": "2026-12-15T14:45:34.268672+00:00",
+        "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+        "query": {
+          "bbox": [
+            25.0,
+            30.0,
+            37.0,
+            37.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16",
+          "filter": "matched='false'",
+          "spatial_resolution": "HIGH",
+          "temporal_resolution": "HOURLY"
+        },
+        "rate_limit": {
+          "x-ratelimit-daily-limit-requests": 50000,
+          "x-ratelimit-monthly-limit-requests": 1500000,
+          "x-ratelimit-daily-remaining-requests": 49756,
+          "x-ratelimit-monthly-remaining-requests": 1499496,
+          "x-ratelimit-daily-reset-hours": 0,
+          "x-ratelimit-monthly-reset-days": 0
+        }
+      },
+      "events": {
+        "status": "success",
+        "source": "Global Fishing Watch API v3 Events",
+        "api_version": "v3",
+        "record_count": 226,
+        "retrieved_at": "2026-12-15T14:45:35.661891+00:00",
+        "query": {
+          "bbox": [
+            25.0,
+            30.0,
+            37.0,
+            37.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16"
+        },
+        "rate_limit": {
+          "x-ratelimit-daily-limit-requests": 50000,
+          "x-ratelimit-monthly-limit-requests": 1500000,
+          "x-ratelimit-daily-remaining-requests": 49756,
+          "x-ratelimit-monthly-remaining-requests": 1499496,
+          "x-ratelimit-daily-reset-hours": 0,
+          "x-ratelimit-monthly-reset-days": 0
+        },
+        "error": null,
+        "pages": [
+          {
+            "event_type": null,
+            "type": "encounter",
+            "page": 1,
+            "offset": 0,
+            "returned": 32,
+            "total": 32,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "loitering",
+            "page": 1,
+            "offset": 0,
+            "returned": 194,
+            "total": 194,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": null,
+            "type": "ais_gap",
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          }
+        ]
+      },
+      "extended_events": {
+        "status": "partial",
+        "source": "Global Fishing Watch API v3 Events",
+        "api_version": "v3",
+        "record_count": 1089,
+        "retrieved_at": "2026-12-15T14:45:40.085167+00:00",
+        "query": {
+          "bbox": [
+            25.0,
+            30.0,
+            37.0,
+            37.5
+          ],
+          "start_date": "2026-12-09",
+          "end_date_exclusive": "2026-12-16"
+        },
+        "pages": [
+          {
+            "event_type": "apparent_fishing",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 250,
+            "total": 339,
+            "next_offset": 250,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "apparent_fishing",
+            "type": null,
+            "page": 2,
+            "offset": 250,
+            "returned": 89,
+            "total": 339,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 250,
+            "total": 2885,
+            "next_offset": 250,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 2,
+            "offset": 250,
+            "returned": 250,
+            "total": 2885,
+            "next_offset": 500,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "port_visit",
+            "type": null,
+            "page": 3,
+            "offset": 500,
+            "returned": 250,
+            "total": 2885,
+            "next_offset": 750,
+            "truncated": true,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "longline_set",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          },
+          {
+            "event_type": "dark_rendezvous",
+            "type": null,
+            "page": 1,
+            "offset": 0,
+            "returned": 0,
+            "total": 0,
+            "next_offset": null,
+            "truncated": null,
+            "status": null,
+            "http_status": null,
+            "reason": null
+          }
+        ]
+      },
+      "fourwings_extra": {
+        "sentinel2_unmatched": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-sentinel2-presence:latest",
+          "record_count": 435,
+          "retrieved_at": "2026-12-15T14:45:40.663068+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON&filters%5B0%5D=matched%3D%27false%27",
+          "query": {
+            "bbox": [
+              25.0,
+              30.0,
+              37.0,
+              37.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": "matched='false'"
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        },
+        "ais_presence": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-presence:latest",
+          "record_count": 67483,
+          "retrieved_at": "2026-12-15T14:45:45.544513+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+          "query": {
+            "bbox": [
+              25.0,
+              30.0,
+              37.0,
+              37.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": null
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        },
+        "apparent_fishing_effort": {
+          "status": "success",
+          "source": "Global Fishing Watch API v3 4Wings",
+          "dataset": "public-global-fishing-effort:latest",
+          "record_count": 1526,
+          "retrieved_at": "2026-12-15T14:45:46.069691+00:00",
+          "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-09%2C2026-12-16&format=JSON",
+          "query": {
+            "bbox": [
+              25.0,
+              30.0,
+              37.0,
+              37.5
+            ],
+            "start_date": "2026-12-09",
+            "end_date_exclusive": "2026-12-16",
+            "filters": null
+          },
+          "rate_limit": {
+            "x-ratelimit-daily-limit-requests": 50000,
+            "x-ratelimit-monthly-limit-requests": 1500000,
+            "x-ratelimit-daily-remaining-requests": 49756,
+            "x-ratelimit-monthly-remaining-requests": 1499496,
+            "x-ratelimit-daily-reset-hours": 0,
+            "x-ratelimit-monthly-reset-days": 0
+          }
+        }
+      },
+      "event_stats": {
+        "status": "error",
+        "source": "GFW Events Stats API v3",
+        "record_count": 0,
+        "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
+        "error": {
+          "message": "GFW request failed",
+          "http_status": 404,
+          "reason": "{\"statusCode\":404,\"error\":\"Not Found\",\"messages\":[{\"title\":\"Not Found\",\"detail\":\"Dataset with id public-global-encounter-events:latest not found\",\"metadata\":{}}]}",
+          "rate_limit": {}
+        }
+      }
+    }
+  },
+  "notice": "Full raw regional GFW payloads are archived as a workflow artifact. The dashboard report excludes additional 4Wings grid rows to keep the published JSON bounded; aggregate cell centres are not individual vessel positions."
+}
