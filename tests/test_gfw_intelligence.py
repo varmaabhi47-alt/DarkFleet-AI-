@@ -128,18 +128,25 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIn("AUTHORIZATIONS", seen["url"])
         self.assertIn("MATCH_CRITERIA", seen["url"])
 
-    def test_insights_uses_documented_post_body_and_endpoint(self):
+    def test_insights_uses_documented_get_query_contract(self):
         seen = {}
         def opener(req, timeout=0):
             seen["url"] = req.full_url
-            seen["body"] = json.loads(req.data)
-            return Response({"entries": [{"vesselId": "v-1", "insight": "GAP"}]})
+            seen["method"] = req.get_method()
+            seen["data"] = req.data
+            return Response({"apparentFishing": {"vesselId": "v-1"},
+                             "vesselIdentity": {"vesselId": "v-1"}})
         result = fetch_vessel_insights(
             [{"datasetId": "public-global-vessel-identity:latest", "vesselId": "v-1"}],
-            token="test", opener=opener)
-        self.assertTrue(seen["url"].endswith("/v3/insights/vessels"))
-        self.assertEqual(seen["body"]["vessels"][0]["vesselId"], "v-1")
-        self.assertIn("VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["body"]["includes"])
+            token="test", start_date="2026-01-01", end_date="2026-12-01",
+            opener=opener)
+        self.assertTrue(seen["url"].startswith("https://gateway.api.globalfishingwatch.org/api/v3/insights/vessels?"))
+        self.assertEqual(seen["method"], "GET")
+        self.assertIsNone(seen["data"])
+        self.assertIn("datasets=public-global-vessel-identity%3Alatest", seen["url"])
+        self.assertIn("vessels=v-1", seen["url"])
+        self.assertIn("includes=VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["url"])
+        self.assertIn("startDate=2026-01-01", seen["url"])
         self.assertEqual(result["record_count"], 1)
 
     def test_collection_keeps_search_hits_as_candidates_and_calls_insights(self):
