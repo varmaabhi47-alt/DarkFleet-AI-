@@ -93,7 +93,7 @@ def main()->int:
     # at 180 seconds; other regions continue and their results are retained.
     with ThreadPoolExecutor(max_workers=min(4,len(config.get("regions",[])) or 1)) as pool:
         region_results=list(pool.map(fetch_region,config.get("regions",[])))
-    for label,result,error in region_results:
+    for label,result,error,region_latency in region_results:
         if error:
             gfw_states.append("error")
             gfw_sources[label]={"error":error}
