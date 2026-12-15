@@ -162,6 +162,52 @@ def fetch_4wings_dataset(
             "limitations": ["4Wings report rows are spatial-temporal aggregates, not individual vessel tracks or exact detections."]}
 
 
+def fetch_event_stats(
+    bbox: str | list[float], days: int = 7, *, token: str | None = None,
+    interval: str = "DAY", opener: Callable | None = None,
+) -> dict[str, Any]:
+    """Fetch regional aggregate event counts and time series for baseline analysis."""
+    token = os.getenv("GFW_API_TOKEN") if token is None else token
+    if not token:
+        return _unavailable("GFW_API_TOKEN is not configured", "GFW Events Stats API v3")
+    if not 1 <= int(days) <= 30 or interval not in {"HOUR", "DAY", "MONTH", "YEAR"}:
+        raise ValueError("days must be 1-30 and interval must be HOUR, DAY, MONTH or YEAR")
+    box = _bbox(bbox)
+    end = datetime.now(timezone.utc).date()
+    start = end - timedelta(days=int(days) - 1)
+    datasets = [
+        "public-global-fishing-events:latest",
+        "public-global-encounters-events:latest",
+        "public-global-loitering-events:latest",
+        "public-global-gaps-events:latest",
+        "public-global-port-visits-events:latest",
+    ]
+    body = {"datasets": datasets, "geometry": _polygon(box),
+            "startDate": start.isoformat(),
+            "endDate": (end + timedelta(days=1)).isoformat(),
+            "timeseriesInterval": interval,
+            "includes": ["TOTAL_COUNT", "TIME_SERIES"]}
+    url = f"{BASE_URL}/api/v3/events/stats"
+    try:
+        kwargs = {"method": "POST", "body": body}
+        if opener is not None:
+            kwargs["opener"] = opener
+        payload = _request(url, token, **kwargs)
+    except GFWError as exc:
+        return {"status": "error", "source": "GFW Events Stats API v3",
+                "source_url": url, "records": [], "record_count": 0,
+                "error": {"message": str(exc), "http_status": exc.status,
+                          "reason": exc.reason, "rate_limit": exc.rate_limit}}
+    records = [payload] if isinstance(payload, dict) and payload else []
+    return {"status": "success", "source": "GFW Events Stats API v3",
+            "source_url": url, "retrieved_at": _utc_now(),
+            "query": {"bbox": box, "start_date": start.isoformat(),
+                      "end_date_exclusive": (end + timedelta(days=1)).isoformat(),
+                      "datasets": datasets, "interval": interval},
+            "records": records, "record_count": len(records), "data": payload,
+            "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {}}
+
+
 def search_vessels(
     query: str, *, token: str | None = None, limit: int = 10,
     includes: Iterable[str] = ("MATCH_CRITERIA", "OWNERSHIP", "AUTHORIZATIONS"),
