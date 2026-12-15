@@ -4,7 +4,7 @@ import json, time
 from datetime import datetime,timezone
 from pathlib import Path
 from typing import Any
-from darkfleet.identity_resolution import match_vessel_to_sanctions
+from darkfleet.identity_resolution import SanctionsMatcher
 from darkfleet.risk_scoring import score_vessel
 
 DISCLAIMER=("All risk flags, identity matches, event records and SAR bright-target indications are explainable "
@@ -63,7 +63,7 @@ def build_report(*,gfw:dict[str,Any]|None=None,gee:dict[str,Any]|None=None,
         key=str(key or item.get("id") or len(flagged))
         if key in seen: continue
         seen.add(key)
-        matches=match_vessel_to_sanctions(identity,sanctions) if sanctions else []
+        matches=matcher.match(identity) if matcher else []
         triage=score_vessel(item.get("record_type",""),matches)
         flagged.append({**identity,**triage,"event_type":item.get("record_type"),"event_id":item.get("id"),
             "event_start":item.get("start"),"event_end":item.get("end"),
