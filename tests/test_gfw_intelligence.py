@@ -148,7 +148,7 @@ class GFWIntelligenceTests(unittest.TestCase):
         self.assertIsNone(seen["data"])
         self.assertIn("datasets%5B0%5D=public-global-vessel-identity%3Alatest", seen["url"])
         self.assertIn("vessels%5B0%5D=v-1", seen["url"])
-        self.assertIn("includes%5B5%5D=VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["url"])
+        self.assertIn("includes%5B4%5D=VESSEL-IDENTITY-IUU-VESSEL-LIST", seen["url"])
         self.assertIn("startDate=2026-01-01", seen["url"])
         self.assertEqual(result["record_count"], 1)
 
