@@ -254,9 +254,11 @@ def main()->int:
             return label,None,"GFW region exceeded its hard 180-second process deadline",round(time.monotonic()-started_at,2)
         except Exception as exc:
             return label,None,f"{type(exc).__name__}: {exc}",round(time.monotonic()-started_at,2)
-    # Each region is a separate OS process. A stalled socket/response is killed
-    # at 180 seconds; other regions continue and their results are retained.
-    with ThreadPoolExecutor(max_workers=min(4,len(config.get("regions",[])) or 1)) as pool:
+    # GFW 4Wings permits only one active report per token. Each region process
+    # includes SAR and multiple 4Wings reports, so region workers must be serialized
+    # to avoid provider-side concurrent-report 429 responses. The 180-second
+    # per-region deadline still bounds each isolated process.
+    with ThreadPoolExecutor(max_workers=1) as pool:
         region_results=list(pool.map(fetch_region,config.get("regions",[])))
     for label,result,error,region_latency in region_results:
         if error:
