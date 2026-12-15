@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "status": "partial",
-  "retrieved_at": "2026-12-15T15:05:47.196783+00:00",
+  "retrieved_at": "2026-12-15T15:11:21.775935+00:00",
   "searches": [
     {
       "status": "success",
       "source": "GFW Vessels API v3",
       "query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1247,7 +1247,7 @@
       "source": "GFW Vessels API v3",
       "query": "305002600",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=305002600&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.718174+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.825060+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1399,7 +1399,7 @@
       "source": "GFW Vessels API v3",
       "query": "668116593",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=668116593&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.876290+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.835522+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1551,7 +1551,7 @@
       "source": "GFW Vessels API v3",
       "query": "311002400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=311002400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.756520+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.848240+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1933,7 +1933,7 @@
       "source": "GFW Vessels API v3",
       "query": "352986141",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=352986141&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.688325+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.842895+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2085,7 +2085,7 @@
       "source": "GFW Vessels API v3",
       "query": "649130000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=649130000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.875064+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.851603+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2237,7 +2237,7 @@
       "source": "GFW Vessels API v3",
       "query": "636017022",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636017022&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.379446+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.976142+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2531,7 +2531,7 @@
       "source": "GFW Vessels API v3",
       "query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.444719+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.994731+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2946,7 +2946,7 @@
       "source": "GFW Vessels API v3",
       "query": "636020216",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636020216&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.342769+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.989137+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3098,7 +3098,7 @@
       "source": "GFW Vessels API v3",
       "query": "241689000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=241689000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.395084+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.988098+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3250,7 +3250,7 @@
       "source": "GFW Vessels API v3",
       "query": "339301880",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=339301880&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.384730+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.981345+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3402,7 +3402,7 @@
       "source": "GFW Vessels API v3",
       "query": "306835000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.997895+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.134596+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3858,7 +3858,7 @@
       "source": "GFW Vessels API v3",
       "query": "677068300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677068300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.957447+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.111666+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -4374,7 +4374,7 @@
       "source": "GFW Vessels API v3",
       "query": "256676000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=256676000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.982653+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.116680+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -5023,7 +5023,7 @@
       "source": "GFW Vessels API v3",
       "query": "470462000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.033565+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.110494+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6081,7 +6081,7 @@
       "source": "GFW Vessels API v3",
       "query": "351168000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=351168000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.952754+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.138337+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6406,7 +6406,7 @@
       "source": "GFW Vessels API v3",
       "query": "219274000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219274000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.543022+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.262455+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6679,7 +6679,7 @@
       "source": "GFW Vessels API v3",
       "query": "477312400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=477312400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.563161+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.267445+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6831,7 +6831,7 @@
       "source": "GFW Vessels API v3",
       "query": "357413000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.550073+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.265602+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -7467,7 +7467,7 @@
       "source": "GFW Vessels API v3",
       "query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.513766+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.263627+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -7740,7 +7740,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -7907,7 +7907,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8074,7 +8074,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8241,7 +8241,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8408,7 +8408,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8575,7 +8575,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8742,7 +8742,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8909,7 +8909,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9076,7 +9076,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9243,7 +9243,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.197794+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.708127+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9410,7 +9410,7 @@
     {
       "search_query": "305002600",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=305002600&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.718174+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.825060+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9577,7 +9577,7 @@
     {
       "search_query": "668116593",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=668116593&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.876290+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.835522+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9744,7 +9744,7 @@
     {
       "search_query": "311002400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=311002400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.756520+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.848240+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10221,7 +10221,7 @@
     {
       "search_query": "352986141",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=352986141&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.688325+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.842895+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10388,7 +10388,7 @@
     {
       "search_query": "649130000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=649130000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:44.875064+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.851603+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10555,7 +10555,7 @@
     {
       "search_query": "636017022",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636017022&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.379446+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.976142+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10931,7 +10931,7 @@
     {
       "search_query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.444719+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.994731+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11098,7 +11098,7 @@
     {
       "search_query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.444719+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.994731+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11474,7 +11474,7 @@
     {
       "search_query": "636020216",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636020216&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.342769+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.989137+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11641,7 +11641,7 @@
     {
       "search_query": "241689000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=241689000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.395084+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.988098+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11808,7 +11808,7 @@
     {
       "search_query": "339301880",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=339301880&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.384730+00:00",
+      "retrieved_at": "2026-12-15T15:11:20.981345+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11975,7 +11975,7 @@
     {
       "search_query": "306835000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.997895+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.134596+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12142,7 +12142,7 @@
     {
       "search_query": "306835000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.997895+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.134596+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12309,7 +12309,7 @@
     {
       "search_query": "306835000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=306835000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.997895+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.134596+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12604,7 +12604,7 @@
     {
       "search_query": "677068300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677068300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.957447+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.111666+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13107,7 +13107,7 @@
     {
       "search_query": "677068300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677068300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.957447+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.111666+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13274,7 +13274,7 @@
     {
       "search_query": "256676000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=256676000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.982653+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.116680+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13911,7 +13911,7 @@
     {
       "search_query": "256676000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=256676000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.982653+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.116680+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -14078,7 +14078,7 @@
     {
       "search_query": "470462000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.033565+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.110494+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -14603,7 +14603,7 @@
     {
       "search_query": "470462000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.033565+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.110494+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -15237,7 +15237,7 @@
     {
       "search_query": "470462000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=470462000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.033565+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.110494+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -15470,7 +15470,7 @@
     {
       "search_query": "351168000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=351168000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.952754+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.138337+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -15741,7 +15741,7 @@
     {
       "search_query": "351168000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=351168000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:45.952754+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.138337+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -15908,7 +15908,7 @@
     {
       "search_query": "219274000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219274000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.543022+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.262455+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16075,7 +16075,7 @@
     {
       "search_query": "219274000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219274000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.543022+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.262455+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16242,7 +16242,7 @@
     {
       "search_query": "477312400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=477312400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.563161+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.267445+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16409,7 +16409,7 @@
     {
       "search_query": "357413000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.550073+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.265602+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16576,7 +16576,7 @@
     {
       "search_query": "357413000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.550073+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.265602+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -16743,7 +16743,7 @@
     {
       "search_query": "357413000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=357413000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.550073+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.265602+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -17248,7 +17248,7 @@
     {
       "search_query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.513766+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.263627+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -17415,7 +17415,7 @@
     {
       "search_query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-15T15:05:46.513766+00:00",
+      "retrieved_at": "2026-12-15T15:11:21.263627+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -17584,7 +17584,7 @@
     "status": "success",
     "source": "GFW Vessels API v3",
     "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels?registries-info-data=ALL&includes%5B0%5D=POTENTIAL_RELATED_SELF_REPORTED_INFO&datasets%5B0%5D=public-global-vessel-identity%3Alatest&ids%5B0%5D=5fa6e43a4-4357-5905-7bd8-d0ddd90d0035&datasets%5B1%5D=public-global-vessel-identity%3Alatest&ids%5B1%5D=492721871-1286-ef23-a674-32ff0d79dd8b&datasets%5B2%5D=public-global-vessel-identity%3Alatest&ids%5B2%5D=51659cd70-0f4e-53e2-75f4-c0cdd0175ed4&datasets%5B3%5D=public-global-vessel-identity%3Alatest&ids%5B3%5D=69392c8c8-84dd-c7a4-e3e9-cda4ae4cf0d1&datasets%5B4%5D=public-global-vessel-identity%3Alatest&ids%5B4%5D=8ec8aa7ac-c855-55b6-84e0-1d88ee174d40&datasets%5B5%5D=public-global-vessel-identity%3Alatest&ids%5B5%5D=5fa2b47de-eb78-1e26-df0e-04ddb29323fa&datasets%5B6%5D=public-global-vessel-identity%3Alatest&ids%5B6%5D=3b1a6bd73-39c7-ad4d-3a85-99c4771fb98a&datasets%5B7%5D=public-global-vessel-identity%3Alatest&ids%5B7%5D=f736fe831-14d4-c88b-e3dd-a6e81f58624f&datasets%5B8%5D=public-global-vessel-identity%3Alatest&ids%5B8%5D=3facba7f7-70f3-bea3-6782-4abd42083d2d&datasets%5B9%5D=public-global-vessel-identity%3Alatest&ids%5B9%5D=e99811687-7f16-0e28-b06e-8376fd4d5f66&datasets%5B10%5D=public-global-vessel-identity%3Alatest&ids%5B10%5D=62896d268-840f-e654-2973-d2b4a8d30f72&datasets%5B11%5D=public-global-vessel-identity%3Alatest&ids%5B11%5D=b72bd3c4a-a336-2bca-0657-78587a8a01c8&datasets%5B12%5D=public-global-vessel-identity%3Alatest&ids%5B12%5D=88e045cb7-709a-9a76-9bbe-ae586eaa2bfa&datasets%5B13%5D=public-global-vessel-identity%3Alatest&ids%5B13%5D=a20d48ed9-91b2-0e5d-4492-3d853f3a1252&datasets%5B14%5D=public-global-vessel-identity%3Alatest&ids%5B14%5D=bff5b8dbd-db2e-2745-a758-a20c6ee8effe&datasets%5B15%5D=public-global-vessel-identity%3Alatest&ids%5B15%5D=dde36b3b8840220210e8cf2c207a2400&datasets%5B16%5D=public-global-vessel-identity%3Alatest&ids%5B16%5D=31b278966-631b-2581-7161-b3c69c36b554&datasets%5B17%5D=public-global-vessel-identity%3Alatest&ids%5B17%5D=351032949-989d-18f0-afcc-8e96d850dfe4&datasets%5B18%5D=public-global-vessel-identity%3Alatest&ids%5B18%5D=fc76a159e-e0d9-6f5f-a0a8-fc0c59ecb036&datasets%5B19%5D=public-global-vessel-identity%3Alatest&ids%5B19%5D=3be4d3da3-3649-868c-1f97-222eb8d2cdf7&datasets%5B20%5D=public-global-vessel-identity%3Alatest&ids%5B20%5D=b06e18ad186080eb6e6ba36dcb0cd78c&datasets%5B21%5D=public-global-vessel-identity%3Alatest&ids%5B21%5D=1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c&datasets%5B22%5D=public-global-vessel-identity%3Alatest&ids%5B22%5D=4fde3022d-de25-644a-8621-7dcaaa2eb4da&datasets%5B23%5D=public-global-vessel-identity%3Alatest&ids%5B23%5D=c3b156efb-bef2-c6ce-db32-aa14d98edac0&datasets%5B24%5D=public-global-vessel-identity%3Alatest&ids%5B24%5D=2b5ed37e50fbae62e4f90ec2c7002f30&datasets%5B25%5D=public-global-vessel-identity%3Alatest&ids%5B25%5D=76aa17627-7475-a83b-784a-134d30c57f53&datasets%5B26%5D=public-global-vessel-identity%3Alatest&ids%5B26%5D=a3013886e-e5df-790e-a710-70bc2496e290&datasets%5B27%5D=public-global-vessel-identity%3Alatest&ids%5B27%5D=bfc9b7ebd-d911-a83d-baa1-c4f4a1edf310&datasets%5B28%5D=public-global-vessel-identity%3Alatest&ids%5B28%5D=2fef05b15-599f-f37f-2978-ddd9e812e54c&datasets%5B29%5D=public-global-vessel-identity%3Alatest&ids%5B29%5D=6adddab88-8e12-d76a-f54c-943ada0cf4ca&datasets%5B30%5D=public-global-vessel-identity%3Alatest&ids%5B30%5D=c303eb321-1bd9-c122-cf3a-05312d8bb7eb&datasets%5B31%5D=public-global-vessel-identity%3Alatest&ids%5B31%5D=487fba4e7872dba2644991d2e96d14be&datasets%5B32%5D=public-global-vessel-identity%3Alatest&ids%5B32%5D=c9cbd33fb-b08d-031d-dcb5-4c39842255b3&datasets%5B33%5D=public-global-vessel-identity%3Alatest&ids%5B33%5D=4b3658ef5-5f95-5799-340c-7ea81d7f3ca9&datasets%5B34%5D=public-global-vessel-identity%3Alatest&ids%5B34%5D=3a2d4df59-9fce-ddd7-118c-0c554f501158&datasets%5B35%5D=public-global-vessel-identity%3Alatest&ids%5B35%5D=b6643e18b4f11243f9de161f44bc6436&datasets%5B36%5D=public-global-vessel-identity%3Alatest&ids%5B36%5D=cfe759eee-e286-f12a-c63c-83660824e1ca&datasets%5B37%5D=public-global-vessel-identity%3Alatest&ids%5B37%5D=9f341b843-3a54-a798-06b2-34663f6b9df7&datasets%5B38%5D=public-global-vessel-identity%3Alatest&ids%5B38%5D=bd6fb252d-d4c9-3aaf-d11b-420cb5317351&datasets%5B39%5D=public-global-vessel-identity%3Alatest&ids%5B39%5D=38d92967b-b070-003b-83d3-4cb36289d9b6&datasets%5B40%5D=public-global-vessel-identity%3Alatest&ids%5B40%5D=8018688c2901beb082bb018a082eb94f&datasets%5B41%5D=public-global-vessel-identity%3Alatest&ids%5B41%5D=cc9e3ac2e-e4c0-0be6-7995-720863112f68&datasets%5B42%5D=public-global-vessel-identity%3Alatest&ids%5B42%5D=c47d68090-0c58-9018-1e2e-122ef3cf66a5&datasets%5B43%5D=public-global-vessel-identity%3Alatest&ids%5B43%5D=d2f1ed358-88cf-f9d7-d956-28d702357151&datasets%5B44%5D=public-global-vessel-identity%3Alatest&ids%5B44%5D=dc6adce4c-c77f-6e93-9d50-301ba84daba6&datasets%5B45%5D=public-global-vessel-identity%3Alatest&ids%5B45%5D=b677347293bc963b38ce8f63f9278f8f&datasets%5B46%5D=public-global-vessel-identity%3Alatest&ids%5B46%5D=01e557e60-0b4e-60a5-e3a3-051e242f4b30&datasets%5B47%5D=public-global-vessel-identity%3Alatest&ids%5B47%5D=695022397-7a21-512a-322f-667df1e4eb6d&datasets%5B48%5D=public-global-vessel-identity%3Alatest&ids%5B48%5D=31c91eb05-533f-ff6b-a9d7-5c85fd00271f&datasets%5B49%5D=public-global-vessel-identity%3Alatest&ids%5B49%5D=eb028aba9-96dd-3c40-8bf5-aa00ae04c15e",
-    "retrieved_at": "2026-12-15T15:05:47.082509+00:00",
+    "retrieved_at": "2026-12-15T15:11:21.660599+00:00",
     "requested_vessel_ids": [
       "5fa6e43a4-4357-5905-7bd8-d0ddd90d0035",
       "492721871-1286-ef23-a674-32ff0d79dd8b",
