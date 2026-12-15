@@ -27,7 +27,9 @@ class GFWIntelligenceTests(unittest.TestCase):
             "public-global-fishing-events:latest",
             "public-global-port-visits-events:latest",
             "public-global-longline-fishing-events:latest",
+            "public-global-encounters-events:latest",
         })
+        self.assertTrue(all("/api/v3/events?" in url for url, _ in calls))
 
     def test_4wings_dataset_preserves_grid_semantics(self):
         def opener(req, timeout=0):
