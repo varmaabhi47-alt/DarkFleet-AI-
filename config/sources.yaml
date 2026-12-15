@@ -89,3 +89,58 @@ sources:
     includes_vessel_designations: false
     status: metadata_discovery_integrated
     legal_note: "Catalogue metadata discovery only. Sentinel-1 SAR imagery is not downloaded or processed by this adapter. Preserve product identifiers, acquisition times, footprints, asset references and retrieval time. A catalogue scene is not a vessel detection; image access may require separate authentication and processing."
+
+  - id: canada_gac_consolidated_autonomous_sanctions
+    authority: Global Affairs Canada
+    jurisdiction: CA
+    list_name: Consolidated Canadian Autonomous Sanctions List
+    format: xml
+    url: https://international.gc.ca/world-monde/assets/office_docs/international_relations-relations_internationales/sanctions/sema-lmes.xml
+    landing_page: https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/consolidated-consolide.aspx?lang=eng
+    includes_vessel_designations: true
+    status: parser_validation_required
+    legal_note: "The official Canadian list contains individuals, entities and ships. Ship rows publish ship name/type, IMO number, build date, regulation, schedule and listing date. The consolidated list is administrative reference; consult the underlying regulation for legal effect."
+
+  - id: australia_dfat_consolidated_sanctions
+    authority: Australian Government Department of Foreign Affairs and Trade / Australian Sanctions Office
+    jurisdiction: AU
+    list_name: Consolidated List
+    format: xlsx
+    url: https://www.dfat.gov.au/sites/default/files/consolidated-list.xlsx
+    landing_page: https://www.dfat.gov.au/international-relations/security/sanctions/consolidated-list
+    includes_vessel_designations: true
+    status: parser_validation_required
+    legal_note: "The Australian government states that its list includes individuals, entities and vessels. Preserve the authority's subject type and vessel-specific designation basis; verify the current download URL and workbook schema before enabling ingestion."
+
+  - id: switzerland_seco_consolidated_sanctions
+    authority: Swiss State Secretariat for Economic Affairs (SECO)
+    jurisdiction: CH
+    list_name: SECO sanctions and embargoes consolidated XML list
+    format: xml
+    url: https://www.seco.admin.ch/seco/en/home/Aussenwirtschaftspolitik_Wirtschaftliche_Zusammenarbeit/Wirtschaftsbeziehungen/exportkontrollen-und-sanktionen/sanktionen-embargos.html
+    landing_page: https://www.seco.admin.ch/en/searching-for-subjects-sanctions
+    includes_vessel_designations: not_assumed
+    status: parser_validation_required
+    legal_note: "SECO publishes a machine-readable XML consolidated list and XSD. The published search scope describes sanctioned individuals, companies and organisations; do not classify a ship as directly designated unless the source schema and record establish that."
+
+  - id: japan_mof_asset_freeze
+    authority: Japan Ministry of Finance
+    jurisdiction: JP
+    list_name: Economic sanctions / asset-freeze measures
+    format: csv
+    url: https://www.mof.go.jp/english/policy/international_policy/gaitame_kawase/gaitame/economic_sanctions/list.html
+    landing_page: https://www.mof.go.jp/english/policy/international_policy/gaitame_kawase/gaitame/economic_sanctions/index.htm
+    includes_vessel_designations: not_assumed
+    status: parser_validation_required
+    legal_note: "National asset-freeze list candidate. Confirm the current downloadable format, update cadence and whether any records directly designate vessels before treating it as a vessel source."
+
+  - id: new_zealand_mfat_russia_sanctions
+    authority: New Zealand Ministry of Foreign Affairs and Trade
+    jurisdiction: NZ
+    list_name: Russia Sanctions Register
+    format: xlsx
+    url: https://www.mfat.govt.nz/en/countries-and-regions/europe/ukraine/russian-invasion-of-ukraine/russian-sanctions-register
+    landing_page: https://www.mfat.govt.nz/en/countries-and-regions/europe/ukraine/russian-invasion-of-ukraine/russian-sanctions-register
+    includes_vessel_designations: source_dependent
+    status: parser_validation_required
+    legal_note: "Register may include designated ships and other persons/entities. Confirm workbook schema and explicit vessel classification before ingesting."
