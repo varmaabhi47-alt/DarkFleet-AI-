@@ -159,7 +159,7 @@ def fetch_events(bbox: str | list[float], days: int = 7, *, token: str | None = 
             url = f"{BASE_URL}/v3/events?{params}"
             body = {"datasets":[dataset],"types":EVENT_TYPES[kind],
                     "startDate":start.isoformat(),"endDate":(end + timedelta(days=1)).isoformat(),
-                    "geometry":_polygon(box),"includes":[]}
+                    "geometry":_polygon(box)}
             try:
                 payload = _request(url, token, method="POST", body=body, opener=opener)
             except GFWError as exc:

@@ -37,8 +37,13 @@ class IdentityResolutionTests(unittest.TestCase):
         vessel={"imo":"1234568"}
         sanction={"subject":{"authority_subject_type":"Vessel","imo":"1234568"}}
         result=match_vessel_to_sanctions(vessel,[sanction])
-        self.assertEqual(result[0]["match_tier"],"exact")
+        self.assertEqual(result[0]["match_tier"],"review")
         self.assertIn("imo_checksum_invalid",result[0]["matched_fields"])
+
+    def test_person_or_entity_record_with_matching_imo_is_excluded(self):
+        vessel={"imo":"1234560"}
+        person={"subject":{"authority_subject_type":"Entity","imo":"1234560","name":"SEA EXAMPLE"}}
+        self.assertEqual(match_vessel_to_sanctions(vessel,[person]),[])
 
     def test_formatted_imo_and_mmsi_are_normalized_before_exact_matching(self):
         vessel={"imo":"IMO 1234567","mmsi":"MMSI: 123 456 789"}
