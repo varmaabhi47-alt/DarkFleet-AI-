@@ -76,10 +76,10 @@ function renderGfwIntel(){
  const status=gi.status||"not_run";$("gfw-intel-status").textContent=statusLabel(status);
  const families=Object.keys(insight).filter(k=>k!=="_darkfleet_rate_limit"&&k!=="period");
  const regionRows=Object.entries(regions).map(([name,s])=>{
-   const ext=s.extended_events?.status||"not_reported";
+   const ext=s.extended_events?.status||"not_reported"; const stats=s.event_stats?.data||{};
    const layers=s.fourwings_extra||{};
    const layerText=Object.entries(layers).map(([k,v])=>k+": "+(v.status||"unknown")).join(" · ");
-   return '<div class="source"><div><div class="source-name">'+esc(name)+'</div><div class="source-meta">Extended events: '+esc(ext)+' · '+esc(layerText||"4Wings status unavailable")+'</div></div><span class="state '+stateClass(ext)+'">'+esc(statusLabel(ext))+'</span></div>';
+   return '<div class="source"><div><div class="source-name">'+esc(name)+'</div><div class="source-meta">Extended events: '+esc(ext)+' · Stats: '+esc(stats.numEvents??"—")+" events / "+esc(stats.numVessels??"—")+" vessels · "+esc(layerText||"4Wings status unavailable")+'</div></div><span class="state '+stateClass(ext)+'">'+esc(statusLabel(ext))+'</span></div>';
  }).join("");
  const candidates=records.slice(0,30).map((r,i)=>{
    const raw=r.raw_entry||{}, ais=(raw.selfReportedInfo||[])[0]||{}, reg=(raw.registryInfo||[])[0]||{}, owners=raw.registryOwners||[], auth=raw.registryPublicAuthorizations||raw.registryAuthorizations||[];
