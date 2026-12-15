@@ -16,10 +16,10 @@ DarkFleet consumes GFW API v3 as an evidence source. Collection is bounded by re
 - GFW_MAX_VESSEL_LOOKUPS caps the number of identity search terms per daily run (clamped to 1-50; default 20).
 
 ## Output
-- data/processed/gfw_region_*.json stores regional event and 4Wings responses.
-- data/processed/gfw_vessel_intelligence.json stores registry and insights responses.
-- site/data/gfw_vessel_intelligence.json exposes the same evidence to the dashboard.
-- site/data/latest_report.json contains GFW collection status, regional source diagnostics, and vessel-intelligence payload.
+- data/processed/gfw_region_*.json, gfw_events.jsonl and gfw_status.json retain the complete regional event and 4Wings responses in the runner workspace.
+- site/data/gfw_vessel_intelligence.json contains the separate registry and insights payload consumed by the dashboard.
+- site/data/latest_report.json contains compact event records, registry-link summaries and regional source diagnostics; additional 4Wings grid rows are excluded from this dashboard JSON.
+- The workflow uploads the complete raw GFW research payloads as the GitHub Actions artifact named darkfleet-gfw-research-<run_id> for 14 days.
 
 ## Interpretation and safety
 GFW event classes are model-derived indicators and may be delayed. AIS gaps are not proof of intentional disabling. Apparent fishing is not a legal finding. Port-visit confidence is meaningful and should be retained when available. SAR and Sentinel-2 4Wings report outputs are spatial-temporal aggregates: cell-centre coordinates are not individual vessel positions. AIS vessel presence is gridded presence, not a continuous track.

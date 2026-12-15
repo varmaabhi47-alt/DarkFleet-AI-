@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Iterable, Mapping
 
@@ -58,7 +59,7 @@ def fetch_extended_events(
         offset = 0
         for page in range(max_pages):
             params = urllib.parse.urlencode({"offset": offset, "limit": page_size})
-            url = f"{BASE_URL}/api/v3/events?{params}"
+            url = f"{BASE_URL}/v3/events?{params}"
             body = {"datasets": [dataset], "types": types,
                     "startDate": start.isoformat(),
                     "endDate": (end + timedelta(days=1)).isoformat(),
@@ -187,7 +188,7 @@ def fetch_event_stats(
             "end-date": (end + timedelta(days=1)).isoformat(),
             "timeseriesInterval": interval,
             "includes": ["TOTAL_COUNT", "TIME_SERIES"]}
-    url = f"{BASE_URL}/api/v3/events/stats"
+    url = f"{BASE_URL}/v3/events/stats"
     try:
         kwargs = {"method": "POST", "body": body}
         if opener is not None:
@@ -313,7 +314,7 @@ def fetch_vessel_insights(
         body["startDate"] = start_date
     if end_date:
         body["endDate"] = end_date
-    url = f"{BASE_URL}/api/v3/insights/vessels"
+    url = f"{BASE_URL}/v3/insights/vessels"
     try:
         kwargs = {"method": "POST", "body": body}
         if opener is not None:
@@ -471,9 +472,14 @@ def collect_vessel_intelligence(
                 "error": {"reason": "GFW_API_TOKEN is not configured"}}
     if not 1 <= int(max_vessels) <= 50:
         raise ValueError("max_vessels must be between 1 and 50")
-    searches = []
-    for term in _candidate_queries(event_records, max_vessels):
-        searches.append(search_vessels(term, token=token, limit=10, opener=opener))
+    terms = _candidate_queries(event_records, max_vessels)
+    # Search terms are independent. A small bounded pool keeps the daily job
+    # within its wall-clock budget without creating an unbounded API burst.
+    workers = min(5, len(terms)) if terms else 1
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        searches = list(pool.map(
+            lambda term: search_vessels(term, token=token, limit=10, opener=opener),
+            terms))
     vessel_records = []
     insight_ids = []
     seen_ids: set[str] = set()

@@ -68,6 +68,17 @@ jobs:
             export DARKFLEET_PIPELINE_ABORT_REASON="Daily pipeline exited or exceeded its 8-minute budget (exit code ${code}). Unfinished sources are marked not completed."
             python scripts/write_degraded_report.py
           }
+      - name: Archive full GFW research payloads
+        uses: actions/upload-artifact@v4
+        with:
+          name: darkfleet-gfw-research-${{ github.run_id }}
+          path: |
+            data/processed/gfw_region_*.json
+            data/processed/gfw_events.jsonl
+            data/processed/gfw_status.json
+            data/processed/gfw_vessel_intelligence.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Validate generated report files
         run: |
           python - <<'PY'
