@@ -357,6 +357,26 @@ def fetch_vessel_insights(
             "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {}}
 
 
+def _candidate_queries(records: Iterable[Mapping[str, Any]], max_vessels: int) -> list[str]:
+    """Extract a bounded list of stable identity search terms from GFW records."""
+    candidates: list[str] = []
+    seen: set[str] = set()
+    for row in records:
+        vessel = row.get("vessel") if isinstance(row.get("vessel"), Mapping) else {}
+        for key in ("imo", "ssvid", "mmsi", "callsign", "name", "shipname", "shipName"):
+            value = vessel.get(key) or row.get(key)
+            if value is None:
+                continue
+            term = str(value).strip()
+            if len(term) >= 3 and term.casefold() not in seen:
+                seen.add(term.casefold())
+                candidates.append(term)
+                break
+        if len(candidates) >= max_vessels:
+            break
+    return candidates
+
+
 def _identity_values(row: Mapping[str, Any]) -> dict[str, str]:
     def clean(value: Any) -> str:
         return "".join(ch for ch in str(value or "").upper() if ch.isalnum())
