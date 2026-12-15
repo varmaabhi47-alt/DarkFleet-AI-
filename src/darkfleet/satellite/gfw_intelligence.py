@@ -28,11 +28,9 @@ FOURWINGS_DATASETS = {
     "ais_presence": ("public-global-presence:latest", None),
     "apparent_fishing_effort": ("public-global-fishing-effort:latest", None),
 }
-INSIGHT_TYPES = [
-    "FISHING", "GAP", "COVERAGE", "VESSEL-IDENTITY-FLAG-CHANGES",
-    "VESSEL-IDENTITY-IUU-VESSEL-LIST", "VESSEL-IDENTITY-MOU-LIST",
-    "LONGLINE-SETS",
-]
+BASE_INSIGHT_TYPES = ["FISHING", "GAP", "COVERAGE", "VESSEL-IDENTITY-IUU-VESSEL-LIST", "LONGLINE-SETS"]
+RESTRICTED_INSIGHT_TYPES = ["VESSEL-IDENTITY-FLAG-CHANGES", "VESSEL-IDENTITY-MOU-LIST"]
+INSIGHT_TYPES = BASE_INSIGHT_TYPES + RESTRICTED_INSIGHT_TYPES
 
 
 def _unavailable(reason: str, source: str) -> dict[str, Any]:
@@ -225,7 +223,9 @@ def fetch_event_stats(
                       "end_date_exclusive": (end + timedelta(days=1)).isoformat(),
                       "datasets": datasets, "interval": interval},
             "records": records, "record_count": len(records), "data": payload,
-            "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {}}
+            "rate_limit": payload.get("_darkfleet_rate_limit", {}) if isinstance(payload, dict) else {},
+            "notice": ("Restricted identity-history products are excluded until GFW grants access; set GFW_ENABLE_RESTRICTED_INSIGHTS=true after approval."
+                       if not_requested_includes else None)}
 
 
 def search_vessels(
@@ -353,7 +353,14 @@ def fetch_vessel_insights(
         raise ValueError("GFW Insights end_date must be on or after start_date")
 
     url = f"{BASE_URL}/v3/insights/vessels"
-    requested_includes = list(INSIGHT_TYPES)
+    # These two products were explicitly denied for the configured token in live runs.
+    # Avoid wasting a failing request on every scheduled run. Re-enable them only
+    # after GFW grants access, using GFW_ENABLE_RESTRICTED_INSIGHTS=true.
+    restricted_enabled = os.getenv("GFW_ENABLE_RESTRICTED_INSIGHTS", "").strip().lower() in {"1", "true", "yes"}
+    requested_includes = list(BASE_INSIGHT_TYPES)
+    if restricted_enabled:
+        requested_includes.extend(RESTRICTED_INSIGHT_TYPES)
+    not_requested_includes = [] if restricted_enabled else list(RESTRICTED_INSIGHT_TYPES)
     denied_includes: list[str] = []
     while requested_includes:
         body = {
@@ -380,22 +387,25 @@ def fetch_vessel_insights(
                         "source_url": url, "records": [], "record_count": 0,
                         "error": {"message": str(exc), "http_status": exc.status,
                                   "reason": exc.reason, "rate_limit": exc.rate_limit},
-                        "query": {"requested_includes": INSIGHT_TYPES,
+                        "query": {"requested_includes": requested_includes,
+                                  "not_requested_includes": not_requested_includes,
                                   "denied_includes": denied_includes}}
             denied_includes.extend(denied_now)
             requested_includes = [name for name in requested_includes if name not in denied_now]
     else:
         return {"status": "permission_denied", "source": "GFW Insights API v3",
                 "source_url": url, "records": [], "record_count": 0,
-                "query": {"requested_includes": INSIGHT_TYPES, "denied_includes": denied_includes},
+                "query": {"requested_includes": requested_includes, "not_requested_includes": not_requested_includes, "denied_includes": denied_includes},
                 "notice": "GFW denied every requested Insights product for this token."}
 
     records = [payload] if isinstance(payload, dict) and payload else []
-    return {"status": "partial_permissions" if denied_includes else "success",
+    return {"status": "partial_permissions" if denied_includes else ("partial_configured_scope" if not_requested_includes else "success"),
             "source": "GFW Insights API v3",
             "source_url": url, "retrieved_at": _utc_now(),
             "query": {"vessel_count": len(clean), "includes": requested_includes,
-                      "requested_includes": INSIGHT_TYPES, "denied_includes": denied_includes,
+                      "requested_includes": requested_includes,
+                      "not_requested_includes": not_requested_includes,
+                      "denied_includes": denied_includes,
                       "start_date": start.isoformat(), "end_date": end.isoformat(),
                       "request_method": "POST"},
             "records": records, "record_count": len(records), "data": payload,
@@ -719,7 +729,11 @@ def collect_vessel_intelligence(
     elif insights.get("status") == "partial_permissions":
         errors.append({"source": "insights", "status": "partial_permissions",
                        "denied_includes": insights.get("query", {}).get("denied_includes", []),
-                       "notice": "Some GFW Insights products are not enabled for this API token; permitted products were still retrieved."})
+                       "notice": "GFW denied specific Insights products for this API token; permitted products were still retrieved."})
+    elif insights.get("status") == "partial_configured_scope":
+        errors.append({"source": "insights", "status": "restricted_products_not_requested",
+                       "not_requested_includes": insights.get("query", {}).get("not_requested_includes", []),
+                       "notice": "Restricted GFW identity-history products are not requested until GFW grants access. No substitute data is fabricated."})
     state = "partial" if errors or insights.get("status") == "partial_permissions" or any(x.get("status") != "success" for x in searches) else "success"
     return {"schema_version": "1.0", "status": state, "retrieved_at": _utc_now(),
             "searches": searches, "insights_searches": insight_searches,
