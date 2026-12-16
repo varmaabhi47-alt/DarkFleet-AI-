@@ -41,6 +41,7 @@ function vesselRows(){const q=$("vessel-search").value.toLowerCase(),m=$("match-
 
 function renderDossierSummary(dossier, dossierPath){
  const field=(label,value)=>'<div class="profile-field"><small>'+esc(label)+'</small><b>'+esc(value??"Not supplied by source")+'</b></div>';
+ const localLink=(path,label)=>path?'<a href="'+esc(path)+'" target="_blank" rel="noopener">'+esc(label||"Open JSON")+' ↗</a>':'';
  const safeLink=(url,label)=>String(url||"").startsWith("https://")?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||"Open source")+' ↗</a>':"";
  const evidence=(title,body,url)=>'<div class="profile-evidence"><b>'+esc(title)+'</b><br>'+esc(body||"No additional detail supplied.")+(url?'<br>'+safeLink(url,"View source"):"")+'</div>';
  const identity=dossier.identity||{}, screening=dossier.sanctions_screening||{}, position=dossier.latest_reported_position||{}, track=dossier.track_summary||{};
@@ -107,15 +108,15 @@ function renderDossierSummary(dossier, dossierPath){
    '<div class="profile-block"><h3>Maritime event evidence · '+num(events.length)+' records</h3>'+(eventHtml||'<div class="empty-state">No event records supplied.</div>')+'</div>'+
    '<div class="profile-block"><h3>Satellite evidence</h3>'+(satelliteHtml||'<div class="empty-state">No linked satellite detections supplied. No satellite-to-vessel match is inferred.</div>')+'</div>'+
    '<div class="profile-block"><h3>Explainable alerts</h3>'+(alertHtml||'<div class="empty-state">No explainable alert generated from the supplied evidence.</div>')+'</div>'+
-   '<div class="profile-block"><h3>Limitations and review notes</h3>'+(limitationHtml||'<div class="empty-state">No additional limitations supplied.</div>')+'<div class="profile-evidence">'+safeLink(dossierPath,"Open dossier JSON")+'</div></div></div>';
+   '<div class="profile-block"><h3>Limitations and review notes</h3>'+(limitationHtml||'<div class="empty-state">No additional limitations supplied.</div>')+'<div class="profile-evidence">'+localLink(dossierPath,"Open dossier JSON")+'</div></div></div>';
 }
 async function loadDossierSummary(v){
  const container=$("vessel-profile");
  const target=String(v.imo||"")+"|"+String(v.mmsi||"");
  container.dataset.dossierTarget=target;
  const keys=[];
- if(/^\\d{7}$/.test(String(v.imo||"")))keys.push("IMO_"+String(v.imo));
- if(/^\\d{9}$/.test(String(v.mmsi||"")))keys.push("MMSI_"+String(v.mmsi));
+ if(/^\d{7}$/.test(String(v.imo||"")))keys.push("IMO_"+String(v.imo));
+ if(/^\d{9}$/.test(String(v.mmsi||"")))keys.push("MMSI_"+String(v.mmsi));
  const panel=$("dossier-panel");
  if(!panel)return;
  if(!keys.length){panel.innerHTML='<div class="empty-state">No stable IMO or MMSI is available to retrieve a vessel dossier.</div>';return;}
