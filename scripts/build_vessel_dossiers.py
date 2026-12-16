@@ -147,12 +147,10 @@ def main() -> int:
         args.snapshot.parent.mkdir(parents=True, exist_ok=True)
         with args.snapshot.open("w", encoding="utf-8") as handle:
             for row in snapshot_rows:
-                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "
-")
+                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     sanctions_for_screening = snapshot_rows
     args.diff_output.parent.mkdir(parents=True, exist_ok=True)
-    args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
+    args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ais = _read_jsonl(args.ais_jsonl)
     # Persist vessel identifiers and observation provenance only. Raw positions
@@ -189,8 +187,7 @@ def main() -> int:
         args.observed_vessels_state.parent.mkdir(parents=True, exist_ok=True)
         with args.observed_vessels_state.open("w", encoding="utf-8") as handle:
             for row in sorted(observed_registry, key=lambda x: str(x.get("imo") or x.get("mmsi") or "")):
-                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "
-")
+                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     events = _read_jsonl(args.events_jsonl)
     identities = _read_jsonl(args.identity_jsonl)
     identities.extend(_gfw_registry_observations(args.gfw_intelligence_json))
@@ -247,8 +244,7 @@ def main() -> int:
     for dossier in dossiers["dossiers"]:
         key = dossier["vessel_key"].replace(":", "_")
         (args.output_dir / f"{key}.json").write_text(
-            json.dumps(dossier, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
+            json.dumps(dossier, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     args.alerts_output.parent.mkdir(parents=True, exist_ok=True)
     alert_doc = {
         "generated_at": dossiers["generated_at"],
@@ -262,8 +258,7 @@ def main() -> int:
         "unresolved_evidence": dossiers["unresolved_evidence"],
         "notice": dossiers["notice"],
     }
-    args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
+    args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = {
         "status": "success",
         "sanctions_records": len(sanctions_for_screening),
