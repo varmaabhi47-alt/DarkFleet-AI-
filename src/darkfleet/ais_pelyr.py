@@ -248,6 +248,14 @@ async def collect(
                     counts["accepted_positions"] += 1
                     if counts["accepted_positions"] % 100 == 0:
                         handle.flush()
+    if not confirmation:
+        errors.append("subscription_confirmation_not_received")
+    if heartbeat.get("feed") == "stalled":
+        errors.append("provider_upstream_feed_stalled")
+    if counts["unknown_or_unasserted_licence"]:
+        errors.append("frames_with_unknown_or_unasserted_licence_were_skipped")
+    if counts["invalid_positions"]:
+        errors.append("invalid_position_frames_were_skipped")
     finished = datetime.now(timezone.utc)
     key_info = welcome.get("key") if isinstance(welcome.get("key"), Mapping) else {}
     limits = welcome.get("limits") if isinstance(welcome.get("limits"), Mapping) else {}
@@ -260,6 +268,7 @@ async def collect(
         "sources": list(sources.values()), "subscription": subscription,
         "subscription_confirmation": confirmation, "heartbeat": heartbeat,
         "counts": counts, "errors": errors, "output_file": str(output_path),
+        "coverage_notice": "The subscription limits do not establish actual geographic completeness; upstream receiver and source coverage must be measured separately.",
         "notice": (
             "Provider-aggregated AIS, not independently verified truth. Use rx_ts as "
             "observation time. Pelyr licence id 1 is non-redistributable; other source "
