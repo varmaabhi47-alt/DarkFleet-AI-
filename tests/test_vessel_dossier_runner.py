@@ -30,14 +30,14 @@ class VesselDossierRunnerTests(unittest.TestCase):
                 "designation": {"reference": "SDN-1"},
             }
             (sanctions_dir / "ofac_sdn.jsonl").write_text(
-                json.dumps(record) + "\n", encoding="utf-8")
+                json.dumps(record) + chr(10), encoding="utf-8")
             ais_path = root / "ais.jsonl"
             ais_path.write_text(json.dumps({
                 "mmsi": "123456789", "imo": "9074729",
                 "timestamp": "2026-12-16T00:00:00Z", "received_at": "2026-12-16T00:00:01Z",
                 "latitude": 1.0, "longitude": 2.0,
                 "source_id": "test_ais", "source_url": "https://example.org/ais",
-            }) + "\n", encoding="utf-8")
+            }) + chr(10), encoding="utf-8")
             snapshot = root / "state" / "snapshot.jsonl"
             outdir = root / "dossiers"
             alerts = root / "alerts.json"
@@ -100,7 +100,7 @@ class VesselDossierRunnerTests(unittest.TestCase):
             root = Path(temp)
             snapshot = root / "state" / "snapshot.jsonl"
             snapshot.parent.mkdir()
-            original = '{"source_id":"old","subject":{"name":"old"}}\n'
+            original = '{"source_id":"old","subject":{"name":"old"}}' + chr(10)
             snapshot.write_text(original, encoding="utf-8")
             old_argv = sys.argv
             try:
