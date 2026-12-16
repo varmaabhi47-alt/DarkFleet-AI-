@@ -10,7 +10,6 @@ import argparse
 import asyncio
 import json
 import math
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping
@@ -49,7 +48,7 @@ def event_to_observation(event: Mapping[str, Any], *, received_at: str | None = 
     """Convert only direct, actual position reports into the existing AIS schema."""
     if event.get("type") != "event":
         return None
-    if event.get("synthesized") is True:
+    if event.get("synthesized") is not False:
         return None
     if event.get("msg_type") not in POSITION_TYPES:
         return None
@@ -182,7 +181,7 @@ async def collect(
                     "event": event,
                     "normalized_position": observation,
                 }
-                handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\\n")
+                handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
                 if observation:
                     counts["accepted_positions"] += 1
                 if counts["events"] % 100 == 0:
