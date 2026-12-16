@@ -96,7 +96,7 @@ def _screen_related_parties(identity_observations: Iterable[Mapping[str, Any]],
     records = [r for r in sanctions_records if isinstance(r, Mapping)]
     results = []
     for observation in identity_observations:
-        for field in ("owner", "operator", "manager", "reported_owner_operator"):
+        for field in ("owner", "operator", "manager", "reported_owner_operator", "previous_reported_owner_operator"):
             party = observation.get(field)
             name = _norm_party(party)
             if not name:
