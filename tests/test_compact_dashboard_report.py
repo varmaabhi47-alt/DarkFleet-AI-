@@ -13,6 +13,10 @@ class CompactDashboardReportTests(unittest.TestCase):
             "flagged_vessels": [{
                 "name": "SEA WISE", "imo": None, "mmsi": "511100774",
                 "flag": "PLW", "event_type": "loitering", "triage_score": 90,
+                "triage_components": [{"signal": "example", "points": 5}],
+                "evidence_links": ["https://gfw.example/events"],
+                "related_events_total": 1, "sanctions_matches_total": 1,
+                "brief_status": "fallback_no_api_key",
                 "confidence_score": 1, "match_tier": "exact",
                 "source_url": "https://gfw.example/events",
                 "sanctions_matches": [{
@@ -64,6 +68,11 @@ class CompactDashboardReportTests(unittest.TestCase):
         self.assertNotIn("raw_authority_fields", match)
         self.assertNotIn("related_events", vessel)
         self.assertNotIn("compliance_brief", vessel)
+        self.assertNotIn("triage_components", vessel)
+        self.assertNotIn("evidence_links", vessel)
+        self.assertNotIn("related_events_total", vessel)
+        self.assertNotIn("brief_status", vessel)
+        self.assertNotIn("evidence_links", match)
         self.assertEqual(vessel["gfw_ais_presence"]["mmsi"], "511100774")
         self.assertEqual(event["position"], {"lat": 24.9, "lon": 56.8})
         self.assertEqual(event["gap"]["durationHours"], 12)
