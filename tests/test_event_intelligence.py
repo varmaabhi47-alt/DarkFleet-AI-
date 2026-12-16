@@ -38,7 +38,8 @@ class EventIntelligenceTests(unittest.TestCase):
         alerts = build_explainable_alerts(track=track, maritime_events=events)
         self.assertTrue(any(a["alert_type"] == "ais_reporting_gap" for a in alerts))
         self.assertTrue(any(a["alert_type"] == "dark_rendezvous" for a in alerts))
-        self.assertTrue(all(a["human_review_required"] for a in alerts))\n        self.assertTrue(any(a["alert_type"] == "multi_signal_correlation" for a in alerts))
+        self.assertTrue(all(a["human_review_required"] for a in alerts))
+        self.assertTrue(any(a["alert_type"] == "multi_signal_correlation" for a in alerts))
 
     def test_owner_name_screen_is_separate_from_vessel_designation(self):
         entity = {**SANCTION, "subject": {"name": "ACME SHIPPING LTD", "authority_subject_type": "Entity"}}
