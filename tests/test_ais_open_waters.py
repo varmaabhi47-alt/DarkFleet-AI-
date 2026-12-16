@@ -28,7 +28,7 @@ class OpenWatersAdapterTests(unittest.TestCase):
         self.assertEqual(row["received_at"], "2026-12-16T00:00:02Z")
 
     def test_rejects_synthesized_snapshot_even_when_it_has_coordinates(self):
-        self.assertIsNone(event_to_observation(self.position_event(synthesized=True)))
+        self.assertIsNone(event_to_observation(self.position_event(synthesized=True)))\n        self.assertIsNone(event_to_observation(self.position_event(synthesized=None)))
 
     def test_rejects_static_message_with_cached_position(self):
         self.assertIsNone(event_to_observation(
