@@ -88,7 +88,7 @@ def _compact_event(event: Any) -> dict[str, Any]:
         "start", "end", "id", "type", "record_type", "query_region",
         "source_url", "retrieved_at", "source_dataset", "api_version",
         "query_bbox", "query_start_date", "query_end_date_exclusive",
-        "date", "detections", "lat", "lon",
+        "date", "detections", "lat", "lon", "boundingBox",
     ))
     position = event.get("position")
     if isinstance(position, Mapping):
@@ -96,12 +96,27 @@ def _compact_event(event: Any) -> dict[str, Any]:
     vessel = event.get("vessel")
     if isinstance(vessel, Mapping):
         result["vessel"] = _pick(vessel, ("id", "name", "imo", "ssvid", "mmsi", "flag", "type", "nextPort"))
+    regions = event.get("regions")
+    if isinstance(regions, Mapping):
+        result["regions"] = _pick(regions, (
+            "mpa", "mpaNoTake", "mpaNoTakePartial", "eez", "eez12Nm",
+            "rfmo", "fao", "majorFao", "highSeas", "ebsa", "imma",
+        ))
+    distances = event.get("distances")
+    if isinstance(distances, Mapping):
+        result["distances"] = _pick(distances, (
+            "startDistanceFromShoreKm", "endDistanceFromShoreKm",
+            "startDistanceFromPortKm", "endDistanceFromPortKm",
+        ))
     gap = event.get("gap")
     if isinstance(gap, Mapping):
         result["gap"] = _pick(gap, (
             "intentionalDisabling", "distanceKm", "durationHours",
             "impliedSpeedKnots", "positions12HoursBeforeSat", "positionsPerDaySatReception",
         ))
+        for endpoint in ("offPosition", "onPosition"):
+            if isinstance(gap.get(endpoint), Mapping):
+                result["gap"][endpoint] = _pick(gap[endpoint], ("lat", "lon"))
     return result
 
 
