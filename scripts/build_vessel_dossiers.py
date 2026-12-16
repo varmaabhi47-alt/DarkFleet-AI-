@@ -27,6 +27,120 @@ def _read_json(path: Path) -> dict[str, Any]:
     value = json.loads(path.read_text(encoding="utf-8"))
     return value if isinstance(value, dict) else {}
 
+
+
+def _compact_sanctions_record(record: Any) -> dict[str, Any]:
+    """Keep source-linked designation identifiers, not large raw authority payloads."""
+    if not isinstance(record, dict):
+        return {}
+    subject = record.get("subject") if isinstance(record.get("subject"), dict) else {}
+    designation = record.get("designation") if isinstance(record.get("designation"), dict) else {}
+    return {
+        "source_id": record.get("source_id"),
+        "source_url": record.get("source_url"),
+        "retrieved_at": record.get("retrieved_at"),
+        "subject_name": subject.get("name") or subject.get("primary_name") or subject.get("full_name"),
+        "subject_type": subject.get("authority_subject_type") or subject.get("type"),
+        "imo": subject.get("imo"),
+        "mmsi": subject.get("mmsi"),
+        "designation_reference": designation.get("reference"),
+        "designation_name": designation.get("name") or designation.get("title"),
+    }
+
+
+def _compact_diff(diff: dict[str, Any]) -> dict[str, Any]:
+    """Public diff index: counts and compact references, never full raw list records."""
+    return {
+        "checked_at": diff.get("checked_at"),
+        "trigger": diff.get("trigger"),
+        "comparison_status": diff.get("comparison_status"),
+        "baseline_sources": diff.get("baseline_sources", []),
+        "added_count": diff.get("added_count", 0),
+        "changed_count": diff.get("changed_count", 0),
+        "removed_count": diff.get("removed_count", 0),
+        "added": [_compact_sanctions_record(x) for x in diff.get("added", [])],
+        "changed": [
+            {"previous": _compact_sanctions_record(x.get("previous")),
+             "current": _compact_sanctions_record(x.get("current"))}
+            for x in diff.get("changed", []) if isinstance(x, dict)
+        ],
+        "removed": [_compact_sanctions_record(x) for x in diff.get("removed", [])],
+        "stale_or_missing_sources": diff.get("stale_or_missing_sources", {}),
+        "comparison_scope": diff.get("comparison_scope"),
+        "human_review_required": diff.get("human_review_required", False),
+        "notice": diff.get("notice"),
+    }
+
+
+def _compact_match(match: Any) -> dict[str, Any]:
+    if not isinstance(match, dict):
+        return {}
+    record = match.get("sanctions_record") if isinstance(match.get("sanctions_record"), dict) else {}
+    return {
+        **_compact_sanctions_record(record),
+        "match_tier": match.get("match_tier"),
+        "confidence_score": match.get("confidence_score"),
+        "matched_fields": match.get("matched_fields", []),
+        "human_review_required": match.get("human_review_required", True),
+    }
+
+
+def _compact_screening(screening: dict[str, Any]) -> dict[str, Any]:
+    exact = screening.get("exact_identifier_candidates", [])
+    review = screening.get("review_candidates", [])
+    exact = exact if isinstance(exact, list) else []
+    review = review if isinstance(review, list) else []
+    return {
+        "screened_at": screening.get("screened_at"),
+        "trigger": screening.get("trigger"),
+        "vessel_identity": screening.get("vessel_identity", {}),
+        "screening_status": screening.get("screening_status"),
+        "exact_identifier_candidate_count": len(exact),
+        "review_candidate_count": len(review),
+        "candidates": [_compact_match(x) for x in exact + review],
+        "sanctions_records_indexed": screening.get("sanctions_records_indexed"),
+        "non_vessel_records_excluded": screening.get("non_vessel_records_excluded"),
+        "human_review_required": screening.get("human_review_required", False),
+        "notice": screening.get("notice"),
+    }
+
+
+def _compact_alert(alert: Any) -> dict[str, Any]:
+    if not isinstance(alert, dict):
+        return {}
+    allowed = (
+        "alert_type", "severity", "explanation", "vessel_key", "vessel_identity",
+        "event_id", "event_start", "event_end", "source_id", "source_url",
+        "retrieved_at", "human_review_required", "alternative_explanations",
+        "signals_present",
+    )
+    result = {key: alert[key] for key in allowed if key in alert}
+    evidence = alert.get("evidence")
+    if isinstance(evidence, dict):
+        evidence_fields = (
+            "anomaly_type", "mmsi", "imo", "from_timestamp", "to_timestamp",
+            "gap_hours", "distance_nm", "implied_speed_knots", "candidate_id",
+            "detection_status", "source_id", "source_url",
+        )
+        summary = {key: evidence[key] for key in evidence_fields if key in evidence}
+        if summary:
+            result["evidence_summary"] = summary
+    return result
+
+
+def _unresolved_summary(items: Any) -> dict[str, Any]:
+    rows = items if isinstance(items, list) else []
+    by_source: dict[str, int] = {}
+    by_reason: dict[str, int] = {}
+    for item in rows:
+        if not isinstance(item, dict):
+            continue
+        source = str(item.get("source_kind") or "unknown")
+        reason = str(item.get("reason") or "unknown")
+        by_source[source] = by_source.get(source, 0) + 1
+        by_reason[reason] = by_reason.get(reason, 0) + 1
+    return {"count": len(rows), "by_source_kind": by_source, "by_reason": by_reason}
+
 def _gfw_registry_observations(path: Path) -> list[dict[str, Any]]:
     """Extract only explicitly labelled owner/operator fields from GFW registry payloads."""
     if not path.exists():
@@ -126,18 +240,33 @@ def main() -> int:
         else:
             stale_sources[source_id] = round(age_hours, 1)
     fresh_source_ids = set(fresh_by_source)
-    comparable_previous = [row for row in previous
-        if str(row.get("source_id") or "unknown") in fresh_source_ids]
     fresh_records = [row for rows in fresh_by_source.values() for row in rows]
-    if fresh_records:
-        diff = compare_designation_snapshots(comparable_previous, fresh_records)
-        diff["comparison_status"] = "complete_for_fresh_sources" if not stale_sources else "partial_fresh_sources_only"
+    previous_source_ids = {str(row.get("source_id") or "unknown") for row in previous}
+    comparable_source_ids = fresh_source_ids.intersection(previous_source_ids)
+    baseline_sources = sorted(fresh_source_ids - previous_source_ids)
+    comparable_previous = [row for row in previous
+        if str(row.get("source_id") or "unknown") in comparable_source_ids]
+    comparable_current = [row for row in fresh_records
+        if str(row.get("source_id") or "unknown") in comparable_source_ids]
+    if comparable_current:
+        diff = compare_designation_snapshots(comparable_previous, comparable_current)
+        diff["comparison_status"] = (
+            "partial_comparison_with_new_source_baselines"
+            if stale_sources or baseline_sources else "complete_for_fresh_sources"
+        )
+    elif fresh_records:
+        diff = {"checked_at": now.isoformat(), "trigger": "sanctions_designation_snapshot_baseline",
+            "added_count": 0, "changed_count": 0, "removed_count": 0,
+            "added": [], "changed": [], "removed": [], "human_review_required": False,
+            "comparison_status": "baseline_initialized_no_prior_snapshot" if not previous else "baseline_initialized_for_new_sources",
+            "notice": "Fresh source data initializes the comparison baseline. It is not treated as thousands of new designations because no prior snapshot exists for these sources."}
     else:
         diff = {"checked_at": now.isoformat(), "trigger": "sanctions_designation_snapshot_changed",
             "added_count": 0, "changed_count": 0, "removed_count": 0,
             "added": [], "changed": [], "removed": [], "human_review_required": False,
             "comparison_status": "unavailable_no_fresh_sanctions_sources",
             "notice": "No fresh sanctions source was available; no clearance or no-change conclusion is made."}
+    diff["baseline_sources"] = baseline_sources
     diff["stale_or_missing_sources"] = stale_sources
     diff["comparison_scope"] = "Only sources successfully retrieved within 36 hours are compared; stale or missing sources are carried forward and never interpreted as removals."
     carried = [row for row in previous
@@ -150,7 +279,8 @@ def main() -> int:
                 handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     sanctions_for_screening = snapshot_rows
     args.diff_output.parent.mkdir(parents=True, exist_ok=True)
-    args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    compact_diff = _compact_diff(diff)
+    args.diff_output.write_text(json.dumps(compact_diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ais = _read_jsonl(args.ais_jsonl)
     # Persist vessel identifiers and observation provenance only. Raw positions
@@ -229,9 +359,11 @@ def main() -> int:
     # against the current official-source snapshot, not just a sampled subset.
     matcher = SanctionsMatcher(sanctions_for_screening)
     designation_changed = bool(diff.get("added_count") or diff.get("changed_count") or diff.get("removed_count"))
-    if designation_changed:
+    baseline_initialized = bool(baseline_sources)
+    if designation_changed or baseline_initialized:
+        screening_trigger = "designation_snapshot_changed" if designation_changed else "designation_snapshot_baseline_initialized"
         observation_screenings = [screen_observed_vessel(row, sanctions_for_screening, matcher=matcher,
-            trigger="designation_snapshot_changed") for row in observed_registry]
+            trigger=screening_trigger) for row in observed_registry]
     else:
         observation_screenings = [screen_observed_vessel(row, sanctions_for_screening, matcher=matcher)
             for row in ais]
@@ -246,16 +378,24 @@ def main() -> int:
         (args.output_dir / f"{key}.json").write_text(
             json.dumps(dossier, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     args.alerts_output.parent.mkdir(parents=True, exist_ok=True)
+    screening_summaries = [_compact_screening(x) for x in observation_screenings]
     alert_doc = {
+        "schema_version": "2.0",
         "generated_at": dossiers["generated_at"],
         "observation_screening_count": len(observation_screenings),
         "designation_change_triggered_rescreen": designation_changed,
+        "baseline_initialized": baseline_initialized,
         "observed_vessel_registry_count": len(observed_registry),
-        "observation_screenings": observation_screenings,
-        "sanctions_snapshot_status": {"fresh_sources": sorted(fresh_source_ids), "stale_or_missing_sources": stale_sources, "records_used_for_screening": len(sanctions_for_screening), "comparison_status": diff.get("comparison_status")},
-        "designation_changes": diff,
-        "dossier_alerts": dossiers["alerts"],
-        "unresolved_evidence": dossiers["unresolved_evidence"],
+        "observation_screenings": screening_summaries,
+        "screening_summary": {
+            "exact_identifier_candidates": sum(x["exact_identifier_candidate_count"] for x in screening_summaries),
+            "review_candidates": sum(x["review_candidate_count"] for x in screening_summaries),
+            "no_match": sum(x["screening_status"] == "no_match_in_supplied_snapshot" for x in screening_summaries),
+        },
+        "sanctions_snapshot_status": {"fresh_sources": sorted(fresh_source_ids), "baseline_sources": baseline_sources, "stale_or_missing_sources": stale_sources, "records_used_for_screening": len(sanctions_for_screening), "comparison_status": diff.get("comparison_status")},
+        "designation_changes": compact_diff,
+        "dossier_alerts": [_compact_alert(x) for x in dossiers["alerts"]],
+        "unresolved_evidence_summary": _unresolved_summary(dossiers["unresolved_evidence"]),
         "notice": dossiers["notice"],
     }
     args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
