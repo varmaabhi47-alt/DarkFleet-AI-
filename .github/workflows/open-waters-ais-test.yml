@@ -14,7 +14,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   collect:
@@ -50,7 +50,16 @@ jobs:
           python -m darkfleet.sanctions.feeds ingest-eu-xml --output data/processed/eu_financial_sanctions.jsonl
       - name: Automatically screen every received vessel and build dossiers
         run: |
-          python scripts/build_vessel_dossiers.py --ais-jsonl data/processed/open_waters_ais_positions.jsonl --events-jsonl data/processed/gfw_events.jsonl --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json --snapshot data/processed/sanctions_snapshot.jsonl --output-dir data/processed/dossiers --alerts-output data/processed/intelligence_alerts.json --diff-output data/processed/sanctions_changes.json
+          python scripts/build_vessel_dossiers.py --ais-jsonl data/processed/open_waters_ais_positions.jsonl --events-jsonl data/processed/gfw_events.jsonl --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json --snapshot .darkfleet_state/sanctions_snapshot.jsonl --observed-vessels-state .darkfleet_state/observed_vessels.jsonl --output-dir data/processed/dossiers --alerts-output data/processed/intelligence_alerts.json --diff-output data/processed/sanctions_changes.json
+      - name: Persist identifier-only vessel registry and sanctions snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .darkfleet_state/observed_vessels.jsonl .darkfleet_state/sanctions_snapshot.jsonl
+          if ! git diff --cached --quiet; then
+            git commit -m "Update observed vessel registry and sanctions snapshot"
+            git push origin HEAD:main
+          fi
       - name: Upload private-run evidence artifact
         if: always()
         uses: actions/upload-artifact@v4
