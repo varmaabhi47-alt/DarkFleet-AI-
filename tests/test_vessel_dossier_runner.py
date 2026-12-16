@@ -51,6 +51,7 @@ class VesselDossierRunnerTests(unittest.TestCase):
                     "--gfw-intelligence-json", str(root / "missing-gfw.json"),
                     "--satellite-json", str(root / "missing-satellite.json"),
                     "--snapshot", str(snapshot),
+                    "--observed-vessels-state", str(root / "state" / "observed.jsonl"),
                     "--output-dir", str(outdir),
                     "--alerts-output", str(alerts),
                     "--diff-output", str(diff)]
@@ -80,6 +81,7 @@ class VesselDossierRunnerTests(unittest.TestCase):
                     "--gfw-intelligence-json", str(root / "missing-gfw.json"),
                     "--satellite-json", str(root / "missing-satellite.json"),
                     "--snapshot", str(snapshot),
+                    "--observed-vessels-state", str(root / "state" / "observed.jsonl"),
                     "--output-dir", str(root / "dossiers"),
                     "--alerts-output", str(root / "alerts.json"),
                     "--diff-output", str(root / "changes.json")]
