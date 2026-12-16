@@ -102,12 +102,39 @@ def main() -> int:
     for path in sanctions_paths:
         sanctions.extend(_read_jsonl(path))
 
+    if not sanctions:
+        raise RuntimeError("No sanctions records were loaded; refusing to create a false clean screen or replace the last known snapshot.")
     previous = _read_jsonl(args.snapshot)
-    diff = compare_designation_snapshots(previous, sanctions)
+    now = datetime.now(timezone.utc)
+    fresh_by_source = {}
+    stale_sources = {}
+    for row in sanctions:
+        source_id = str(row.get("source_id") or "unknown")
+        try:
+            parsed = datetime.fromisoformat(str(row.get("retrieved_at")).replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                raise ValueError("timezone missing")
+            age_hours = (now - parsed.astimezone(timezone.utc)).total_seconds() / 3600
+        except (TypeError, ValueError):
+            age_hours = float("inf")
+        if age_hours <= 36:
+            fresh_by_source.setdefault(source_id, []).append(row)
+        else:
+            stale_sources[source_id] = round(age_hours, 1)
+    fresh_source_ids = set(fresh_by_source)
+    comparable_previous = [row for row in previous
+        if str(row.get("source_id") or "unknown") in fresh_source_ids]
+    fresh_records = [row for rows in fresh_by_source.values() for row in rows]
+    diff = compare_designation_snapshots(comparable_previous, fresh_records)
+    diff["stale_or_missing_sources"] = stale_sources
+    diff["comparison_scope"] = "Only sources successfully retrieved within 36 hours are compared; stale or missing sources are carried forward and never interpreted as removals."
+    carried = [row for row in previous
+        if str(row.get("source_id") or "unknown") not in fresh_source_ids]
+    snapshot_rows = fresh_records + carried
     args.snapshot.parent.mkdir(parents=True, exist_ok=True)
     with args.snapshot.open("w", encoding="utf-8") as handle:
-        for row in sanctions:
-            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+        for row in snapshot_rows:
+            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\\n")
     args.diff_output.parent.mkdir(parents=True, exist_ok=True)
     args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -174,7 +201,7 @@ def main() -> int:
     args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = {
         "status": "success",
-        "sanctions_records": len(sanctions),\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,
+        "sanctions_records": len(sanctions),\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,
         "ais_observations_screened": len(observation_screenings),
         "maritime_events_read": len(events),
         "dossiers_written": dossiers["dossier_count"],
