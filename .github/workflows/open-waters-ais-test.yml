@@ -52,7 +52,7 @@ jobs:
         run: |
           python scripts/build_vessel_dossiers.py \\
             --ais-jsonl data/processed/open_waters_ais_positions.jsonl \\
-            --events-jsonl data/processed/gfw_events.jsonl \\
+            --events-jsonl data/processed/gfw_events.jsonl \\\n            --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json \\
             --snapshot data/processed/sanctions_snapshot.jsonl \\
             --output-dir data/processed/dossiers \\
             --alerts-output data/processed/intelligence_alerts.json \\
