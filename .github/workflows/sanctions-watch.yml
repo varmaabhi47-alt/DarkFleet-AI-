@@ -12,10 +12,6 @@ concurrency:
   group: darkfleet-intel-v8
   cancel-in-progress: false
 
-concurrency:
-  group: darkfleet-intel-v8
-  cancel-in-progress: false
-
 jobs:
   refresh-and-rescreen:
     runs-on: ubuntu-latest
