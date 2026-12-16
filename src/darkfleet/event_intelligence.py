@@ -156,7 +156,7 @@ def screen_observed_vessel(
     review = [m for m in matches if m.get("match_tier") in {"review", "fuzzy"}]
     return {
         "screened_at": datetime.now(timezone.utc).isoformat(),
-        "trigger": "vessel_observed",
+        "trigger": trigger,
         "vessel_identity": identity,
         "screening_status": "not_screened_no_sanctions_snapshot" if not matcher.records else "exact_identifier_candidate" if exact else "review_candidate" if review else "no_match_in_supplied_snapshot",
         "exact_identifier_candidates": exact,
@@ -267,13 +267,13 @@ def build_vessel_dossiers(
     tracks = [dict(x) for x in track_observations if isinstance(x, Mapping)]
     events = [dict(x) for x in maritime_events if isinstance(x, Mapping)]
     identities = [dict(x) for x in identity_observations if isinstance(x, Mapping)]
-    satellites = [dict(x) for x in satellite_detections if isinstance(x, Mapping)]
+    satellites = [dict(x) for x in satellite_detections if isinstance(x, Mapping)]\n    observed_rows = [dict(x) for x in observed_vessels if isinstance(x, Mapping)]
     sanctions = [dict(x) for x in sanctions_records if isinstance(x, Mapping)]
     matcher = SanctionsMatcher(sanctions) if sanctions else None
 
     grouped: dict[str, dict[str, Any]] = {}
     unresolved = []
-    for source_kind, rows in (("ais", tracks), ("maritime_event", events), ("identity", identities)):
+    for source_kind, rows in (("ais", tracks), ("maritime_event", events), ("identity", identities), ("observed_vessel", observed_rows)):
         for row in rows:
             identity = _identity(row)
             key = _key(identity)
@@ -282,11 +282,11 @@ def build_vessel_dossiers(
                                    "reason": "no_valid_imo_or_mmsi; not merged by name alone"})
                 continue
             vessel = grouped.setdefault(key, {"key": key, "identity": identity,
-                "track": [], "events": [], "identity_observations": [], "satellite_evidence": []})
+                "track": [], "events": [], "identity_observations": [], "observed_identity_records": [], "satellite_evidence": []})
             for field, value in identity.items():
                 if value not in (None, "") and vessel["identity"].get(field) in (None, ""):
                     vessel["identity"][field] = value
-            vessel[{"ais": "track", "maritime_event": "events", "identity": "identity_observations"}[source_kind]].append(row)
+            vessel[{"ais": "track", "maritime_event": "events", "identity": "identity_observations", "observed_vessel": "observed_identity_records"}[source_kind]].append(row)
 
     for detection in satellites:
         # Satellite candidates are linked only by an explicit supplied IMO/MMSI.
@@ -339,7 +339,7 @@ def build_vessel_dossiers(
             "unresolved_party_observations": 0, "rejected_observations": 0},
             "notice": "No source-backed owner/operator relationship observations supplied."
         }
-        alerts = build_explainable_alerts(track=track, maritime_events=vessel["events"],
+        if exact:\n            alerts_seed = [{"alert_type": "direct_vessel_sanctions_candidate", "severity": "high_review",\n                "explanation": "A vessel identifier matched a source record explicitly classified as a ship/vessel designation.",\n                "evidence": exact, "human_review_required": True}]\n        else:\n            alerts_seed = []\n        associated_party_matches = _screen_related_parties(vessel["identity_observations"], sanctions)\n        if associated_party_matches:\n            alerts_seed.append({"alert_type": "associated_party_sanctions_candidate", "severity": "review",\n                "explanation": "A source-reported owner/operator name exactly matches a person/entity sanctions record; this is not a direct vessel designation.",\n                "evidence": associated_party_matches, "human_review_required": True})\n        alerts = alerts_seed + build_explainable_alerts(track=track, maritime_events=vessel["events"],
             satellite_detections=vessel["satellite_evidence"])
         signal_types = sorted({alert["alert_type"] for alert in alerts})
         if len(signal_types) >= 2:
@@ -364,7 +364,7 @@ def build_vessel_dossiers(
                 "position_timestamp": latest.get("timestamp"), "received_at": latest.get("received_at"),
                 "source_id": latest.get("source_id"), "source_url": latest.get("source_url")
             } if latest else None),
-            "track_summary": {"observation_count": len(track),
+            "observed_identity_records": vessel["observed_identity_records"],\n            "track_summary": {"observation_count": len(track),
                 "first_observed_at": track[0].get("timestamp") if track else None,
                 "last_observed_at": latest.get("timestamp") if latest else None,
                 "observations": track},
