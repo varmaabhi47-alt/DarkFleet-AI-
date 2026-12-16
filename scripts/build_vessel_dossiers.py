@@ -102,9 +102,17 @@ def _compact_screening(row: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def _compact_alert(row: Mapping[str, Any], vessel_key: str | None = None) -> dict[str, Any]:
+def _compact_alert(
+    row: Mapping[str, Any],
+    vessel_key: str | None = None,
+    evidence_fallback: list[Mapping[str, Any]] | None = None,
+) -> dict[str, Any]:
     evidence = row.get("evidence")
     rows = evidence if isinstance(evidence, list) else ([evidence] if evidence is not None else [])
+    # Some deterministic alert constructors store only evidence_count while the
+    # actual source records remain in the dossier's typed evidence collections.
+    if not rows and evidence_fallback:
+        rows = evidence_fallback
     urls = set()
     for item in rows[:50]:
         if isinstance(item, Mapping):
@@ -116,7 +124,8 @@ def _compact_alert(row: Mapping[str, Any], vessel_key: str | None = None) -> dic
         "alert_type": row.get("alert_type"), "severity": row.get("severity"),
         "explanation": row.get("explanation"),
         "human_review_required": bool(row.get("human_review_required")),
-        "evidence_count": len(rows), "evidence_sources": sorted(urls)[:10],
+        "evidence_count": len(rows) if rows else int(row.get("evidence_count") or 0),
+        "evidence_sources": sorted(urls)[:10],
     }
     if vessel_key:
         result["vessel_key"] = vessel_key
@@ -175,7 +184,25 @@ def _compact_dossier(row: Mapping[str, Any]) -> dict[str, Any]:
             {k: x.get(k) for k in ("candidate_id", "source_id", "source_url", "acquisition_time", "detection_status", "confidence") if x.get(k) is not None}
             for x in satellites if isinstance(x, Mapping)
         ],
-        "explainable_alerts": [_compact_alert(x) for x in row.get("explainable_alerts", []) if isinstance(x, Mapping)],
+        "explainable_alerts": [
+            _compact_alert(
+                alert,
+                evidence_fallback=(
+                    [x for x in exact + review if isinstance(x, Mapping)]
+                    if alert.get("alert_type") == "direct_vessel_sanctions_candidate"
+                    else [x for x in associated if isinstance(x, Mapping)]
+                    if alert.get("alert_type") == "associated_party_sanctions_candidate"
+                    else [x for x in row.get("identity_conflicts", []) if isinstance(x, Mapping)]
+                    if alert.get("alert_type") == "mmsi_multiple_imo_identity_conflict"
+                    else [x for x in satellites if isinstance(x, Mapping)]
+                    if alert.get("alert_type") == "satellite_detection_candidate"
+                    else [x for x in exact + review + associated + events + satellites if isinstance(x, Mapping)]
+                    if alert.get("alert_type") == "multi_signal_correlation"
+                    else []
+                ),
+            )
+            for alert in row.get("explainable_alerts", []) if isinstance(alert, Mapping)
+        ],
         "human_review_required": bool(row.get("human_review_required")),
         "limitations": row.get("limitations", []),
         "notice": "Compact source-linked dossier summary; raw event payloads, full tracks and source records are not embedded.",
