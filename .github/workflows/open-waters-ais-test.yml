@@ -22,7 +22,7 @@ permissions:
 
 # Serialize all workflows that update shared vessel and sanctions state.
 concurrency:
-  group: darkfleet-intel-v7
+  group: darkfleet-intel-v8
   cancel-in-progress: false
 
 jobs:
