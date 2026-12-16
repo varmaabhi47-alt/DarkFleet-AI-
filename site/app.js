@@ -44,7 +44,7 @@ function renderDossierSummary(dossier, dossierPath){
  const localLink=(path,label)=>path?'<a href="'+esc(path)+'" target="_blank" rel="noopener">'+esc(label||"Open JSON")+' ↗</a>':'';
  const safeLink=(url,label)=>String(url||"").startsWith("https://")?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||"Open source")+' ↗</a>':"";
  const evidence=(title,body,url)=>'<div class="profile-evidence"><b>'+esc(title)+'</b><br>'+esc(body||"No additional detail supplied.")+(url?'<br>'+safeLink(url,"View source"):"")+'</div>';
- const identity=dossier.identity||{}, screening=dossier.sanctions_screening||{}, position=dossier.latest_reported_position||{}, track=dossier.track_summary||{};
+ const identity=dossier.identity||{}, screening=dossier.sanctions_screening||{}, position=dossier.latest_reported_position||{}, track=dossier.track_summary||{}, history=dossier.identity_history_summary||{};
  const exact=Array.isArray(screening.exact_identifier_candidates)?screening.exact_identifier_candidates:[];
  const review=Array.isArray(screening.review_candidates)?screening.review_candidates:[];
  const candidates=[...exact.map(x=>({...x,candidate_label:"Exact identifier candidate"})),...review.map(x=>({...x,candidate_label:"Review candidate"}))];
@@ -98,7 +98,7 @@ function renderDossierSummary(dossier, dossierPath){
  const latestPosition=position.latitude!=null&&position.longitude!=null
    ? String(position.latitude)+", "+String(position.longitude)+" · "+String(position.position_timestamp||position.received_at||"time unavailable")
    : "No individual vessel position is supplied in this dossier. Regional AIS presence is not a continuous track.";
- const identityHtml='<div class="profile-grid">'+field("Dossier identity",identity.name||"Name not supplied")+field("IMO",identity.imo)+field("MMSI",identity.mmsi)+field("Call sign",identity.callsign)+field("Flag",identity.flag)+field("Identity basis",dossier.identity_basis)+field("Latest individual position",latestPosition)+field("Track observations",track.observation_count??0)+field("First observed",track.first_observed_at)+field("Last observed",track.last_observed_at)+'</div>';
+ const identityHtml='<div class="profile-grid">'+field("Dossier identity",identity.name||"Name not supplied")+field("IMO",identity.imo)+field("MMSI",identity.mmsi)+field("Call sign",identity.callsign)+field("Flag",identity.flag)+field("Identity basis",dossier.identity_basis)+field("Latest individual position",latestPosition)+field("Track observations",track.observation_count??0)+field("First observed",track.first_observed_at)+field("Last observed",track.last_observed_at)+field("Identity changes requiring review",history.reported_changes_requiring_review??0)+'</div>';
  const screeningStatus=screening.status||"not_screened";
  const screeningHtml='<div class="profile-block"><h3>Sanctions screening · '+esc(screeningStatus)+'</h3>'+field("Snapshot records searched",screening.snapshot_record_count??0)+field("Exact identifier candidates",screening.exact_candidate_count??exact.length)+field("Review candidates",screening.review_candidate_count??review.length)+(candidateHtml||'<div class="empty-state">No candidate match in the supplied sanctions snapshot. This is not legal clearance.</div>')+'<div class="notice">A candidate match requires verification against the issuing authority and vessel identity records. An owner or operator match does not automatically designate the vessel.</div></div>';
  return '<div class="profile-block"><div class="panelhead"><div><h3>Automated vessel dossier summary</h3><p>Source-linked evidence and review indicators; not a legal finding.</p></div><span class="tag">'+(dossier.human_review_required?"Human review required":"No review flag recorded")+'</span></div>'+identityHtml+screeningHtml+
@@ -128,13 +128,13 @@ async function loadDossierSummary(v){
    if(!response.ok)continue;
    const dossier=await response.json();
    if(container.dataset.dossierTarget!==target)return;
-   panel.innerHTML=renderDossierSummary(dossier,path);
+   const currentPanel=$("dossier-panel");if(currentPanel)currentPanel.innerHTML=renderDossierSummary(dossier,path);
    return;
   }catch(error){
    if(container.dataset.dossierTarget!==target)return;
   }
  }
- if(container.dataset.dossierTarget===target)panel.innerHTML='<div class="empty-state">No published dossier was found for this IMO/MMSI in the current report. This is not evidence that the vessel is absent or risk-free.</div>';
+ if(container.dataset.dossierTarget===target){const currentPanel=$("dossier-panel");if(currentPanel)currentPanel.innerHTML='<div class="empty-state">No published dossier was found for this IMO/MMSI in the current report. This is not evidence that the vessel is absent or risk-free.</div>';}
 }
 
 function renderVesselProfile(v){
