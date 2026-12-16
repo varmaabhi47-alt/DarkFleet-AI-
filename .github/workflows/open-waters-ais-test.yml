@@ -42,6 +42,21 @@ jobs:
             --output data/processed/open_waters_ais_sample.jsonl \
             --normalized-output data/processed/open_waters_ais_positions.jsonl \
             --status-output data/processed/open_waters_ais_status.json
+      - name: Fetch current official sanctions snapshots
+        run: |
+          python -m darkfleet.sanctions.feeds ingest-uk-csv --output data/processed/uk_sanctions_list.jsonl
+          python -m darkfleet.sanctions.feeds ingest-ofac-xml --output data/processed/ofac_sdn.jsonl
+          python -m darkfleet.sanctions.feeds ingest-un-xml --output data/processed/un_sc_consolidated.jsonl
+          python -m darkfleet.sanctions.feeds ingest-eu-xml --output data/processed/eu_financial_sanctions.jsonl
+      - name: Automatically screen every received vessel and build dossiers
+        run: |
+          python scripts/build_vessel_dossiers.py \\
+            --ais-jsonl data/processed/open_waters_ais_positions.jsonl \\
+            --events-jsonl data/processed/gfw_events.jsonl \\
+            --snapshot data/processed/sanctions_snapshot.jsonl \\
+            --output-dir data/processed/dossiers \\
+            --alerts-output data/processed/intelligence_alerts.json \\
+            --diff-output data/processed/sanctions_changes.json
       - name: Upload private-run evidence artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -51,5 +66,12 @@ jobs:
             data/processed/open_waters_ais_sample.jsonl
             data/processed/open_waters_ais_positions.jsonl
             data/processed/open_waters_ais_status.json
+            data/processed/uk_sanctions_list.jsonl
+            data/processed/ofac_sdn.jsonl
+            data/processed/un_sc_consolidated.jsonl
+            data/processed/eu_financial_sanctions.jsonl
+            data/processed/dossiers/**
+            data/processed/intelligence_alerts.json
+            data/processed/sanctions_changes.json
           if-no-files-found: warn
           retention-days: 1
