@@ -1,0 +1,53 @@
+name: Open Waters AIS bounded regional test
+
+on:
+  workflow_dispatch:
+    inputs:
+      bbox:
+        description: "Bounding box: minLat,minLon,maxLat,maxLon (maximum 100 square degrees)"
+        required: true
+        type: string
+      duration_seconds:
+        description: "Collection duration (1–180 seconds)"
+        required: true
+        default: "60"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install bounded AIS connector
+        run: python -m pip install --disable-pip-version-check -e ".[ais-live]"
+      - name: Collect regional AIS sample
+        env:
+          AIS_BBOX: ${{ inputs.bbox }}
+          AIS_DURATION: ${{ inputs.duration_seconds }}
+        run: |
+          python -m darkfleet.ais_open_waters \
+            --bbox "$AIS_BBOX" \
+            --duration-seconds "$AIS_DURATION" \
+            --max-events 5000 \
+            --output data/processed/open_waters_ais_sample.jsonl \
+            --status-output data/processed/open_waters_ais_status.json
+      - name: Upload private-run evidence artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: darkfleet-open-waters-ais-test-${{ github.run_id }}
+          path: |
+            data/processed/open_waters_ais_sample.jsonl
+            data/processed/open_waters_ais_status.json
+          if-no-files-found: warn
+          retention-days: 1
