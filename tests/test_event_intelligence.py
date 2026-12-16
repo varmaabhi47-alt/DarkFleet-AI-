@@ -76,5 +76,32 @@ class EventIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["dossiers"][0]["sanctions_screening"]["status"], "exact_identifier_candidate")
         self.assertEqual(len(result["unresolved_evidence"]), 1)
 
+
+    def test_related_party_fuzzy_name_is_review_only_and_not_direct_vessel_match(self):
+        from darkfleet.event_intelligence import _screen_related_parties
+        entity = {
+            "source_id": "test_authority", "source_url": "https://example.org/list",
+            "jurisdiction": "XX", "retrieved_at": "2026-12-16T00:00:00Z",
+            "subject": {"name": "ACME MARITIME HOLDINGS LIMITED",
+                        "authority_subject_type": "Entity", "aliases": ["ACME MARITIME"]},
+            "designation": {"reference": "ENTITY-1"},
+        }
+        observed = [{"imo": "9074729", "owner": "ACME MARITIME HOLDING LIMITED",
+                     "observed_at": "2026-12-16T00:00:00Z", "source_id": "registry",
+                     "source_url": "https://example.org/registry"}]
+        matches = _screen_related_parties(observed, [entity])
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["match_type"], "fuzzy_name_review_candidate")
+        self.assertTrue(matches[0]["not_a_direct_vessel_designation"])
+        self.assertTrue(matches[0]["human_review_required"])
+
+    def test_related_party_short_name_does_not_fuzzy_match(self):
+        from darkfleet.event_intelligence import _screen_related_parties
+        entity = {"source_id": "authority", "subject": {
+            "name": "ABC LTD", "authority_subject_type": "Entity"}}
+        observed = [{"owner": "ABD LTD"}]
+        self.assertEqual(_screen_related_parties(observed, [entity]), [])
+
+
 if __name__ == "__main__":
     unittest.main()
