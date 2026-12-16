@@ -93,7 +93,7 @@ def build_relationship_graph(
             continue
 
         edge = {
-            "from_node": vessel_id if relationship in {"owner", "operator", "manager", "charterer", "reported_owner_operator"} else source_node_id,
+            "from_node": vessel_id if relationship in {"owner", "operator", "manager", "charterer", "reported_owner_operator", "previous_reported_owner_operator"} else source_node_id,
             "to_node": source_node_id if relationship in {"owner", "operator", "manager", "charterer", "reported_owner_operator", "previous_reported_owner_operator"} else observation.get("related_party_node_id"),
             "relationship_type": relationship,
             "observed_at": str(observation["observed_at"]),
