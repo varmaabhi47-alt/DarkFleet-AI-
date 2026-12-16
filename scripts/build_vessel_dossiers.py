@@ -23,13 +23,70 @@ def _read_json(path: Path) -> dict[str, Any]:
     value = json.loads(path.read_text(encoding="utf-8"))
     return value if isinstance(value, dict) else {}
 
+def _gfw_registry_observations(path: Path) -> list[dict[str, Any]]:
+    """Extract only explicitly labelled owner/operator fields from GFW registry payloads."""
+    if not path.exists():
+        return []
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    records = doc.get("vessel_records", []) if isinstance(doc, dict) else []
+    output = []
+    relation_keys = {
+        "owner": "owner", "registeredowner": "owner", "registered_owner": "owner",
+        "operator": "operator", "shipoperator": "operator", "ship_operator": "operator",
+        "manager": "manager", "shipmanager": "manager", "ship_manager": "manager",
+    }
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        raw = record.get("raw_entry") if isinstance(record.get("raw_entry"), dict) else {}
+        identity_rows = []
+        for key in ("selfReportedInfo", "registryInfo"):
+            value = raw.get(key, [])
+            if isinstance(value, list):
+                identity_rows.extend(x for x in value if isinstance(x, dict))
+        imos = {str(x.get("imo") or x.get("imoNumber") or x.get("imo_number") or "").strip()
+                for x in identity_rows}
+        imos = {x for x in imos if len(x) == 7 and x.isdigit()}
+        if len(imos) != 1:
+            continue
+        imo = next(iter(imos))
+        source_url = record.get("source_url") or "https://globalfishingwatch.org/"
+        observed_at = record.get("retrieved_at") or doc.get("retrieved_at")
+        if not observed_at:
+            continue
+        def visit(node):
+            if isinstance(node, dict):
+                for key, value in node.items():
+                    rel = relation_keys.get(str(key).casefold().replace("-", "").replace(" ", ""))
+                    if rel:
+                        values = value if isinstance(value, list) else [value]
+                        for party in values:
+                            if isinstance(party, str) and party.strip():
+                                output.append({"imo": imo, rel: party.strip(),
+                                    "observed_at": observed_at, "source_id": "gfw_vessel_registry",
+                                    "source_url": source_url, "source_record_id": record.get("id")})
+                            elif isinstance(party, dict):
+                                name = party.get("name") or party.get("companyName") or party.get("legalName")
+                                if name:
+                                    output.append({"imo": imo, rel: str(name),
+                                        "observed_at": observed_at, "source_id": "gfw_vessel_registry",
+                                        "source_url": source_url, "source_record_id": record.get("id")})
+                    if isinstance(value, (dict, list)):
+                        visit(value)
+            elif isinstance(node, list):
+                for value in node:
+                    visit(value)
+        visit(raw)
+    return output
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sanctions-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--sanctions-file", action="append", type=Path, default=[])
     parser.add_argument("--ais-jsonl", type=Path)
     parser.add_argument("--events-jsonl", type=Path, default=Path("data/processed/gfw_events.jsonl"))
-    parser.add_argument("--identity-jsonl", type=Path)
+    parser.add_argument("--identity-jsonl", type=Path)\n    parser.add_argument("--gfw-intelligence-json", type=Path, default=Path("data/processed/gfw_vessel_intelligence.json"))
     parser.add_argument("--satellite-json", type=Path, default=Path("data/processed/gee_verifications.json"))
     parser.add_argument("--snapshot", type=Path, default=Path("site/data/sanctions_snapshot.jsonl"))
     parser.add_argument("--output-dir", type=Path, default=Path("site/data/dossiers"))
@@ -56,9 +113,9 @@ def main() -> int:
 
     ais = _read_jsonl(args.ais_jsonl)
     events = _read_jsonl(args.events_jsonl)
-    identities = _read_jsonl(args.identity_jsonl)
+    identities = _read_jsonl(args.identity_jsonl)\n    identities.extend(_gfw_registry_observations(args.gfw_intelligence_json))
     satellite_doc = _read_json(args.satellite_json)
-    satellite = satellite_doc.get("detections", satellite_doc.get("verifications", []))
+    satellite = satellite_doc.get("detections", satellite_doc.get("verifications", []))\n    if not satellite and isinstance(satellite_doc.get("candidate_overlaps"), list):\n        satellite = satellite_doc["candidate_overlaps"]
     if not isinstance(satellite, list):
         satellite = []
 
