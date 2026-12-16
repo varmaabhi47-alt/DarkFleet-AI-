@@ -29,17 +29,24 @@ def _read_json(path: Path) -> dict[str, Any]:
 
 
 def _source_summary(row: Mapping[str, Any]) -> dict[str, Any]:
-    subject = row.get("subject") if isinstance(row.get("subject"), Mapping) else {}
-    designation = row.get("designation") if isinstance(row.get("designation"), Mapping) else {}
-    return {k: v for k, v in {
-        "source_id": row.get("source_id"), "jurisdiction": row.get("jurisdiction"),
-        "source_url": row.get("source_url"), "retrieved_at": row.get("retrieved_at"),
+    record = row.get("sanctions_record") if isinstance(row.get("sanctions_record"), Mapping) else row
+    subject = record.get("subject") if isinstance(record.get("subject"), Mapping) else {}
+    designation = record.get("designation") if isinstance(record.get("designation"), Mapping) else {}
+    result = {
+        "source_id": record.get("source_id"),
+        "jurisdiction": record.get("jurisdiction"),
+        "source_url": record.get("source_url"),
+        "retrieved_at": record.get("retrieved_at"),
         "designation_reference": designation.get("reference"),
         "subject_name": subject.get("name") or subject.get("primary_name") or subject.get("full_name"),
         "authority_subject_type": subject.get("authority_subject_type"),
-        "imo": subject.get("imo"), "mmsi": subject.get("mmsi"),
-    }.items() if v not in (None, "")}
-
+        "imo": subject.get("imo"),
+        "mmsi": subject.get("mmsi"),
+        "match_tier": row.get("match_tier"),
+        "confidence_score": row.get("confidence_score"),
+        "matched_fields": row.get("matched_fields"),
+    }
+    return {k: v for k, v in result.items() if v not in (None, "")}
 
 def _compact_diff(diff: Mapping[str, Any]) -> dict[str, Any]:
     return {
