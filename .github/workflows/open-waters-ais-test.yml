@@ -14,7 +14,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   collect:
@@ -42,6 +42,24 @@ jobs:
             --output data/processed/open_waters_ais_sample.jsonl \
             --normalized-output data/processed/open_waters_ais_positions.jsonl \
             --status-output data/processed/open_waters_ais_status.json
+      - name: Fetch current official sanctions snapshots
+        run: |
+          python -m darkfleet.sanctions.feeds ingest-uk-csv --output data/processed/uk_sanctions_list.jsonl || echo "WARNING: official sanctions source unavailable; other successful sources will still be screened and the last known snapshot will be retained."
+          python -m darkfleet.sanctions.feeds ingest-ofac-xml --output data/processed/ofac_sdn.jsonl || echo "WARNING: official sanctions source unavailable; other successful sources will still be screened and the last known snapshot will be retained."
+          python -m darkfleet.sanctions.feeds ingest-un-xml --output data/processed/un_sc_consolidated.jsonl || echo "WARNING: official sanctions source unavailable; other successful sources will still be screened and the last known snapshot will be retained."
+          python -m darkfleet.sanctions.feeds ingest-eu-xml --output data/processed/eu_financial_sanctions.jsonl || echo "WARNING: official sanctions source unavailable; other successful sources will still be screened and the last known snapshot will be retained."
+      - name: Automatically screen every received vessel and build dossiers
+        run: |
+          python scripts/build_vessel_dossiers.py --ais-jsonl data/processed/open_waters_ais_positions.jsonl --events-jsonl data/processed/gfw_events.jsonl --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json --snapshot .darkfleet_state/sanctions_snapshot.jsonl --observed-vessels-state .darkfleet_state/observed_vessels.jsonl --output-dir data/processed/dossiers --alerts-output data/processed/intelligence_alerts.json --diff-output data/processed/sanctions_changes.json
+      - name: Persist identifier-only vessel registry and sanctions snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- .darkfleet_state
+          if ! git diff --cached --quiet; then
+            git commit -m "Update observed vessel registry and sanctions snapshot"
+            git push origin HEAD:main
+          fi
       - name: Upload private-run evidence artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -51,5 +69,12 @@ jobs:
             data/processed/open_waters_ais_sample.jsonl
             data/processed/open_waters_ais_positions.jsonl
             data/processed/open_waters_ais_status.json
+            data/processed/uk_sanctions_list.jsonl
+            data/processed/ofac_sdn.jsonl
+            data/processed/un_sc_consolidated.jsonl
+            data/processed/eu_financial_sanctions.jsonl
+            data/processed/dossiers/**
+            data/processed/intelligence_alerts.json
+            data/processed/sanctions_changes.json
           if-no-files-found: warn
           retention-days: 1
