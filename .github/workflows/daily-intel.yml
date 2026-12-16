@@ -20,7 +20,7 @@ permissions:
 # v3 deliberately escapes the wedged v2 concurrency queue. Do not cancel the
 # old jobs; let their own timeouts terminate them without blocking this run.
 concurrency:
-  group: darkfleet-intel-v7
+  group: darkfleet-intel-v8
   cancel-in-progress: false
 
 jobs:
