@@ -8,3 +8,4 @@ data/raw/
 data/processed/
 *.sqlite3
 .DS_Store
+data/private/
