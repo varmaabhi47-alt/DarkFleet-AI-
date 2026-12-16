@@ -1,0 +1,94 @@
+"""Integration tests for the vessel dossier workflow runner."""
+import importlib.util
+import json
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "build_vessel_dossiers.py"
+SPEC = importlib.util.spec_from_file_location("build_vessel_dossiers", SCRIPT)
+RUNNER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(RUNNER)
+
+
+class VesselDossierRunnerTests(unittest.TestCase):
+    def test_runner_screens_observations_and_writes_dossier_and_snapshot_diff(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            sanctions_dir = root / "sanctions"
+            sanctions_dir.mkdir()
+            record = {
+                "record_type": "sanctions_designation",
+                "source_id": "ofac_sdn",
+                "jurisdiction": "US",
+                "source_url": "https://example.org/ofac",
+                "retrieved_at": datetime.now(timezone.utc).isoformat(),
+                "subject": {"name": "TEST SHIP", "authority_subject_type": "Vessel",
+                            "imo": "9074729", "mmsi": "123456789"},
+                "designation": {"reference": "SDN-1"},
+            }
+            (sanctions_dir / "ofac_sdn.jsonl").write_text(
+                json.dumps(record) + "\n", encoding="utf-8")
+            ais_path = root / "ais.jsonl"
+            ais_path.write_text(json.dumps({
+                "mmsi": "123456789", "imo": "9074729",
+                "timestamp": "2026-12-16T00:00:00Z", "received_at": "2026-12-16T00:00:01Z",
+                "latitude": 1.0, "longitude": 2.0,
+                "source_id": "test_ais", "source_url": "https://example.org/ais",
+            }) + "\n", encoding="utf-8")
+            snapshot = root / "state" / "snapshot.jsonl"
+            outdir = root / "dossiers"
+            alerts = root / "alerts.json"
+            diff = root / "changes.json"
+            old_argv = sys.argv
+            try:
+                sys.argv = ["build_vessel_dossiers.py",
+                    "--sanctions-dir", str(sanctions_dir),
+                    "--ais-jsonl", str(ais_path),
+                    "--events-jsonl", str(root / "missing-events.jsonl"),
+                    "--gfw-intelligence-json", str(root / "missing-gfw.json"),
+                    "--satellite-json", str(root / "missing-satellite.json"),
+                    "--snapshot", str(snapshot),
+                    "--output-dir", str(outdir),
+                    "--alerts-output", str(alerts),
+                    "--diff-output", str(diff)]
+                self.assertEqual(RUNNER.main(), 0)
+            finally:
+                sys.argv = old_argv
+            dossier = json.loads((outdir / "IMO_9074729.json").read_text(encoding="utf-8"))
+            alert_doc = json.loads(alerts.read_text(encoding="utf-8"))
+            diff_doc = json.loads(diff.read_text(encoding="utf-8"))
+            self.assertEqual(dossier["sanctions_screening"]["status"], "exact_identifier_candidate")
+            self.assertEqual(alert_doc["observation_screening_count"], 1)
+            self.assertEqual(diff_doc["added_count"], 1)
+            self.assertTrue(snapshot.exists())
+
+    def test_missing_sanctions_does_not_overwrite_previous_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            snapshot = root / "state" / "snapshot.jsonl"
+            snapshot.parent.mkdir()
+            original = '{"source_id":"old","subject":{"name":"old"}}\n'
+            snapshot.write_text(original, encoding="utf-8")
+            old_argv = sys.argv
+            try:
+                sys.argv = ["build_vessel_dossiers.py",
+                    "--sanctions-dir", str(root / "empty"),
+                    "--events-jsonl", str(root / "missing-events.jsonl"),
+                    "--gfw-intelligence-json", str(root / "missing-gfw.json"),
+                    "--satellite-json", str(root / "missing-satellite.json"),
+                    "--snapshot", str(snapshot),
+                    "--output-dir", str(root / "dossiers"),
+                    "--alerts-output", str(root / "alerts.json"),
+                    "--diff-output", str(root / "changes.json")]
+                with self.assertRaises(RuntimeError):
+                    RUNNER.main()
+            finally:
+                sys.argv = old_argv
+            self.assertEqual(snapshot.read_text(encoding="utf-8"), original)
+
+
+if __name__ == "__main__":
+    unittest.main()
