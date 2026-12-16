@@ -62,6 +62,8 @@ class VesselDossierRunnerTests(unittest.TestCase):
             alert_doc = json.loads(alerts.read_text(encoding="utf-8"))
             diff_doc = json.loads(diff.read_text(encoding="utf-8"))
             self.assertEqual(dossier["sanctions_screening"]["status"], "exact_identifier_candidate")
+            self.assertEqual(dossier["sanctions_screening"]["exact_identifier_candidates"][0]["subject_name"], "TEST SHIP")
+            self.assertNotIn("sanctions_record", dossier["sanctions_screening"]["exact_identifier_candidates"][0])
             self.assertEqual(alert_doc["observation_screening_count"], 1)
             self.assertEqual(alert_doc["observed_vessel_registry_count"], 1)
             self.assertTrue((root / "state" / "observed.jsonl").exists())
