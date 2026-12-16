@@ -91,47 +91,80 @@ def _norm_party(value: Any) -> str:
 
 
 def _screen_related_parties(identity_observations: Iterable[Mapping[str, Any]],
-                             sanctions_records: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
-    """Screen reported owners/operators separately from direct vessel designations."""
+                             sanctions_records: Iterable[Mapping[str, Any]],
+                             *, fuzzy_threshold: float = 0.94) -> list[dict[str, Any]]:
+    """Screen reported parties separately; fuzzy name resemblance is review-only."""
+    from difflib import SequenceMatcher
+
+    if not 0.90 <= fuzzy_threshold <= 1.0:
+        raise ValueError("fuzzy_threshold must be in [0.90, 1.0]")
     records = [r for r in sanctions_records if isinstance(r, Mapping)]
+    indexed = []
+    for record in records:
+        subject = record.get("subject") if isinstance(record.get("subject"), Mapping) else {}
+        authority_type = _norm_party(subject.get("authority_subject_type"))
+        if authority_type not in {"individual", "person", "entity", "group", "organisation", "organization", "legal entity"}:
+            continue
+        names = []
+        for value in (subject.get("name"), subject.get("primary_name"), subject.get("full_name")):
+            if value:
+                names.append(str(value))
+        aliases = subject.get("aliases", [])
+        if isinstance(aliases, list):
+            for alias in aliases:
+                if isinstance(alias, Mapping):
+                    value = " ".join(str(alias.get(k) or "") for k in
+                        ("name", "whole_name", "first_name", "last_name", "firstName", "lastName"))
+                    if value.strip():
+                        names.append(value)
+                elif alias:
+                    names.append(str(alias))
+        normalized = {_norm_party(value) for value in names if _norm_party(value)}
+        if normalized:
+            indexed.append((record, subject, normalized))
+
     results = []
+    seen = set()
     for observation in identity_observations:
         for field in ("owner", "operator", "manager", "reported_owner_operator", "previous_reported_owner_operator"):
             party = observation.get(field)
             name = _norm_party(party)
             if not name:
                 continue
-            for record in records:
-                subject = record.get("subject") if isinstance(record.get("subject"), Mapping) else {}
-                authority_type = str(subject.get("authority_subject_type") or "").casefold()
-                if authority_type not in {"individual", "person", "entity", "group", "organisation", "organization", "legal entity"}:
+            for record, subject, names in indexed:
+                exact_names = names.intersection({name})
+                best_score = max((SequenceMatcher(None, name, candidate).ratio()
+                                  for candidate in names), default=0.0)
+                # Similarity is deliberately review-only and disabled for short names,
+                # where common words and abbreviations create excessive false matches.
+                fuzzy = not exact_names and len(name.replace(" ", "")) >= 10 and best_score >= fuzzy_threshold
+                if not exact_names and not fuzzy:
                     continue
-                names = [subject.get("name")]
-                aliases = subject.get("aliases", [])
-                if isinstance(aliases, list):
-                    for alias in aliases:
-                        if isinstance(alias, Mapping):
-                            names.append(" ".join(str(alias.get(k) or "") for k in
-                                ("name", "whole_name", "first_name", "last_name", "firstName", "lastName")))
-                        elif alias:
-                            names.append(alias)
-                if name in {_norm_party(x) for x in names if x}:
-                    results.append({
-                        "relationship_type": field,
-                        "reported_party_name": party,
-                        "match_type": "exact_normalized_name_candidate",
-                        "not_a_direct_vessel_designation": True,
-                        "human_review_required": True,
-                        "source_id": observation.get("source_id"),
-                        "source_url": observation.get("source_url"),
-                        "observed_at": observation.get("observed_at"),
-                        "sanctions_source_id": record.get("source_id"),
-                        "jurisdiction": record.get("jurisdiction"),
-                        "sanctions_source_url": record.get("source_url"),
-                        "retrieved_at": record.get("retrieved_at"),
-                        "authority_subject": dict(subject),
-                        "designation": record.get("designation"),
-                    })
+                match_type = "exact_normalized_name_candidate" if exact_names else "fuzzy_name_review_candidate"
+                key = (field, name, record.get("source_id"),
+                       (record.get("designation") or {}).get("reference") if isinstance(record.get("designation"), Mapping) else None,
+                       match_type)
+                if key in seen:
+                    continue
+                seen.add(key)
+                results.append({
+                    "relationship_type": field,
+                    "reported_party_name": party,
+                    "match_type": match_type,
+                    "name_similarity": round(best_score, 4),
+                    "not_a_direct_vessel_designation": True,
+                    "human_review_required": True,
+                    "source_id": observation.get("source_id"),
+                    "source_url": observation.get("source_url"),
+                    "observed_at": observation.get("observed_at"),
+                    "sanctions_source_id": record.get("source_id"),
+                    "jurisdiction": record.get("jurisdiction"),
+                    "sanctions_source_url": record.get("source_url"),
+                    "retrieved_at": record.get("retrieved_at"),
+                    "authority_subject": dict(subject),
+                    "designation": record.get("designation"),
+                    "notice": "Associated-party name candidate only; verify legal identity and relationship. This is not a direct vessel designation or proof of ownership/control.",
+                })
     return results
 
 
@@ -364,7 +397,7 @@ def build_vessel_dossiers(
         associated_party_matches = _screen_related_parties(vessel["identity_observations"], sanctions)
         if associated_party_matches:
             alerts_seed.append({"alert_type": "associated_party_sanctions_candidate", "severity": "review",
-                "explanation": "A source-reported owner/operator name exactly matches a person/entity sanctions record; this is not a direct vessel designation.",
+                "explanation": "A source-reported owner/operator name produced an exact or high-similarity person/entity sanctions candidate; this is not a direct vessel designation.",
                 "evidence": associated_party_matches, "human_review_required": True})
         alerts = alerts_seed + build_explainable_alerts(track=track, maritime_events=vessel["events"],
             satellite_detections=vessel["satellite_evidence"])
