@@ -12,7 +12,9 @@ The deterministic engine is in `src/darkfleet/event_intelligence.py`; the runner
 - **Observed-vessel registry:** every accepted AIS observation updates a persistent, identifier-only registry (IMO/MMSI, reported name/call sign, first/last observed timestamps and source provenance). Raw positions remain only on the ephemeral runner; they are neither committed nor uploaded as workflow artifacts. Only a non-position collection summary is retained.
 - **Designation changed:** a lightweight sanctions-only workflow polls the four official lists every six hours and re-screens the persistent vessel registry when it detects additions, amendments or removals. It publishes sanctions-refresh dossiers separately so it does not overwrite the fuller daily event dossiers. The daily pipeline also compares fresh official
   sanctions snapshots with the previous source snapshot. Added, amended and removed
-  records are recorded. Only sources retrieved within 36 hours are compared; missing
+  authority-record changes are recorded; fetch/ingestion timestamps are excluded from
+  change fingerprints so routine refreshes do not appear as mass designation amendments.
+  Only sources retrieved within 36 hours are compared; missing
   or stale sources are carried forward and are never treated as mass removals.
   All previously observed vessel identifiers are re-screened against the updated snapshot, and dossiers are rebuilt. If a feed is stale or unavailable, its previous snapshot is carried forward and is not interpreted as a removal or a clean result.
 - **GFW maritime events:** AIS gaps, encounters, loitering and dark-rendezvous records
