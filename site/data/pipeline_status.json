@@ -1,45 +1,45 @@
 {
-  "started_at": "2026-12-16T06:22:29.101438+00:00",
+  "started_at": "2026-12-16T06:27:01.311419+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-16T06:23:01.210922+00:00",
+      "completed_at": "2026-12-16T06:27:34.610103+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
       "detail": "Ingested 59082 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 14.85
+      "latency_seconds": 10.28
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-16T06:23:01.210970+00:00",
+      "completed_at": "2026-12-16T06:27:34.610152+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19643 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 3.43
+      "latency_seconds": 2.41
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-16T06:23:01.210987+00:00",
+      "completed_at": "2026-12-16T06:27:34.610162+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 1.09
+      "latency_seconds": 1.76
     },
     "eu": {
       "status": "success",
-      "completed_at": "2026-12-16T06:23:01.211000+00:00",
+      "completed_at": "2026-12-16T06:27:34.610171+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
       "detail": "Ingested 6443 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 32.11
+      "latency_seconds": 33.3
     },
     "gfw_ais_presence_vessels": {
       "status": "success",
       "record_count": 11310,
-      "completed_at": "2026-12-16T06:24:26.258925+00:00",
-      "latency_seconds": 12.77
+      "completed_at": "2026-12-16T06:29:17.243055+00:00",
+      "latency_seconds": 10.45
     },
     "gfw": {
       "status": "success",
       "record_count": 290555,
-      "completed_at": "2026-12-16T06:24:26.379940+00:00",
-      "latency_seconds": 103.52,
+      "completed_at": "2026-12-16T06:29:17.316928+00:00",
+      "latency_seconds": 115.04,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
@@ -121,8 +121,8 @@
       "unique_gfw_vessel_ids": 47,
       "registry_records": 37,
       "insight_records": 1,
-      "completed_at": "2026-12-16T06:24:47.277247+00:00",
-      "latency_seconds": 2.54,
+      "completed_at": "2026-12-16T06:29:32.985561+00:00",
+      "latency_seconds": 3.34,
       "errors": [
         {
           "source": "insights",
@@ -138,7 +138,7 @@
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-16T06:24:47.277322+00:00",
+      "completed_at": "2026-12-16T06:29:32.985666+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -147,7 +147,7 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-16T06:25:33.070186+00:00",
+      "completed_at": "2026-12-16T06:30:05.292056+00:00",
       "latency_seconds": 0.0
     }
   },
@@ -167,6 +167,6 @@
       ]
     }
   ],
-  "completed_at": "2026-12-16T06:25:33.070222+00:00",
+  "completed_at": "2026-12-16T06:30:05.292100+00:00",
   "overall": "partial"
 }

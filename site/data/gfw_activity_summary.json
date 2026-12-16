@@ -20,7 +20,7 @@
     "name_only_candidates": 38,
     "notice": "AIS identity matches are research candidates and require human review."
   },
-  "retrieved_at": "2026-12-16T06:24:26.379940+00:00",
+  "retrieved_at": "2026-12-16T06:29:17.316928+00:00",
   "regions": {
     "Strait of Hormuz": {
       "sar": {
@@ -28,7 +28,7 @@
         "source": "Global Fishing Watch API v3 4Wings",
         "api_version": "v3",
         "record_count": 506,
-        "retrieved_at": "2026-12-16T06:23:01.880738+00:00",
+        "retrieved_at": "2026-12-16T06:27:35.200136+00:00",
         "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&filters%5B0%5D=matched%3D%27false%27",
         "query": {
           "bbox": [
@@ -57,7 +57,7 @@
         "source": "Global Fishing Watch API v3 Events",
         "api_version": "v3",
         "record_count": 216,
-        "retrieved_at": "2026-12-16T06:23:03.388915+00:00",
+        "retrieved_at": "2026-12-16T06:27:36.458196+00:00",
         "query": {
           "bbox": [
             55.0,
@@ -124,7 +124,7 @@
         "source": "Global Fishing Watch API v3 Events",
         "api_version": "v3",
         "record_count": 2388,
-        "retrieved_at": "2026-12-16T06:23:07.097229+00:00",
+        "retrieved_at": "2026-12-16T06:27:44.394258+00:00",
         "query": {
           "bbox": [
             55.0,
@@ -222,7 +222,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-sentinel2-presence:latest",
           "record_count": 224,
-          "retrieved_at": "2026-12-16T06:23:07.577881+00:00",
+          "retrieved_at": "2026-12-16T06:27:44.836708+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
           "query": {
             "bbox": [
@@ -252,7 +252,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-presence:latest",
           "record_count": 48040,
-          "retrieved_at": "2026-12-16T06:23:08.989022+00:00",
+          "retrieved_at": "2026-12-16T06:27:45.854425+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
           "query": {
             "bbox": [
@@ -282,7 +282,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-fishing-effort:latest",
           "record_count": 0,
-          "retrieved_at": "2026-12-16T06:23:09.494276+00:00",
+          "retrieved_at": "2026-12-16T06:27:46.284557+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
           "query": {
             "bbox": [
@@ -312,7 +312,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-presence:latest",
           "record_count": 1927,
-          "retrieved_at": "2026-12-16T06:24:17.702580+00:00",
+          "retrieved_at": "2026-12-16T06:29:10.852705+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=ENTIRE&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-aggregation=true&group-by=VESSEL_ID",
           "query": {
             "bbox": [
@@ -342,7 +342,7 @@
         "status": "success",
         "source": "GFW Events Stats API v3",
         "record_count": 1,
-        "retrieved_at": "2026-12-16T06:23:10.373121+00:00",
+        "retrieved_at": "2026-12-16T06:27:47.050768+00:00",
         "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
         "query": {
           "bbox": [
@@ -376,6 +376,7 @@
           "numFlags": 90,
           "flags": [
             "BES",
+            "STP",
             "MLI",
             "IRN",
             "GTM",
@@ -401,70 +402,69 @@
             "MOZ",
             "HKG",
             "SGP",
-            "",
-            "STP",
-            "NIC",
             "ARE",
+            "SLE",
+            "BWA",
+            "",
+            "NIC",
             "ETH",
             "SOM",
             "GMB",
             "BHS",
-            "SLE",
             "VUT",
-            "BWA",
-            "MYS",
             "BHR",
             "OMN",
+            "DEU",
+            "TUV",
+            "CIV",
+            "TWN",
+            "GBR",
+            "USA",
+            "VCT",
             "KWT",
             "SAU",
-            "JAM",
-            "CIV",
             "CYM",
             "KAZ",
-            "TGO",
+            "GNQ",
             "POL",
+            "AIA",
+            "TUR",
+            "PRT",
+            "CYP",
+            "NLD",
+            "MYS",
+            "BOL",
+            "RUS",
+            "MDG",
+            "GIB",
+            "VNM",
+            "GNB",
+            "IND",
+            "PAK",
+            "JAM",
+            "TGO",
             "DMA",
             "BGR",
             "HND",
             "IDN",
-            "AIA",
-            "DEU",
             "VGB",
-            "TUR",
-            "TWN",
-            "CYP",
-            "PRT",
-            "NLD",
             "HTI",
             "NGA",
             "LVA",
-            "TUV",
             "MUS",
-            "BOL",
             "KOR",
             "BEN",
             "CPV",
             "MDV",
             "FRA",
             "COK",
-            "GBR",
-            "GIB",
-            "USA",
-            "VCT",
             "NOR",
-            "VNM",
-            "GNB",
             "AZE",
-            "IND",
             "QAT",
-            "PAK",
-            "ZAF",
-            "GNQ",
-            "RUS",
-            "MDG",
             "ESP",
             "MNG",
-            "SWZ"
+            "SWZ",
+            "ZAF"
           ],
           "timeseries": [
             {
@@ -489,7 +489,7 @@
         "source": "Global Fishing Watch API v3 4Wings",
         "api_version": "v3",
         "record_count": 42,
-        "retrieved_at": "2026-12-16T06:23:14.014345+00:00",
+        "retrieved_at": "2026-12-16T06:27:49.591607+00:00",
         "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&filters%5B0%5D=matched%3D%27false%27",
         "query": {
           "bbox": [
@@ -518,7 +518,7 @@
         "source": "Global Fishing Watch API v3 Events",
         "api_version": "v3",
         "record_count": 1,
-        "retrieved_at": "2026-12-16T06:23:15.393365+00:00",
+        "retrieved_at": "2026-12-16T06:27:50.795695+00:00",
         "query": {
           "bbox": [
             35.0,
@@ -585,7 +585,7 @@
         "source": "Global Fishing Watch API v3 Events",
         "api_version": "v3",
         "record_count": 63,
-        "retrieved_at": "2026-12-16T06:23:16.709574+00:00",
+        "retrieved_at": "2026-12-16T06:27:53.365556+00:00",
         "query": {
           "bbox": [
             35.0,
@@ -657,7 +657,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-sentinel2-presence:latest",
           "record_count": 28,
-          "retrieved_at": "2026-12-16T06:23:17.180559+00:00",
+          "retrieved_at": "2026-12-16T06:27:53.744876+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
           "query": {
             "bbox": [
@@ -687,7 +687,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-presence:latest",
           "record_count": 414,
-          "retrieved_at": "2026-12-16T06:23:17.905155+00:00",
+          "retrieved_at": "2026-12-16T06:27:55.325363+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
           "query": {
             "bbox": [
@@ -717,7 +717,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-fishing-effort:latest",
           "record_count": 5,
-          "retrieved_at": "2026-12-16T06:23:18.366893+00:00",
+          "retrieved_at": "2026-12-16T06:27:55.709054+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
           "query": {
             "bbox": [
@@ -747,7 +747,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-presence:latest",
           "record_count": 35,
-          "retrieved_at": "2026-12-16T06:24:18.712714+00:00",
+          "retrieved_at": "2026-12-16T06:29:11.375193+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=ENTIRE&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-aggregation=true&group-by=VESSEL_ID",
           "query": {
             "bbox": [
@@ -777,7 +777,7 @@
         "status": "success",
         "source": "GFW Events Stats API v3",
         "record_count": 1,
-        "retrieved_at": "2026-12-16T06:23:19.093794+00:00",
+        "retrieved_at": "2026-12-16T06:27:57.424451+00:00",
         "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
         "query": {
           "bbox": [
@@ -812,12 +812,12 @@
           "flags": [
             "MHL",
             "PAN",
-            "COM",
             "RUS",
-            "SLE",
             "MLT",
             "GNQ",
-            "LBR"
+            "COM",
+            "LBR",
+            "SLE"
           ],
           "timeseries": [
             {
@@ -842,7 +842,7 @@
         "source": "Global Fishing Watch API v3 4Wings",
         "api_version": "v3",
         "record_count": 774,
-        "retrieved_at": "2026-12-16T06:23:19.658534+00:00",
+        "retrieved_at": "2026-12-16T06:27:57.886826+00:00",
         "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&filters%5B0%5D=matched%3D%27false%27",
         "query": {
           "bbox": [
@@ -871,7 +871,7 @@
         "source": "Global Fishing Watch API v3 Events",
         "api_version": "v3",
         "record_count": 802,
-        "retrieved_at": "2026-12-16T06:23:21.248617+00:00",
+        "retrieved_at": "2026-12-16T06:27:59.735249+00:00",
         "query": {
           "bbox": [
             98.0,
@@ -951,7 +951,7 @@
         "source": "Global Fishing Watch API v3 Events",
         "api_version": "v3",
         "record_count": 8831,
-        "retrieved_at": "2026-12-16T06:23:36.563702+00:00",
+        "retrieved_at": "2026-12-16T06:28:32.491320+00:00",
         "query": {
           "bbox": [
             98.0,
@@ -1127,7 +1127,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-sentinel2-presence:latest",
           "record_count": 1873,
-          "retrieved_at": "2026-12-16T06:23:37.073130+00:00",
+          "retrieved_at": "2026-12-16T06:28:32.902167+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
           "query": {
             "bbox": [
@@ -1157,7 +1157,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-presence:latest",
           "record_count": 139519,
-          "retrieved_at": "2026-12-16T06:23:41.808891+00:00",
+          "retrieved_at": "2026-12-16T06:28:35.302432+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
           "query": {
             "bbox": [
@@ -1187,7 +1187,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-fishing-effort:latest",
           "record_count": 2996,
-          "retrieved_at": "2026-12-16T06:23:42.444548+00:00",
+          "retrieved_at": "2026-12-16T06:28:35.828922+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
           "query": {
             "bbox": [
@@ -1217,7 +1217,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-presence:latest",
           "record_count": 6724,
-          "retrieved_at": "2026-12-16T06:24:21.617528+00:00",
+          "retrieved_at": "2026-12-16T06:29:13.177530+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=ENTIRE&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-aggregation=true&group-by=VESSEL_ID",
           "query": {
             "bbox": [
@@ -1247,7 +1247,7 @@
         "status": "success",
         "source": "GFW Events Stats API v3",
         "record_count": 1,
-        "retrieved_at": "2026-12-16T06:23:43.034854+00:00",
+        "retrieved_at": "2026-12-16T06:28:38.069290+00:00",
         "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
         "query": {
           "bbox": [
@@ -1295,48 +1295,60 @@
             "FRA",
             "THA",
             "BHS",
+            "MHL",
+            "SAU",
+            "LAO",
+            "BGD",
             "PAN",
             "DEU",
-            "MHL",
-            "MNG",
+            "SMR",
             "MLT",
             "TWN",
-            "ATG",
+            "PCN",
+            "SLE",
             "PRT",
             "CYP",
-            "NOR",
-            "VCT",
-            "VNM",
-            "BGD",
-            "HKG",
+            "ATG",
             "SGP",
             "RUS",
             "STP",
-            "SMR",
-            "SAU",
-            "LAO",
-            "PCN",
-            "SLE",
+            "MNG",
+            "NOR",
+            "VCT",
+            "VNM",
+            "HKG",
             "BLZ",
             "DMA",
-            "MMR",
+            "POL",
+            "GRC",
             "FSM",
+            "NGA",
+            "GRD",
+            "TUV",
+            "AUS",
+            "KIR",
             "NIU",
-            "AND",
+            "TZA",
+            "NRU",
             "COK",
-            "CYM",
             "GBR",
+            "DNK",
+            "KNA",
+            "BEL",
+            "MMR",
+            "AND",
+            "CYM",
             "PLW",
             "USA",
-            "KNA",
             "GNQ",
-            "POL",
             "CCK",
             "NIC",
             "IRN",
             "BMU",
+            "MLI",
             "ITA",
             "JAM",
+            "CIV",
             "GMB",
             "ISL",
             "CMR",
@@ -1346,39 +1358,27 @@
             "LUX",
             "BRB",
             "NZL",
-            "GRC",
             "ESP",
             "NLD",
-            "NGA",
             "GLP",
             "SVK",
+            "HRV",
             "COM",
-            "TUV",
             "MUS",
-            "AUS",
-            "KIR",
             "PHL",
             "BES",
-            "TZA",
             "NCL",
-            "NRU",
             "ETH",
             "OMN",
             "AUT",
-            "DNK",
             "GNB",
             "AZE",
-            "BEL",
             "IND",
             "FJI",
+            "MNP",
             "DJI",
             "CAN",
-            "QAT",
-            "MLI",
-            "CIV",
-            "HRV",
-            "GRD",
-            "MNP"
+            "QAT"
           ],
           "timeseries": [
             {
@@ -1403,7 +1403,7 @@
         "source": "Global Fishing Watch API v3 4Wings",
         "api_version": "v3",
         "record_count": 493,
-        "retrieved_at": "2026-12-16T06:23:54.375331+00:00",
+        "retrieved_at": "2026-12-16T06:28:46.075983+00:00",
         "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&filters%5B0%5D=matched%3D%27false%27",
         "query": {
           "bbox": [
@@ -1432,7 +1432,7 @@
         "source": "Global Fishing Watch API v3 Events",
         "api_version": "v3",
         "record_count": 235,
-        "retrieved_at": "2026-12-16T06:23:55.937076+00:00",
+        "retrieved_at": "2026-12-16T06:28:47.486155+00:00",
         "query": {
           "bbox": [
             25.0,
@@ -1499,7 +1499,7 @@
         "source": "Global Fishing Watch API v3 Events",
         "api_version": "v3",
         "record_count": 3078,
-        "retrieved_at": "2026-12-16T06:24:04.721457+00:00",
+        "retrieved_at": "2026-12-16T06:28:59.452368+00:00",
         "query": {
           "bbox": [
             25.0,
@@ -1597,7 +1597,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-sentinel2-presence:latest",
           "record_count": 361,
-          "retrieved_at": "2026-12-16T06:24:05.118374+00:00",
+          "retrieved_at": "2026-12-16T06:28:59.948945+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
           "query": {
             "bbox": [
@@ -1627,7 +1627,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-presence:latest",
           "record_count": 67345,
-          "retrieved_at": "2026-12-16T06:24:07.139513+00:00",
+          "retrieved_at": "2026-12-16T06:29:01.753683+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
           "query": {
             "bbox": [
@@ -1657,7 +1657,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-fishing-effort:latest",
           "record_count": 1011,
-          "retrieved_at": "2026-12-16T06:24:07.597505+00:00",
+          "retrieved_at": "2026-12-16T06:29:02.200775+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
           "query": {
             "bbox": [
@@ -1687,7 +1687,7 @@
           "source": "Global Fishing Watch API v3 4Wings",
           "dataset": "public-global-presence:latest",
           "record_count": 2624,
-          "retrieved_at": "2026-12-16T06:24:26.258484+00:00",
+          "retrieved_at": "2026-12-16T06:29:17.242588+00:00",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=ENTIRE&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-aggregation=true&group-by=VESSEL_ID",
           "query": {
             "bbox": [
@@ -1717,7 +1717,7 @@
         "status": "success",
         "source": "GFW Events Stats API v3",
         "record_count": 1,
-        "retrieved_at": "2026-12-16T06:24:08.185922+00:00",
+        "retrieved_at": "2026-12-16T06:29:03.000727+00:00",
         "source_url": "https://gateway.api.globalfishingwatch.org/v3/events/stats",
         "query": {
           "bbox": [
