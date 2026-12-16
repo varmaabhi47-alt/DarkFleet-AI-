@@ -1,10 +1,6 @@
 name: Open Waters AIS bounded regional test
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/open-waters-ais-test.yml"
   workflow_dispatch:
     inputs:
       bbox:
@@ -20,7 +16,6 @@ on:
 permissions:
   contents: write
 
-# Serialize all workflows that update shared vessel and sanctions state.
 concurrency:
   group: darkfleet-intel-v8
   cancel-in-progress: false
@@ -80,6 +75,8 @@ jobs:
           git add -A -- .darkfleet_state/observed_vessels.jsonl .darkfleet_state/sanctions_snapshot.jsonl.gz
           if ! git diff --cached --quiet; then
             git commit -m "Update compressed sanctions snapshot and vessel registry"
+            git fetch origin main
+            git merge --no-edit -X theirs origin/main
             git push origin HEAD:main
           fi
       - name: Upload non-position collection summary
