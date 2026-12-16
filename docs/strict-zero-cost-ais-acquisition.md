@@ -46,3 +46,58 @@ Checked: 2026-12-16. This plan is deliberately conservative: no paid feed, paid 
 - Open Waters network coverage: https://openwaters.io/ais/network
 - Global Fishing Watch global vessel presence: https://globalfishingwatch.org/platform-update/global-ais-vessel-presence-dataset/
 - Global Fishing Watch data caveats: https://api-doc.globalfishingwatch.org/our-apis/documentation/docs/v3/general-api-doc/data-caveats
+
+
+## Provider re-check: 2026-12-16
+
+The following alternatives were rechecked against current provider documentation. They do not remove the global-live-feed blocker, but clarify what can be used for testing or enrichment.
+
+### AISStream
+
+- The provider's current website says new account sign-ups and API-key creation are disabled.
+- The official GitHub README says the service is being deprecated on 31 December 2026.
+- Do not build a new production dependency on AISStream. An already-existing key may continue to work temporarily, but availability and continuity are not guaranteed.
+- References: https://www.aisstream.io/ and https://github.com/aisstream/aisstream
+
+### Open AIS (open-ais.com) — separate from Open Waters
+
+- This is a separate network and license, not the same service as Open Waters.
+- Its current data license allows worldwide, royalty-free use in genuinely value-added/derived products, including risk assessment and analytics. A map or vessel-position feature can support such a product, but a standalone raw-position/tracking service is restricted.
+- Restricted raw-feed or tracking redistribution requires both prior written permission from Open AIS and explicit opt-in from every affected data provider.
+- Service access requires an ongoing contribution of quality AIS data from at least one qualifying receiver station on the account. Without independently available receiver hardware and a qualifying station, this is not presently an acquisition path for DarkFleet.
+- The feed is provided without completeness, accuracy or uptime guarantees; preserve source and freshness metadata.
+- References: https://open-ais.com/ and https://open-ais.com/license/data/
+
+### Pelyr
+
+- The published free plan is non-commercial and currently lists 50 vessel lookups by MMSI, a 3.5-million-km² stream area, up to 10 bounding boxes, three days of track history, and two API requests per minute.
+- This may be useful for a small, explicitly non-commercial regional experiment or selected-vessel enrichment. It is not a worldwide continuous collector and is not a substitute for a global feed.
+- Do not use in a commercial/public deployment unless the provider's terms expressly permit the intended use.
+- Reference: https://dashboard.pelyr.com/pricing/
+
+### VesselAPI
+
+- The published free tier is 150 API calls per month, without a payment card. Positions are sourced from terrestrial AIS and coverage is strongest around coasts and ports, weaker offshore.
+- The provider says the free tier covers use inside the user's own systems; displaying data to product users requires contacting the provider first.
+- This is suitable only for carefully budgeted internal lookups or a bounded prototype after confirming the account terms. It cannot power continuous worldwide tracking.
+- References: https://vesselapi.com/ and https://vesselapi.com/pricing
+
+### Wingo Marine
+
+- New accounts receive 200 one-time free API credits; ongoing usage requires paid credits or a plan.
+- This is a trial allowance, not a recurring free tier. It must not be used as a zero-cost production dependency.
+- Reference: https://wingo-marine.com/docs/api
+
+### AISHub
+
+- Access to the combined feed is conditional on contributing data from the user's own AIS receiver; the provider asks users to submit a station and reviews it.
+- Without receiver hardware and a qualifying station, this is not a no-hardware acquisition route.
+- Reference: https://www.aishub.net/
+
+## Updated decision
+
+1. Keep Open Waters as the validated bounded regional collector for allowed personal/non-commercial testing, with strict area and rate limits and source-level provenance.
+2. Do not treat AISStream as a future dependency because new sign-ups are closed and the service is scheduled for deprecation.
+3. Do not treat small free API quotas as a worldwide feed. Pelyr and VesselAPI can only support bounded experiments or selected lookups under their stated terms.
+4. Open AIS and AISHub become realistic only if the project can contribute a qualifying receiver feed; no hardware purchase is authorized under the ₹0 budget.
+5. Continue building the ingestion interface so a future licensed provider can be added without rewriting identity, sanctions, alert or dossier logic. Until then, global coverage remains explicitly unavailable rather than simulated.
