@@ -13,6 +13,9 @@ from darkfleet.event_intelligence import (
     screen_observed_vessel,
 )
 
+from darkfleet.identity import is_valid_imo, normalize_imo
+from darkfleet.identity_resolution import SanctionsMatcher
+
 SANCTIONS_NAMES = (
     "uk_sanctions_list.jsonl", "ofac_sdn.jsonl", "un_sc_consolidated.jsonl",
     "eu_financial_sanctions.jsonl", "australia_sanctions_vessels.jsonl",
@@ -87,9 +90,11 @@ def main() -> int:
     parser.add_argument("--sanctions-file", action="append", type=Path, default=[])
     parser.add_argument("--ais-jsonl", type=Path)
     parser.add_argument("--events-jsonl", type=Path, default=Path("data/processed/gfw_events.jsonl"))
-    parser.add_argument("--identity-jsonl", type=Path)\n    parser.add_argument("--gfw-intelligence-json", type=Path, default=Path("data/processed/gfw_vessel_intelligence.json"))
+    parser.add_argument("--identity-jsonl", type=Path)
+    parser.add_argument("--gfw-intelligence-json", type=Path, default=Path("data/processed/gfw_vessel_intelligence.json"))
     parser.add_argument("--satellite-json", type=Path, default=Path("data/processed/gee_verifications.json"))
-    parser.add_argument("--snapshot", type=Path, default=Path(".darkfleet_state/sanctions_snapshot.jsonl"))\n    parser.add_argument("--observed-vessels-state", type=Path, default=Path(".darkfleet_state/observed_vessels.jsonl"))
+    parser.add_argument("--snapshot", type=Path, default=Path(".darkfleet_state/sanctions_snapshot.jsonl"))
+    parser.add_argument("--observed-vessels-state", type=Path, default=Path(".darkfleet_state/observed_vessels.jsonl"))
     parser.add_argument("--output-dir", type=Path, default=Path("site/data/dossiers"))
     parser.add_argument("--alerts-output", type=Path, default=Path("site/data/intelligence_alerts.json"))
     parser.add_argument("--diff-output", type=Path, default=Path("site/data/sanctions_changes.json"))
@@ -142,9 +147,11 @@ def main() -> int:
         args.snapshot.parent.mkdir(parents=True, exist_ok=True)
         with args.snapshot.open("w", encoding="utf-8") as handle:
             for row in snapshot_rows:
-                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "
+")
     args.diff_output.parent.mkdir(parents=True, exist_ok=True)
-    args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "
+", encoding="utf-8")
 
     ais = _read_jsonl(args.ais_jsonl)
     # Persist vessel identifiers and observation provenance only. Raw positions
@@ -181,7 +188,8 @@ def main() -> int:
         args.observed_vessels_state.parent.mkdir(parents=True, exist_ok=True)
         with args.observed_vessels_state.open("w", encoding="utf-8") as handle:
             for row in sorted(observed_registry, key=lambda x: str(x.get("imo") or x.get("mmsi") or "")):
-                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\\n")
+                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\
+")
     events = _read_jsonl(args.events_jsonl)
     identities = _read_jsonl(args.identity_jsonl)
     identities.extend(_gfw_registry_observations(args.gfw_intelligence_json))
@@ -238,22 +246,35 @@ def main() -> int:
     for dossier in dossiers["dossiers"]:
         key = dossier["vessel_key"].replace(":", "_")
         (args.output_dir / f"{key}.json").write_text(
-            json.dumps(dossier, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            json.dumps(dossier, ensure_ascii=False, indent=2) + "
+", encoding="utf-8")
     args.alerts_output.parent.mkdir(parents=True, exist_ok=True)
     alert_doc = {
         "generated_at": dossiers["generated_at"],
-        "observation_screening_count": len(observation_screenings),\n        "designation_change_triggered_rescreen": designation_changed,\n        "observed_vessel_registry_count": len(observed_registry),
+        "observation_screening_count": len(observation_screenings),
+        "designation_change_triggered_rescreen": designation_changed,
+        "observed_vessel_registry_count": len(observed_registry),
         "observation_screenings": observation_screenings,
         "designation_changes": diff,
         "dossier_alerts": dossiers["alerts"],
         "unresolved_evidence": dossiers["unresolved_evidence"],
         "notice": dossiers["notice"],
     }
-    args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "
+", encoding="utf-8")
     summary = {
         "status": "success",
-        "sanctions_records": len(sanctions),\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,\n        "designation_comparison_status": diff.get("comparison_status", "unknown"),\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,
-        "ais_observations_screened": len(ais),\n        "known_vessels_in_registry": len(observed_registry),\n        "vessels_rescreened_for_designation_change": len(observation_screenings) if designation_changed else 0,
+        "sanctions_records": len(sanctions),
+        "fresh_sanctions_sources": sorted(fresh_source_ids),
+        "stale_or_missing_sanctions_sources": stale_sources,
+        "designation_comparison_status": diff.get("comparison_status", "unknown"),
+        "fresh_sanctions_sources": sorted(fresh_source_ids),
+        "stale_or_missing_sanctions_sources": stale_sources,
+        "fresh_sanctions_sources": sorted(fresh_source_ids),
+        "stale_or_missing_sanctions_sources": stale_sources,
+        "ais_observations_screened": len(ais),
+        "known_vessels_in_registry": len(observed_registry),
+        "vessels_rescreened_for_designation_change": len(observation_screenings) if designation_changed else 0,
         "maritime_events_read": len(events),
         "dossiers_written": dossiers["dossier_count"],
         "alerts_written": dossiers["alert_count"],
