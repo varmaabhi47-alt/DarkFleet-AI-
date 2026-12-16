@@ -124,7 +124,7 @@ assert.match(dossierHtml, /SAR-CANDIDATE-1/);
 assert.match(dossierHtml, /unassigned/);
 assert.match(dossierHtml, /Open dossier JSON/);
 assert.doesNotMatch(dossierHtml, /<img src=x>/);
-const gapFields = context.eventFields({
+const gapFields = context.maritimeEventFields({
   record_type: "ais_gap",
   query_region: "Strait of Malacca",
   gap: {
