@@ -38,6 +38,105 @@ function eventCard(e){const p=e.position||{};const loc=validPoint(e.lat??p.lat,e
 function renderEvents(){const q=$("event-search").value.toLowerCase(),t=$("event-type").value;const rows=(report.events||[]).filter(e=>{const hay=JSON.stringify(e).toLowerCase();return hay.includes(q)&&(!t||e.record_type===t)});$("event-count").textContent=num(rows.length)+" records";$("event-list").innerHTML=rows.length?rows.map(eventCard).join(""):'<div class="empty-state">No source records match these filters.</div>';document.querySelectorAll("[data-event]").forEach(b=>b.addEventListener("click",()=>{const e=(report.events||[]).find(x=>String(x.id||"")===b.dataset.event);if(e)openDetail(eventTitle(e),eventFields(e),[e.source_url].filter(x=>String(x||"").startsWith("https://")))}))}
 function tier(v){return v.match_tier||"none"}
 function vesselRows(){const q=$("vessel-search").value.toLowerCase(),m=$("match-filter").value,t=$("event-filter").value;const rows=(report.flagged_vessels||[]).filter(v=>[v.name,v.imo,v.mmsi,v.flag,v.event_type].join(" ").toLowerCase().includes(q)&&(!m||tier(v)===m)&&(!t||v.event_type===t));$("vessel-count").textContent=num(rows.length)+" candidates";$("vessel-rows").innerHTML=rows.length?rows.map((v,i)=>'<tr><td><span class="vesselname">'+esc(v.name||"Name unavailable")+'</span><span class="subline">IMO '+esc(v.imo||"—")+' · MMSI '+esc(v.mmsi||"—")+'</span></td><td>'+esc(v.event_type||"—")+'</td><td>'+esc(v.flag||"—")+'</td><td>'+esc(v.sanctions_matches?.length?(v.sanctions_matches[0].match_tier||"candidate"):"No match returned")+'</td><td>'+esc(v.confidence_score==null?"—":Number(v.confidence_score).toFixed(2))+'</td><td><span class="priority">'+esc(v.triage_score??0)+'/100</span><span class="subline">Research priority only</span></td><td><button class="btn secondary" data-vessel="'+i+'">Inspect</button></td></tr>').join(""):'<tr><td colspan="7" class="empty">No candidates match these filters.</td></tr>';document.querySelectorAll("[data-vessel]").forEach(b=>b.addEventListener("click",()=>{const v=rows[Number(b.dataset.vessel)];renderVesselProfile(v);go("vessels");$("vessel-profile").scrollIntoView({behavior:"smooth",block:"start"})}));}
+
+function renderDossierSummary(dossier, dossierPath){
+ const field=(label,value)=>'<div class="profile-field"><small>'+esc(label)+'</small><b>'+esc(value??"Not supplied by source")+'</b></div>';
+ const localLink=(path,label)=>path?'<a href="'+esc(path)+'" target="_blank" rel="noopener">'+esc(label||"Open JSON")+' ↗</a>':'';
+ const safeLink=(url,label)=>String(url||"").startsWith("https://")?'<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(label||"Open source")+' ↗</a>':"";
+ const evidence=(title,body,url)=>'<div class="profile-evidence"><b>'+esc(title)+'</b><br>'+esc(body||"No additional detail supplied.")+(url?'<br>'+safeLink(url,"View source"):"")+'</div>';
+ const identity=dossier.identity||{}, screening=dossier.sanctions_screening||{}, position=dossier.latest_reported_position||{}, track=dossier.track_summary||{}, history=dossier.identity_history_summary||{};
+ const exact=Array.isArray(screening.exact_identifier_candidates)?screening.exact_identifier_candidates:[];
+ const review=Array.isArray(screening.review_candidates)?screening.review_candidates:[];
+ const candidates=[...exact.map(x=>({...x,candidate_label:"Exact identifier candidate"})),...review.map(x=>({...x,candidate_label:"Review candidate"}))];
+ const candidateHtml=candidates.map(x=>evidence(
+   x.candidate_label||"Sanctions candidate",
+   [x.subject_name,x.authority_subject_type,x.jurisdiction,x.designation_reference?"Ref "+x.designation_reference:null,
+    x.match_tier,x.matched_fields?.length?"Matched: "+x.matched_fields.join(", "):null]
+     .filter(Boolean).join(" · "),
+   x.source_url
+ )).join("");
+ const graph=dossier.owner_operator_company_graph||{}, nodes=Array.isArray(graph.nodes)?graph.nodes:[], edges=Array.isArray(graph.edges)?graph.edges:[];
+ const nodeNames=new Map(nodes.map(n=>[n.node_id,n.name||n.identifier||n.node_id]));
+ const graphHtml=edges.map(e=>evidence(
+   "Reported relationship",
+   (nodeNames.get(e.from_node)||e.from_node||"Unknown")+" — "+(e.relationship_type||"relationship")+" → "+(nodeNames.get(e.to_node)||e.to_node||"Unknown"),
+   e.source_url
+ )).join("");
+ const associated=Array.isArray(dossier.associated_party_sanctions_screening)?dossier.associated_party_sanctions_screening:[];
+ const associatedHtml=associated.map(x=>evidence(
+   "Associated-party candidate",
+   [x.reported_party_name,x.relationship_type,x.sanctions_subject_name,x.match_type,x.similarity_score!=null?"Similarity "+x.similarity_score:null]
+     .filter(Boolean).join(" · "),
+   x.source_url||x.sanctions_source_url
+ )).join("");
+ const conflicts=Array.isArray(dossier.identity_conflicts)?dossier.identity_conflicts:[];
+ const conflictHtml=conflicts.map(x=>evidence(
+   "Identity conflict · review",
+   [x.conflict_type,x.mmsi,x.imo_numbers?.join(", "),x.explanation].filter(Boolean).join(" · "),
+   x.source_url
+ )).join("");
+ const events=Array.isArray(dossier.maritime_events)?dossier.maritime_events:[];
+ const eventHtml=events.slice(0,30).map(x=>evidence(
+   x.type||x.record_type||"Maritime event",
+   [x.start||x.date,x.end,x.query_region,x.id].filter(Boolean).join(" · "),
+   x.source_url
+ )).join("");
+ const satellite=Array.isArray(dossier.satellite_evidence)?dossier.satellite_evidence:[];
+ const satelliteHtml=satellite.map(x=>evidence(
+   "Satellite evidence",
+   [x.detection_type||x.type,x.acquired_at||x.timestamp,x.match_status,x.confidence!=null?"Confidence "+x.confidence:null].filter(Boolean).join(" · "),
+   x.source_url
+ )).join("");
+ const alerts=Array.isArray(dossier.explainable_alerts)?dossier.explainable_alerts:[];
+ const alertHtml=alerts.map(x=>evidence(
+   (x.severity||"Review")+" · "+(x.alert_type||"Alert"),
+   [x.explanation,x.signals_present?.length?"Signals: "+x.signals_present.join(", "):null].filter(Boolean).join(" · "),
+   (x.evidence_sources||[])[0]
+ )).join("");
+ const limitations=Array.isArray(dossier.limitations)?dossier.limitations:[];
+ const limitationHtml=limitations.map(x=>'<div class="profile-evidence">'+esc(x)+'</div>').join("");
+ const latestPosition=position.latitude!=null&&position.longitude!=null
+   ? String(position.latitude)+", "+String(position.longitude)+" · "+String(position.position_timestamp||position.received_at||"time unavailable")
+   : "No individual vessel position is supplied in this dossier. Regional AIS presence is not a continuous track.";
+ const identityHtml='<div class="profile-grid">'+field("Dossier identity",identity.name||"Name not supplied")+field("IMO",identity.imo)+field("MMSI",identity.mmsi)+field("Call sign",identity.callsign)+field("Flag",identity.flag)+field("Identity basis",dossier.identity_basis)+field("Latest individual position",latestPosition)+field("Track observations",track.observation_count??0)+field("First observed",track.first_observed_at)+field("Last observed",track.last_observed_at)+field("Identity changes requiring review",history.reported_changes_requiring_review??0)+'</div>';
+ const screeningStatus=screening.status||"not_screened";
+ const screeningHtml='<div class="profile-block"><h3>Sanctions screening · '+esc(screeningStatus)+'</h3>'+field("Snapshot records searched",screening.snapshot_record_count??0)+field("Exact identifier candidates",screening.exact_candidate_count??exact.length)+field("Review candidates",screening.review_candidate_count??review.length)+(candidateHtml||'<div class="empty-state">No candidate match in the supplied sanctions snapshot. This is not legal clearance.</div>')+'<div class="notice">A candidate match requires verification against the issuing authority and vessel identity records. An owner or operator match does not automatically designate the vessel.</div></div>';
+ return '<div class="profile-block"><div class="panelhead"><div><h3>Automated vessel dossier summary</h3><p>Source-linked evidence and review indicators; not a legal finding.</p></div><span class="tag">'+(dossier.human_review_required?"Human review required":"No review flag recorded")+'</span></div>'+identityHtml+screeningHtml+
+   '<div class="profile-block"><h3>Owner / operator relationship graph</h3>'+(graphHtml||'<div class="empty-state">No source-backed owner/operator relationships supplied.</div>')+'<div class="notice">'+esc(graph.notice||"Reported relationships do not prove beneficial ownership or control.")+'</div></div>'+
+   '<div class="profile-block"><h3>Associated-party screening</h3>'+(associatedHtml||'<div class="empty-state">No associated-party sanctions candidates supplied.</div>')+'</div>'+
+   '<div class="profile-block"><h3>Identity conflicts</h3>'+(conflictHtml||'<div class="empty-state">No identity conflict recorded in this dossier.</div>')+'</div>'+
+   '<div class="profile-block"><h3>Maritime event evidence · '+num(events.length)+' records</h3>'+(eventHtml||'<div class="empty-state">No event records supplied.</div>')+'</div>'+
+   '<div class="profile-block"><h3>Satellite evidence</h3>'+(satelliteHtml||'<div class="empty-state">No linked satellite detections supplied. No satellite-to-vessel match is inferred.</div>')+'</div>'+
+   '<div class="profile-block"><h3>Explainable alerts</h3>'+(alertHtml||'<div class="empty-state">No explainable alert generated from the supplied evidence.</div>')+'</div>'+
+   '<div class="profile-block"><h3>Limitations and review notes</h3>'+(limitationHtml||'<div class="empty-state">No additional limitations supplied.</div>')+'<div class="profile-evidence">'+localLink(dossierPath,"Open dossier JSON")+'</div></div></div>';
+}
+async function loadDossierSummary(v){
+ const container=$("vessel-profile");
+ const target=String(v.imo||"")+"|"+String(v.mmsi||"");
+ container.dataset.dossierTarget=target;
+ const keys=[];
+ if(/^\d{7}$/.test(String(v.imo||"")))keys.push("IMO_"+String(v.imo));
+ if(/^\d{9}$/.test(String(v.mmsi||"")))keys.push("MMSI_"+String(v.mmsi));
+ const panel=$("dossier-panel");
+ if(!panel)return;
+ if(!keys.length){panel.innerHTML='<div class="empty-state">No stable IMO or MMSI is available to retrieve a vessel dossier.</div>';return;}
+ panel.innerHTML='<div class="empty-state">Loading source-linked dossier…</div>';
+ for(const key of keys){
+  const path="data/dossiers/"+key+".json";
+  try{
+   const response=await fetch(path+"?ts="+Date.now(),{cache:"no-store"});
+   if(!response.ok)continue;
+   const dossier=await response.json();
+   if(container.dataset.dossierTarget!==target)return;
+   const currentPanel=$("dossier-panel");if(currentPanel)currentPanel.innerHTML=renderDossierSummary(dossier,path);
+   return;
+  }catch(error){
+   if(container.dataset.dossierTarget!==target)return;
+  }
+ }
+ if(container.dataset.dossierTarget===target){const currentPanel=$("dossier-panel");if(currentPanel)currentPanel.innerHTML='<div class="empty-state">No published dossier was found for this IMO/MMSI in the current report. This is not evidence that the vessel is absent or risk-free.</div>';}
+}
+
 function renderVesselProfile(v){
  const gi=report.gfw_vessel_intelligence||{}, searches=gi.searches||[], allRecords=searches.flatMap(s=>(s.records||[]).map(r=>({...r,search_query:s.query||s.search_query,search_source:s.source})));
  const linked=v.gfw_registry_link||{}, targetId=linked.gfw_vessel_id;
@@ -53,7 +152,8 @@ function renderVesselProfile(v){
  const urls=[v.source_url,registry?.source_url].filter(x=>String(x||"").startsWith("https://"));
  $("profile-state").textContent="Evidence profile · human review";
  $("vessel-profile").className="";
- $("vessel-profile").innerHTML='<div class="profile-grid">'+field("Vessel name",v.name||ais.shipname||reg.shipname)+field("IMO",v.imo||ais.imo||reg.imo)+field("MMSI / SSVID",v.mmsi||ais.ssvid||reg.ssvid)+field("Reported flag",v.flag||ais.flag||reg.flag)+field("Vessel type",ais.vesselType||reg.vesselType)+field("Identity basis",v.match_tier||"Event candidate")+field("Sanctions match",tier(v))+field("Match confidence",v.confidence_score==null?"Not scored":Number(v.confidence_score).toFixed(2))+field("Research priority",v.triage_score??"Not scored")+field("GFW registry link",linked.status||"No linked registry candidate")+field("GFW vessel ID",targetId)+field("GFW AIS presence",v.gfw_ais_presence?.status||"Not linked")+'</div><div class="profile-block"><h3>Identity and source assessment</h3>'+evidence("Identity match",((v.sanctions_matches||[])[0]?.matched_fields||[]).join(", ")||"No matched fields supplied",null)+evidence("GFW registry match",((linked.match_basis||[]).join(", "))||"No registry match basis supplied",registry?.source_url)+evidence("AIS presence match",(v.gfw_ais_presence?.match_basis||[]).join(", ")||"No AIS-presence link supplied",null)+'</div><div class="profile-block"><h3>Reported ownership and authorizations</h3>'+(ownerHtml||'<div class="empty-state">No owner records supplied by the returned registry response.</div>')+(authHtml||'<div class="empty-state">No authorization records supplied by the returned registry response.</div>')+'</div><div class="profile-block"><h3>Related GFW event evidence · '+num(events.length)+' matched records</h3>'+(evHtml||'<div class="empty-state">No event records in this dashboard sample match the vessel identifiers. This is not proof of no activity.</div>')+'</div><div class="profile-block"><h3>Provenance</h3>'+urls.map(u=>'<div class="profile-evidence">'+link(u,u)+'</div>').join("")+'<div class="notice">This profile combines only evidence present in the published report. Missing registry fields are not inferred. Candidate links are not guaranteed identity matches; aggregated AIS presence is not a continuous track. Human review is required.</div></div>';
+ $("vessel-profile").innerHTML='<div class="profile-grid">'+field("Vessel name",v.name||ais.shipname||reg.shipname)+field("IMO",v.imo||ais.imo||reg.imo)+field("MMSI / SSVID",v.mmsi||ais.ssvid||reg.ssvid)+field("Reported flag",v.flag||ais.flag||reg.flag)+field("Vessel type",ais.vesselType||reg.vesselType)+field("Identity basis",v.match_tier||"Event candidate")+field("Sanctions match",tier(v))+field("Match confidence",v.confidence_score==null?"Not scored":Number(v.confidence_score).toFixed(2))+field("Research priority",v.triage_score??"Not scored")+field("GFW registry link",linked.status||"No linked registry candidate")+field("GFW vessel ID",targetId)+field("GFW AIS presence",v.gfw_ais_presence?.status||"Not linked")+'</div><div class="profile-block"><h3>Identity and source assessment</h3>'+evidence("Identity match",((v.sanctions_matches||[])[0]?.matched_fields||[]).join(", ")||"No matched fields supplied",null)+evidence("GFW registry match",((linked.match_basis||[]).join(", "))||"No registry match basis supplied",registry?.source_url)+evidence("AIS presence match",(v.gfw_ais_presence?.match_basis||[]).join(", ")||"No AIS-presence link supplied",null)+'</div><div class="profile-block"><h3>Reported ownership and authorizations</h3>'+(ownerHtml||'<div class="empty-state">No owner records supplied by the returned registry response.</div>')+(authHtml||'<div class="empty-state">No authorization records supplied by the returned registry response.</div>')+'</div><div class="profile-block"><h3>Related GFW event evidence · '+num(events.length)+' matched records</h3>'+(evHtml||'<div class="empty-state">No event records in this dashboard sample match the vessel identifiers. This is not proof of no activity.</div>')+'</div><div class="profile-block"><h3>Provenance</h3>'+urls.map(u=>'<div class="profile-evidence">'+link(u,u)+'</div>').join("")+'<div class="notice">This profile combines only evidence present in the published report. Missing registry fields are not inferred. Candidate links are not guaranteed identity matches; aggregated AIS presence is not a continuous track. Human review is required.</div></div><div class="profile-block" id="dossier-panel"><h3>Automated vessel dossier</h3><div class="empty-state">Loading…</div></div>';
+ loadDossierSummary(v);
 }
 function eventFields(v){return [
  ["Event type",v.record_type||v.event_type],["Vessel name",v.vessel?.name||v.name],

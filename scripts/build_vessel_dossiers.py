@@ -4,7 +4,7 @@ Designed for both the bounded AIS workflow and the scheduled maritime pipeline.
 Only official-source JSONL snapshots are screened; no paid service is required.
 """
 from __future__ import annotations
-import argparse, json
+import argparse, gzip, json
 from pathlib import Path
 from typing import Any, Mapping
 from datetime import datetime, timezone
@@ -48,27 +48,46 @@ def _source_summary(row: Mapping[str, Any]) -> dict[str, Any]:
     }
     return {k: v for k, v in result.items() if v not in (None, "")}
 
-def _compact_diff(diff: Mapping[str, Any]) -> dict[str, Any]:
+def _compact_diff(diff: Mapping[str, Any], max_items: int | None = 100) -> dict[str, Any]:
+    added = [_source_summary(x) for x in diff.get("added", []) if isinstance(x, Mapping)]
+    changed = [
+        {"previous": _source_summary(x["previous"]), "current": _source_summary(x["current"])}
+        for x in diff.get("changed", [])
+        if isinstance(x, Mapping) and isinstance(x.get("previous"), Mapping) and isinstance(x.get("current"), Mapping)
+    ]
+    removed = [_source_summary(x) for x in diff.get("removed", []) if isinstance(x, Mapping)]
+    def keep(rows):
+        return rows if max_items is None else rows[:max_items]
     return {
         "checked_at": diff.get("checked_at"), "trigger": diff.get("trigger"),
         "comparison_status": diff.get("comparison_status"),
         "baseline_sources": diff.get("baseline_sources", []),
         "comparison_scope": diff.get("comparison_scope"),
         "stale_or_missing_sources": diff.get("stale_or_missing_sources", {}),
-        "added_count": diff.get("added_count", 0),
-        "changed_count": diff.get("changed_count", 0),
-        "removed_count": diff.get("removed_count", 0),
-        "added": [_source_summary(x) for x in diff.get("added", []) if isinstance(x, Mapping)],
-        "changed": [
-            {"previous": _source_summary(x["previous"]), "current": _source_summary(x["current"])}
-            for x in diff.get("changed", [])
-            if isinstance(x, Mapping) and isinstance(x.get("previous"), Mapping) and isinstance(x.get("current"), Mapping)
-        ],
-        "removed": [_source_summary(x) for x in diff.get("removed", []) if isinstance(x, Mapping)],
+        "added_count": diff.get("added_count", len(added)),
+        "changed_count": diff.get("changed_count", len(changed)),
+        "removed_count": diff.get("removed_count", len(removed)),
+        "added": keep(added), "changed": keep(changed), "removed": keep(removed),
+        "sample_limit": max_items,
+        "truncated": max_items is not None and (len(added) > max_items or len(changed) > max_items or len(removed) > max_items),
         "human_review_required": bool(diff.get("human_review_required")),
         "notice": diff.get("notice"),
     }
 
+
+def _diff_summary(diff: Mapping[str, Any]) -> dict[str, Any]:
+    return {
+        "checked_at": diff.get("checked_at"),
+        "comparison_status": diff.get("comparison_status"),
+        "baseline_sources": diff.get("baseline_sources", []),
+        "stale_or_missing_sources": diff.get("stale_or_missing_sources", {}),
+        "added_count": diff.get("added_count", 0),
+        "changed_count": diff.get("changed_count", 0),
+        "removed_count": diff.get("removed_count", 0),
+        "human_review_required": bool(diff.get("human_review_required")),
+        "notice": diff.get("notice"),
+        "details_file": "sanctions_changes.full.json.gz",
+    }
 
 def _compact_screening(row: Mapping[str, Any]) -> dict[str, Any]:
     identity = row.get("vessel_identity") if isinstance(row.get("vessel_identity"), Mapping) else {}
@@ -310,6 +329,10 @@ def main() -> int:
     sanctions_for_screening = snapshot_rows
     args.diff_output.parent.mkdir(parents=True, exist_ok=True)
     args.diff_output.write_text(json.dumps(_compact_diff(diff), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    full_diff_path = args.diff_output.with_name(args.diff_output.stem + ".full.json.gz")
+    with gzip.open(full_diff_path, "wt", encoding="utf-8") as full_diff_file:
+        json.dump(_compact_diff(diff, max_items=None), full_diff_file, ensure_ascii=False, separators=(",", ":"))
+
 
     ais = _read_jsonl(args.ais_jsonl)
     # Persist vessel identifiers and observation provenance only. Raw positions
@@ -425,7 +448,7 @@ def main() -> int:
         "observed_vessel_registry_count": len(observed_registry),
         "observation_screenings": [_compact_screening(x) for x in observation_screenings],
         "sanctions_snapshot_status": {"fresh_sources": sorted(fresh_source_ids), "stale_or_missing_sources": stale_sources, "records_used_for_screening": len(sanctions_for_screening), "comparison_status": diff.get("comparison_status")},
-        "designation_changes": _compact_diff(diff),
+        "designation_change_summary": _diff_summary(diff),
         "dossier_alerts": compact_alerts,
         "unresolved_evidence": _unresolved_summary(dossiers["unresolved_evidence"]),
         "notice": dossiers["notice"],

@@ -57,7 +57,8 @@ preserved as an unassigned alert rather than attached to the nearest vessel.
 
 - `site/data/dossiers/IMO_<number>.json` or `MMSI_<number>.json` — compact source-linked dossier summaries
 - `site/data/intelligence_alerts.json` — compact alerts with evidence counts and source URLs
-- `site/data/sanctions_changes.json` — compact designation-change summaries
+- `site/data/sanctions_changes.json` — counts and a bounded sample of designation changes
+- `site/data/sanctions_changes.full.json.gz` — complete compact change archive for audit
 - `.darkfleet_state/sanctions_snapshot.jsonl.gz` — compressed comparison state; not published to Pages
 
 The bounded AIS workflow uploads only a non-position collection summary as a one-day artifact. Raw events, positions, dossiers and tracks are not uploaded; the repository is public, so workflow artifacts must be treated as public.

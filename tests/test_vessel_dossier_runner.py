@@ -1,4 +1,5 @@
 """Integration tests for the vessel dossier workflow runner."""
+import gzip
 import importlib.util
 import json
 import sys
@@ -70,6 +71,14 @@ class VesselDossierRunnerTests(unittest.TestCase):
             self.assertEqual(diff_doc["added_count"], 0)
             self.assertEqual(diff_doc["comparison_status"], "baseline_initialized_no_prior_snapshot")
             self.assertEqual(diff_doc["baseline_sources"], ["ofac_sdn"])
+            self.assertFalse(diff_doc["truncated"])
+            self.assertEqual(alert_doc["designation_change_summary"]["added_count"], 0)
+            self.assertNotIn("designation_changes", alert_doc)
+            full_diff_path = root / "changes.full.json.gz"
+            self.assertTrue(full_diff_path.exists())
+            with gzip.open(full_diff_path, "rt", encoding="utf-8") as full_file:
+                full_diff = json.load(full_file)
+            self.assertEqual(full_diff["added_count"], diff_doc["added_count"])
             self.assertTrue(alert_doc["baseline_initialized"])
             self.assertNotIn("exact_identifier_candidates", alert_doc["observation_screenings"][0])
             self.assertIn("explainable_alerts", dossier)
