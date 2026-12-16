@@ -70,12 +70,7 @@ jobs:
           }
       - name: Build automatic vessel screening, designation diffs and dossiers
         run: |
-          python scripts/build_vessel_dossiers.py \\
-            --events-jsonl data/processed/gfw_events.jsonl \\\n            --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json \\
-            --snapshot .darkfleet_state/sanctions_snapshot.jsonl \\
-            --output-dir site/data/dossiers \\
-            --alerts-output site/data/intelligence_alerts.json \\
-            --diff-output site/data/sanctions_changes.json
+          python scripts/build_vessel_dossiers.py --events-jsonl data/processed/gfw_events.jsonl --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json --snapshot .darkfleet_state/sanctions_snapshot.jsonl --output-dir site/data/dossiers --alerts-output site/data/intelligence_alerts.json --diff-output site/data/sanctions_changes.json
       - name: Archive full GFW research payloads
         uses: actions/upload-artifact@v4
         with:
