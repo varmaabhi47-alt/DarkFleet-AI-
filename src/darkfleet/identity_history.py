@@ -9,7 +9,7 @@ from datetime import datetime
 from typing import Any, Iterable, Mapping
 from .identity import is_valid_imo, normalize_imo
 
-TRACKED_FIELDS = ("name", "flag", "owner", "operator", "manager")
+TRACKED_FIELDS = ("name", "flag", "owner", "operator", "manager", "reported_owner_operator")
 
 def _timestamp(value: str) -> datetime:
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
