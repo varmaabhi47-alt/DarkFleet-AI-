@@ -41,9 +41,10 @@ remain visible; no missing ownership is fabricated.
 
 ## Explainable alerts and dossiers
 
-Each dossier includes identity basis, latest reported position, source-backed track,
-direct vessel sanctions candidates, associated-party candidates, reported identity
-history, relationship graph, provider events, satellite evidence and alerts.
+Each published dossier summary includes identity basis, direct vessel sanctions
+candidates, associated-party candidates, identity-history summary, relationship graph,
+source-linked event and satellite summaries, and explainable alerts. Raw event payloads,
+full position tracks and complete sanctions records are not embedded in public dossiers.
 
 AIS gaps, encounters, loitering, dark-rendezvous events, SAR/CFAR candidates and
 multi-signal correlations are separate explainable indicators. A multi-signal alert
@@ -53,14 +54,15 @@ preserved as an unassigned alert rather than attached to the nearest vessel.
 
 ## Output files
 
-- `site/data/dossiers/IMO_<number>.json` or `MMSI_<number>.json`
-- `site/data/intelligence_alerts.json`
-- `site/data/sanctions_changes.json`
-- `.darkfleet_state/sanctions_snapshot.jsonl` (comparison state; not published to Pages)
+- `site/data/dossiers/IMO_<number>.json` or `MMSI_<number>.json` — compact source-linked dossier summaries
+- `site/data/intelligence_alerts.json` — compact alerts with evidence counts and source URLs
+- `site/data/sanctions_changes.json` — compact designation-change summaries
+- `.darkfleet_state/sanctions_snapshot.jsonl.gz` — compressed comparison state; not published to Pages
 
 The bounded AIS workflow uploads only a non-position collection summary as a one-day artifact. Raw events, positions, dossiers and tracks are not uploaded; the repository is public, so workflow artifacts must be treated as public.
-The scheduled workflow publishes the current dossiers and alert summaries through
-the existing Pages deployment.
+The scheduled workflow publishes compact dossiers and alert summaries through the
+existing Pages deployment. Full GFW payloads and raw event/track data remain ephemeral
+on the runner and are not uploaded as workflow artifacts.
 
 ## Operational limitations
 
