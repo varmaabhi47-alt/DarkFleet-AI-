@@ -1,10 +1,6 @@
 name: Open Waters AIS bounded regional test
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/open-waters-ais-test.yml"
   workflow_dispatch:
     inputs:
       bbox:
@@ -20,7 +16,6 @@ on:
 permissions:
   contents: write
 
-# Serialize all workflows that update shared vessel and sanctions state.
 concurrency:
   group: darkfleet-intel-v8
   cancel-in-progress: false
@@ -80,7 +75,22 @@ jobs:
           git add -A -- .darkfleet_state/observed_vessels.jsonl .darkfleet_state/sanctions_snapshot.jsonl.gz
           if ! git diff --cached --quiet; then
             git commit -m "Update compressed sanctions snapshot and vessel registry"
-            git push origin HEAD:main
+            # Do not use a conflict strategy that can silently discard generated state.
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git merge --no-edit origin/main
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              echo "Push raced with another main update (attempt ${attempt}/3); retrying after fetch/merge."
+              sleep 2
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "Could not persist state after three safe push attempts."
+              exit 1
+            fi
           fi
       - name: Upload non-position collection summary
         if: always()
