@@ -53,14 +53,17 @@ preserved as an unassigned alert rather than attached to the nearest vessel.
 
 ## Output files
 
-- `site/data/dossiers/IMO_<number>.json` or `MMSI_<number>.json`
-- `site/data/intelligence_alerts.json`
-- `site/data/sanctions_changes.json`
-- `.darkfleet_state/sanctions_snapshot.jsonl` (comparison state; not published to Pages)
+- `site/data/dossiers/IMO_<number>.json` or `MMSI_<number>.json` — compact source-linked summaries, not raw event payloads or full tracks
+- `site/data/intelligence_alerts.json` — compact alert summaries with evidence counts and source links
+- `site/data/sanctions_changes.json` — compact designation-change summaries, not full source records
+- `.darkfleet_state/sanctions_snapshot.jsonl.gz` — compressed comparison state; not published to Pages
 
 The bounded AIS workflow uploads its private-run outputs as a one-day artifact.
-The scheduled workflow publishes the current dossiers and alert summaries through
-the existing Pages deployment.
+The scheduled workflow publishes compact dossiers and alert summaries through the
+existing Pages deployment. Raw GFW responses, full AIS event payloads and full vessel
+tracks remain ephemeral on the runner; they are not uploaded as workflow artifacts or
+committed to the public repository. Source URLs and compact evidence summaries remain
+available for human verification.
 
 ## Operational limitations
 
