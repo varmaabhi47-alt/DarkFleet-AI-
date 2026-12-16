@@ -62,8 +62,9 @@ async function renderVesselProfile(v){
  const dossierKeys=[];
  if(imoDigits.length===7)dossierKeys.push("IMO_"+imoDigits);
  if(mmsiDigits.length===9)dossierKeys.push("MMSI_"+mmsiDigits);
- profile.innerHTML+='<div class="profile-block" id="dossier-loading"><h3>DarkFleet investigation dossier</h3><div class="empty-state">Loading source-linked dossier summary…</div></div>';
  if(!dossierKeys.length)return;
+ const loadingHtml='<div class="profile-block" id="dossier-loading"><h3>DarkFleet investigation dossier</h3><div class="empty-state">Loading source-linked dossier summary…</div></div>';
+ profile.innerHTML+=loadingHtml;
  try{
   let dossier=null,loadedKey="";
   for(const key of dossierKeys){
@@ -72,7 +73,7 @@ async function renderVesselProfile(v){
   }
   if(profile.dataset.vesselKey!==requestKey)return;
   if(!dossier){
-   profile.innerHTML=profile.innerHTML.replace(/<div class="profile-block" id="dossier-loading">[\\s\\S]*?<\\/div>$/,'<div class="profile-block"><h3>DarkFleet investigation dossier</h3><div class="empty-state">No published dossier for this identifier in the latest run. The profile above remains based on the available report evidence.</div></div>');
+   profile.innerHTML=profile.innerHTML.replace(loadingHtml,'<div class="profile-block"><h3>DarkFleet investigation dossier</h3><div class="empty-state">No published dossier for this identifier in the latest run. The profile above remains based on the available report evidence.</div></div>');
    $("profile-state").textContent="Profile only · no dossier file";
    return;
   }
@@ -87,12 +88,12 @@ async function renderVesselProfile(v){
   const graphText=(graph.nodes||[]).length+" nodes · "+(graph.edges||[]).length+" reported relationships";
   const dossierHtml='<div class="profile-block"><h3>DarkFleet investigation dossier · '+esc(loadedKey)+'</h3><div class="profile-grid">'+field("Sanctions screening",sanctions.status||"Not screened")+field("Direct designation candidates",sanctions.exact_candidate_count??(sanctions.exact_identifier_candidates||[]).length)+field("Identity review candidates",sanctions.review_candidate_count??(sanctions.review_candidates||[]).length)+field("Associated-party candidates",(dossier.associated_party_sanctions_screening||[]).length)+field("Track observations",track.observation_count??0)+field("First observed",track.first_observed_at||"Not supplied")+field("Last observed",track.last_observed_at||"Not supplied")+field("Identity history",history.reported_changes_requiring_review??0)+"</div><div class="notice">This dossier is a compact source-linked summary. Full provider payloads and raw tracks are not embedded. Every match is a candidate requiring human review.</div></div><div class="profile-block"><h3>Direct vessel sanctions</h3>'+(exact||'<div class="empty-state">No direct vessel designation candidate in the supplied snapshot.</div>')+(review||'<div class="empty-state">No additional identity review candidates.</div>')+'</div><div class="profile-block"><h3>Associated-party sanctions screening</h3>'+(associated||'<div class="empty-state">No reported owner/operator sanctions candidates.</div>')+'</div><div class="profile-block"><h3>Identity and relationship review</h3>'+evidence("Reported relationship graph",graphText,null)+(conflicts||'<div class="empty-state">No MMSI/IMO identity conflict recorded.</div>')+'</div><div class="profile-block"><h3>Maritime event evidence</h3>'+(maritime||'<div class="empty-state">No linked maritime events in this dossier.</div>')+'</div><div class="profile-block"><h3>Satellite evidence</h3>'+(satellite||'<div class="empty-state">No linked satellite detection candidates.</div>')+'</div><div class="profile-block"><h3>Explainable alerts</h3>'+(alerts||'<div class="empty-state">No explainable alerts in this dossier. This is not a clearance.</div>')+'</div>';
   if(profile.dataset.vesselKey===requestKey){
-   profile.innerHTML=profile.innerHTML.replace(/<div class="profile-block" id="dossier-loading">[\\s\\S]*?<\\/div>$/,"")+dossierHtml;
+   profile.innerHTML=profile.innerHTML.replace(loadingHtml,dossierHtml);
    $("profile-state").textContent="Dossier loaded · human review";
   }
  }catch(error){
   if(profile.dataset.vesselKey===requestKey){
-   profile.innerHTML+='<div class="profile-block"><h3>DarkFleet investigation dossier</h3><div class="empty-state">Dossier could not be loaded: '+esc(error?.message||"Unknown error")+'</div></div>';
+   profile.innerHTML=profile.innerHTML.replace(loadingHtml,'<div class="profile-block"><h3>DarkFleet investigation dossier</h3><div class="empty-state">Dossier could not be loaded: '+esc(error?.message||"Unknown error")+'</div></div>');
    $("profile-state").textContent="Profile loaded · dossier unavailable";
   }
  }
