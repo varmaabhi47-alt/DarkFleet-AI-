@@ -148,7 +148,7 @@ def main() -> int:
         with args.snapshot.open("w", encoding="utf-8") as handle:
             for row in snapshot_rows:
                 handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
-    args.diff_output.parent.mkdir(parents=True, exist_ok=True)
+    sanctions_for_screening = snapshot_rows\n    args.diff_output.parent.mkdir(parents=True, exist_ok=True)
     args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ais = _read_jsonl(args.ais_jsonl)
@@ -226,17 +226,17 @@ def main() -> int:
 
     # Event-triggered screening: every newly supplied AIS position is checked
     # against the current official-source snapshot, not just a sampled subset.
-    matcher = SanctionsMatcher(sanctions)
+    matcher = SanctionsMatcher(sanctions_for_screening)
     designation_changed = bool(diff.get("added_count") or diff.get("changed_count") or diff.get("removed_count"))
     if designation_changed:
-        observation_screenings = [screen_observed_vessel(row, sanctions, matcher=matcher,
+        observation_screenings = [screen_observed_vessel(row, sanctions_for_screening, matcher=matcher,
             trigger="designation_snapshot_changed") for row in observed_registry]
     else:
-        observation_screenings = [screen_observed_vessel(row, sanctions, matcher=matcher)
+        observation_screenings = [screen_observed_vessel(row, sanctions_for_screening, matcher=matcher)
             for row in ais]
     dossiers = build_vessel_dossiers(track_observations=ais, maritime_events=events,
         observed_vessels=observed_registry,
-        sanctions_records=sanctions, identity_observations=identities,
+        sanctions_records=sanctions_for_screening, identity_observations=identities,
         satellite_detections=satellite)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -250,7 +250,7 @@ def main() -> int:
         "observation_screening_count": len(observation_screenings),
         "designation_change_triggered_rescreen": designation_changed,
         "observed_vessel_registry_count": len(observed_registry),
-        "observation_screenings": observation_screenings,
+        "observation_screenings": observation_screenings,\n        "sanctions_snapshot_status": {"fresh_sources": sorted(fresh_source_ids), "stale_or_missing_sources": stale_sources, "records_used_for_screening": len(sanctions_for_screening), "comparison_status": diff.get("comparison_status")},
         "designation_changes": diff,
         "dossier_alerts": dossiers["alerts"],
         "unresolved_evidence": dossiers["unresolved_evidence"],
@@ -259,7 +259,7 @@ def main() -> int:
     args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = {
         "status": "success",
-        "sanctions_records": len(sanctions),
+        "sanctions_records": len(sanctions_for_screening),\n        "fresh_sanctions_records": len(fresh_records),
         "fresh_sanctions_sources": sorted(fresh_source_ids),
         "stale_or_missing_sanctions_sources": stale_sources,
         "designation_comparison_status": diff.get("comparison_status", "unknown"),
