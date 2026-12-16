@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse, json
 from pathlib import Path
 from typing import Any
+from datetime import datetime, timezone
 from darkfleet.event_intelligence import (
     _read_jsonl, build_vessel_dossiers, compare_designation_snapshots,
     screen_observed_vessel,
