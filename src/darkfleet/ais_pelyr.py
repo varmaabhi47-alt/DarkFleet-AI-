@@ -223,7 +223,9 @@ async def collect(
                 kind = frame.get("type")
                 if kind == "subscribed":
                     confirmation = frame
-                    errors.extend(str(x)[:250] for x in frame.get("notes", []))
+                    notes = frame.get("notes")
+                    if isinstance(notes, list):
+                        errors.extend(str(x)[:250] for x in notes)
                 elif kind == "error":
                     counts["provider_errors"] += 1
                     errors.append(f"{frame.get('code', 'provider_error')}: {str(frame.get('message', ''))[:200]}")
