@@ -243,8 +243,7 @@ def main() -> int:
     for dossier in dossiers["dossiers"]:
         key = dossier["vessel_key"].replace(":", "_")
         (args.output_dir / f"{key}.json").write_text(
-            json.dumps(dossier, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
+            json.dumps(dossier, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     args.alerts_output.parent.mkdir(parents=True, exist_ok=True)
     alert_doc = {
         "generated_at": dossiers["generated_at"],
@@ -257,8 +256,7 @@ def main() -> int:
         "unresolved_evidence": dossiers["unresolved_evidence"],
         "notice": dossiers["notice"],
     }
-    args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
+    args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = {
         "status": "success",
         "sanctions_records": len(sanctions),
