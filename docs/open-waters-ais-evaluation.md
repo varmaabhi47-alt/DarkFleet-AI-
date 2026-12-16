@@ -17,10 +17,11 @@ The bounding box must be supplied explicitly. Anonymous subscriptions are capped
 per address. The collector only uses an area subscription and caps each run at 180 seconds
 and 5,000 events. It does not create a permanent service or run continuously.
 
-A manual GitHub Actions workflow, `.github/workflows/open-waters-ais-test.yml`, is
-provided for a bounded test after this branch is merged. It has no schedule, no secrets,
-no paid services and does not commit raw vessel positions to the repository. The output
-is retained as a short-lived Actions artifact for inspection.
+A GitHub Actions workflow, `.github/workflows/open-waters-ais-test.yml`, supports a
+bounded manual test and a workflow-file push test. It has no schedule, no secrets, no
+paid services and does not commit raw vessel positions to the repository. Raw test
+evidence is retained as a short-lived Actions artifact; only the identifier registry and
+compressed sanctions snapshot are persisted in the repository.
 
 ## Data-quality rules
 
@@ -42,20 +43,30 @@ is retained as a short-lived Actions artifact for inspection.
 
 ## Operational status
 
-The collector is code-complete for a bounded connection attempt, but it is **not yet
-verified against a live provider session**. The manual workflow must be run and its
-welcome limits, event counts, timestamps, station provenance, and error frames reviewed
-before the source can be marked operational. GitHub Actions is not a persistent
-WebSocket host and this workflow is not continuous vessel tracking.
+The collector has passed one bounded live-provider test in the configured regional
+area. Workflow run `49726739294` (60-second collection) received 1,460 normalized AIS
+position observations across 10 MMSIs, ingested 86,176 sanctions records from the four
+configured official feeds, screened 744 known vessel identifiers, and generated 693
+dossiers. The run reported zero provider errors and successfully persisted the
+compressed sanctions snapshot and identifier registry. The evidence artifact is retained
+in that Actions run.
+
+This verifies a short regional connection and downstream batch screening path only. It
+does not establish global coverage, continuous tracking, representative reception,
+independent source diversity, or production reliability. The 693 dossiers are the known
+identifier registry screened, not vessels observed in that 60-second sample. Zero alerts
+in this sample is not evidence that the vessels are safe. GitHub Actions is not a
+persistent WebSocket host, and the workflow is not continuous vessel tracking.
 
 ## Next integration gates
 
-1. Run the bounded test in one explicitly chosen area.
-2. Confirm actual reception coverage, latency, source/station diversity and event volume.
-3. Feed only validated normalized positions into the existing AIS processor and SQLite
-   store; keep raw events and rejected records auditable.
-4. Connect the result to sanctions and vessel-identity screening only after the feed
-   passes the test. Direct vessel designations remain separate from owner/company matches.
-5. Evaluate an always-on architecture only if it can remain within the strict zero-cost
-   and applicable data-use terms. No current free-tier claim establishes unlimited
-   worldwide, continuous coverage.
+1. Repeat bounded tests in explicitly chosen areas and at different times; quantify
+   reception coverage, measured latency, station/source diversity and event volume.
+2. Validate normalized observations against raw provider events and rejected records.
+3. Evaluate whether the bounded data can be safely integrated into the existing AIS
+   processor and SQLite store without treating a sample as continuous track history.
+4. Keep sanctions and identity screening provenance explicit. Direct vessel designations
+   remain separate from owner/company matches.
+5. Evaluate any always-on architecture only if it remains within strict zero-cost and
+   applicable data-use terms. No current free-tier claim establishes unlimited worldwide
+   or continuous coverage.
