@@ -9,7 +9,7 @@ The deterministic engine is in `src/darkfleet/event_intelligence.py`; the runner
   position against the four official sanctions snapshots retrieved during that run.
   It writes one screening result per position and builds dossiers for vessels with
   a valid IMO or nine-digit MMSI.
-- **Observed-vessel registry:** every accepted AIS observation updates a persistent, identifier-only registry (IMO/MMSI, reported name/call sign, first/last observed timestamps and source provenance). Raw positions remain in short-lived workflow artifacts rather than being committed to the public repository.\n- **Designation changed:** the scheduled daily pipeline compares fresh official
+- **Observed-vessel registry:** every accepted AIS observation updates a persistent, identifier-only registry (IMO/MMSI, reported name/call sign, first/last observed timestamps and source provenance). Raw positions remain in short-lived workflow artifacts rather than being committed to the public repository.\n- **Designation changed:** a lightweight sanctions-only workflow polls the four official lists every six hours and re-screens the persistent vessel registry when it detects additions, amendments or removals. It publishes sanctions-refresh dossiers separately so it does not overwrite the fuller daily event dossiers. The daily pipeline also compares fresh official
   sanctions snapshots with the previous source snapshot. Added, amended and removed
   records are recorded. Only sources retrieved within 36 hours are compared; missing
   or stale sources are carried forward and are never treated as mass removals.
