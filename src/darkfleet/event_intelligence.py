@@ -317,7 +317,7 @@ def build_vessel_dossiers(
         graph_inputs = []
         for row in vessel["identity_observations"]:
             observed = row.get("observed_at") or row.get("retrieved_at")
-            for relation in ("owner", "operator", "manager", "reported_owner_operator"):
+            for relation in ("owner", "operator", "manager", "reported_owner_operator", "previous_reported_owner_operator"):
                 party_name = row.get(relation)
                 if party_name and observed and row.get("source_id") and row.get("source_url"):
                     graph_inputs.append({"vessel_imo": imo, "relationship_type": relation,
