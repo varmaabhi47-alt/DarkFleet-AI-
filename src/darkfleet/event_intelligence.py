@@ -147,10 +147,13 @@ def _sanctions_match(identity: Mapping[str, Any], matcher: SanctionsMatcher | No
 def screen_observed_vessel(
     observation: Mapping[str, Any],
     sanctions_records: Iterable[Mapping[str, Any]],
+    *,
+    matcher: SanctionsMatcher | None = None,
+    trigger: str = "vessel_observed",
 ) -> dict[str, Any]:
     """Screen one newly observed vessel immediately against the supplied snapshot."""
     identity = _identity(observation)
-    matcher = SanctionsMatcher(sanctions_records)
+    matcher = matcher or SanctionsMatcher(sanctions_records)
     matches = _sanctions_match(identity, matcher)
     exact = [m for m in matches if m.get("match_tier") == "exact"]
     review = [m for m in matches if m.get("match_tier") in {"review", "fuzzy"}]
