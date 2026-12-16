@@ -71,7 +71,7 @@ class VesselDossierRunnerTests(unittest.TestCase):
             # Change an existing designation while no new AIS positions arrive.
             record["designation"] = {"reference": "SDN-1", "remarks": "Updated designation"}
             (sanctions_dir / "ofac_sdn.jsonl").write_text(
-                json.dumps(record) + "\\n", encoding="utf-8")
+                json.dumps(record) + chr(10), encoding="utf-8")
             ais_path.write_text("", encoding="utf-8")
             try:
                 sys.argv = ["build_vessel_dossiers.py",
