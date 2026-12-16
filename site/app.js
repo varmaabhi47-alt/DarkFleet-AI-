@@ -65,14 +65,14 @@ function renderDossierSummary(dossier, dossierPath){
  const associated=Array.isArray(dossier.associated_party_sanctions_screening)?dossier.associated_party_sanctions_screening:[];
  const associatedHtml=associated.map(x=>evidence(
    "Associated-party candidate",
-   [x.reported_party_name,x.relationship_type,x.sanctions_subject_name,x.match_type,x.similarity_score!=null?"Similarity "+x.similarity_score:null]
+   [x.reported_party_name,x.relationship_type,x.sanctions_subject_name||x.authority_subject_name,x.match_type,(x.similarity_score??x.name_similarity)!=null?"Similarity "+(x.similarity_score??x.name_similarity):null]
      .filter(Boolean).join(" · "),
    x.source_url||x.sanctions_source_url
  )).join("");
  const conflicts=Array.isArray(dossier.identity_conflicts)?dossier.identity_conflicts:[];
  const conflictHtml=conflicts.map(x=>evidence(
    "Identity conflict · review",
-   [x.conflict_type,x.mmsi,x.imo_numbers?.join(", "),x.explanation].filter(Boolean).join(" · "),
+   [x.conflict_type||x.alert_type,x.mmsi,(x.imo_numbers||x.conflicting_imos)?.join(", "),x.explanation].filter(Boolean).join(" · "),
    x.source_url
  )).join("");
  const events=Array.isArray(dossier.maritime_events)?dossier.maritime_events:[];
@@ -84,13 +84,13 @@ function renderDossierSummary(dossier, dossierPath){
  const satellite=Array.isArray(dossier.satellite_evidence)?dossier.satellite_evidence:[];
  const satelliteHtml=satellite.map(x=>evidence(
    "Satellite evidence",
-   [x.detection_type||x.type,x.acquired_at||x.timestamp,x.match_status,x.confidence!=null?"Confidence "+x.confidence:null].filter(Boolean).join(" · "),
+   [x.detection_type||x.type||("Candidate "+(x.candidate_id||"")),x.acquired_at||x.acquisition_time||x.timestamp,x.match_status||x.detection_status,x.confidence!=null?"Confidence "+x.confidence:null].filter(Boolean).join(" · "),
    x.source_url
  )).join("");
  const alerts=Array.isArray(dossier.explainable_alerts)?dossier.explainable_alerts:[];
  const alertHtml=alerts.map(x=>evidence(
    (x.severity||"Review")+" · "+(x.alert_type||"Alert"),
-   [x.explanation,x.signals_present?.length?"Signals: "+x.signals_present.join(", "):null].filter(Boolean).join(" · "),
+   [x.explanation,x.evidence_count!=null?x.evidence_count+" evidence items":null,x.signals_present?.length?"Signals: "+x.signals_present.join(", "):null].filter(Boolean).join(" · "),
    (x.evidence_sources||[])[0]
  )).join("");
  const limitations=Array.isArray(dossier.limitations)?dossier.limitations:[];

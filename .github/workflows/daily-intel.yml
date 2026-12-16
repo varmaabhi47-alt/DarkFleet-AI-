@@ -72,6 +72,8 @@ jobs:
             export DARKFLEET_PIPELINE_ABORT_REASON="Daily pipeline exited or exceeded its 8-minute budget (exit code ${code}). Unfinished sources are marked not completed."
             python scripts/write_degraded_report.py
           }
+      - name: Compact dashboard report for mobile delivery
+        run: python scripts/compact_dashboard_report.py --input site/data/latest_report.json --output site/data/latest_report.json
       - name: Restore compressed sanctions snapshot
         run: |
           mkdir -p .darkfleet_state
