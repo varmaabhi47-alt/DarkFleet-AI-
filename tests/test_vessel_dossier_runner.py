@@ -66,6 +66,11 @@ class VesselDossierRunnerTests(unittest.TestCase):
             self.assertEqual(alert_doc["observed_vessel_registry_count"], 1)
             self.assertTrue((root / "state" / "observed.jsonl").exists())
             self.assertEqual(diff_doc["added_count"], 1)
+            self.assertEqual(diff_doc["added"][0]["subject_name"], "TEST SHIP")
+            self.assertNotIn("subject", diff_doc["added"][0])
+            self.assertNotIn("exact_identifier_candidates", alert_doc["observation_screenings"][0])
+            self.assertIn("explainable_alerts", dossier)
+            self.assertNotIn("track", dossier)
             self.assertTrue(snapshot.exists())
 
             # Change an existing designation while no new AIS positions arrive.
