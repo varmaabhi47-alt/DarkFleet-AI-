@@ -1,0 +1,326 @@
+"""Event-driven vessel screening and explainable investigation dossier assembly.
+
+This module is deterministic: it never treats an owner-name resemblance, an AIS
+gap, an encounter, or a satellite catalogue overlap as proof of identity or
+wrongdoing. Every alert carries its evidence and source limitations.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable, Mapping
+
+from .ais import detect_ais_track_anomalies
+from .identity import is_valid_imo, normalize_imo
+from .identity_graph import build_relationship_graph
+from .identity_history import build_vessel_history
+from .identity_resolution import SanctionsMatcher
+
+
+VESSEL_EVENTS = {
+    "ais_gap": "AIS reporting-gap event",
+    "gap": "AIS reporting-gap event",
+    "encounter": "vessel encounter event",
+    "loitering": "loitering event",
+    "dark_rendezvous": "dark-rendezvous candidate event",
+}
+NON_PROOF = (
+    "Research indicator only. This is not proof of sanctions evasion, AIS disabling, "
+    "beneficial ownership, a physical vessel detection, or wrongdoing. Verify primary "
+    "authority records, source coverage, identity and operational context."
+)
+
+
+def _time(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo is not None and parsed.utcoffset() is not None else None
+
+
+def _identity(item: Mapping[str, Any]) -> dict[str, Any]:
+    vessel = item.get("vessel") if isinstance(item.get("vessel"), Mapping) else {}
+    pos = item.get("position") if isinstance(item.get("position"), Mapping) else {}
+    return {
+        "imo": item.get("imo") or item.get("vessel_imo") or vessel.get("imo") or vessel.get("IMO"),
+        "mmsi": item.get("mmsi") or item.get("ssvid") or item.get("vessel_mmsi") or vessel.get("ssvid") or vessel.get("mmsi"),
+        "name": item.get("name") or item.get("ship_name") or item.get("shipName") or vessel.get("name") or vessel.get("shipName"),
+        "callsign": item.get("callsign") or item.get("call_sign") or vessel.get("callsign") or vessel.get("callSign"),
+        "flag": item.get("flag") or item.get("flag_code") or vessel.get("flag"),
+        "gfw_vessel_id": item.get("vessel_id") or item.get("vesselId") or vessel.get("id"),
+        "latitude": item.get("latitude", pos.get("lat")),
+        "longitude": item.get("longitude", pos.get("lon")),
+    }
+
+
+def _key(identity: Mapping[str, Any]) -> str | None:
+    imo = normalize_imo(str(identity.get("imo") or ""))
+    if imo and is_valid_imo(imo):
+        return f"IMO:{imo}"
+    mmsi = str(identity.get("mmsi") or "").strip()
+    if len(mmsi) == 9 and mmsi.isdigit() and mmsi != "000000000":
+        return f"MMSI:{mmsi}"
+    return None
+
+
+def _read_jsonl(path: str | Path | None) -> list[dict[str, Any]]:
+    if not path or not Path(path).exists():
+        return []
+    rows = []
+    for line_no, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        item = json.loads(line)
+        if not isinstance(item, dict):
+            raise ValueError(f"{path}:{line_no}: expected JSON object")
+        rows.append(item)
+    return rows
+
+
+def _sanctions_match(identity: Mapping[str, Any], matcher: SanctionsMatcher | None) -> list[dict[str, Any]]:
+    if matcher is None:
+        return []
+    query = {k: identity.get(k) for k in ("imo", "mmsi", "name", "callsign", "flag") if identity.get(k)}
+    if not query:
+        return []
+    return matcher.match(query)
+
+
+def screen_observed_vessel(
+    observation: Mapping[str, Any],
+    sanctions_records: Iterable[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Screen one newly observed vessel immediately against the supplied snapshot."""
+    identity = _identity(observation)
+    matcher = SanctionsMatcher(sanctions_records)
+    matches = _sanctions_match(identity, matcher)
+    exact = [m for m in matches if m.get("match_tier") == "exact"]
+    review = [m for m in matches if m.get("match_tier") in {"review", "fuzzy"}]
+    return {
+        "screened_at": datetime.now(timezone.utc).isoformat(),
+        "trigger": "vessel_observed",
+        "vessel_identity": identity,
+        "screening_status": "exact_identifier_candidate" if exact else "review_candidate" if review else "no_match_in_supplied_snapshot",
+        "exact_identifier_candidates": exact,
+        "review_candidates": review,
+        "sanctions_records_indexed": len(matcher.records),
+        "non_vessel_records_excluded": matcher.excluded_non_vessel_records,
+        "human_review_required": bool(matches),
+        "notice": NON_PROOF,
+    }
+
+
+def compare_designation_snapshots(
+    previous: Iterable[Mapping[str, Any]],
+    current: Iterable[Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Identify added, amended and removed source records between snapshots."""
+    def index(rows: Iterable[Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
+        result = {}
+        for row in rows:
+            subject = row.get("subject") if isinstance(row.get("subject"), Mapping) else {}
+            designation = row.get("designation") if isinstance(row.get("designation"), Mapping) else {}
+            stable = (row.get("source_id"), designation.get("reference") or subject.get("imo")
+                      or subject.get("mmsi") or (subject.get("name"), subject.get("authority_subject_type")))
+            key = json.dumps(stable, sort_keys=True, ensure_ascii=False, default=str)
+            result[key] = dict(row)
+        return result
+    old, new = index(previous), index(current)
+    added = [new[k] for k in sorted(new.keys() - old.keys())]
+    removed = [old[k] for k in sorted(old.keys() - new.keys())]
+    changed = []
+    for key in sorted(old.keys() & new.keys()):
+        old_hash = hashlib.sha256(json.dumps(old[key], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+        new_hash = hashlib.sha256(json.dumps(new[key], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+        if old_hash != new_hash:
+            changed.append({"previous": old[key], "current": new[key]})
+    return {
+        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "trigger": "sanctions_designation_snapshot_changed",
+        "added_count": len(added), "changed_count": len(changed), "removed_count": len(removed),
+        "added": added, "changed": changed, "removed": removed,
+        "human_review_required": bool(added or changed or removed),
+        "notice": "Snapshot differences are source-record changes, not automatic legal conclusions. Confirm the issuing authority and effective legal instrument.",
+    }
+
+
+def build_explainable_alerts(
+    *,
+    track: Iterable[Mapping[str, Any]] = (),
+    maritime_events: Iterable[Mapping[str, Any]] = (),
+    satellite_detections: Iterable[Mapping[str, Any]] = (),
+    gap_hours: float = 6.0,
+) -> list[dict[str, Any]]:
+    alerts: list[dict[str, Any]] = []
+    track_rows = [dict(row) for row in track]
+    for anomaly in detect_ais_track_anomalies(track_rows, gap_hours=gap_hours)["anomalies"]:
+        alerts.append({
+            "alert_type": anomaly["anomaly_type"],
+            "severity": "review",
+            "explanation": "Two source-reported positions are separated by a long reporting interval." if anomaly["anomaly_type"] == "ais_reporting_gap" else "The reported transition implies a speed above the configured screening threshold.",
+            "evidence": anomaly,
+            "alternative_explanations": ["receiver coverage limitations", "feed delay", "equipment or transmission fault", "legitimate operational context"],
+            "human_review_required": True,
+        })
+    for event in maritime_events:
+        if not isinstance(event, Mapping):
+            continue
+        event_type = str(event.get("record_type") or event.get("event_type") or "").casefold()
+        if event_type not in VESSEL_EVENTS:
+            continue
+        identity = _identity(event)
+        alerts.append({
+            "alert_type": event_type,
+            "severity": "review",
+            "explanation": VESSEL_EVENTS[event_type] + "; provider classification is retained without independent inference.",
+            "vessel_identity": identity,
+            "event_id": event.get("id") or event.get("event_id"),
+            "event_start": event.get("start") or event.get("event_start"),
+            "event_end": event.get("end") or event.get("event_end"),
+            "source_id": event.get("source_id") or "global_fishing_watch",
+            "source_url": event.get("source_url") or "https://globalfishingwatch.org/",
+            "retrieved_at": event.get("retrieved_at"),
+            "raw_event": dict(event),
+            "human_review_required": True,
+        })
+    for detection in satellite_detections:
+        if not isinstance(detection, Mapping):
+            continue
+        alerts.append({
+            "alert_type": "satellite_detection_candidate",
+            "severity": "review",
+            "explanation": "Satellite detector or analyst supplied a candidate; it is not a vessel identification until independently validated.",
+            "evidence": dict(detection),
+            "human_review_required": True,
+        })
+    alerts.sort(key=lambda a: (str(a.get("event_start") or ""), a["alert_type"]))
+    return alerts
+
+
+def build_vessel_dossiers(
+    *,
+    track_observations: Iterable[Mapping[str, Any]] = (),
+    maritime_events: Iterable[Mapping[str, Any]] = (),
+    sanctions_records: Iterable[Mapping[str, Any]] = (),
+    identity_observations: Iterable[Mapping[str, Any]] = (),
+    satellite_detections: Iterable[Mapping[str, Any]] = (),
+) -> dict[str, Any]:
+    """Build one complete evidence dossier per strongly identified vessel."""
+    tracks = [dict(x) for x in track_observations if isinstance(x, Mapping)]
+    events = [dict(x) for x in maritime_events if isinstance(x, Mapping)]
+    identities = [dict(x) for x in identity_observations if isinstance(x, Mapping)]
+    satellites = [dict(x) for x in satellite_detections if isinstance(x, Mapping)]
+    sanctions = [dict(x) for x in sanctions_records if isinstance(x, Mapping)]
+    matcher = SanctionsMatcher(sanctions) if sanctions else None
+
+    grouped: dict[str, dict[str, Any]] = {}
+    unresolved = []
+    for source_kind, rows in (("ais", tracks), ("maritime_event", events), ("identity", identities)):
+        for row in rows:
+            identity = _identity(row)
+            key = _key(identity)
+            if not key:
+                unresolved.append({"source_kind": source_kind, "record": row,
+                                   "reason": "no_valid_imo_or_mmsi; not merged by name alone"})
+                continue
+            vessel = grouped.setdefault(key, {"key": key, "identity": identity,
+                "track": [], "events": [], "identity_observations": [], "satellite_evidence": []})
+            for field, value in identity.items():
+                if value not in (None, "") and vessel["identity"].get(field) in (None, ""):
+                    vessel["identity"][field] = value
+            vessel[{"ais": "track", "maritime_event": "events", "identity": "identity_observations"}[source_kind]].append(row)
+
+    for detection in satellites:
+        # Satellite candidates are linked only by an explicit supplied IMO/MMSI.
+        key = _key(_identity(detection))
+        if key and key in grouped:
+            grouped[key]["satellite_evidence"].append(detection)
+        else:
+            unresolved.append({"source_kind": "satellite_candidate", "record": detection,
+                               "reason": "no strong explicit IMO/MMSI link; retained unassigned"})
+
+    dossiers = []
+    all_alerts = []
+    for key in sorted(grouped):
+        vessel = grouped[key]
+        identity = vessel["identity"]
+        track = sorted(vessel["track"], key=lambda x: str(x.get("timestamp", "")))
+        matches = _sanctions_match(identity, matcher)
+        exact = [m for m in matches if m.get("match_tier") == "exact"]
+        review = [m for m in matches if m.get("match_tier") in {"review", "fuzzy"}]
+        imo = normalize_imo(str(identity.get("imo") or ""))
+        history = build_vessel_history(vessel["identity_observations"]) if imo and is_valid_imo(imo) else {
+            "vessels": [], "rejected_observations": vessel["identity_observations"],
+            "summary": {"vessels_with_valid_imo": 0, "accepted_observations": 0,
+                        "rejected_observations": len(vessel["identity_observations"]),
+                        "reported_changes_requiring_review": 0},
+            "notice": "History requires source-backed observations anchored to a valid IMO.",
+        }
+        graph_inputs = []
+        for row in vessel["identity_observations"]:
+            observed = row.get("observed_at") or row.get("retrieved_at")
+            for relation in ("owner", "operator", "manager"):
+                party_name = row.get(relation)
+                if party_name and observed and row.get("source_id") and row.get("source_url"):
+                    graph_inputs.append({"vessel_imo": imo, "relationship_type": relation,
+                        "party": {"name": party_name}, "observed_at": observed,
+                        "source_id": row["source_id"], "source_url": row["source_url"],
+                        "source_record_id": row.get("source_record_id")})
+        graph = build_relationship_graph(graph_inputs) if graph_inputs else {
+            "nodes": [], "edges": [], "unresolved_name_only_parties": [],
+            "rejected_observations": [], "summary": {"node_count": 0, "edge_count": 0,
+            "unresolved_party_observations": 0, "rejected_observations": 0},
+            "notice": "No source-backed owner/operator relationship observations supplied."
+        }
+        alerts = build_explainable_alerts(track=track, maritime_events=vessel["events"],
+            satellite_detections=vessel["satellite_evidence"])
+        all_alerts.extend(alerts)
+        latest = track[-1] if track else None
+        dossiers.append({
+            "schema_version": "1.0",
+            "vessel_key": key,
+            "identity": identity,
+            "identity_basis": "valid_imo" if key.startswith("IMO:") else "mmsi_only_secondary_identifier",
+            "latest_reported_position": ({
+                "latitude": latest.get("latitude"), "longitude": latest.get("longitude"),
+                "position_timestamp": latest.get("timestamp"), "received_at": latest.get("received_at"),
+                "source_id": latest.get("source_id"), "source_url": latest.get("source_url")
+            } if latest else None),
+            "track_summary": {"observation_count": len(track),
+                "first_observed_at": track[0].get("timestamp") if track else None,
+                "last_observed_at": latest.get("timestamp") if latest else None,
+                "observations": track},
+            "sanctions_screening": {
+                "status": "exact_identifier_candidate" if exact else "review_candidate" if review else "no_match_in_supplied_snapshot",
+                "exact_identifier_candidates": exact, "review_candidates": review,
+                "snapshot_record_count": len(sanctions),
+                "human_review_required": bool(matches),
+            },
+            "identity_history": history,
+            "owner_operator_company_graph": graph,
+            "maritime_events": vessel["events"],
+            "satellite_evidence": vessel["satellite_evidence"],
+            "explainable_alerts": alerts,
+            "human_review_required": bool(matches or alerts or history["summary"]["reported_changes_requiring_review"]),
+            "limitations": [NON_PROOF,
+                "No match means no match in the supplied sanctions snapshot, not a clearance.",
+                "MMSI-only grouping is provisional and does not override a conflicting valid IMO.",
+                "Name-only parties remain unmerged candidates; reported owner/operator is not verified beneficial ownership.",
+                "Satellite evidence is assigned only when an explicit valid IMO or MMSI link is supplied."],
+        })
+    return {
+        "schema_version": "1.0",
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "dossier_count": len(dossiers),
+        "dossiers": dossiers,
+        "unresolved_evidence": unresolved,
+        "alert_count": len(all_alerts),
+        "alerts": all_alerts,
+        "sanctions_snapshot_record_count": len(sanctions),
+        "notice": NON_PROOF,
+    }
