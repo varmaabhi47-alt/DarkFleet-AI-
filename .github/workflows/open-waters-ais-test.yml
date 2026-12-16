@@ -40,6 +40,7 @@ jobs:
             --duration-seconds "$AIS_DURATION" \
             --max-events 5000 \
             --output data/processed/open_waters_ais_sample.jsonl \
+            --normalized-output data/processed/open_waters_ais_positions.jsonl \
             --status-output data/processed/open_waters_ais_status.json
       - name: Upload private-run evidence artifact
         if: always()
@@ -48,6 +49,7 @@ jobs:
           name: darkfleet-open-waters-ais-test-${{ github.run_id }}
           path: |
             data/processed/open_waters_ais_sample.jsonl
+            data/processed/open_waters_ais_positions.jsonl
             data/processed/open_waters_ais_status.json
           if-no-files-found: warn
           retention-days: 1
