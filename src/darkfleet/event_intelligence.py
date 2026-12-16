@@ -104,7 +104,7 @@ def _screen_related_parties(identity_observations: Iterable[Mapping[str, Any]],
             for record in records:
                 subject = record.get("subject") if isinstance(record.get("subject"), Mapping) else {}
                 authority_type = str(subject.get("authority_subject_type") or "").casefold()
-                if authority_type in {"ship", "vessel"}:
+                if authority_type not in {"individual", "person", "entity", "group", "organisation", "organization", "legal entity"}:
                     continue
                 names = [subject.get("name")]
                 aliases = subject.get("aliases", [])
