@@ -33,9 +33,28 @@ function sourceRows(target,sources){
 }
 function eventTitle(e){return e.record_type==="sar_unmatched_grid_cell"?"SAR aggregate cell":String(e.record_type||"Event").replaceAll("_"," ")}
 function openDetail(title,fields,links=[]){$("detail-content").innerHTML="<h2>"+esc(title)+"</h2><div class='detail-grid'>"+fields.map(([k,v])=>"<div class='detail-field'><small>"+esc(k)+"</small><b>"+esc(v??"Unavailable")+"</b></div>").join("")+"</div>"+(links.length?"<h3>Evidence & provenance</h3>"+links.map(x=>"<div class='evidence'><a class='link' href='"+esc(x)+"' target='_blank' rel='noopener'>"+esc(x)+" ↗</a></div>").join(""):"<div class='evidence'>No source URL was supplied for this record.</div>");$("detail").classList.add("open")}
-function eventFields(e){const p=e.position||{};return [["Record type",e.record_type],["Event ID",e.id],["Vessel name",e.vessel?.name],["IMO",e.vessel?.imo],["MMSI",e.vessel?.ssvid||e.vessel?.mmsi],["Flag",e.vessel?.flag],["Start",e.start],["End",e.end],["Latitude",e.lat??p.lat],["Longitude",e.lon??p.lon],["Region",e.query_region],["Detections (aggregate)",e.detections],["Retrieved at",e.retrieved_at]]}
+function maritimeEventFields(e){
+ const p=e.position||{},g=e.gap||{},off=g.offPosition||{},on=g.onPosition||{},dist=e.distances||{};
+ const regions=Object.entries(e.regions||{}).filter(([k,v])=>Array.isArray(v)&&v.length).map(([k,v])=>k+": "+v.join(", ")).join("; ");
+ return [
+  ["Record type",e.record_type],["Event ID",e.id],["Vessel name",e.vessel?.name],
+  ["IMO",e.vessel?.imo],["MMSI",e.vessel?.ssvid||e.vessel?.mmsi],["Flag",e.vessel?.flag],
+  ["Start",e.start],["End",e.end],["Latitude",e.lat??p.lat],["Longitude",e.lon??p.lon],
+  ["Region",e.query_region],["Marine-area context",regions||null],
+  ["Gap start position",off.lat!=null?String(off.lat)+", "+String(off.lon):null],
+  ["Gap end position",on.lat!=null?String(on.lat)+", "+String(on.lon):null],
+  ["Gap distance (km)",g.distanceKm],["Gap duration (hours)",g.durationHours],
+  ["Implied speed (knots)",g.impliedSpeedKnots],
+  ["Provider intentional-disabling indicator",g.intentionalDisabling],
+  ["Start distance from shore (km)",dist.startDistanceFromShoreKm],
+  ["End distance from shore (km)",dist.endDistanceFromShoreKm],
+  ["Start distance from port (km)",dist.startDistanceFromPortKm],
+  ["End distance from port (km)",dist.endDistanceFromPortKm],
+  ["Detections (aggregate)",e.detections],["Retrieved at",e.retrieved_at]
+ ];
+}
 function eventCard(e){const p=e.position||{};const loc=validPoint(e.lat??p.lat,e.lon??p.lon)?Number(e.lat??p.lat).toFixed(2)+", "+Number(e.lon??p.lon).toFixed(2):"Coordinates unavailable";return '<article class="event-card"><div class="event-top"><span class="event-type">'+esc(eventTitle(e))+'</span><span class="tag">'+esc(e.query_region||"GFW")+'</span></div><div class="event-title">'+esc(e.vessel?.name|| (e.record_type==="sar_unmatched_grid_cell"?"Unmatched SAR grid cell":"Vessel identity unavailable"))+'</div><div class="event-meta">'+esc(e.start||e.date||"Date unavailable")+" · "+esc(loc)+'</div><button class="btn secondary" data-event="'+esc(e.id||"")+'">Inspect record</button></article>'}
-function renderEvents(){const q=$("event-search").value.toLowerCase(),t=$("event-type").value;const rows=(report.events||[]).filter(e=>{const hay=JSON.stringify(e).toLowerCase();return hay.includes(q)&&(!t||e.record_type===t)});$("event-count").textContent=num(rows.length)+" records";$("event-list").innerHTML=rows.length?rows.map(eventCard).join(""):'<div class="empty-state">No source records match these filters.</div>';document.querySelectorAll("[data-event]").forEach(b=>b.addEventListener("click",()=>{const e=(report.events||[]).find(x=>String(x.id||"")===b.dataset.event);if(e)openDetail(eventTitle(e),eventFields(e),[e.source_url].filter(x=>String(x||"").startsWith("https://")))}))}
+function renderEvents(){const q=$("event-search").value.toLowerCase(),t=$("event-type").value;const rows=(report.events||[]).filter(e=>{const hay=JSON.stringify(e).toLowerCase();return hay.includes(q)&&(!t||e.record_type===t)});$("event-count").textContent=num(rows.length)+" records";$("event-list").innerHTML=rows.length?rows.map(eventCard).join(""):'<div class="empty-state">No source records match these filters.</div>';document.querySelectorAll("[data-event]").forEach(b=>b.addEventListener("click",()=>{const e=(report.events||[]).find(x=>String(x.id||"")===b.dataset.event);if(e)openDetail(eventTitle(e),maritimeEventFields(e),[e.source_url].filter(x=>String(x||"").startsWith("https://")))}))}
 function tier(v){return v.match_tier||"none"}
 function vesselRows(){const q=$("vessel-search").value.toLowerCase(),m=$("match-filter").value,t=$("event-filter").value;const rows=(report.flagged_vessels||[]).filter(v=>[v.name,v.imo,v.mmsi,v.flag,v.event_type].join(" ").toLowerCase().includes(q)&&(!m||tier(v)===m)&&(!t||v.event_type===t));$("vessel-count").textContent=num(rows.length)+" candidates";$("vessel-rows").innerHTML=rows.length?rows.map((v,i)=>'<tr><td><span class="vesselname">'+esc(v.name||"Name unavailable")+'</span><span class="subline">IMO '+esc(v.imo||"—")+' · MMSI '+esc(v.mmsi||"—")+'</span></td><td>'+esc(v.event_type||"—")+'</td><td>'+esc(v.flag||"—")+'</td><td>'+esc(v.sanctions_matches?.length?(v.sanctions_matches[0].match_tier||"candidate"):"No match returned")+'</td><td>'+esc(v.confidence_score==null?"—":Number(v.confidence_score).toFixed(2))+'</td><td><span class="priority">'+esc(v.triage_score??0)+'/100</span><span class="subline">Research priority only</span></td><td><button class="btn secondary" data-vessel="'+i+'">Inspect</button></td></tr>').join(""):'<tr><td colspan="7" class="empty">No candidates match these filters.</td></tr>';document.querySelectorAll("[data-vessel]").forEach(b=>b.addEventListener("click",()=>{const v=rows[Number(b.dataset.vessel)];renderVesselProfile(v);go("vessels");$("vessel-profile").scrollIntoView({behavior:"smooth",block:"start"})}));}
 

@@ -124,4 +124,21 @@ assert.match(dossierHtml, /SAR-CANDIDATE-1/);
 assert.match(dossierHtml, /unassigned/);
 assert.match(dossierHtml, /Open dossier JSON/);
 assert.doesNotMatch(dossierHtml, /<img src=x>/);
+const gapFields = context.maritimeEventFields({
+  record_type: "ais_gap",
+  query_region: "Strait of Malacca",
+  gap: {
+    offPosition: { lat: 1.1, lon: 2.2 },
+    onPosition: { lat: 3.3, lon: 4.4 },
+    distanceKm: "100",
+    durationHours: 12,
+    impliedSpeedKnots: "2.7",
+    intentionalDisabling: true,
+  },
+  regions: { mpa: ["MPA-1"], eez: ["EEZ-1"] },
+  distances: { startDistanceFromShoreKm: 50 },
+});
+assert.ok(gapFields.some(([label, value]) => label === "Gap start position" && value === "1.1, 2.2"));
+assert.ok(gapFields.some(([label, value]) => label === "Gap end position" && value === "3.3, 4.4"));
+assert.ok(gapFields.some(([label, value]) => label === "Marine-area context" && value.includes("MPA-1")));
 console.log("Dashboard runtime smoke test passed.");

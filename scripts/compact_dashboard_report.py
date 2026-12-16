@@ -36,7 +36,6 @@ def _compact_sanctions_match(match: Any) -> dict[str, Any]:
         "confidence_score": match.get("confidence_score"),
         "matched_fields": match.get("matched_fields", []),
         "sanctions_record": compact_record,
-        "evidence_links": match.get("evidence_links", []),
         "human_review_required": match.get("human_review_required", True),
         "notice": match.get("notice"),
     }
@@ -63,12 +62,10 @@ def _compact_vessel(vessel: Any) -> dict[str, Any]:
         return {}
     result = _pick(vessel, (
         "name", "imo", "mmsi", "callsign", "flag", "gfw_vessel_id",
-        "triage_score", "triage_components", "triage_score_notice",
-        "event_type", "event_id", "event_start", "event_end",
+        "triage_score", "event_type", "event_id", "event_start", "event_end",
         "latitude", "longitude", "source_url", "retrieved_at",
-        "evidence_links", "risk_flags", "confidence_score", "match_tier",
-        "screening_status", "human_review_required", "related_events_total",
-        "sanctions_matches_total", "brief_status",
+        "risk_flags", "confidence_score", "match_tier",
+        "screening_status", "human_review_required",
     ))
     matches = vessel.get("sanctions_matches")
     result["sanctions_matches"] = [
@@ -88,7 +85,7 @@ def _compact_event(event: Any) -> dict[str, Any]:
         "start", "end", "id", "type", "record_type", "query_region",
         "source_url", "retrieved_at", "source_dataset", "api_version",
         "query_bbox", "query_start_date", "query_end_date_exclusive",
-        "date", "detections", "lat", "lon",
+        "date", "detections", "lat", "lon", "boundingBox",
     ))
     position = event.get("position")
     if isinstance(position, Mapping):
@@ -96,12 +93,27 @@ def _compact_event(event: Any) -> dict[str, Any]:
     vessel = event.get("vessel")
     if isinstance(vessel, Mapping):
         result["vessel"] = _pick(vessel, ("id", "name", "imo", "ssvid", "mmsi", "flag", "type", "nextPort"))
+    regions = event.get("regions")
+    if isinstance(regions, Mapping):
+        result["regions"] = _pick(regions, (
+            "mpa", "mpaNoTake", "mpaNoTakePartial", "eez", "eez12Nm",
+            "rfmo", "fao", "majorFao", "highSeas", "ebsa", "imma",
+        ))
+    distances = event.get("distances")
+    if isinstance(distances, Mapping):
+        result["distances"] = _pick(distances, (
+            "startDistanceFromShoreKm", "endDistanceFromShoreKm",
+            "startDistanceFromPortKm", "endDistanceFromPortKm",
+        ))
     gap = event.get("gap")
     if isinstance(gap, Mapping):
         result["gap"] = _pick(gap, (
             "intentionalDisabling", "distanceKm", "durationHours",
             "impliedSpeedKnots", "positions12HoursBeforeSat", "positionsPerDaySatReception",
         ))
+        for endpoint in ("offPosition", "onPosition"):
+            if isinstance(gap.get(endpoint), Mapping):
+                result["gap"][endpoint] = _pick(gap[endpoint], ("lat", "lon"))
     return result
 
 

@@ -13,6 +13,10 @@ class CompactDashboardReportTests(unittest.TestCase):
             "flagged_vessels": [{
                 "name": "SEA WISE", "imo": None, "mmsi": "511100774",
                 "flag": "PLW", "event_type": "loitering", "triage_score": 90,
+                "triage_components": [{"signal": "example", "points": 5}],
+                "evidence_links": ["https://gfw.example/events"],
+                "related_events_total": 1, "sanctions_matches_total": 1,
+                "brief_status": "fallback_no_api_key",
                 "confidence_score": 1, "match_tier": "exact",
                 "source_url": "https://gfw.example/events",
                 "sanctions_matches": [{
@@ -42,10 +46,12 @@ class CompactDashboardReportTests(unittest.TestCase):
                 "vessel": {"name": "SEA WISE", "ssvid": "511100774", "flag": "PLW",
                            "raw": "x" * 2000},
                 "gap": {"durationHours": 12, "distanceKm": "100", "intentionalDisabling": True,
-                        "raw": "x" * 2000},
-                "regions": {"large": "x" * 3000},
+                        "offPosition": {"lat": 24.1, "lon": 56.2, "raw": "x" * 1000},
+                        "onPosition": {"lat": 25.1, "lon": 57.2}, "raw": "x" * 2000},
+                "regions": {"mpa": ["MPA-1"], "eez": ["EEZ-1"], "large": "x" * 3000},
                 "boundingBox": [1, 2, 3, 4],
-                "distances": {"large": "x" * 3000},
+                "distances": {"startDistanceFromShoreKm": 782, "endDistanceFromPortKm": 23,
+                              "large": "x" * 3000},
             }],
             "unresolved_events": [{"raw": "x" * 10000}],
             "unresolved_events_total": 1,
@@ -62,11 +68,21 @@ class CompactDashboardReportTests(unittest.TestCase):
         self.assertNotIn("raw_authority_fields", match)
         self.assertNotIn("related_events", vessel)
         self.assertNotIn("compliance_brief", vessel)
+        self.assertNotIn("triage_components", vessel)
+        self.assertNotIn("evidence_links", vessel)
+        self.assertNotIn("related_events_total", vessel)
+        self.assertNotIn("brief_status", vessel)
+        self.assertNotIn("evidence_links", match)
         self.assertEqual(vessel["gfw_ais_presence"]["mmsi"], "511100774")
         self.assertEqual(event["position"], {"lat": 24.9, "lon": 56.8})
         self.assertEqual(event["gap"]["durationHours"], 12)
-        self.assertNotIn("regions", event)
-        self.assertNotIn("boundingBox", event)
+        self.assertEqual(event["gap"]["offPosition"], {"lat": 24.1, "lon": 56.2})
+        self.assertEqual(event["gap"]["onPosition"], {"lat": 25.1, "lon": 57.2})
+        self.assertEqual(event["regions"]["mpa"], ["MPA-1"])
+        self.assertEqual(event["boundingBox"], [1, 2, 3, 4])
+        self.assertEqual(event["distances"]["startDistanceFromShoreKm"], 782)
+        self.assertNotIn("large", event["regions"])
+        self.assertNotIn("large", event["distances"])
         self.assertNotIn("unresolved_events", compact)
         self.assertEqual(compact["unresolved_events_total"], 1)
         self.assertLess(len(str(compact)), len(str(report)))
