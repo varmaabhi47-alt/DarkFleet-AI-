@@ -114,8 +114,7 @@ class VesselDossierRunnerTests(unittest.TestCase):
                     "--output-dir", str(root / "dossiers"),
                     "--alerts-output", str(root / "alerts.json"),
                     "--diff-output", str(root / "changes.json")]
-                with self.assertRaises(RuntimeError):
-                    RUNNER.main()
+                self.assertEqual(RUNNER.main(), 0)
             finally:
                 sys.argv = old_argv
             self.assertEqual(snapshot.read_text(encoding="utf-8"), original)
