@@ -89,7 +89,7 @@ def main() -> int:
     parser.add_argument("--events-jsonl", type=Path, default=Path("data/processed/gfw_events.jsonl"))
     parser.add_argument("--identity-jsonl", type=Path)\n    parser.add_argument("--gfw-intelligence-json", type=Path, default=Path("data/processed/gfw_vessel_intelligence.json"))
     parser.add_argument("--satellite-json", type=Path, default=Path("data/processed/gee_verifications.json"))
-    parser.add_argument("--snapshot", type=Path, default=Path("site/data/sanctions_snapshot.jsonl"))
+    parser.add_argument("--snapshot", type=Path, default=Path(".darkfleet_state/sanctions_snapshot.jsonl"))\n    parser.add_argument("--observed-vessels-state", type=Path, default=Path(".darkfleet_state/observed_vessels.jsonl"))
     parser.add_argument("--output-dir", type=Path, default=Path("site/data/dossiers"))
     parser.add_argument("--alerts-output", type=Path, default=Path("site/data/intelligence_alerts.json"))
     parser.add_argument("--diff-output", type=Path, default=Path("site/data/sanctions_changes.json"))
@@ -147,6 +147,41 @@ def main() -> int:
     args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ais = _read_jsonl(args.ais_jsonl)
+    # Persist vessel identifiers and observation provenance only. Raw positions
+    # remain in short-lived workflow artifacts and are not committed to the repo.
+    registry_rows = _read_jsonl(args.observed_vessels_state)
+    registry = {}
+    for row in registry_rows:
+        imo = normalize_imo(str(row.get("imo") or ""))
+        mmsi = str(row.get("mmsi") or "")
+        key = f"IMO:{imo}" if imo and is_valid_imo(imo) else f"MMSI:{mmsi}" if len(mmsi) == 9 and mmsi.isdigit() and mmsi != "000000000" else None
+        if key:
+            registry[key] = row
+    for row in ais:
+        imo = normalize_imo(str(row.get("imo") or ""))
+        mmsi = str(row.get("mmsi") or "")
+        key = f"IMO:{imo}" if imo and is_valid_imo(imo) else f"MMSI:{mmsi}" if len(mmsi) == 9 and mmsi.isdigit() and mmsi != "000000000" else None
+        if not key:
+            continue
+        observed_at = row.get("timestamp")
+        current = registry.get(key, {})
+        record = dict(current)
+        for field in ("imo", "mmsi", "vessel_name", "callsign", "flag", "source_id", "source_url"):
+            if row.get(field) not in (None, ""):
+                record[field] = row[field]
+        record["name"] = record.get("vessel_name") or record.get("name")
+        record["first_observed_at"] = current.get("first_observed_at") or observed_at
+        old_time = str(current.get("last_observed_at") or "")
+        if observed_at and (not old_time or str(observed_at) > old_time):
+            record["last_observed_at"] = observed_at
+        record["observation_count"] = int(current.get("observation_count", 0)) + 1
+        registry[key] = record
+    observed_registry = list(registry.values())
+    if ais:
+        args.observed_vessels_state.parent.mkdir(parents=True, exist_ok=True)
+        with args.observed_vessels_state.open("w", encoding="utf-8") as handle:
+            for row in sorted(observed_registry, key=lambda x: str(x.get("imo") or x.get("mmsi") or "")):
+                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\\n")
     events = _read_jsonl(args.events_jsonl)
     identities = _read_jsonl(args.identity_jsonl)
     identities.extend(_gfw_registry_observations(args.gfw_intelligence_json))
@@ -186,8 +221,16 @@ def main() -> int:
 
     # Event-triggered screening: every newly supplied AIS position is checked
     # against the current official-source snapshot, not just a sampled subset.
-    observation_screenings = [screen_observed_vessel(row, sanctions) for row in ais]
+    matcher = SanctionsMatcher(sanctions)
+    designation_changed = bool(diff.get("added_count") or diff.get("changed_count") or diff.get("removed_count"))
+    if designation_changed:
+        observation_screenings = [screen_observed_vessel(row, sanctions, matcher=matcher,
+            trigger="designation_snapshot_changed") for row in observed_registry]
+    else:
+        observation_screenings = [screen_observed_vessel(row, sanctions, matcher=matcher)
+            for row in ais]
     dossiers = build_vessel_dossiers(track_observations=ais, maritime_events=events,
+        observed_vessels=observed_registry,
         sanctions_records=sanctions, identity_observations=identities,
         satellite_detections=satellite)
 
@@ -199,7 +242,7 @@ def main() -> int:
     args.alerts_output.parent.mkdir(parents=True, exist_ok=True)
     alert_doc = {
         "generated_at": dossiers["generated_at"],
-        "observation_screening_count": len(observation_screenings),
+        "observation_screening_count": len(observation_screenings),\n        "designation_change_triggered_rescreen": designation_changed,\n        "observed_vessel_registry_count": len(observed_registry),
         "observation_screenings": observation_screenings,
         "designation_changes": diff,
         "dossier_alerts": dossiers["alerts"],
@@ -210,7 +253,7 @@ def main() -> int:
     summary = {
         "status": "success",
         "sanctions_records": len(sanctions),\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,\n        "designation_comparison_status": diff.get("comparison_status", "unknown"),\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,
-        "ais_observations_screened": len(observation_screenings),
+        "ais_observations_screened": len(ais),\n        "known_vessels_in_registry": len(observed_registry),\n        "vessels_rescreened_for_designation_change": len(observation_screenings) if designation_changed else 0,
         "maritime_events_read": len(events),
         "dossiers_written": dossiers["dossier_count"],
         "alerts_written": dossiers["alert_count"],
