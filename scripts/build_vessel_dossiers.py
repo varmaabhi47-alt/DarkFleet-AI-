@@ -174,7 +174,7 @@ def main() -> int:
     args.alerts_output.write_text(json.dumps(alert_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = {
         "status": "success",
-        "sanctions_records": len(sanctions),
+        "sanctions_records": len(sanctions),\n        "fresh_sanctions_sources": sorted(fresh_source_ids),\n        "stale_or_missing_sanctions_sources": stale_sources,
         "ais_observations_screened": len(observation_screenings),
         "maritime_events_read": len(events),
         "dossiers_written": dossiers["dossier_count"],
