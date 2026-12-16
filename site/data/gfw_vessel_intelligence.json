@@ -1,14 +1,14 @@
 {
   "schema_version": "1.0",
   "status": "partial",
-  "retrieved_at": "2026-12-16T06:41:10.965350+00:00",
+  "retrieved_at": "2026-12-16T06:44:39.332997+00:00",
   "searches": [
     {
       "status": "success",
       "source": "GFW Vessels API v3",
       "query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1247,7 +1247,7 @@
       "source": "GFW Vessels API v3",
       "query": "305002600",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=305002600&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.321418+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.799835+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1399,7 +1399,7 @@
       "source": "GFW Vessels API v3",
       "query": "668116593",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=668116593&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.314351+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.768018+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1551,7 +1551,7 @@
       "source": "GFW Vessels API v3",
       "query": "311002400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=311002400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.313275+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.785266+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -1933,7 +1933,7 @@
       "source": "GFW Vessels API v3",
       "query": "352986141",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=352986141&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.324893+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.770628+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2085,7 +2085,7 @@
       "source": "GFW Vessels API v3",
       "query": "649130000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=649130000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.327283+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.783580+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2237,7 +2237,7 @@
       "source": "GFW Vessels API v3",
       "query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.438548+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.898433+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2652,7 +2652,7 @@
       "source": "GFW Vessels API v3",
       "query": "241689000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=241689000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.444288+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.897774+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -2804,7 +2804,7 @@
       "source": "GFW Vessels API v3",
       "query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.437668+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.900109+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3077,7 +3077,7 @@
       "source": "GFW Vessels API v3",
       "query": "677050800",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677050800&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.436126+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.936974+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -3879,7 +3879,7 @@
       "source": "GFW Vessels API v3",
       "query": "538013076",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538013076&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.440348+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.898915+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -4031,7 +4031,7 @@
       "source": "GFW Vessels API v3",
       "query": "629009302",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=629009302&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.561922+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.041700+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -4608,7 +4608,7 @@
       "source": "GFW Vessels API v3",
       "query": "248792000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=248792000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.589653+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.032614+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -4978,7 +4978,7 @@
       "source": "GFW Vessels API v3",
       "query": "650610088",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=650610088&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.554358+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.022163+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -5251,7 +5251,7 @@
       "source": "GFW Vessels API v3",
       "query": "422405300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=422405300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.586690+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.036700+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -5643,7 +5643,7 @@
       "source": "GFW Vessels API v3",
       "query": "219086000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219086000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.545077+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.037200+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -5845,7 +5845,7 @@
       "source": "GFW Vessels API v3",
       "query": "538009214",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538009214&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.710832+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.136271+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -5997,7 +5997,7 @@
       "source": "GFW Vessels API v3",
       "query": "620980000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=620980000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.703355+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.125543+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6149,7 +6149,7 @@
       "source": "GFW Vessels API v3",
       "query": "636019153",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636019153&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.721180+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.137283+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6301,7 +6301,7 @@
       "source": "GFW Vessels API v3",
       "query": "538011111",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538011111&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.692925+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.220671+00:00",
       "dataset": "public-global-vessel-identity:latest",
       "records": [
         {
@@ -6454,7 +6454,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -6621,7 +6621,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -6788,7 +6788,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -6955,7 +6955,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -7122,7 +7122,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -7289,7 +7289,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -7456,7 +7456,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -7623,7 +7623,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -7790,7 +7790,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -7957,7 +7957,7 @@
     {
       "search_query": "123020218",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=123020218&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.217263+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.682255+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8124,7 +8124,7 @@
     {
       "search_query": "305002600",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=305002600&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.321418+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.799835+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8291,7 +8291,7 @@
     {
       "search_query": "668116593",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=668116593&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.314351+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.768018+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8458,7 +8458,7 @@
     {
       "search_query": "311002400",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=311002400&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.313275+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.785266+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -8935,7 +8935,7 @@
     {
       "search_query": "352986141",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=352986141&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.324893+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.770628+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9102,7 +9102,7 @@
     {
       "search_query": "649130000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=649130000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.327283+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.783580+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9269,7 +9269,7 @@
     {
       "search_query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.438548+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.898433+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9645,7 +9645,7 @@
     {
       "search_query": "538006182",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538006182&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.438548+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.898433+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9812,7 +9812,7 @@
     {
       "search_query": "241689000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=241689000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.444288+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.897774+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -9979,7 +9979,7 @@
     {
       "search_query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.437668+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.900109+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10146,7 +10146,7 @@
     {
       "search_query": "314001097",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=314001097&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.437668+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.900109+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10313,7 +10313,7 @@
     {
       "search_query": "677050800",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677050800&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.436126+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.936974+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10480,7 +10480,7 @@
     {
       "search_query": "677050800",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677050800&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.436126+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.936974+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -10943,7 +10943,7 @@
     {
       "search_query": "677050800",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677050800&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.436126+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.936974+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11176,7 +11176,7 @@
     {
       "search_query": "677050800",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=677050800&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.436126+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.936974+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11343,7 +11343,7 @@
     {
       "search_query": "538013076",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538013076&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.440348+00:00",
+      "retrieved_at": "2026-12-16T06:44:37.898915+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -11510,7 +11510,7 @@
     {
       "search_query": "629009302",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=629009302&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.561922+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.041700+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12227,7 +12227,7 @@
     {
       "search_query": "248792000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=248792000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.589653+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.032614+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12689,7 +12689,7 @@
     {
       "search_query": "650610088",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=650610088&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.554358+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.022163+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -12856,7 +12856,7 @@
     {
       "search_query": "650610088",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=650610088&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.554358+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.022163+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13023,7 +13023,7 @@
     {
       "search_query": "422405300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=422405300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.586690+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.036700+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13190,7 +13190,7 @@
     {
       "search_query": "422405300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=422405300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.586690+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.036700+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13357,7 +13357,7 @@
     {
       "search_query": "422405300",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=422405300&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.586690+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.036700+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13524,7 +13524,7 @@
     {
       "search_query": "219086000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=219086000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.545077+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.037200+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13791,7 +13791,7 @@
     {
       "search_query": "538009214",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538009214&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.710832+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.136271+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -13958,7 +13958,7 @@
     {
       "search_query": "620980000",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=620980000&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.703355+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.125543+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -14125,7 +14125,7 @@
     {
       "search_query": "636019153",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=636019153&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.721180+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.137283+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -14292,7 +14292,7 @@
     {
       "search_query": "538011111",
       "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels/search?datasets%5B0%5D=public-global-vessel-identity%3Alatest&query=538011111&limit=10&includes%5B0%5D=MATCH_CRITERIA&includes%5B1%5D=OWNERSHIP&includes%5B2%5D=AUTHORIZATIONS",
-      "retrieved_at": "2026-12-16T06:41:09.692925+00:00",
+      "retrieved_at": "2026-12-16T06:44:38.220671+00:00",
       "dataset": "public-global-vessel-identity:v5.0",
       "match_criteria": [
         {
@@ -14461,7 +14461,7 @@
     "status": "success",
     "source": "GFW Vessels API v3",
     "source_url": "https://gateway.api.globalfishingwatch.org/v3/vessels?registries-info-data=ALL&includes%5B0%5D=POTENTIAL_RELATED_SELF_REPORTED_INFO&datasets%5B0%5D=public-global-vessel-identity%3Alatest&ids%5B0%5D=eab127be1-19a3-bd00-6058-9d0bf23de061&datasets%5B1%5D=public-global-vessel-identity%3Alatest&ids%5B1%5D=c18450d5d-d226-c595-b4cf-a580719d1bd2&datasets%5B2%5D=public-global-vessel-identity%3Alatest&ids%5B2%5D=9045e38eb-b540-7503-d1df-3b02aabf9049&datasets%5B3%5D=public-global-vessel-identity%3Alatest&ids%5B3%5D=ca9f1c6ee-ea56-cc3e-b5fd-1d5263eeaed3&datasets%5B4%5D=public-global-vessel-identity%3Alatest&ids%5B4%5D=c362fed58-8a01-eb3e-afc7-ac6a506726a0&datasets%5B5%5D=public-global-vessel-identity%3Alatest&ids%5B5%5D=492721871-1286-ef23-a674-32ff0d79dd8b&datasets%5B6%5D=public-global-vessel-identity%3Alatest&ids%5B6%5D=e99811687-7f16-0e28-b06e-8376fd4d5f66&datasets%5B7%5D=public-global-vessel-identity%3Alatest&ids%5B7%5D=3facba7f7-70f3-bea3-6782-4abd42083d2d&datasets%5B8%5D=public-global-vessel-identity%3Alatest&ids%5B8%5D=f25ff4fdb-b4a8-c873-83d4-8c6cf3ccb181&datasets%5B9%5D=public-global-vessel-identity%3Alatest&ids%5B9%5D=6b40250ca-a136-a9df-37c7-901e7ed68ef2&datasets%5B10%5D=public-global-vessel-identity%3Alatest&ids%5B10%5D=62896d268-840f-e654-2973-d2b4a8d30f72&datasets%5B11%5D=public-global-vessel-identity%3Alatest&ids%5B11%5D=b72bd3c4a-a336-2bca-0657-78587a8a01c8&datasets%5B12%5D=public-global-vessel-identity%3Alatest&ids%5B12%5D=88e045cb7-709a-9a76-9bbe-ae586eaa2bfa&datasets%5B13%5D=public-global-vessel-identity%3Alatest&ids%5B13%5D=a20d48ed9-91b2-0e5d-4492-3d853f3a1252&datasets%5B14%5D=public-global-vessel-identity%3Alatest&ids%5B14%5D=bff5b8dbd-db2e-2745-a758-a20c6ee8effe&datasets%5B15%5D=public-global-vessel-identity%3Alatest&ids%5B15%5D=31b278966-631b-2581-7161-b3c69c36b554&datasets%5B16%5D=public-global-vessel-identity%3Alatest&ids%5B16%5D=351032949-989d-18f0-afcc-8e96d850dfe4&datasets%5B17%5D=public-global-vessel-identity%3Alatest&ids%5B17%5D=4fde3022d-de25-644a-8621-7dcaaa2eb4da&datasets%5B18%5D=public-global-vessel-identity%3Alatest&ids%5B18%5D=c3b156efb-bef2-c6ce-db32-aa14d98edac0&datasets%5B19%5D=public-global-vessel-identity%3Alatest&ids%5B19%5D=1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c&datasets%5B20%5D=public-global-vessel-identity%3Alatest&ids%5B20%5D=a3013886e-e5df-790e-a710-70bc2496e290&datasets%5B21%5D=public-global-vessel-identity%3Alatest&ids%5B21%5D=75db7e1f1-1006-9ff4-a12c-90924b4b0a4b&datasets%5B22%5D=public-global-vessel-identity%3Alatest&ids%5B22%5D=abfc9dd05-5c68-8c92-515f-30795a78beb0&datasets%5B23%5D=public-global-vessel-identity%3Alatest&ids%5B23%5D=4d9ff88c2-2a36-7188-5f71-28ddb2ee78f3&datasets%5B24%5D=public-global-vessel-identity%3Alatest&ids%5B24%5D=40f6b8156-68ef-5248-13ec-8064e8f16494&datasets%5B25%5D=public-global-vessel-identity%3Alatest&ids%5B25%5D=f1fb8d340-06c7-06d3-a68f-e51594dbc147&datasets%5B26%5D=public-global-vessel-identity%3Alatest&ids%5B26%5D=9d4e2ca9b-bfe7-c6d9-4ec6-46e26551169c&datasets%5B27%5D=public-global-vessel-identity%3Alatest&ids%5B27%5D=b72e0786d-dda3-545b-9287-6ae5231be88e&datasets%5B28%5D=public-global-vessel-identity%3Alatest&ids%5B28%5D=6d447976d-d2a5-3b7f-366b-e741319728e2&datasets%5B29%5D=public-global-vessel-identity%3Alatest&ids%5B29%5D=dc9c0f346-6e8e-f46d-8236-45c89fab0ede&datasets%5B30%5D=public-global-vessel-identity%3Alatest&ids%5B30%5D=0b2941b65-58a5-d043-0c39-115f81b831e9&datasets%5B31%5D=public-global-vessel-identity%3Alatest&ids%5B31%5D=c82888b6e-ea81-eaa3-25f9-bc7f1a598c0d&datasets%5B32%5D=public-global-vessel-identity%3Alatest&ids%5B32%5D=cd4c0baf7-7659-de43-6e48-dfa2aefe97e7&datasets%5B33%5D=public-global-vessel-identity%3Alatest&ids%5B33%5D=d2af0c035-5ab2-112e-531c-13b9e342247f&datasets%5B34%5D=public-global-vessel-identity%3Alatest&ids%5B34%5D=3df4d51f4-428d-6366-cc70-429446d7c43c&datasets%5B35%5D=public-global-vessel-identity%3Alatest&ids%5B35%5D=57bf43317-7246-f30d-982e-fc5afb483761&datasets%5B36%5D=public-global-vessel-identity%3Alatest&ids%5B36%5D=92e3b55aa-a4da-ae50-26b3-ffc393195312&datasets%5B37%5D=public-global-vessel-identity%3Alatest&ids%5B37%5D=9a30c297b-beaf-d7fb-d3e3-a94f1c59be28&datasets%5B38%5D=public-global-vessel-identity%3Alatest&ids%5B38%5D=bd933428a-a6b3-e941-22b3-9e4d0b6c9523&datasets%5B39%5D=public-global-vessel-identity%3Alatest&ids%5B39%5D=94e4e57b0-0f4e-e4c9-c6e3-99e0aaf61f06&datasets%5B40%5D=public-global-vessel-identity%3Alatest&ids%5B40%5D=0889dd91f-f0f8-e80e-ee43-9b625283c6dc&datasets%5B41%5D=public-global-vessel-identity%3Alatest&ids%5B41%5D=a5c446adc-c53c-dc1b-ddd8-57d3a1f34328&datasets%5B42%5D=public-global-vessel-identity%3Alatest&ids%5B42%5D=e31fdb906-612a-15fb-e6f6-e733f6a027de&datasets%5B43%5D=public-global-vessel-identity%3Alatest&ids%5B43%5D=c0ff71e72-27d4-ab68-38be-0c70b4f5dac2&datasets%5B44%5D=public-global-vessel-identity%3Alatest&ids%5B44%5D=b5b0e9c58-8f33-9178-40ea-ee142a9c1c9a&datasets%5B45%5D=public-global-vessel-identity%3Alatest&ids%5B45%5D=9f2250b76-627c-23c0-bcb6-ad6a35fffd93&datasets%5B46%5D=public-global-vessel-identity%3Alatest&ids%5B46%5D=43ee40c28-872b-69af-25f0-c35a6eb592f6",
-    "retrieved_at": "2026-12-16T06:41:10.088544+00:00",
+    "retrieved_at": "2026-12-16T06:44:38.498224+00:00",
     "requested_vessel_ids": [
       "eab127be1-19a3-bd00-6058-9d0bf23de061",
       "c18450d5d-d226-c595-b4cf-a580719d1bd2",
@@ -14513,722 +14513,355 @@
     ],
     "records": [
       {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
+        "registryInfoTotalRecords": 3,
+        "registryInfo": [
+          {
+            "id": "fea2dedfc09980c8300d67600380d945",
+            "sourceCode": [
+              "IMO"
+            ],
+            "ssvid": "671539000",
+            "flag": "TGO",
+            "shipname": "ALBATOUL",
+            "nShipname": "ALBATOUL",
+            "callsign": "5VDA9",
+            "imo": "8106599",
+            "latestVesselInfo": true,
+            "transmissionDateFrom": "2014-08-26T20:03:51Z",
+            "transmissionDateTo": "2015-02-06T14:24:25Z",
+            "geartypes": [
+              "CARGO"
+            ],
+            "lengthM": null,
+            "tonnageGt": 3016,
+            "vesselInfoReference": "efef96222f08e4b3dc27493ef9ab89fd",
+            "extraFields": []
+          },
+          {
+            "id": "fea2dedfc09980c8300d67600380d945",
+            "sourceCode": [
+              "IMO"
+            ],
+            "ssvid": "677050800",
+            "flag": "TZA",
+            "shipname": "ALIHRZ",
+            "nShipname": "ALIHRZ",
+            "callsign": "51M608",
+            "imo": "8106599",
+            "latestVesselInfo": true,
+            "transmissionDateFrom": "2012-11-29T00:26:11Z",
+            "transmissionDateTo": "2014-08-26T01:34:32Z",
+            "geartypes": [
+              "CARGO"
+            ],
+            "lengthM": null,
+            "tonnageGt": 3016,
+            "vesselInfoReference": "729051953b778415c06df78747ab264e",
+            "extraFields": []
+          },
+          {
+            "id": "fea2dedfc09980c8300d67600380d945",
+            "sourceCode": [
+              "IMO"
+            ],
+            "ssvid": "455331000",
+            "flag": "MDV",
+            "shipname": "ADKHASSANBAY",
+            "nShipname": "ADKHASSANBAY",
+            "callsign": "8QHF",
+            "imo": "8106599",
+            "latestVesselInfo": true,
+            "transmissionDateFrom": "2012-02-29T17:37:08Z",
+            "transmissionDateTo": "2012-08-03T11:48:04Z",
+            "geartypes": [
+              "CARGO"
+            ],
+            "lengthM": null,
+            "tonnageGt": 3016,
+            "vesselInfoReference": "c983f23309951c40af7b48833d9ae567",
+            "extraFields": []
+          }
+        ],
         "registryOwners": [],
         "registryPublicAuthorizations": [],
         "combinedSourcesInfo": [
           {
-            "vesselId": "a5c446adc-c53c-dc1b-ddd8-57d3a1f34328",
+            "vesselId": "9d4e2ca9b-bfe7-c6d9-4ec6-46e26551169c",
             "geartypes": [
               {
                 "name": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ],
             "shiptypes": [
               {
                 "name": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ],
             "vesselClassSc": [
               {
                 "value": "cargo",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ],
             "atomicClassSc": [
               {
                 "value": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ],
             "atomicClassScoreSc": [
               {
-                "value": 0.7751466952996983,
+                "value": 0.7404566356759602,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ],
             "bestLengthM": [
               {
-                "value": 53.85776000000001,
+                "value": 69.44359196702173,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 648.0070379909041,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 742.0536158987212,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 10.685599999999999,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2024
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "a5c446adc-c53c-dc1b-ddd8-57d3a1f34328",
-            "ssvid": "422405300",
-            "shipname": "AMIR BANDAR",
-            "nShipname": "AMIRBANDAR",
-            "flag": "IRN",
-            "callsign": "EPRN9",
-            "imo": null,
-            "messagesCounter": 39560,
-            "positionsCounter": 18845,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2021-02-07T18:05:40Z",
-            "transmissionDateTo": "2024-04-09T14:54:36Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c",
-            "geartypes": [
-              {
-                "name": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "OTHER_NON_FISHING",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "tanker",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9320376723931844,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 93.75148829489514,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 4047,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 2475.7569731288036,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 13.253666666666664,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2015,
-                "yearTo": 2027
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c",
-            "ssvid": "538006182",
-            "shipname": null,
-            "nShipname": null,
-            "flag": "MHL",
-            "callsign": null,
-            "imo": null,
-            "messagesCounter": 52,
-            "positionsCounter": 52,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2015-02-23T02:34:27Z",
-            "transmissionDateTo": "2026-10-25T07:14:44Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "4d9ff88c2-2a36-7188-5f71-28ddb2ee78f3",
-            "geartypes": [
-              {
-                "name": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "cargo",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9693133833891617,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 93.49380666666664,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ],
             "bestTonnageGt": [
               {
                 "value": 3016,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ],
             "bestEnginePowerKw": [
               {
-                "value": 2186.7845735449737,
+                "value": 1722.7498548050867,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ],
             "maxSpeedKn": [
               {
-                "value": 13.096866666666669,
+                "value": 13.298466666666668,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2012
               }
             ]
-          }
-        ],
-        "selfReportedInfo": [
+          },
           {
-            "id": "4d9ff88c2-2a36-7188-5f71-28ddb2ee78f3",
-            "ssvid": "677050800",
-            "shipname": "EAGEL",
-            "nShipname": "EAGEL",
-            "flag": "TZA",
-            "callsign": "5IM608",
-            "imo": "1101447",
-            "messagesCounter": 426785,
-            "positionsCounter": 83626,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2026-11-12T01:15:51Z",
-            "transmissionDateTo": "2026-12-14T23:59:25Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "b72bd3c4a-a336-2bca-0657-78587a8a01c8",
+            "vesselId": "f1fb8d340-06c7-06d3-a68f-e51594dbc147",
             "geartypes": [
               {
                 "name": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ],
             "shiptypes": [
               {
                 "name": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ],
             "vesselClassSc": [
               {
                 "value": "cargo",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ],
             "atomicClassSc": [
               {
                 "value": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ],
             "atomicClassScoreSc": [
               {
-                "value": 0.8966996993734373,
+                "value": 0.9693133833891617,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ],
             "bestLengthM": [
               {
-                "value": 204.13062000000016,
+                "value": 93.49380666666664,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ],
             "bestTonnageGt": [
               {
-                "value": 32420.25,
+                "value": 3016,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ],
             "bestEnginePowerKw": [
               {
-                "value": 14165.16,
+                "value": 2186.7845735449737,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ],
             "maxSpeedKn": [
               {
-                "value": 16.799666666666663,
+                "value": 13.096866666666669,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
+                "yearFrom": 2012,
+                "yearTo": 2014
               }
             ]
-          }
-        ],
-        "selfReportedInfo": [
+          },
           {
-            "id": "b72bd3c4a-a336-2bca-0657-78587a8a01c8",
-            "ssvid": "668116593",
-            "shipname": "RUN YUAN",
-            "nShipname": "RUNYUAN",
-            "flag": "STP",
-            "callsign": "S9A3393",
-            "imo": "9178226",
-            "messagesCounter": 1267218,
-            "positionsCounter": 188847,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2026-10-14T06:55:04Z",
-            "transmissionDateTo": "2026-12-14T23:59:57Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "492721871-1286-ef23-a674-32ff0d79dd8b",
+            "vesselId": "40f6b8156-68ef-5248-13ec-8064e8f16494",
             "geartypes": [
               {
-                "name": "GEAR",
+                "name": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ],
             "shiptypes": [
               {
-                "name": "GEAR",
+                "name": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ],
             "vesselClassSc": [
               {
-                "value": "gear",
+                "value": "cargo",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ],
             "atomicClassSc": [
               {
-                "value": "GEAR",
+                "value": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ],
             "atomicClassScoreSc": [
               {
-                "value": 0.9995555555555555,
+                "value": 0.8986772071656217,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ],
             "bestLengthM": [
               {
-                "value": 51.77973333333331,
+                "value": 85.40262,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ],
             "bestTonnageGt": [
               {
-                "value": 33619.276666666665,
+                "value": 3016,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ],
             "bestEnginePowerKw": [
               {
-                "value": 4742.867333333334,
+                "value": 1358.220667493796,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ],
             "maxSpeedKn": [
               {
-                "value": 14.091266666666668,
+                "value": 12.831933333333332,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
+                "yearFrom": 2014,
+                "yearTo": 2015
               }
             ]
           }
         ],
         "selfReportedInfo": [
           {
-            "id": "492721871-1286-ef23-a674-32ff0d79dd8b",
-            "ssvid": "123020218",
-            "shipname": "202-18-95%",
-            "nShipname": "2021895",
-            "flag": null,
-            "callsign": null,
-            "imo": null,
-            "messagesCounter": 6,
-            "positionsCounter": 3,
+            "id": "40f6b8156-68ef-5248-13ec-8064e8f16494",
+            "ssvid": "671539000",
+            "shipname": "ALBATOUL",
+            "nShipname": "ALBATOUL",
+            "flag": "TGO",
+            "callsign": "5VDA9",
+            "imo": "8106599",
+            "messagesCounter": 12934,
+            "positionsCounter": 5628,
             "sourceCode": [
               "AIS"
             ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2025-09-23T18:51:36Z",
-            "transmissionDateTo": "2025-11-30T11:41:55Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
+            "matchFields": "SEVERAL_FIELDS",
+            "transmissionDateFrom": "2014-08-31T11:58:11Z",
+            "transmissionDateTo": "2015-04-06T08:45:35Z"
+          },
           {
-            "vesselId": "9f2250b76-627c-23c0-bcb6-ad6a35fffd93",
-            "geartypes": [
-              {
-                "name": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "OTHER_NON_FISHING",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "tanker",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9986427350427349,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 237.5155333333333,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 58484.003333333334,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 13027.033333333333,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 15.841219637769639,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2019,
-                "yearTo": 2027
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "9f2250b76-627c-23c0-bcb6-ad6a35fffd93",
-            "ssvid": "636019153",
-            "shipname": "CLEAROCEAN APOLLON",
-            "nShipname": "CLEAROCEANAPOLLON",
-            "flag": "LBR",
-            "callsign": "D5TE6",
-            "imo": "9850707",
-            "messagesCounter": 22766009,
-            "positionsCounter": 3249525,
+            "id": "f1fb8d340-06c7-06d3-a68f-e51594dbc147",
+            "ssvid": "677050800",
+            "shipname": "ALI H.R.Z",
+            "nShipname": "ALIHRZ",
+            "flag": "TZA",
+            "callsign": "5IM608",
+            "imo": "8106599",
+            "messagesCounter": 25682,
+            "positionsCounter": 12829,
             "sourceCode": [
               "AIS"
             ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2019-06-03T05:55:34Z",
-            "transmissionDateTo": "2026-12-14T23:59:12Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
+            "matchFields": "SEVERAL_FIELDS",
+            "transmissionDateFrom": "2012-11-28T23:57:37Z",
+            "transmissionDateTo": "2014-08-25T17:49:42Z"
+          },
           {
-            "vesselId": "75db7e1f1-1006-9ff4-a12c-90924b4b0a4b",
-            "geartypes": [
-              {
-                "name": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "OTHER_NON_FISHING",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "tanker",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9407827578028843,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 194.7431866666667,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 48389.90466666667,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 11513.273333333333,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 15.935844444444447,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2027
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "75db7e1f1-1006-9ff4-a12c-90924b4b0a4b",
-            "ssvid": "314001097",
-            "shipname": null,
-            "nShipname": null,
-            "flag": "BRB",
-            "callsign": null,
-            "imo": null,
-            "messagesCounter": 560,
-            "positionsCounter": 560,
+            "id": "9d4e2ca9b-bfe7-c6d9-4ec6-46e26551169c",
+            "ssvid": "455331000",
+            "shipname": "ADK HASSANBAY",
+            "nShipname": "ADKHASSANBAY",
+            "flag": "MDV",
+            "callsign": "8QHF",
+            "imo": "8106599",
+            "messagesCounter": 1405,
+            "positionsCounter": 1347,
             "sourceCode": [
               "AIS"
             ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2025-06-29T01:16:02Z",
-            "transmissionDateTo": "2026-04-07T19:49:00Z"
+            "matchFields": "SEVERAL_FIELDS",
+            "transmissionDateFrom": "2012-01-01T02:54:00Z",
+            "transmissionDateTo": "2012-08-11T18:54:01Z"
           }
         ],
         "dataset": "public-global-vessel-identity:v5.0"
@@ -16093,624 +15726,6 @@
             "matchFields": "NO_MATCH",
             "transmissionDateFrom": "2023-09-08T07:23:42Z",
             "transmissionDateTo": "2026-08-06T17:37:41Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "ca9f1c6ee-ea56-cc3e-b5fd-1d5263eeaed3",
-            "geartypes": [
-              {
-                "name": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "gear",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9995555555555555,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 51.77973333333331,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 33619.276666666665,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 4742.867333333334,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 14.091266666666668,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2024
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "ca9f1c6ee-ea56-cc3e-b5fd-1d5263eeaed3",
-            "ssvid": "123020218",
-            "shipname": "2999-35-73%",
-            "nShipname": "29993573",
-            "flag": null,
-            "callsign": null,
-            "imo": null,
-            "messagesCounter": 1803,
-            "positionsCounter": 358,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2024-12-10T14:56:23Z",
-            "transmissionDateTo": "2024-12-16T12:31:33Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "a3013886e-e5df-790e-a710-70bc2496e290",
-            "geartypes": [
-              {
-                "name": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "OTHER_NON_FISHING",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "tanker",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9981516465560583,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 245.43963999999988,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 55908.06333333333,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 14186.086666666666,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 16.041688888888892,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2020,
-                "yearTo": 2027
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "a3013886e-e5df-790e-a710-70bc2496e290",
-            "ssvid": "241689000",
-            "shipname": "MINERVA KALLISTO",
-            "nShipname": "MINERVAKALLISTO",
-            "flag": "GRC",
-            "callsign": "SVDG4",
-            "imo": "9853008",
-            "messagesCounter": 18200441,
-            "positionsCounter": 2859274,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2020-02-17T10:41:03Z",
-            "transmissionDateTo": "2026-12-14T23:57:27Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "c362fed58-8a01-eb3e-afc7-ac6a506726a0",
-            "geartypes": [
-              {
-                "name": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "gear",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9995555555555555,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 51.77973333333331,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 33619.276666666665,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 4742.867333333334,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 14.091266666666668,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "c362fed58-8a01-eb3e-afc7-ac6a506726a0",
-            "ssvid": "123020218",
-            "shipname": "202-18-73%",
-            "nShipname": "2021873",
-            "flag": null,
-            "callsign": null,
-            "imo": null,
-            "messagesCounter": 914,
-            "positionsCounter": 276,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2025-12-06T01:58:33Z",
-            "transmissionDateTo": "2025-12-20T14:30:02Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "f25ff4fdb-b4a8-c873-83d4-8c6cf3ccb181",
-            "geartypes": [
-              {
-                "name": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "gear",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "GEAR",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9995555555555555,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 51.77973333333331,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 33619.276666666665,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 4742.867333333334,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 14.091266666666668,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2025,
-                "yearTo": 2025
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "f25ff4fdb-b4a8-c873-83d4-8c6cf3ccb181",
-            "ssvid": "123020218",
-            "shipname": "202-18-87%",
-            "nShipname": "2021887",
-            "flag": null,
-            "callsign": null,
-            "imo": null,
-            "messagesCounter": 188,
-            "positionsCounter": 73,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2025-10-22T05:31:16Z",
-            "transmissionDateTo": "2025-11-03T03:12:57Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "351032949-989d-18f0-afcc-8e96d850dfe4",
-            "geartypes": [
-              {
-                "name": "OTHER_NON_FISHING",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "OTHER_NON_FISHING",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "tug",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "TUG",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.7866894929827606,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 43.86653333333334,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 563.5652290142218,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 3404.0533333333333,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 12.469266666666668,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "351032949-989d-18f0-afcc-8e96d850dfe4",
-            "ssvid": "649130000",
-            "shipname": "EGS",
-            "nShipname": "EGS",
-            "flag": "MLI",
-            "callsign": "TZBD1",
-            "imo": "7707243",
-            "messagesCounter": 844531,
-            "positionsCounter": 138757,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2026-07-10T16:53:24Z",
-            "transmissionDateTo": "2026-12-14T23:59:12Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "bd933428a-a6b3-e941-22b3-9e4d0b6c9523",
-            "geartypes": [
-              {
-                "name": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "OTHER_NON_FISHING",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "tanker",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.8517598316400155,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 122.88736666666671,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 79467.24,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 9157.500333333332,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 14.59786666666666,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2026,
-                "yearTo": 2027
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "bd933428a-a6b3-e941-22b3-9e4d0b6c9523",
-            "ssvid": "650610088",
-            "shipname": "DISHA",
-            "nShipname": "DISHA",
-            "flag": "MOZ",
-            "callsign": "C9N968",
-            "imo": "8818219",
-            "messagesCounter": 1807977,
-            "positionsCounter": 234387,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2026-05-23T17:34:26Z",
-            "transmissionDateTo": "2026-12-14T23:59:25Z"
           }
         ],
         "dataset": "public-global-vessel-identity:v5.0"
@@ -18152,6 +17167,727 @@
         "registryPublicAuthorizations": [],
         "combinedSourcesInfo": [
           {
+            "vesselId": "a5c446adc-c53c-dc1b-ddd8-57d3a1f34328",
+            "geartypes": [
+              {
+                "name": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "cargo",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.7751466952996983,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 53.85776000000001,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 648.0070379909041,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 742.0536158987212,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 10.685599999999999,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2021,
+                "yearTo": 2024
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "a5c446adc-c53c-dc1b-ddd8-57d3a1f34328",
+            "ssvid": "422405300",
+            "shipname": "AMIR BANDAR",
+            "nShipname": "AMIRBANDAR",
+            "flag": "IRN",
+            "callsign": "EPRN9",
+            "imo": null,
+            "messagesCounter": 39560,
+            "positionsCounter": 18845,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2021-02-07T18:05:40Z",
+            "transmissionDateTo": "2024-04-09T14:54:36Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c",
+            "geartypes": [
+              {
+                "name": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "OTHER_NON_FISHING",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "tanker",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9320376723931844,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 93.75148829489514,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 4047,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 2475.7569731288036,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 13.253666666666664,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2015,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c",
+            "ssvid": "538006182",
+            "shipname": null,
+            "nShipname": null,
+            "flag": "MHL",
+            "callsign": null,
+            "imo": null,
+            "messagesCounter": 52,
+            "positionsCounter": 52,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2015-02-23T02:34:27Z",
+            "transmissionDateTo": "2026-10-25T07:14:44Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "4d9ff88c2-2a36-7188-5f71-28ddb2ee78f3",
+            "geartypes": [
+              {
+                "name": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "cargo",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9693133833891617,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 93.49380666666664,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 3016,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 2186.7845735449737,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 13.096866666666669,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "4d9ff88c2-2a36-7188-5f71-28ddb2ee78f3",
+            "ssvid": "677050800",
+            "shipname": "EAGEL",
+            "nShipname": "EAGEL",
+            "flag": "TZA",
+            "callsign": "5IM608",
+            "imo": "1101447",
+            "messagesCounter": 426785,
+            "positionsCounter": 83626,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2026-11-12T01:15:51Z",
+            "transmissionDateTo": "2026-12-14T23:59:25Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "b72bd3c4a-a336-2bca-0657-78587a8a01c8",
+            "geartypes": [
+              {
+                "name": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "cargo",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "CARGO",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.8966996993734373,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 204.13062000000016,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 32420.25,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 14165.16,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 16.799666666666663,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "b72bd3c4a-a336-2bca-0657-78587a8a01c8",
+            "ssvid": "668116593",
+            "shipname": "RUN YUAN",
+            "nShipname": "RUNYUAN",
+            "flag": "STP",
+            "callsign": "S9A3393",
+            "imo": "9178226",
+            "messagesCounter": 1267218,
+            "positionsCounter": 188847,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2026-10-14T06:55:04Z",
+            "transmissionDateTo": "2026-12-14T23:59:57Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "492721871-1286-ef23-a674-32ff0d79dd8b",
+            "geartypes": [
+              {
+                "name": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "gear",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9995555555555555,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 51.77973333333331,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 33619.276666666665,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 4742.867333333334,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 14.091266666666668,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "492721871-1286-ef23-a674-32ff0d79dd8b",
+            "ssvid": "123020218",
+            "shipname": "202-18-95%",
+            "nShipname": "2021895",
+            "flag": null,
+            "callsign": null,
+            "imo": null,
+            "messagesCounter": 6,
+            "positionsCounter": 3,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2025-09-23T18:51:36Z",
+            "transmissionDateTo": "2025-11-30T11:41:55Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "9f2250b76-627c-23c0-bcb6-ad6a35fffd93",
+            "geartypes": [
+              {
+                "name": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "OTHER_NON_FISHING",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "tanker",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9986427350427349,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 237.5155333333333,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 58484.003333333334,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 13027.033333333333,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 15.841219637769639,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2019,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "9f2250b76-627c-23c0-bcb6-ad6a35fffd93",
+            "ssvid": "636019153",
+            "shipname": "CLEAROCEAN APOLLON",
+            "nShipname": "CLEAROCEANAPOLLON",
+            "flag": "LBR",
+            "callsign": "D5TE6",
+            "imo": "9850707",
+            "messagesCounter": 22766009,
+            "positionsCounter": 3249525,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2019-06-03T05:55:34Z",
+            "transmissionDateTo": "2026-12-14T23:59:12Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "75db7e1f1-1006-9ff4-a12c-90924b4b0a4b",
+            "geartypes": [
+              {
+                "name": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "OTHER_NON_FISHING",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "tanker",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9407827578028843,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 194.7431866666667,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 48389.90466666667,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 11513.273333333333,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 15.935844444444447,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "75db7e1f1-1006-9ff4-a12c-90924b4b0a4b",
+            "ssvid": "314001097",
+            "shipname": null,
+            "nShipname": null,
+            "flag": "BRB",
+            "callsign": null,
+            "imo": null,
+            "messagesCounter": 560,
+            "positionsCounter": 560,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2025-06-29T01:16:02Z",
+            "transmissionDateTo": "2026-04-07T19:49:00Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
             "vesselId": "9a30c297b-beaf-d7fb-d3e3-a94f1c59be28",
             "geartypes": [
               {
@@ -18249,355 +17985,207 @@
         "dataset": "public-global-vessel-identity:v5.0"
       },
       {
-        "registryInfoTotalRecords": 3,
-        "registryInfo": [
-          {
-            "id": "fea2dedfc09980c8300d67600380d945",
-            "sourceCode": [
-              "IMO"
-            ],
-            "ssvid": "671539000",
-            "flag": "TGO",
-            "shipname": "ALBATOUL",
-            "nShipname": "ALBATOUL",
-            "callsign": "5VDA9",
-            "imo": "8106599",
-            "latestVesselInfo": true,
-            "transmissionDateFrom": "2014-08-26T20:03:51Z",
-            "transmissionDateTo": "2015-02-06T14:24:25Z",
-            "geartypes": [
-              "CARGO"
-            ],
-            "lengthM": null,
-            "tonnageGt": 3016,
-            "vesselInfoReference": "efef96222f08e4b3dc27493ef9ab89fd",
-            "extraFields": []
-          },
-          {
-            "id": "fea2dedfc09980c8300d67600380d945",
-            "sourceCode": [
-              "IMO"
-            ],
-            "ssvid": "677050800",
-            "flag": "TZA",
-            "shipname": "ALIHRZ",
-            "nShipname": "ALIHRZ",
-            "callsign": "51M608",
-            "imo": "8106599",
-            "latestVesselInfo": true,
-            "transmissionDateFrom": "2012-11-29T00:26:11Z",
-            "transmissionDateTo": "2014-08-26T01:34:32Z",
-            "geartypes": [
-              "CARGO"
-            ],
-            "lengthM": null,
-            "tonnageGt": 3016,
-            "vesselInfoReference": "729051953b778415c06df78747ab264e",
-            "extraFields": []
-          },
-          {
-            "id": "fea2dedfc09980c8300d67600380d945",
-            "sourceCode": [
-              "IMO"
-            ],
-            "ssvid": "455331000",
-            "flag": "MDV",
-            "shipname": "ADKHASSANBAY",
-            "nShipname": "ADKHASSANBAY",
-            "callsign": "8QHF",
-            "imo": "8106599",
-            "latestVesselInfo": true,
-            "transmissionDateFrom": "2012-02-29T17:37:08Z",
-            "transmissionDateTo": "2012-08-03T11:48:04Z",
-            "geartypes": [
-              "CARGO"
-            ],
-            "lengthM": null,
-            "tonnageGt": 3016,
-            "vesselInfoReference": "c983f23309951c40af7b48833d9ae567",
-            "extraFields": []
-          }
-        ],
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
         "registryOwners": [],
         "registryPublicAuthorizations": [],
         "combinedSourcesInfo": [
           {
-            "vesselId": "9d4e2ca9b-bfe7-c6d9-4ec6-46e26551169c",
+            "vesselId": "31b278966-631b-2581-7161-b3c69c36b554",
             "geartypes": [
               {
                 "name": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ],
             "shiptypes": [
               {
                 "name": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ],
             "vesselClassSc": [
               {
                 "value": "cargo",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ],
             "atomicClassSc": [
               {
                 "value": "CARGO",
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ],
             "atomicClassScoreSc": [
               {
-                "value": 0.7404566356759602,
+                "value": 0.9620289109323857,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ],
             "bestLengthM": [
               {
-                "value": 69.44359196702173,
+                "value": 230.70100000000005,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ],
             "bestTonnageGt": [
               {
-                "value": 3016,
+                "value": 59413.37333333334,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ],
             "bestEnginePowerKw": [
               {
-                "value": 1722.7498548050867,
+                "value": 13817.02,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ],
             "maxSpeedKn": [
               {
-                "value": 13.298466666666668,
+                "value": 15.915995774557167,
                 "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2012
-              }
-            ]
-          },
-          {
-            "vesselId": "f1fb8d340-06c7-06d3-a68f-e51594dbc147",
-            "geartypes": [
-              {
-                "name": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "cargo",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9693133833891617,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 93.49380666666664,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 3016,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 2186.7845735449737,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 13.096866666666669,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2012,
-                "yearTo": 2014
-              }
-            ]
-          },
-          {
-            "vesselId": "40f6b8156-68ef-5248-13ec-8064e8f16494",
-            "geartypes": [
-              {
-                "name": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "cargo",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.8986772071656217,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 85.40262,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 3016,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 1358.220667493796,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 12.831933333333332,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2014,
-                "yearTo": 2015
+                "yearFrom": 2021,
+                "yearTo": 2027
               }
             ]
           }
         ],
         "selfReportedInfo": [
           {
-            "id": "40f6b8156-68ef-5248-13ec-8064e8f16494",
-            "ssvid": "671539000",
-            "shipname": "ALBATOUL",
-            "nShipname": "ALBATOUL",
-            "flag": "TGO",
-            "callsign": "5VDA9",
-            "imo": "8106599",
-            "messagesCounter": 12934,
-            "positionsCounter": 5628,
+            "id": "31b278966-631b-2581-7161-b3c69c36b554",
+            "ssvid": "352986141",
+            "shipname": "VICSTAR",
+            "nShipname": "VICSTAR",
+            "flag": "PAN",
+            "callsign": "3E3908",
+            "imo": "9206009",
+            "messagesCounter": 9973612,
+            "positionsCounter": 1701719,
             "sourceCode": [
               "AIS"
             ],
-            "matchFields": "SEVERAL_FIELDS",
-            "transmissionDateFrom": "2014-08-31T11:58:11Z",
-            "transmissionDateTo": "2015-04-06T08:45:35Z"
-          },
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2021-07-21T05:54:42Z",
+            "transmissionDateTo": "2026-12-14T23:59:58Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
           {
-            "id": "f1fb8d340-06c7-06d3-a68f-e51594dbc147",
-            "ssvid": "677050800",
-            "shipname": "ALI H.R.Z",
-            "nShipname": "ALIHRZ",
-            "flag": "TZA",
-            "callsign": "5IM608",
-            "imo": "8106599",
-            "messagesCounter": 25682,
-            "positionsCounter": 12829,
-            "sourceCode": [
-              "AIS"
+            "vesselId": "c362fed58-8a01-eb3e-afc7-ac6a506726a0",
+            "geartypes": [
+              {
+                "name": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
             ],
-            "matchFields": "SEVERAL_FIELDS",
-            "transmissionDateFrom": "2012-11-28T23:57:37Z",
-            "transmissionDateTo": "2014-08-25T17:49:42Z"
-          },
+            "shiptypes": [
+              {
+                "name": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "gear",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9995555555555555,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 51.77973333333331,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 33619.276666666665,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 4742.867333333334,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 14.091266666666668,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
           {
-            "id": "9d4e2ca9b-bfe7-c6d9-4ec6-46e26551169c",
-            "ssvid": "455331000",
-            "shipname": "ADK HASSANBAY",
-            "nShipname": "ADKHASSANBAY",
-            "flag": "MDV",
-            "callsign": "8QHF",
-            "imo": "8106599",
-            "messagesCounter": 1405,
-            "positionsCounter": 1347,
+            "id": "c362fed58-8a01-eb3e-afc7-ac6a506726a0",
+            "ssvid": "123020218",
+            "shipname": "202-18-73%",
+            "nShipname": "2021873",
+            "flag": null,
+            "callsign": null,
+            "imo": null,
+            "messagesCounter": 914,
+            "positionsCounter": 276,
             "sourceCode": [
               "AIS"
             ],
-            "matchFields": "SEVERAL_FIELDS",
-            "transmissionDateFrom": "2012-01-01T02:54:00Z",
-            "transmissionDateTo": "2012-08-11T18:54:01Z"
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2025-12-06T01:58:33Z",
+            "transmissionDateTo": "2025-12-20T14:30:02Z"
           }
         ],
         "dataset": "public-global-vessel-identity:v5.0"
@@ -19118,6 +18706,624 @@
         "dataset": "public-global-vessel-identity:v5.0"
       },
       {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "43ee40c28-872b-69af-25f0-c35a6eb592f6",
+            "geartypes": [
+              {
+                "name": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "OTHER_NON_FISHING",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "tanker",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9984466709760828,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 328.48478666666676,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 130452.52,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 23787.76,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 15.937291666666676,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "43ee40c28-872b-69af-25f0-c35a6eb592f6",
+            "ssvid": "538011111",
+            "shipname": "ADVANTAGE VERITY",
+            "nShipname": "ADVANTAGEVERITY",
+            "flag": "MHL",
+            "callsign": "V7A6600",
+            "imo": "9762998",
+            "messagesCounter": 5980914,
+            "positionsCounter": 1247330,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2024-05-21T10:01:16Z",
+            "transmissionDateTo": "2026-12-14T19:01:22Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "f25ff4fdb-b4a8-c873-83d4-8c6cf3ccb181",
+            "geartypes": [
+              {
+                "name": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "gear",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9995555555555555,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 51.77973333333331,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 33619.276666666665,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 4742.867333333334,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 14.091266666666668,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2025,
+                "yearTo": 2025
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "f25ff4fdb-b4a8-c873-83d4-8c6cf3ccb181",
+            "ssvid": "123020218",
+            "shipname": "202-18-87%",
+            "nShipname": "2021887",
+            "flag": null,
+            "callsign": null,
+            "imo": null,
+            "messagesCounter": 188,
+            "positionsCounter": 73,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2025-10-22T05:31:16Z",
+            "transmissionDateTo": "2025-11-03T03:12:57Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "351032949-989d-18f0-afcc-8e96d850dfe4",
+            "geartypes": [
+              {
+                "name": "OTHER_NON_FISHING",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "OTHER_NON_FISHING",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "tug",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "TUG",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.7866894929827606,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 43.86653333333334,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 563.5652290142218,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 3404.0533333333333,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 12.469266666666668,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "351032949-989d-18f0-afcc-8e96d850dfe4",
+            "ssvid": "649130000",
+            "shipname": "EGS",
+            "nShipname": "EGS",
+            "flag": "MLI",
+            "callsign": "TZBD1",
+            "imo": "7707243",
+            "messagesCounter": 844531,
+            "positionsCounter": 138757,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2026-07-10T16:53:24Z",
+            "transmissionDateTo": "2026-12-14T23:59:12Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "ca9f1c6ee-ea56-cc3e-b5fd-1d5263eeaed3",
+            "geartypes": [
+              {
+                "name": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "gear",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "GEAR",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9995555555555555,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 51.77973333333331,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 33619.276666666665,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 4742.867333333334,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 14.091266666666668,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2024,
+                "yearTo": 2024
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "ca9f1c6ee-ea56-cc3e-b5fd-1d5263eeaed3",
+            "ssvid": "123020218",
+            "shipname": "2999-35-73%",
+            "nShipname": "29993573",
+            "flag": null,
+            "callsign": null,
+            "imo": null,
+            "messagesCounter": 1803,
+            "positionsCounter": 358,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2024-12-10T14:56:23Z",
+            "transmissionDateTo": "2024-12-16T12:31:33Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "a3013886e-e5df-790e-a710-70bc2496e290",
+            "geartypes": [
+              {
+                "name": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "OTHER_NON_FISHING",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "tanker",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.9981516465560583,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 245.43963999999988,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 55908.06333333333,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 14186.086666666666,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 16.041688888888892,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2020,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "a3013886e-e5df-790e-a710-70bc2496e290",
+            "ssvid": "241689000",
+            "shipname": "MINERVA KALLISTO",
+            "nShipname": "MINERVAKALLISTO",
+            "flag": "GRC",
+            "callsign": "SVDG4",
+            "imo": "9853008",
+            "messagesCounter": 18200441,
+            "positionsCounter": 2859274,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2020-02-17T10:41:03Z",
+            "transmissionDateTo": "2026-12-14T23:57:27Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
+        "registryInfoTotalRecords": 0,
+        "registryInfo": [],
+        "registryOwners": [],
+        "registryPublicAuthorizations": [],
+        "combinedSourcesInfo": [
+          {
+            "vesselId": "bd933428a-a6b3-e941-22b3-9e4d0b6c9523",
+            "geartypes": [
+              {
+                "name": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "shiptypes": [
+              {
+                "name": "OTHER_NON_FISHING",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "vesselClassSc": [
+              {
+                "value": "tanker",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassSc": [
+              {
+                "value": "TANKER",
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "atomicClassScoreSc": [
+              {
+                "value": 0.8517598316400155,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestLengthM": [
+              {
+                "value": 122.88736666666671,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestTonnageGt": [
+              {
+                "value": 79467.24,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "bestEnginePowerKw": [
+              {
+                "value": 9157.500333333332,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ],
+            "maxSpeedKn": [
+              {
+                "value": 14.59786666666666,
+                "source": "SECONDARY_CLASSIFIER_MODEL",
+                "yearFrom": 2026,
+                "yearTo": 2027
+              }
+            ]
+          }
+        ],
+        "selfReportedInfo": [
+          {
+            "id": "bd933428a-a6b3-e941-22b3-9e4d0b6c9523",
+            "ssvid": "650610088",
+            "shipname": "DISHA",
+            "nShipname": "DISHA",
+            "flag": "MOZ",
+            "callsign": "C9N968",
+            "imo": "8818219",
+            "messagesCounter": 1807977,
+            "positionsCounter": 234387,
+            "sourceCode": [
+              "AIS"
+            ],
+            "matchFields": "NO_MATCH",
+            "transmissionDateFrom": "2026-05-23T17:34:26Z",
+            "transmissionDateTo": "2026-12-14T23:59:25Z"
+          }
+        ],
+        "dataset": "public-global-vessel-identity:v5.0"
+      },
+      {
         "registryInfoTotalRecords": 2,
         "registryInfo": [
           {
@@ -19469,212 +19675,6 @@
         "registryPublicAuthorizations": [],
         "combinedSourcesInfo": [
           {
-            "vesselId": "43ee40c28-872b-69af-25f0-c35a6eb592f6",
-            "geartypes": [
-              {
-                "name": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "OTHER_NON_FISHING",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "tanker",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "TANKER",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9984466709760828,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 328.48478666666676,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 130452.52,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 23787.76,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 15.937291666666676,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2024,
-                "yearTo": 2027
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "43ee40c28-872b-69af-25f0-c35a6eb592f6",
-            "ssvid": "538011111",
-            "shipname": "ADVANTAGE VERITY",
-            "nShipname": "ADVANTAGEVERITY",
-            "flag": "MHL",
-            "callsign": "V7A6600",
-            "imo": "9762998",
-            "messagesCounter": 5980914,
-            "positionsCounter": 1247330,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2024-05-21T10:01:16Z",
-            "transmissionDateTo": "2026-12-14T19:01:22Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
-            "vesselId": "31b278966-631b-2581-7161-b3c69c36b554",
-            "geartypes": [
-              {
-                "name": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ],
-            "shiptypes": [
-              {
-                "name": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ],
-            "vesselClassSc": [
-              {
-                "value": "cargo",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassSc": [
-              {
-                "value": "CARGO",
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ],
-            "atomicClassScoreSc": [
-              {
-                "value": 0.9620289109323857,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ],
-            "bestLengthM": [
-              {
-                "value": 230.70100000000005,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ],
-            "bestTonnageGt": [
-              {
-                "value": 59413.37333333334,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ],
-            "bestEnginePowerKw": [
-              {
-                "value": 13817.02,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ],
-            "maxSpeedKn": [
-              {
-                "value": 15.915995774557167,
-                "source": "SECONDARY_CLASSIFIER_MODEL",
-                "yearFrom": 2021,
-                "yearTo": 2027
-              }
-            ]
-          }
-        ],
-        "selfReportedInfo": [
-          {
-            "id": "31b278966-631b-2581-7161-b3c69c36b554",
-            "ssvid": "352986141",
-            "shipname": "VICSTAR",
-            "nShipname": "VICSTAR",
-            "flag": "PAN",
-            "callsign": "3E3908",
-            "imo": "9206009",
-            "messagesCounter": 9973612,
-            "positionsCounter": 1701719,
-            "sourceCode": [
-              "AIS"
-            ],
-            "matchFields": "NO_MATCH",
-            "transmissionDateFrom": "2021-07-21T05:54:42Z",
-            "transmissionDateTo": "2026-12-14T23:59:58Z"
-          }
-        ],
-        "dataset": "public-global-vessel-identity:v5.0"
-      },
-      {
-        "registryInfoTotalRecords": 0,
-        "registryInfo": [],
-        "registryOwners": [],
-        "registryPublicAuthorizations": [],
-        "combinedSourcesInfo": [
-          {
             "vesselId": "c0ff71e72-27d4-ab68-38be-0c70b4f5dac2",
             "geartypes": [
               {
@@ -19775,13 +19775,9 @@
     "record_count": 37,
     "metadata": {
       "idsFound": [
-        "a5c446adc-c53c-dc1b-ddd8-57d3a1f34328",
-        "1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c",
-        "4d9ff88c2-2a36-7188-5f71-28ddb2ee78f3",
-        "b72bd3c4a-a336-2bca-0657-78587a8a01c8",
-        "492721871-1286-ef23-a674-32ff0d79dd8b",
-        "9f2250b76-627c-23c0-bcb6-ad6a35fffd93",
-        "75db7e1f1-1006-9ff4-a12c-90924b4b0a4b",
+        "40f6b8156-68ef-5248-13ec-8064e8f16494",
+        "f1fb8d340-06c7-06d3-a68f-e51594dbc147",
+        "9d4e2ca9b-bfe7-c6d9-4ec6-46e26551169c",
         "dc9c0f346-6e8e-f46d-8236-45c89fab0ede",
         "c18450d5d-d226-c595-b4cf-a580719d1bd2",
         "3facba7f7-70f3-bea3-6782-4abd42083d2d",
@@ -19789,12 +19785,6 @@
         "57bf43317-7246-f30d-982e-fc5afb483761",
         "92e3b55aa-a4da-ae50-26b3-ffc393195312",
         "6d447976d-d2a5-3b7f-366b-e741319728e2",
-        "ca9f1c6ee-ea56-cc3e-b5fd-1d5263eeaed3",
-        "a3013886e-e5df-790e-a710-70bc2496e290",
-        "c362fed58-8a01-eb3e-afc7-ac6a506726a0",
-        "f25ff4fdb-b4a8-c873-83d4-8c6cf3ccb181",
-        "351032949-989d-18f0-afcc-8e96d850dfe4",
-        "bd933428a-a6b3-e941-22b3-9e4d0b6c9523",
         "9045e38eb-b540-7503-d1df-3b02aabf9049",
         "e31fdb906-612a-15fb-e6f6-e733f6a027de",
         "b5b0e9c58-8f33-9178-40ea-ee142a9c1c9a",
@@ -19807,20 +19797,30 @@
         "c3b156efb-bef2-c6ce-db32-aa14d98edac0",
         "b72e0786d-dda3-545b-9287-6ae5231be88e",
         "abfc9dd05-5c68-8c92-515f-30795a78beb0",
+        "a5c446adc-c53c-dc1b-ddd8-57d3a1f34328",
+        "1a9afec81-18c3-55a9-75a3-9ec7fa8cca5c",
+        "4d9ff88c2-2a36-7188-5f71-28ddb2ee78f3",
+        "b72bd3c4a-a336-2bca-0657-78587a8a01c8",
+        "492721871-1286-ef23-a674-32ff0d79dd8b",
+        "9f2250b76-627c-23c0-bcb6-ad6a35fffd93",
+        "75db7e1f1-1006-9ff4-a12c-90924b4b0a4b",
         "9a30c297b-beaf-d7fb-d3e3-a94f1c59be28",
-        "40f6b8156-68ef-5248-13ec-8064e8f16494",
-        "f1fb8d340-06c7-06d3-a68f-e51594dbc147",
-        "9d4e2ca9b-bfe7-c6d9-4ec6-46e26551169c",
+        "31b278966-631b-2581-7161-b3c69c36b554",
+        "c362fed58-8a01-eb3e-afc7-ac6a506726a0",
         "6b40250ca-a136-a9df-37c7-901e7ed68ef2",
         "94e4e57b0-0f4e-e4c9-c6e3-99e0aaf61f06",
         "e99811687-7f16-0e28-b06e-8376fd4d5f66",
         "0889dd91f-f0f8-e80e-ee43-9b625283c6dc",
         "62896d268-840f-e654-2973-d2b4a8d30f72",
+        "43ee40c28-872b-69af-25f0-c35a6eb592f6",
+        "f25ff4fdb-b4a8-c873-83d4-8c6cf3ccb181",
+        "351032949-989d-18f0-afcc-8e96d850dfe4",
+        "ca9f1c6ee-ea56-cc3e-b5fd-1d5263eeaed3",
+        "a3013886e-e5df-790e-a710-70bc2496e290",
+        "bd933428a-a6b3-e941-22b3-9e4d0b6c9523",
         "88e045cb7-709a-9a76-9bbe-ae586eaa2bfa",
         "a20d48ed9-91b2-0e5d-4492-3d853f3a1252",
         "bff5b8dbd-db2e-2745-a758-a20c6ee8effe",
-        "43ee40c28-872b-69af-25f0-c35a6eb592f6",
-        "31b278966-631b-2581-7161-b3c69c36b554",
         "c0ff71e72-27d4-ab68-38be-0c70b4f5dac2"
       ],
       "idsNotFound": []
@@ -19838,7 +19838,7 @@
     "status": "partial_configured_scope",
     "source": "GFW Insights API v3",
     "source_url": "https://gateway.api.globalfishingwatch.org/v3/insights/vessels",
-    "retrieved_at": "2026-12-16T06:41:10.965294+00:00",
+    "retrieved_at": "2026-12-16T06:44:39.332983+00:00",
     "query": {
       "vessel_count": 47,
       "includes": [
