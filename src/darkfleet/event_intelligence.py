@@ -158,7 +158,7 @@ def screen_observed_vessel(
         "screened_at": datetime.now(timezone.utc).isoformat(),
         "trigger": "vessel_observed",
         "vessel_identity": identity,
-        "screening_status": "exact_identifier_candidate" if exact else "review_candidate" if review else "no_match_in_supplied_snapshot",
+        "screening_status": "not_screened_no_sanctions_snapshot" if not matcher.records else "exact_identifier_candidate" if exact else "review_candidate" if review else "no_match_in_supplied_snapshot",
         "exact_identifier_candidates": exact,
         "review_candidates": review,
         "sanctions_records_indexed": len(matcher.records),
@@ -369,7 +369,7 @@ def build_vessel_dossiers(
                 "last_observed_at": latest.get("timestamp") if latest else None,
                 "observations": track},
             "sanctions_screening": {
-                "status": "exact_identifier_candidate" if exact else "review_candidate" if review else "no_match_in_supplied_snapshot",
+                "status": "not_screened_no_sanctions_snapshot" if not sanctions else "exact_identifier_candidate" if exact else "review_candidate" if review else "no_match_in_supplied_snapshot",
                 "exact_identifier_candidates": exact, "review_candidates": review,
                 "snapshot_record_count": len(sanctions),
                 "human_review_required": bool(matches),
