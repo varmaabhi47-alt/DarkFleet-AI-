@@ -40,6 +40,30 @@ class EventIntelligenceTests(unittest.TestCase):
         self.assertTrue(any(a["alert_type"] == "dark_rendezvous" for a in alerts))
         self.assertTrue(all(a["human_review_required"] for a in alerts))
 
+    def test_owner_name_screen_is_separate_from_vessel_designation(self):
+        entity = {**SANCTION, "subject": {"name": "ACME SHIPPING LTD", "authority_subject_type": "Entity"}}
+        result = build_vessel_dossiers(
+            identity_observations=[{"imo": "9074729", "owner": "Acme Shipping Ltd",
+                "observed_at": "2026-12-16T00:00:00Z", "source_id": "registry",
+                "source_url": "https://example.org/registry"}],
+            sanctions_records=[entity],
+        )
+        dossier = result["dossiers"][0]
+        self.assertEqual(dossier["sanctions_screening"]["status"], "no_match_in_supplied_snapshot")
+        self.assertEqual(len(dossier["associated_party_sanctions_screening"]), 1)
+        self.assertTrue(dossier["associated_party_sanctions_screening"][0]["not_a_direct_vessel_designation"])
+        self.assertTrue(dossier["owner_operator_company_graph"]["edges"])
+
+    def test_unassigned_satellite_candidate_is_not_merged_to_vessel(self):
+        result = build_vessel_dossiers(
+            track_observations=[{"mmsi": "123456789", "timestamp": "2026-12-16T00:00:00Z",
+                "latitude": 1, "longitude": 2, "source_id": "ais", "source_url": "https://example.org"}],
+            satellite_detections=[{"candidate_id": "sar-1", "latitude": 1, "longitude": 2}],
+        )
+        self.assertEqual(result["dossier_count"], 1)
+        self.assertTrue(any(a["alert_type"] == "unassigned_satellite_candidate" for a in result["alerts"]))
+        self.assertEqual(result["unresolved_evidence"][0]["source_kind"], "satellite_candidate")
+
     def test_dossier_does_not_merge_name_only_evidence(self):
         result = build_vessel_dossiers(
             track_observations=[{"mmsi": "123456789", "timestamp": "2026-12-16T00:00:00Z",
