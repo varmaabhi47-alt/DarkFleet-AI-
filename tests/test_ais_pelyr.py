@@ -33,6 +33,8 @@ class PelyrAdapterTests(unittest.TestCase):
         self.assertGreater(validate_bbox_km2([170, -10, -170, 10]), 0)
         with self.assertRaises(ValueError):
             validate_bbox_km2([0, 10, 0, 0])
+        with self.assertRaises(ValueError):
+            validate_bbox_km2([5, 0, 5, 1])
 
     def test_global_subscription_requires_explicit_unlimited_area(self):
         self.assertNotIn("bbox", build_subscription(self.welcome()))
