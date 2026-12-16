@@ -90,17 +90,14 @@ def _norm_party(value: Any) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
 
 
-def _screen_related_parties(identity_observations: Iterable[Mapping[str, Any]],
-                             sanctions_records: Iterable[Mapping[str, Any]],
-                             *, fuzzy_threshold: float = 0.94) -> list[dict[str, Any]]:
-    """Screen reported parties separately; fuzzy name resemblance is review-only."""
-    from difflib import SequenceMatcher
-
-    if not 0.90 <= fuzzy_threshold <= 1.0:
-        raise ValueError("fuzzy_threshold must be in [0.90, 1.0]")
-    records = [r for r in sanctions_records if isinstance(r, Mapping)]
+def _index_related_party_records(
+    sanctions_records: Iterable[Mapping[str, Any]],
+) -> list[tuple[Mapping[str, Any], Mapping[str, Any], set[str]]]:
+    """Build the person/entity name index once for a complete dossier batch."""
     indexed = []
-    for record in records:
+    for record in sanctions_records:
+        if not isinstance(record, Mapping):
+            continue
         subject = record.get("subject") if isinstance(record.get("subject"), Mapping) else {}
         authority_type = _norm_party(subject.get("authority_subject_type"))
         if authority_type not in {"individual", "person", "entity", "group", "organisation", "organization", "legal entity"}:
@@ -122,6 +119,29 @@ def _screen_related_parties(identity_observations: Iterable[Mapping[str, Any]],
         normalized = {_norm_party(value) for value in names if _norm_party(value)}
         if normalized:
             indexed.append((record, subject, normalized))
+    return indexed
+
+
+def _screen_related_parties(
+    identity_observations: Iterable[Mapping[str, Any]],
+    sanctions_records: Iterable[Mapping[str, Any]],
+    *,
+    fuzzy_threshold: float = 0.94,
+    indexed_records: list[tuple[Mapping[str, Any], Mapping[str, Any], set[str]]] | None = None,
+    name_match_cache: dict[str, list[tuple[Mapping[str, Any], Mapping[str, Any], str, float]]] | None = None,
+) -> list[dict[str, Any]]:
+    """Screen reported parties separately; fuzzy name resemblance is review-only.
+
+    Callers building many dossiers should pass a shared index and cache so the
+    large sanctions feed is indexed once and each distinct reported party name
+    is compared only once per batch.
+    """
+    from difflib import SequenceMatcher
+
+    if not 0.90 <= fuzzy_threshold <= 1.0:
+        raise ValueError("fuzzy_threshold must be in [0.90, 1.0]")
+    indexed = indexed_records if indexed_records is not None else _index_related_party_records(sanctions_records)
+    cache = name_match_cache if name_match_cache is not None else {}
 
     results = []
     seen = set()
@@ -131,16 +151,20 @@ def _screen_related_parties(identity_observations: Iterable[Mapping[str, Any]],
             name = _norm_party(party)
             if not name:
                 continue
-            for record, subject, names in indexed:
-                exact_names = names.intersection({name})
-                best_score = max((SequenceMatcher(None, name, candidate).ratio()
-                                  for candidate in names), default=0.0)
-                # Similarity is deliberately review-only and disabled for short names,
-                # where common words and abbreviations create excessive false matches.
-                fuzzy = not exact_names and len(name.replace(" ", "")) >= 10 and best_score >= fuzzy_threshold
-                if not exact_names and not fuzzy:
-                    continue
-                match_type = "exact_normalized_name_candidate" if exact_names else "fuzzy_name_review_candidate"
+            if name not in cache:
+                candidates = []
+                for record, subject, names in indexed:
+                    exact_names = names.intersection({name})
+                    best_score = max((SequenceMatcher(None, name, candidate).ratio()
+                                      for candidate in names), default=0.0)
+                    # Similarity is review-only and disabled for short names.
+                    fuzzy = not exact_names and len(name.replace(" ", "")) >= 10 and best_score >= fuzzy_threshold
+                    if exact_names or fuzzy:
+                        candidates.append((record, subject,
+                            "exact_normalized_name_candidate" if exact_names else "fuzzy_name_review_candidate",
+                            best_score))
+                cache[name] = candidates
+            for record, subject, match_type, best_score in cache[name]:
                 key = (field, name, record.get("source_id"),
                        (record.get("designation") or {}).get("reference") if isinstance(record.get("designation"), Mapping) else None,
                        match_type)
@@ -166,7 +190,6 @@ def _screen_related_parties(identity_observations: Iterable[Mapping[str, Any]],
                     "notice": "Associated-party name candidate only; verify legal identity and relationship. This is not a direct vessel designation or proof of ownership/control.",
                 })
     return results
-
 
 def _sanctions_match(identity: Mapping[str, Any], matcher: SanctionsMatcher | None) -> list[dict[str, Any]]:
     if matcher is None:
@@ -319,6 +342,8 @@ def build_vessel_dossiers(
     observed_rows = [dict(x) for x in observed_vessels if isinstance(x, Mapping)]
     sanctions = [dict(x) for x in sanctions_records if isinstance(x, Mapping)]
     matcher = SanctionsMatcher(sanctions) if sanctions else None
+    related_party_index = _index_related_party_records(sanctions)
+    related_party_match_cache: dict[str, list[tuple[Mapping[str, Any], Mapping[str, Any], str, float]]] = {}
 
     # A single MMSI observed against multiple checksum-valid IMOs is an identity
     # conflict candidate. Keep the IMO-based dossiers separate; never auto-merge.
@@ -426,7 +451,11 @@ def build_vessel_dossiers(
                 "evidence": exact, "human_review_required": True}]
         else:
             alerts_seed = []
-        associated_party_matches = _screen_related_parties(vessel["identity_observations"], sanctions)
+        associated_party_matches = _screen_related_parties(
+            vessel["identity_observations"], sanctions,
+            indexed_records=related_party_index,
+            name_match_cache=related_party_match_cache,
+        )
         vessel_mmsi = str(identity.get("mmsi") or "").strip()
         identity_conflict_alerts = [conflict for conflict in mmsi_identity_conflicts
                                     if conflict["mmsi"] == vessel_mmsi]
