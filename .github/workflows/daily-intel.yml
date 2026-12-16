@@ -119,12 +119,22 @@ jobs:
           git add -A -- site/data .darkfleet_state
           if ! git diff --cached --quiet; then
             git commit -m "Update DarkFleet intelligence report"
-            # A separate scheduled workflow may have updated shared state
-            # after checkout. Merge that newer main before pushing so report
-            # generation never fails on a non-fast-forward race.
-            git fetch origin main
-            git merge --no-edit -X theirs origin/main
-            git push origin HEAD:main
+            # PR merges can update main while this job is generating reports.
+            pushed=false
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git merge --no-edit origin/main
+              if git push origin HEAD:main; then
+                pushed=true
+                break
+              fi
+              echo "Push raced with another main update (attempt ${attempt}/3); retrying after fetch/merge."
+              sleep 2
+            done
+            if [ "$pushed" != "true" ]; then
+              echo "Could not persist state after three safe push attempts."
+              exit 1
+            fi
           else
             echo "Report outputs are unchanged; no commit needed."
           fi
