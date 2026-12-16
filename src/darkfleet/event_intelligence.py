@@ -341,6 +341,17 @@ def build_vessel_dossiers(
         }
         alerts = build_explainable_alerts(track=track, maritime_events=vessel["events"],
             satellite_detections=vessel["satellite_evidence"])
+        signal_types = sorted({alert["alert_type"] for alert in alerts})
+        if len(signal_types) >= 2:
+            alerts.append({
+                "alert_type": "multi_signal_correlation",
+                "severity": "review",
+                "explanation": "Multiple independent screening indicators are present in this vessel dossier. Their coexistence raises review priority but does not establish a causal link or wrongdoing.",
+                "signals_present": signal_types,
+                "evidence": [{"alert_type": alert["alert_type"], "evidence": alert.get("evidence", alert.get("raw_event"))}
+                             for alert in alerts if alert["alert_type"] != "multi_signal_correlation"],
+                "human_review_required": True,
+            })
         all_alerts.extend(alerts)
         latest = track[-1] if track else None
         dossiers.append({
