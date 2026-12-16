@@ -18,10 +18,11 @@ per address. The collector only uses an area subscription and caps each run at 1
 and 5,000 events. It does not create a permanent service or run continuously.
 
 A GitHub Actions workflow, `.github/workflows/open-waters-ais-test.yml`, supports a
-bounded manual test and a workflow-file push test. It has no schedule, no secrets, no
-paid services and does not commit raw vessel positions to the repository. Raw test
-evidence is retained as a short-lived Actions artifact; only the identifier registry and
-compressed sanctions snapshot are persisted in the repository.
+bounded manual test only. It has no schedule, no secrets and no paid services. Raw
+provider events, normalized positions, dossiers and tracks remain on the ephemeral
+runner and are neither committed nor uploaded. Only a non-position collection status
+summary is retained as a one-day Actions artifact; the identifier registry and compressed
+sanctions snapshot are persisted in the repository.
 
 ## Data-quality rules
 
@@ -48,8 +49,16 @@ area. Workflow run `49726739294` (60-second collection) received 1,460 normalize
 position observations across 10 MMSIs, ingested 86,176 sanctions records from the four
 configured official feeds, screened 744 known vessel identifiers, and generated 693
 dossiers. The run reported zero provider errors and successfully persisted the
-compressed sanctions snapshot and identifier registry. The evidence artifact is retained
-in that Actions run.
+compressed sanctions snapshot and identifier registry. Only the non-position collection status summary is retained in that Actions run; raw
+positions and provider events are not published.
+
+A later bounded run, `49732309900`, received 1,753 normalized AIS position observations,
+read 86,176 sanctions records from all four configured feeds, re-screened 821 known
+vessel identifiers and generated 821 dossiers. The collector and screening stages
+completed with zero provider errors and zero alerts. Its state commit was rejected because
+a concurrent main-branch update landed during the run; the data was not persisted. PR #53
+adds shared workflow serialization and fetch/merge-before-push, but a fresh persistence
+run is still required to verify that fix.
 
 This verifies a short regional connection and downstream batch screening path only. It
 does not establish global coverage, continuous tracking, representative reception,
