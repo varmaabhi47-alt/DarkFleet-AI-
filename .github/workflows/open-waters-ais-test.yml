@@ -44,10 +44,10 @@ jobs:
             --status-output data/processed/open_waters_ais_status.json
       - name: Fetch current official sanctions snapshots
         run: |
-          python -m darkfleet.sanctions.feeds ingest-uk-csv --output data/processed/uk_sanctions_list.jsonl || echo "WARNING: --output feed unavailable; last known source snapshot will be retained if present."
-          python -m darkfleet.sanctions.feeds ingest-ofac-xml --output data/processed/ofac_sdn.jsonl || echo "WARNING: --output feed unavailable; last known source snapshot will be retained if present."
-          python -m darkfleet.sanctions.feeds ingest-un-xml --output data/processed/un_sc_consolidated.jsonl || echo "WARNING: --output feed unavailable; last known source snapshot will be retained if present."
-          python -m darkfleet.sanctions.feeds ingest-eu-xml --output data/processed/eu_financial_sanctions.jsonl || echo "WARNING: --output feed unavailable; last known source snapshot will be retained if present."
+          python -m darkfleet.sanctions.feeds ingest-uk-csv --output data/processed/uk_sanctions_list.jsonl || echo "WARNING: official sanctions source unavailable; other successful sources will still be screened and the last known snapshot will be retained."
+          python -m darkfleet.sanctions.feeds ingest-ofac-xml --output data/processed/ofac_sdn.jsonl || echo "WARNING: official sanctions source unavailable; other successful sources will still be screened and the last known snapshot will be retained."
+          python -m darkfleet.sanctions.feeds ingest-un-xml --output data/processed/un_sc_consolidated.jsonl || echo "WARNING: official sanctions source unavailable; other successful sources will still be screened and the last known snapshot will be retained."
+          python -m darkfleet.sanctions.feeds ingest-eu-xml --output data/processed/eu_financial_sanctions.jsonl || echo "WARNING: official sanctions source unavailable; other successful sources will still be screened and the last known snapshot will be retained."
       - name: Automatically screen every received vessel and build dossiers
         run: |
           python scripts/build_vessel_dossiers.py --ais-jsonl data/processed/open_waters_ais_positions.jsonl --events-jsonl data/processed/gfw_events.jsonl --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json --snapshot .darkfleet_state/sanctions_snapshot.jsonl --observed-vessels-state .darkfleet_state/observed_vessels.jsonl --output-dir data/processed/dossiers --alerts-output data/processed/intelligence_alerts.json --diff-output data/processed/sanctions_changes.json
