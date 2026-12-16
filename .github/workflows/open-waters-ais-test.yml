@@ -2,6 +2,7 @@ name: Open Waters AIS bounded regional test
 
 on:
   push:
+    branches: [main]
     paths:
       - ".github/workflows/open-waters-ais-test.yml"
   workflow_dispatch:
