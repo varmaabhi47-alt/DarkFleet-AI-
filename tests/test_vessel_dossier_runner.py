@@ -65,7 +65,10 @@ class VesselDossierRunnerTests(unittest.TestCase):
             self.assertEqual(alert_doc["observation_screening_count"], 1)
             self.assertEqual(alert_doc["observed_vessel_registry_count"], 1)
             self.assertTrue((root / "state" / "observed.jsonl").exists())
-            self.assertEqual(diff_doc["added_count"], 1)
+            self.assertEqual(diff_doc["added_count"], 0)
+            self.assertEqual(diff_doc["comparison_status"], "baseline_initialized_no_prior_snapshot")
+            self.assertTrue(alert_doc["baseline_initialized"])
+            self.assertNotIn("unresolved_evidence", alert_doc)
             self.assertTrue(snapshot.exists())
 
             # Change an existing designation while no new AIS positions arrive.
