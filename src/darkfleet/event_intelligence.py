@@ -320,6 +320,38 @@ def build_vessel_dossiers(
     sanctions = [dict(x) for x in sanctions_records if isinstance(x, Mapping)]
     matcher = SanctionsMatcher(sanctions) if sanctions else None
 
+    # A single MMSI observed against multiple checksum-valid IMOs is an identity
+    # conflict candidate. Keep the IMO-based dossiers separate; never auto-merge.
+    mmsi_links: dict[str, dict[str, Any]] = {}
+    for source_kind, rows in (("ais", tracks), ("maritime_event", events),
+                              ("identity", identities), ("observed_vessel", observed_rows)):
+        for row in rows:
+            ident = _identity(row)
+            imo_value = normalize_imo(str(ident.get("imo") or ""))
+            mmsi_value = str(ident.get("mmsi") or "").strip()
+            if (imo_value and is_valid_imo(imo_value) and len(mmsi_value) == 9
+                    and mmsi_value.isdigit() and mmsi_value != "000000000"):
+                entry = mmsi_links.setdefault(mmsi_value, {"imos": set(), "observations": []})
+                entry["imos"].add(imo_value)
+                entry["observations"].append({
+                    "imo": imo_value, "source_kind": source_kind,
+                    "source_id": row.get("source_id"), "source_url": row.get("source_url"),
+                    "observed_at": row.get("timestamp") or row.get("observed_at") or row.get("retrieved_at"),
+                })
+    mmsi_identity_conflicts = []
+    for mmsi_value, entry in sorted(mmsi_links.items()):
+        if len(entry["imos"]) > 1:
+            mmsi_identity_conflicts.append({
+                "alert_type": "mmsi_multiple_imo_identity_conflict",
+                "severity": "review",
+                "mmsi": mmsi_value,
+                "conflicting_imos": sorted(entry["imos"]),
+                "observations": entry["observations"],
+                "explanation": "The same MMSI is reported alongside multiple checksum-valid IMO numbers. Possible causes include MMSI reassignment, source error or identity inconsistency; records remain separate and require verification.",
+                "human_review_required": True,
+                "notice": "This is an identity conflict candidate, not proof of spoofing or wrongdoing.",
+            })
+
     grouped: dict[str, dict[str, Any]] = {}
     unresolved = []
     for source_kind, rows in (("ais", tracks), ("maritime_event", events), ("identity", identities), ("observed_vessel", observed_rows)):
@@ -395,11 +427,14 @@ def build_vessel_dossiers(
         else:
             alerts_seed = []
         associated_party_matches = _screen_related_parties(vessel["identity_observations"], sanctions)
+        vessel_mmsi = str(identity.get("mmsi") or "").strip()
+        identity_conflict_alerts = [conflict for conflict in mmsi_identity_conflicts
+                                    if conflict["mmsi"] == vessel_mmsi]
         if associated_party_matches:
             alerts_seed.append({"alert_type": "associated_party_sanctions_candidate", "severity": "review",
                 "explanation": "A source-reported owner/operator name produced an exact or high-similarity person/entity sanctions candidate; this is not a direct vessel designation.",
                 "evidence": associated_party_matches, "human_review_required": True})
-        alerts = alerts_seed + build_explainable_alerts(track=track, maritime_events=vessel["events"],
+        alerts = identity_conflict_alerts + alerts_seed + build_explainable_alerts(track=track, maritime_events=vessel["events"],
             satellite_detections=vessel["satellite_evidence"])
         signal_types = sorted({alert["alert_type"] for alert in alerts})
         if len(signal_types) >= 2:
@@ -438,6 +473,7 @@ def build_vessel_dossiers(
             "identity_history": history,
             "owner_operator_company_graph": graph,
             "associated_party_sanctions_screening": associated_party_matches,
+            "identity_conflicts": identity_conflict_alerts,
             "maritime_events": vessel["events"],
             "satellite_evidence": vessel["satellite_evidence"],
             "explainable_alerts": alerts,
@@ -456,6 +492,7 @@ def build_vessel_dossiers(
         "unresolved_evidence": unresolved,
         "alert_count": len(all_alerts),
         "alerts": all_alerts,
+        "mmsi_identity_conflicts": mmsi_identity_conflicts,
         "sanctions_snapshot_record_count": len(sanctions),
         "notice": NON_PROOF,
     }

@@ -102,6 +102,21 @@ class EventIntelligenceTests(unittest.TestCase):
         observed = [{"owner": "ABD LTD"}]
         self.assertEqual(_screen_related_parties(observed, [entity]), [])
 
+    def test_same_mmsi_linked_to_multiple_valid_imos_is_flagged_not_merged(self):
+        result = build_vessel_dossiers(track_observations=[
+            {"imo": "9074729", "mmsi": "123456789", "timestamp": "2026-12-15T00:00:00Z",
+             "source_id": "ais_a", "source_url": "https://example.org/a"},
+            {"imo": "1234567", "mmsi": "123456789", "timestamp": "2026-12-16T00:00:00Z",
+             "source_id": "ais_b", "source_url": "https://example.org/b"},
+        ])
+        self.assertEqual(result["dossier_count"], 2)
+        self.assertEqual(len(result["mmsi_identity_conflicts"]), 1)
+        conflict = result["mmsi_identity_conflicts"][0]
+        self.assertEqual(conflict["conflicting_imos"], ["1234567", "9074729"])
+        self.assertTrue(all(d["identity_conflicts"] for d in result["dossiers"]))
+        self.assertTrue(all(any(a["alert_type"] == "mmsi_multiple_imo_identity_conflict"
+                                for a in d["explainable_alerts"]) for d in result["dossiers"]))
+
 
 if __name__ == "__main__":
     unittest.main()
