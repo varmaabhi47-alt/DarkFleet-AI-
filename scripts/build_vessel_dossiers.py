@@ -135,7 +135,7 @@ def main() -> int:
     args.snapshot.parent.mkdir(parents=True, exist_ok=True)
     with args.snapshot.open("w", encoding="utf-8") as handle:
         for row in snapshot_rows:
-            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\\n")
+            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     args.diff_output.parent.mkdir(parents=True, exist_ok=True)
     args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
