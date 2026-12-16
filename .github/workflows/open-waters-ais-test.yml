@@ -50,13 +50,7 @@ jobs:
           python -m darkfleet.sanctions.feeds ingest-eu-xml --output data/processed/eu_financial_sanctions.jsonl
       - name: Automatically screen every received vessel and build dossiers
         run: |
-          python scripts/build_vessel_dossiers.py \\
-            --ais-jsonl data/processed/open_waters_ais_positions.jsonl \\
-            --events-jsonl data/processed/gfw_events.jsonl \\\n            --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json \\
-            --snapshot data/processed/sanctions_snapshot.jsonl \\
-            --output-dir data/processed/dossiers \\
-            --alerts-output data/processed/intelligence_alerts.json \\
-            --diff-output data/processed/sanctions_changes.json
+          python scripts/build_vessel_dossiers.py --ais-jsonl data/processed/open_waters_ais_positions.jsonl --events-jsonl data/processed/gfw_events.jsonl --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json --snapshot data/processed/sanctions_snapshot.jsonl --output-dir data/processed/dossiers --alerts-output data/processed/intelligence_alerts.json --diff-output data/processed/sanctions_changes.json
       - name: Upload private-run evidence artifact
         if: always()
         uses: actions/upload-artifact@v4
