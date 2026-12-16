@@ -349,7 +349,13 @@ def build_vessel_dossiers(
                 "explanation": "A vessel identifier matched a source record explicitly classified as a ship/vessel designation.",
                 "evidence": exact, "human_review_required": True}]
         else:
-            alerts_seed = []\n        associated_party_matches = _screen_related_parties(vessel["identity_observations"], sanctions)\n        if associated_party_matches:\n            alerts_seed.append({"alert_type": "associated_party_sanctions_candidate", "severity": "review",\n                "explanation": "A source-reported owner/operator name exactly matches a person/entity sanctions record; this is not a direct vessel designation.",\n                "evidence": associated_party_matches, "human_review_required": True})\n        alerts = alerts_seed + build_explainable_alerts(track=track, maritime_events=vessel["events"],
+            alerts_seed = []
+        associated_party_matches = _screen_related_parties(vessel["identity_observations"], sanctions)
+        if associated_party_matches:
+            alerts_seed.append({"alert_type": "associated_party_sanctions_candidate", "severity": "review",
+                "explanation": "A source-reported owner/operator name exactly matches a person/entity sanctions record; this is not a direct vessel designation.",
+                "evidence": associated_party_matches, "human_review_required": True})
+        alerts = alerts_seed + build_explainable_alerts(track=track, maritime_events=vessel["events"],
             satellite_detections=vessel["satellite_evidence"])
         signal_types = sorted({alert["alert_type"] for alert in alerts})
         if len(signal_types) >= 2:
