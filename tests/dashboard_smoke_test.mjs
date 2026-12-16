@@ -62,4 +62,43 @@ assert.match(elements.get("connection").textContent, /REPORT LOADED/);
 assert.match(elements.get("health-banner").innerHTML, /Source-level status/);
 assert.match(elements.get("source-preview").innerHTML, /STALE · SUCCESS/);
 assert.match(elements.get("source-preview").innerHTML, /FRESHNESS UNKNOWN · SUCCESS/);
+
+const dossierHtml = context.renderDossierSummary({
+  identity: { name: "<img src=x>", mmsi: "511100774" },
+  identity_basis: "mmsi_only_secondary_identifier",
+  sanctions_screening: {
+    status: "exact_identifier_candidate",
+    snapshot_record_count: 86176,
+    exact_candidate_count: 1,
+    review_candidate_count: 0,
+    exact_identifier_candidates: [{
+      subject_name: "SEA WISE",
+      authority_subject_type: "Vessel",
+      jurisdiction: "US",
+      designation_reference: "56639",
+      match_tier: "exact",
+      confidence_score: 1,
+      matched_fields: ["mmsi"],
+      source_url: "https://sanctionslistservice.ofac.treas.gov/",
+    }],
+    review_candidates: [],
+  },
+  owner_operator_company_graph: { nodes: [], edges: [], notice: "No source-backed owner/operator relationship observations supplied." },
+  associated_party_sanctions_screening: [],
+  identity_conflicts: [],
+  latest_reported_position: {},
+  track_summary: { observation_count: 0 },
+  maritime_events: [{ type: "loitering", start: "2026-12-09T09:57:21Z", source_url: "https://globalfishingwatch.org/" }],
+  satellite_evidence: [],
+  explainable_alerts: [{ alert_type: "direct_vessel_sanctions_candidate", severity: "high_review", explanation: "Verify the authority record." }],
+  limitations: ["Research indicator only; not proof of wrongdoing."],
+  human_review_required: true,
+}, "data/dossiers/MMSI_511100774.json");
+assert.match(dossierHtml, /Automated vessel dossier summary/);
+assert.match(dossierHtml, /Exact identifier candidate/);
+assert.match(dossierHtml, /SEA WISE/);
+assert.match(dossierHtml, /No individual vessel position/);
+assert.match(dossierHtml, /not proof of wrongdoing/i);
+assert.match(dossierHtml, /Open dossier JSON/);
+assert.doesNotMatch(dossierHtml, /<img src=x>/);
 console.log("Dashboard runtime smoke test passed.");
