@@ -29,6 +29,20 @@ class EventIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["changed_count"], 1)
         self.assertEqual(result["removed_count"], 0)
 
+    def test_designation_snapshot_ignores_retrieval_time_only_changes(self):
+        refetched = {**SANCTION, "retrieved_at": "2026-12-17T00:00:00Z"}
+        result = compare_designation_snapshots([SANCTION], [refetched])
+        self.assertEqual(result["added_count"], 0)
+        self.assertEqual(result["changed_count"], 0)
+        self.assertEqual(result["removed_count"], 0)
+
+        authority_amended = {
+            **refetched,
+            "designation": {"reference": "R-1", "programs": "UPDATED"},
+        }
+        substantive = compare_designation_snapshots([SANCTION], [authority_amended])
+        self.assertEqual(substantive["changed_count"], 1)
+
     def test_alerts_keep_gfw_event_and_ais_gap_context(self):
         track = [
             {"mmsi": "123456789", "timestamp": "2026-12-01T00:00:00Z", "latitude": 1, "longitude": 1, "source_id": "x", "source_url": "https://example.org"},

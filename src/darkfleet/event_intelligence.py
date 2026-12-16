@@ -246,10 +246,17 @@ def compare_designation_snapshots(
     added = [new[k] for k in sorted(new.keys() - old.keys())]
     removed = [old[k] for k in sorted(old.keys() - new.keys())]
     changed = []
+    volatile_snapshot_fields = {"retrieved_at", "ingested_at", "fetched_at", "snapshot_retrieved_at", "snapshot_at"}
+
+    def content_fingerprint(row: Mapping[str, Any]) -> str:
+        # These timestamps describe when DarkFleet fetched/stored a record, not
+        # a change made by the issuing authority. Keep them in the snapshot for
+        # provenance, but exclude them from substantive designation comparisons.
+        content = {k: v for k, v in row.items() if k not in volatile_snapshot_fields}
+        return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
     for key in sorted(old.keys() & new.keys()):
-        old_hash = hashlib.sha256(json.dumps(old[key], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
-        new_hash = hashlib.sha256(json.dumps(new[key], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
-        if old_hash != new_hash:
+        if content_fingerprint(old[key]) != content_fingerprint(new[key]):
             changed.append({"previous": old[key], "current": new[key]})
     return {
         "checked_at": datetime.now(timezone.utc).isoformat(),
