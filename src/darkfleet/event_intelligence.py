@@ -299,6 +299,15 @@ def build_vessel_dossiers(
 
     dossiers = []
     all_alerts = []
+    for item in unresolved:
+        if item.get("source_kind") == "satellite_candidate":
+            all_alerts.append({
+                "alert_type": "unassigned_satellite_candidate",
+                "severity": "review",
+                "explanation": "A satellite detection candidate has no reliable vessel identifier and is not assigned to a vessel.",
+                "evidence": item["record"],
+                "human_review_required": True,
+            })
     for key in sorted(grouped):
         vessel = grouped[key]
         identity = vessel["identity"]
