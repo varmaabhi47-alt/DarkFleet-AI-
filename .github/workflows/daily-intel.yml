@@ -84,7 +84,7 @@ jobs:
       - name: Compress sanctions snapshot for repository persistence
         run: |
           if [ -f .darkfleet_state/sanctions_snapshot.jsonl ]; then
-            gzip -f .darkfleet_state/sanctions_snapshot.jsonl
+            gzip -n -f .darkfleet_state/sanctions_snapshot.jsonl
           fi
       - name: Archive compact pipeline status only
         uses: actions/upload-artifact@v4
@@ -99,11 +99,18 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          for name in ("latest_report.json", "pipeline_status.json", "ai_briefs.json"):
+          for name in ("latest_report.json", "pipeline_status.json", "ai_briefs.json", "intelligence_alerts.json", "sanctions_changes.json"):
               path = Path("site/data") / name
               if not path.is_file() or not path.stat().st_size:
                   raise SystemExit(f"Missing report output: {path}")
               json.loads(path.read_text(encoding="utf-8"))
+          oversized = []
+          for root in (Path("site/data"), Path(".darkfleet_state")):
+              if root.exists():
+                  oversized.extend(str(path) for path in root.rglob("*")
+                                   if path.is_file() and path.stat().st_size >= 95 * 1024 * 1024)
+          if oversized:
+              raise SystemExit("Refusing to commit files near GitHub's 100 MB limit: " + ", ".join(oversized))
           PY
       - name: Commit report outputs to main
         run: |
