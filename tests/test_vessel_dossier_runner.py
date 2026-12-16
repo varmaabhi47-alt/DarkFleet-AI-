@@ -118,7 +118,9 @@ class VesselDossierRunnerTests(unittest.TestCase):
                     RUNNER.main()
             finally:
                 sys.argv = old_argv
-            self.assertEqual(snapshot.read_text(encoding="utf-8"), original)\n            status = json.loads((root / "changes.json").read_text(encoding="utf-8"))\n            self.assertEqual(status["comparison_status"], "unavailable_no_fresh_sanctions_sources")
+            self.assertEqual(snapshot.read_text(encoding="utf-8"), original)
+            status = json.loads((root / "changes.json").read_text(encoding="utf-8"))
+            self.assertEqual(status["comparison_status"], "unavailable_no_fresh_sanctions_sources")
 
 
 if __name__ == "__main__":
