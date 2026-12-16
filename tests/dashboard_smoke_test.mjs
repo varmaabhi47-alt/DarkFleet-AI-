@@ -84,12 +84,30 @@ const dossierHtml = context.renderDossierSummary({
     review_candidates: [],
   },
   owner_operator_company_graph: { nodes: [], edges: [], notice: "No source-backed owner/operator relationship observations supplied." },
-  associated_party_sanctions_screening: [],
-  identity_conflicts: [],
+  associated_party_sanctions_screening: [{
+    reported_party_name: "Reported Owner",
+    authority_subject_name: "Sanctioned Owner Ltd",
+    relationship_type: "owner",
+    match_type: "fuzzy_name_review_candidate",
+    name_similarity: 0.98,
+    sanctions_source_url: "https://example.org/owner",
+  }],
+  identity_conflicts: [{
+    alert_type: "mmsi_multiple_imo_identity_conflict",
+    mmsi: "511100774",
+    conflicting_imos: ["9074729", "9012345"],
+    explanation: "One MMSI was reported with multiple valid IMO values.",
+  }],
   latest_reported_position: {},
   track_summary: { observation_count: 0 },
   maritime_events: [{ type: "loitering", start: "2026-12-09T09:57:21Z", source_url: "https://globalfishingwatch.org/" }],
-  satellite_evidence: [],
+  satellite_evidence: [{
+    candidate_id: "SAR-CANDIDATE-1",
+    acquisition_time: "2026-12-10T03:00:00Z",
+    detection_status: "unassigned",
+    confidence: 0.72,
+    source_url: "https://example.org/sar",
+  }],
   explainable_alerts: [{ alert_type: "direct_vessel_sanctions_candidate", severity: "high_review", explanation: "Verify the authority record." }],
   limitations: ["Research indicator only; not proof of wrongdoing."],
   human_review_required: true,
@@ -99,6 +117,11 @@ assert.match(dossierHtml, /Exact identifier candidate/);
 assert.match(dossierHtml, /SEA WISE/);
 assert.match(dossierHtml, /No individual vessel position/);
 assert.match(dossierHtml, /not proof of wrongdoing/i);
+assert.match(dossierHtml, /Sanctioned Owner Ltd/);
+assert.match(dossierHtml, /Similarity 0.98/);
+assert.match(dossierHtml, /multiple valid IMO values/);
+assert.match(dossierHtml, /SAR-CANDIDATE-1/);
+assert.match(dossierHtml, /unassigned/);
 assert.match(dossierHtml, /Open dossier JSON/);
 assert.doesNotMatch(dossierHtml, /<img src=x>/);
 console.log("Dashboard runtime smoke test passed.");
