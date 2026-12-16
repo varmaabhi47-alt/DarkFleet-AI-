@@ -100,6 +100,11 @@ jobs:
           git add -A -- site/data .darkfleet_state
           if ! git diff --cached --quiet; then
             git commit -m "Update DarkFleet intelligence report"
+            # A separate scheduled workflow may have updated shared state
+            # after checkout. Merge that newer main before pushing so report
+            # generation never fails on a non-fast-forward race.
+            git fetch origin main
+            git merge --no-edit -X theirs origin/main
             git push origin HEAD:main
           else
             echo "Report outputs are unchanged; no commit needed."
