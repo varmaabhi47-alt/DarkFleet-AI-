@@ -36,7 +36,6 @@ def _compact_sanctions_match(match: Any) -> dict[str, Any]:
         "confidence_score": match.get("confidence_score"),
         "matched_fields": match.get("matched_fields", []),
         "sanctions_record": compact_record,
-        "evidence_links": match.get("evidence_links", []),
         "human_review_required": match.get("human_review_required", True),
         "notice": match.get("notice"),
     }
@@ -63,12 +62,10 @@ def _compact_vessel(vessel: Any) -> dict[str, Any]:
         return {}
     result = _pick(vessel, (
         "name", "imo", "mmsi", "callsign", "flag", "gfw_vessel_id",
-        "triage_score", "triage_components", "triage_score_notice",
-        "event_type", "event_id", "event_start", "event_end",
+        "triage_score", "event_type", "event_id", "event_start", "event_end",
         "latitude", "longitude", "source_url", "retrieved_at",
-        "evidence_links", "risk_flags", "confidence_score", "match_tier",
-        "screening_status", "human_review_required", "related_events_total",
-        "sanctions_matches_total", "brief_status",
+        "risk_flags", "confidence_score", "match_tier",
+        "screening_status", "human_review_required",
     ))
     matches = vessel.get("sanctions_matches")
     result["sanctions_matches"] = [
