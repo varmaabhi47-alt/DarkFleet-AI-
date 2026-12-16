@@ -69,6 +69,9 @@ class VesselDossierRunnerTests(unittest.TestCase):
             self.assertEqual(diff_doc["comparison_status"], "baseline_initialized_no_prior_snapshot")
             self.assertTrue(alert_doc["baseline_initialized"])
             self.assertNotIn("unresolved_evidence", alert_doc)
+            compact_candidate = alert_doc["observation_screenings"][0]["candidates"][0]
+            self.assertNotIn("sanctions_record", compact_candidate)
+            self.assertEqual(compact_candidate["source_id"], "ofac_sdn")
             self.assertTrue(snapshot.exists())
 
             # Change an existing designation while no new AIS positions arrive.
