@@ -87,7 +87,7 @@ def build_relationship_graph(
 
         relationship = str(observation.get("relationship_type", "")).strip().casefold()
         allowed = {"owner", "operator", "manager", "charterer", "parent_company",
-                   "subsidiary_of", "reported_controller", "reported_owner_operator"}
+                   "subsidiary_of", "reported_controller", "reported_owner_operator", "previous_reported_owner_operator"}
         if relationship not in allowed:
             rejected.append({"input_index": index, "reason": "unsupported_relationship_type"})
             continue
