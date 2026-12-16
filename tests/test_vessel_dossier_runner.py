@@ -74,6 +74,17 @@ class VesselDossierRunnerTests(unittest.TestCase):
                 json.dumps(record) + "\\n", encoding="utf-8")
             ais_path.write_text("", encoding="utf-8")
             try:
+                sys.argv = ["build_vessel_dossiers.py",
+                    "--sanctions-dir", str(sanctions_dir),
+                    "--ais-jsonl", str(ais_path),
+                    "--events-jsonl", str(root / "missing-events.jsonl"),
+                    "--gfw-intelligence-json", str(root / "missing-gfw.json"),
+                    "--satellite-json", str(root / "missing-satellite.json"),
+                    "--snapshot", str(snapshot),
+                    "--observed-vessels-state", str(root / "state" / "observed.jsonl"),
+                    "--output-dir", str(outdir),
+                    "--alerts-output", str(alerts),
+                    "--diff-output", str(diff)]
                 self.assertEqual(RUNNER.main(), 0)
             finally:
                 sys.argv = old_argv
