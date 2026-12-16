@@ -68,6 +68,14 @@ jobs:
             export DARKFLEET_PIPELINE_ABORT_REASON="Daily pipeline exited or exceeded its 8-minute budget (exit code ${code}). Unfinished sources are marked not completed."
             python scripts/write_degraded_report.py
           }
+      - name: Build automatic vessel screening, designation diffs and dossiers
+        run: |
+          python scripts/build_vessel_dossiers.py \\
+            --events-jsonl data/processed/gfw_events.jsonl \\
+            --snapshot .darkfleet_state/sanctions_snapshot.jsonl \\
+            --output-dir site/data/dossiers \\
+            --alerts-output site/data/intelligence_alerts.json \\
+            --diff-output site/data/sanctions_changes.json
       - name: Archive full GFW research payloads
         uses: actions/upload-artifact@v4
         with:
@@ -94,7 +102,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- site/data
+          git add -A -- site/data .darkfleet_state
           if ! git diff --cached --quiet; then
             git commit -m "Update DarkFleet intelligence report"
             git push origin HEAD:main
