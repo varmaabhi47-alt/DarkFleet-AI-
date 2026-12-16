@@ -113,9 +113,39 @@ def main() -> int:
 
     ais = _read_jsonl(args.ais_jsonl)
     events = _read_jsonl(args.events_jsonl)
-    identities = _read_jsonl(args.identity_jsonl)\n    identities.extend(_gfw_registry_observations(args.gfw_intelligence_json))
+    identities = _read_jsonl(args.identity_jsonl)
+    identities.extend(_gfw_registry_observations(args.gfw_intelligence_json))
+    # UK vessel records explicitly publish current and previous owner/operator.
+    # Preserve that combined role; never guess whether it is owner or operator.
+    for record in sanctions:
+        subject = record.get("subject") if isinstance(record.get("subject"), dict) else {}
+        imo = str(subject.get("imo") or "")
+        if len(imo) != 7 or not imo.isdigit():
+            continue
+        current_party = subject.get("current_owner_operator")
+        previous_party = subject.get("previous_owner_operator")
+        if current_party or previous_party:
+            identities.append({
+                "imo": imo, "reported_owner_operator": current_party,
+                "previous_reported_owner_operator": previous_party,
+                "observed_at": record.get("retrieved_at"),
+                "source_id": record.get("source_id"),
+                "source_url": record.get("source_url"),
+                "source_record_id": (record.get("designation") or {}).get("reference"),
+            })
     satellite_doc = _read_json(args.satellite_json)
-    satellite = satellite_doc.get("detections", satellite_doc.get("verifications", []))\n    if not satellite and isinstance(satellite_doc.get("candidate_overlaps"), list):\n        satellite = satellite_doc["candidate_overlaps"]
+    satellite = satellite_doc.get("detections", [])
+    if not satellite and satellite_doc.get("type") == "FeatureCollection":
+        satellite = []
+        for feature in satellite_doc.get("features", []):
+            if isinstance(feature, dict):
+                props = feature.get("properties") if isinstance(feature.get("properties"), dict) else {}
+                geometry = feature.get("geometry") if isinstance(feature.get("geometry"), dict) else {}
+                satellite.append({"candidate_id": props.get("candidate_id"),
+                    "geometry": geometry, "properties": props,
+                    "source_id": "sentinel1_cfar_candidate",
+                    "source_url": props.get("source_url") or "https://documentation.dataspace.copernicus.eu/",
+                    "detection_status": "algorithmic_candidate_not_verified"})
     if not isinstance(satellite, list):
         satellite = []
 
