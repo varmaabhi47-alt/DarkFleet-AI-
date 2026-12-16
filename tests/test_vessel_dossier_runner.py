@@ -68,6 +68,22 @@ class VesselDossierRunnerTests(unittest.TestCase):
             self.assertEqual(diff_doc["added_count"], 1)
             self.assertTrue(snapshot.exists())
 
+            # Change an existing designation while no new AIS positions arrive.
+            record["designation"] = {"reference": "SDN-1", "remarks": "Updated designation"}
+            (sanctions_dir / "ofac_sdn.jsonl").write_text(
+                json.dumps(record) + "\\n", encoding="utf-8")
+            ais_path.write_text("", encoding="utf-8")
+            try:
+                self.assertEqual(RUNNER.main(), 0)
+            finally:
+                sys.argv = old_argv
+            second_alerts = json.loads(alerts.read_text(encoding="utf-8"))
+            second_diff = json.loads(diff.read_text(encoding="utf-8"))
+            self.assertEqual(second_diff["changed_count"], 1)
+            self.assertTrue(second_alerts["designation_change_triggered_rescreen"])
+            self.assertEqual(second_alerts["observation_screenings"][0]["trigger"],
+                             "designation_snapshot_changed")
+
     def test_missing_sanctions_does_not_overwrite_previous_snapshot(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
