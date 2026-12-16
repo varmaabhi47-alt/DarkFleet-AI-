@@ -104,6 +104,7 @@ async def collect(
     duration_seconds: int,
     output_path: Path,
     max_events: int = 5000,
+    normalized_output_path: Path | None = None,
 ) -> dict[str, Any]:
     """Collect a bounded anonymous regional stream and write audit JSONL."""
     area = validate_bbox(bbox)
@@ -118,6 +119,8 @@ async def collect(
         raise RuntimeError("Install the optional dependency: pip install -e '.[ais-live]'") from exc
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    normalized_output_path = normalized_output_path or output_path.with_name("open_waters_ais_positions.jsonl")
+    normalized_output_path.parent.mkdir(parents=True, exist_ok=True)
     started = datetime.now(timezone.utc)
     counts = {"frames": 0, "events": 0, "position_reports": 0,
               "accepted_positions": 0, "synthesized_skipped": 0,
@@ -126,7 +129,7 @@ async def collect(
     errors: list[str] = []
     deadline = asyncio.get_running_loop().time() + duration_seconds
 
-    with output_path.open("w", encoding="utf-8") as handle:
+    with output_path.open("w", encoding="utf-8") as handle, normalized_output_path.open("w", encoding="utf-8") as normalized_handle:
         async with connect(
             STREAM_URL,
             additional_headers={"User-Agent": USER_AGENT},
@@ -183,9 +186,11 @@ async def collect(
                 }
                 handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
                 if observation:
+                    normalized_handle.write(json.dumps(observation, ensure_ascii=False, separators=(",", ":")) + "\n")
                     counts["accepted_positions"] += 1
                 if counts["events"] % 100 == 0:
                     handle.flush()
+                    normalized_handle.flush()
 
     finished = datetime.now(timezone.utc)
     return {
@@ -202,6 +207,7 @@ async def collect(
         "counts": counts,
         "errors": errors,
         "output_file": str(output_path),
+        "normalized_positions_file": str(normalized_output_path),
         "notice": (
             "Regional bounded sample only; not worldwide coverage. Anonymous access is for "
             "non-commercial use. Only non-synthesized position-report events become fresh "
@@ -217,6 +223,7 @@ def main() -> int:
     parser.add_argument("--duration-seconds", type=int, default=60)
     parser.add_argument("--max-events", type=int, default=5000)
     parser.add_argument("--output", default="data/processed/open_waters_ais_sample.jsonl")
+    parser.add_argument("--normalized-output", default="data/processed/open_waters_ais_positions.jsonl")
     parser.add_argument("--status-output", default="data/processed/open_waters_ais_status.json")
     args = parser.parse_args()
     try:
@@ -225,6 +232,7 @@ def main() -> int:
             bbox=bbox,
             duration_seconds=args.duration_seconds,
             output_path=Path(args.output),
+            normalized_output_path=Path(args.normalized_output),
             max_events=args.max_events,
         ))
     except Exception as exc:
