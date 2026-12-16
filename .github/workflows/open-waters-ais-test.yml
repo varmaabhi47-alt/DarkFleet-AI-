@@ -1,10 +1,6 @@
 name: Open Waters AIS bounded regional test
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/open-waters-ais-test.yml"
   workflow_dispatch:
     inputs:
       bbox:
@@ -20,11 +16,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: darkfleet-intel-v8
-  cancel-in-progress: false
-
-# Serialize all workflows that update shared vessel and sanctions state.
 concurrency:
   group: darkfleet-intel-v8
   cancel-in-progress: false
