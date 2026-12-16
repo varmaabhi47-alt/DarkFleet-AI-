@@ -12,6 +12,10 @@ concurrency:
   group: darkfleet-intel-v8
   cancel-in-progress: false
 
+concurrency:
+  group: darkfleet-intel-v8
+  cancel-in-progress: false
+
 jobs:
   refresh-and-rescreen:
     runs-on: ubuntu-latest
@@ -57,6 +61,8 @@ jobs:
           git add -A -- .darkfleet_state site/data
           if ! git diff --cached --quiet; then
             git commit -m "Refresh sanctions and re-screen observed vessels"
+            git fetch origin main
+            git merge --no-edit -X theirs origin/main
             git push origin HEAD:main
           else
             echo "No state or report changes to publish."
