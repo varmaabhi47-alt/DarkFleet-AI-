@@ -1,60 +1,60 @@
 {
-  "started_at": "2026-12-16T06:31:21.081633+00:00",
+  "started_at": "2026-12-16T06:38:51.593193+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-16T06:31:56.460442+00:00",
+      "completed_at": "2026-12-16T06:39:22.179849+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
       "detail": "Ingested 59082 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 9.99
+      "latency_seconds": 11.53
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-16T06:31:56.460488+00:00",
+      "completed_at": "2026-12-16T06:39:22.179902+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19643 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 8.62
+      "latency_seconds": 5.54
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-16T06:31:56.460498+00:00",
+      "completed_at": "2026-12-16T06:39:22.179914+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 2.06
+      "latency_seconds": 0.73
     },
     "eu": {
       "status": "success",
-      "completed_at": "2026-12-16T06:31:56.460507+00:00",
+      "completed_at": "2026-12-16T06:39:22.179923+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
       "detail": "Ingested 6443 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 35.38
+      "latency_seconds": 30.58
     },
     "gfw_ais_presence_vessels": {
       "status": "success",
       "record_count": 11310,
-      "completed_at": "2026-12-16T06:33:33.923174+00:00",
-      "latency_seconds": 10.92
+      "completed_at": "2026-12-16T06:40:57.140487+00:00",
+      "latency_seconds": 12.29
     },
     "gfw": {
       "status": "partial",
-      "record_count": 288807,
-      "completed_at": "2026-12-16T06:33:33.991196+00:00",
-      "latency_seconds": 109.43,
+      "record_count": 282767,
+      "completed_at": "2026-12-16T06:40:57.219289+00:00",
+      "latency_seconds": 106.93,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 49571,
-            "x-ratelimit-monthly-remaining-requests": 1497430,
+            "x-ratelimit-daily-remaining-requests": 49057,
+            "x-ratelimit-monthly-remaining-requests": 1496916,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 49571,
-            "x-ratelimit-monthly-remaining-requests": 1497430,
+            "x-ratelimit-daily-remaining-requests": 49057,
+            "x-ratelimit-monthly-remaining-requests": 1496916,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -63,16 +63,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 49571,
-            "x-ratelimit-monthly-remaining-requests": 1497430,
+            "x-ratelimit-daily-remaining-requests": 49057,
+            "x-ratelimit-monthly-remaining-requests": 1496916,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 49571,
-            "x-ratelimit-monthly-remaining-requests": 1497430,
+            "x-ratelimit-daily-remaining-requests": 49057,
+            "x-ratelimit-monthly-remaining-requests": 1496916,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -81,16 +81,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 49571,
-            "x-ratelimit-monthly-remaining-requests": 1497430,
+            "x-ratelimit-daily-remaining-requests": 49057,
+            "x-ratelimit-monthly-remaining-requests": 1496916,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 49571,
-            "x-ratelimit-monthly-remaining-requests": 1497430,
+            "x-ratelimit-daily-remaining-requests": 49057,
+            "x-ratelimit-monthly-remaining-requests": 1496916,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -99,16 +99,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 49571,
-            "x-ratelimit-monthly-remaining-requests": 1497430,
+            "x-ratelimit-daily-remaining-requests": 49057,
+            "x-ratelimit-monthly-remaining-requests": 1496916,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 49571,
-            "x-ratelimit-monthly-remaining-requests": 1497430,
+            "x-ratelimit-daily-remaining-requests": 49057,
+            "x-ratelimit-monthly-remaining-requests": 1496916,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -121,8 +121,8 @@
       "unique_gfw_vessel_ids": 47,
       "registry_records": 37,
       "insight_records": 1,
-      "completed_at": "2026-12-16T06:33:48.003146+00:00",
-      "latency_seconds": 2.11,
+      "completed_at": "2026-12-16T06:41:11.254120+00:00",
+      "latency_seconds": 2.14,
       "errors": [
         {
           "source": "insights",
@@ -138,7 +138,7 @@
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-16T06:33:48.003277+00:00",
+      "completed_at": "2026-12-16T06:41:11.254204+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -147,24 +147,24 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-16T06:34:17.028117+00:00",
+      "completed_at": "2026-12-16T06:41:30.391982+00:00",
       "latency_seconds": 0.0
     }
   },
   "errors": [
     {
-      "source": "gfw:Eastern Mediterranean",
+      "source": "gfw:Strait of Malacca",
       "detail": {
         "sar": {
           "status": "success",
-          "record_count": 493,
+          "record_count": 774,
           "source": "Global Fishing Watch API v3 4Wings",
           "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?spatial-resolution=HIGH&temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sar-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&filters%5B0%5D=matched%3D%27false%27",
           "query": {}
         },
         "events": {
           "status": "success",
-          "record_count": 235,
+          "record_count": 802,
           "source": "Global Fishing Watch API v3 Events",
           "pages": [
             {
@@ -172,8 +172,8 @@
               "type": "encounter",
               "page": 1,
               "offset": 0,
-              "returned": 48,
-              "total": 48,
+              "returned": 8,
+              "total": 8,
               "next_offset": null,
               "truncated": null,
               "status": null,
@@ -185,8 +185,21 @@
               "type": "loitering",
               "page": 1,
               "offset": 0,
-              "returned": 187,
-              "total": 187,
+              "returned": 500,
+              "total": 793,
+              "next_offset": 500,
+              "truncated": null,
+              "status": null,
+              "http_status": null,
+              "reason": null
+            },
+            {
+              "event_type": null,
+              "type": "loitering",
+              "page": 2,
+              "offset": 500,
+              "returned": 293,
+              "total": 793,
               "next_offset": null,
               "truncated": null,
               "status": null,
@@ -198,8 +211,8 @@
               "type": "ais_gap",
               "page": 1,
               "offset": 0,
-              "returned": 0,
-              "total": 0,
+              "returned": 1,
+              "total": 1,
               "next_offset": null,
               "truncated": null,
               "status": null,
@@ -211,7 +224,7 @@
         },
         "extended_events": {
           "status": "partial",
-          "record_count": 1330,
+          "record_count": 1043,
           "source": "Global Fishing Watch API v3 Events",
           "pages": [
             {
@@ -219,22 +232,22 @@
               "type": null,
               "page": 1,
               "offset": 0,
-              "returned": 330,
-              "total": 330,
-              "next_offset": null,
+              "returned": 1000,
+              "total": 1043,
+              "next_offset": 1000,
               "truncated": null,
               "status": null,
               "http_status": null,
               "reason": null
             },
             {
-              "event_type": "port_visit",
+              "event_type": "apparent_fishing",
               "type": null,
-              "page": 1,
-              "offset": 0,
-              "returned": 1000,
-              "total": 2748,
-              "next_offset": 1000,
+              "page": 2,
+              "offset": 1000,
+              "returned": 43,
+              "total": 1043,
+              "next_offset": null,
               "truncated": null,
               "status": null,
               "http_status": null,
@@ -250,8 +263,8 @@
               "next_offset": null,
               "truncated": null,
               "status": "error",
-              "http_status": 422,
-              "reason": "{\"statusCode\":422,\"error\":\"Unprocessable Entity\",\"messages\":[{\"title\":\"dataset\",\"detail\":\"This dataset has an unsupported schema or was deprecated\",\"metadata\":{}}]}"
+              "http_status": null,
+              "reason": "The read operation timed out"
             },
             {
               "event_type": "longline_set",
@@ -285,21 +298,21 @@
         "fourwings_extra": {
           "sentinel2_unmatched": {
             "status": "success",
-            "record_count": 361,
+            "record_count": 1873,
             "source": "Global Fishing Watch API v3 4Wings",
             "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-sentinel2-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH&filters%5B0%5D=matched%3D%27false%27",
             "query": {}
           },
           "ais_presence": {
             "status": "success",
-            "record_count": 67345,
+            "record_count": 139519,
             "source": "Global Fishing Watch API v3 4Wings",
             "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-presence%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
             "query": {}
           },
           "apparent_fishing_effort": {
             "status": "success",
-            "record_count": 1011,
+            "record_count": 2996,
             "source": "Global Fishing Watch API v3 4Wings",
             "source_url": "https://gateway.api.globalfishingwatch.org/v3/4wings/report?temporal-resolution=HOURLY&datasets%5B0%5D=public-global-fishing-effort%3Alatest&date-range=2026-12-10%2C2026-12-17&format=JSON&spatial-resolution=HIGH",
             "query": {}
@@ -333,6 +346,6 @@
       ]
     }
   ],
-  "completed_at": "2026-12-16T06:34:17.028164+00:00",
+  "completed_at": "2026-12-16T06:41:30.392023+00:00",
   "overall": "partial"
 }
