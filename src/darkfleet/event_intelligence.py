@@ -82,6 +82,59 @@ def _read_jsonl(path: str | Path | None) -> list[dict[str, Any]]:
     return rows
 
 
+def _norm_party(value: Any) -> str:
+    import re, unicodedata
+    if value is None:
+        return ""
+    text = unicodedata.normalize("NFKD", str(value)).casefold()
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text).split())
+
+
+def _screen_related_parties(identity_observations: Iterable[Mapping[str, Any]],
+                             sanctions_records: Iterable[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Screen reported owners/operators separately from direct vessel designations."""
+    records = [r for r in sanctions_records if isinstance(r, Mapping)]
+    results = []
+    for observation in identity_observations:
+        for field in ("owner", "operator", "manager", "reported_owner_operator"):
+            party = observation.get(field)
+            name = _norm_party(party)
+            if not name:
+                continue
+            for record in records:
+                subject = record.get("subject") if isinstance(record.get("subject"), Mapping) else {}
+                authority_type = str(subject.get("authority_subject_type") or "").casefold()
+                if authority_type in {"ship", "vessel"}:
+                    continue
+                names = [subject.get("name")]
+                aliases = subject.get("aliases", [])
+                if isinstance(aliases, list):
+                    for alias in aliases:
+                        if isinstance(alias, Mapping):
+                            names.append(" ".join(str(alias.get(k) or "") for k in
+                                ("name", "whole_name", "first_name", "last_name", "firstName", "lastName")))
+                        elif alias:
+                            names.append(alias)
+                if name in {_norm_party(x) for x in names if x}:
+                    results.append({
+                        "relationship_type": field,
+                        "reported_party_name": party,
+                        "match_type": "exact_normalized_name_candidate",
+                        "not_a_direct_vessel_designation": True,
+                        "human_review_required": True,
+                        "source_id": observation.get("source_id"),
+                        "source_url": observation.get("source_url"),
+                        "observed_at": observation.get("observed_at"),
+                        "sanctions_source_id": record.get("source_id"),
+                        "jurisdiction": record.get("jurisdiction"),
+                        "sanctions_source_url": record.get("source_url"),
+                        "retrieved_at": record.get("retrieved_at"),
+                        "authority_subject": dict(subject),
+                        "designation": record.get("designation"),
+                    })
+    return results
+
+
 def _sanctions_match(identity: Mapping[str, Any], matcher: SanctionsMatcher | None) -> list[dict[str, Any]]:
     if matcher is None:
         return []
@@ -264,7 +317,7 @@ def build_vessel_dossiers(
         graph_inputs = []
         for row in vessel["identity_observations"]:
             observed = row.get("observed_at") or row.get("retrieved_at")
-            for relation in ("owner", "operator", "manager"):
+            for relation in ("owner", "operator", "manager", "reported_owner_operator"):
                 party_name = row.get(relation)
                 if party_name and observed and row.get("source_id") and row.get("source_url"):
                     graph_inputs.append({"vessel_imo": imo, "relationship_type": relation,
