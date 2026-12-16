@@ -147,11 +147,9 @@ def main() -> int:
         args.snapshot.parent.mkdir(parents=True, exist_ok=True)
         with args.snapshot.open("w", encoding="utf-8") as handle:
             for row in snapshot_rows:
-                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "
-")
+                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     args.diff_output.parent.mkdir(parents=True, exist_ok=True)
-    args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "
-", encoding="utf-8")
+    args.diff_output.write_text(json.dumps(diff, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     ais = _read_jsonl(args.ais_jsonl)
     # Persist vessel identifiers and observation provenance only. Raw positions
@@ -188,8 +186,7 @@ def main() -> int:
         args.observed_vessels_state.parent.mkdir(parents=True, exist_ok=True)
         with args.observed_vessels_state.open("w", encoding="utf-8") as handle:
             for row in sorted(observed_registry, key=lambda x: str(x.get("imo") or x.get("mmsi") or "")):
-                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\
-")
+                handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     events = _read_jsonl(args.events_jsonl)
     identities = _read_jsonl(args.identity_jsonl)
     identities.extend(_gfw_registry_observations(args.gfw_intelligence_json))
