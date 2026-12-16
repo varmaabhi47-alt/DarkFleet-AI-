@@ -6,7 +6,7 @@ Only official-source JSONL snapshots are screened; no paid service is required.
 from __future__ import annotations
 import argparse, json
 from pathlib import Path
-from typing import Any
+from typing import Any, Mapping
 from datetime import datetime, timezone
 from darkfleet.event_intelligence import (
     _read_jsonl, build_vessel_dossiers, compare_designation_snapshots,
