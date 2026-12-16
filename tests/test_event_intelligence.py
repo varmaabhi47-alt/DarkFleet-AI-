@@ -29,6 +29,33 @@ class EventIntelligenceTests(unittest.TestCase):
         self.assertEqual(result["changed_count"], 1)
         self.assertEqual(result["removed_count"], 0)
 
+    def test_retrieval_timestamp_refresh_is_not_a_designation_change(self):
+        previous = {
+            **SANCTION,
+            "retrieved_at": "2026-12-15T00:00:00Z",
+            "source_metadata": {"retrieved_at": "2026-12-15T00:00:00Z"},
+        }
+        current = {
+            **SANCTION,
+            "retrieved_at": "2026-12-16T00:00:00Z",
+            "source_metadata": {"retrieved_at": "2026-12-16T00:00:00Z"},
+        }
+        result = compare_designation_snapshots([previous], [current])
+        self.assertEqual(result["added_count"], 0)
+        self.assertEqual(result["changed_count"], 0)
+        self.assertEqual(result["removed_count"], 0)
+
+    def test_authority_record_change_still_triggers_designation_diff(self):
+        previous = {**SANCTION, "retrieved_at": "2026-12-15T00:00:00Z"}
+        current = {
+            **SANCTION,
+            "retrieved_at": "2026-12-16T00:00:00Z",
+            "designation": {"reference": "R-1", "programs": "TEST", "remarks": "material amendment"},
+        }
+        result = compare_designation_snapshots([previous], [current])
+        self.assertEqual(result["changed_count"], 1)
+        self.assertEqual(result["human_review_required"], True)
+
     def test_alerts_keep_gfw_event_and_ais_gap_context(self):
         track = [
             {"mmsi": "123456789", "timestamp": "2026-12-01T00:00:00Z", "latitude": 1, "longitude": 1, "source_id": "x", "source_url": "https://example.org"},
