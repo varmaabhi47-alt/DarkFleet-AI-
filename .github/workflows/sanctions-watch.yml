@@ -36,9 +36,20 @@ jobs:
           python -m darkfleet.sanctions.feeds ingest-ofac-xml --output data/processed/ofac_sdn.jsonl || echo "OFAC source unavailable; preserve last known snapshot."
           python -m darkfleet.sanctions.feeds ingest-un-xml --output data/processed/un_sc_consolidated.jsonl || echo "UN source unavailable; preserve last known snapshot."
           python -m darkfleet.sanctions.feeds ingest-eu-xml --output data/processed/eu_financial_sanctions.jsonl || echo "EU source unavailable; preserve last known snapshot."
-      - name: Re-screen all previously observed vessels and refresh sanctions-only dossiers
+      - name: Restore compressed sanctions snapshot
+        run: |
+          mkdir -p .darkfleet_state
+          if [ -f .darkfleet_state/sanctions_snapshot.jsonl.gz ]; then
+            gzip -dc .darkfleet_state/sanctions_snapshot.jsonl.gz > .darkfleet_state/sanctions_snapshot.jsonl
+          fi
+      - name: Re-screen all previously observed vessels and refresh compact sanctions dossiers
         run: |
           python scripts/build_vessel_dossiers.py             --sanctions-dir data/processed             --events-jsonl data/processed/gfw_events.jsonl             --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json             --snapshot .darkfleet_state/sanctions_snapshot.jsonl             --observed-vessels-state .darkfleet_state/observed_vessels.jsonl             --output-dir site/data/sanctions_watch_dossiers             --alerts-output site/data/sanctions_watch_alerts.json             --diff-output site/data/sanctions_changes.json
+      - name: Compress sanctions snapshot for repository persistence
+        run: |
+          if [ -f .darkfleet_state/sanctions_snapshot.jsonl ]; then
+            gzip -f .darkfleet_state/sanctions_snapshot.jsonl
+          fi
       - name: Persist source snapshot and publish updated screening
         run: |
           git config user.name "github-actions[bot]"

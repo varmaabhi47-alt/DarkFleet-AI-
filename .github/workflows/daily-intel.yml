@@ -72,30 +72,45 @@ jobs:
             export DARKFLEET_PIPELINE_ABORT_REASON="Daily pipeline exited or exceeded its 8-minute budget (exit code ${code}). Unfinished sources are marked not completed."
             python scripts/write_degraded_report.py
           }
-      - name: Build automatic vessel screening, designation diffs and dossiers
+      - name: Restore compressed sanctions snapshot
+        run: |
+          mkdir -p .darkfleet_state
+          if [ -f .darkfleet_state/sanctions_snapshot.jsonl.gz ]; then
+            gzip -dc .darkfleet_state/sanctions_snapshot.jsonl.gz > .darkfleet_state/sanctions_snapshot.jsonl
+          fi
+      - name: Build automatic vessel screening, designation diffs and compact dossiers
         run: |
           python scripts/build_vessel_dossiers.py --events-jsonl data/processed/gfw_events.jsonl --gfw-intelligence-json data/processed/gfw_vessel_intelligence.json --snapshot .darkfleet_state/sanctions_snapshot.jsonl --observed-vessels-state .darkfleet_state/observed_vessels.jsonl --output-dir site/data/dossiers --alerts-output site/data/intelligence_alerts.json --diff-output site/data/sanctions_changes.json
-      - name: Archive full GFW research payloads
+      - name: Compress sanctions snapshot for repository persistence
+        run: |
+          if [ -f .darkfleet_state/sanctions_snapshot.jsonl ]; then
+            gzip -n -f .darkfleet_state/sanctions_snapshot.jsonl
+          fi
+      - name: Archive compact pipeline status only
         uses: actions/upload-artifact@v4
         with:
-          name: darkfleet-gfw-research-${{ github.run_id }}
-          path: |
-            data/processed/gfw_region_*.json
-            data/processed/gfw_vessel_intelligence.json
-            data/processed/gfw_ais_presence_vessels.json
-            data/processed/full_screening_results.json
+          name: darkfleet-pipeline-status-${{ github.run_id }}
+          # This is a public repository. Do not upload raw GFW payloads or vessel tracks.
+          path: site/data/pipeline_status.json
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 1
       - name: Validate generated report files
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          for name in ("latest_report.json", "pipeline_status.json", "ai_briefs.json"):
+          for name in ("latest_report.json", "pipeline_status.json", "ai_briefs.json", "intelligence_alerts.json", "sanctions_changes.json"):
               path = Path("site/data") / name
               if not path.is_file() or not path.stat().st_size:
                   raise SystemExit(f"Missing report output: {path}")
               json.loads(path.read_text(encoding="utf-8"))
+          oversized = []
+          for root in (Path("site/data"), Path(".darkfleet_state")):
+              if root.exists():
+                  oversized.extend(str(path) for path in root.rglob("*")
+                                   if path.is_file() and path.stat().st_size >= 95 * 1024 * 1024)
+          if oversized:
+              raise SystemExit("Refusing to commit files near GitHub's 100 MB limit: " + ", ".join(oversized))
           PY
       - name: Commit report outputs to main
         run: |
