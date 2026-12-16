@@ -265,12 +265,14 @@ def build_vessel_dossiers(
     sanctions_records: Iterable[Mapping[str, Any]] = (),
     identity_observations: Iterable[Mapping[str, Any]] = (),
     satellite_detections: Iterable[Mapping[str, Any]] = (),
+    observed_vessels: Iterable[Mapping[str, Any]] = (),
 ) -> dict[str, Any]:
     """Build one complete evidence dossier per strongly identified vessel."""
     tracks = [dict(x) for x in track_observations if isinstance(x, Mapping)]
     events = [dict(x) for x in maritime_events if isinstance(x, Mapping)]
     identities = [dict(x) for x in identity_observations if isinstance(x, Mapping)]
-    satellites = [dict(x) for x in satellite_detections if isinstance(x, Mapping)]\n    observed_rows = [dict(x) for x in observed_vessels if isinstance(x, Mapping)]
+    satellites = [dict(x) for x in satellite_detections if isinstance(x, Mapping)]
+    observed_rows = [dict(x) for x in observed_vessels if isinstance(x, Mapping)]
     sanctions = [dict(x) for x in sanctions_records if isinstance(x, Mapping)]
     matcher = SanctionsMatcher(sanctions) if sanctions else None
 
@@ -342,7 +344,12 @@ def build_vessel_dossiers(
             "unresolved_party_observations": 0, "rejected_observations": 0},
             "notice": "No source-backed owner/operator relationship observations supplied."
         }
-        if exact:\n            alerts_seed = [{"alert_type": "direct_vessel_sanctions_candidate", "severity": "high_review",\n                "explanation": "A vessel identifier matched a source record explicitly classified as a ship/vessel designation.",\n                "evidence": exact, "human_review_required": True}]\n        else:\n            alerts_seed = []\n        associated_party_matches = _screen_related_parties(vessel["identity_observations"], sanctions)\n        if associated_party_matches:\n            alerts_seed.append({"alert_type": "associated_party_sanctions_candidate", "severity": "review",\n                "explanation": "A source-reported owner/operator name exactly matches a person/entity sanctions record; this is not a direct vessel designation.",\n                "evidence": associated_party_matches, "human_review_required": True})\n        alerts = alerts_seed + build_explainable_alerts(track=track, maritime_events=vessel["events"],
+        if exact:
+            alerts_seed = [{"alert_type": "direct_vessel_sanctions_candidate", "severity": "high_review",
+                "explanation": "A vessel identifier matched a source record explicitly classified as a ship/vessel designation.",
+                "evidence": exact, "human_review_required": True}]
+        else:
+            alerts_seed = []\n        associated_party_matches = _screen_related_parties(vessel["identity_observations"], sanctions)\n        if associated_party_matches:\n            alerts_seed.append({"alert_type": "associated_party_sanctions_candidate", "severity": "review",\n                "explanation": "A source-reported owner/operator name exactly matches a person/entity sanctions record; this is not a direct vessel designation.",\n                "evidence": associated_party_matches, "human_review_required": True})\n        alerts = alerts_seed + build_explainable_alerts(track=track, maritime_events=vessel["events"],
             satellite_detections=vessel["satellite_evidence"])
         signal_types = sorted({alert["alert_type"] for alert in alerts})
         if len(signal_types) >= 2:
@@ -367,7 +374,8 @@ def build_vessel_dossiers(
                 "position_timestamp": latest.get("timestamp"), "received_at": latest.get("received_at"),
                 "source_id": latest.get("source_id"), "source_url": latest.get("source_url")
             } if latest else None),
-            "observed_identity_records": vessel["observed_identity_records"],\n            "track_summary": {"observation_count": len(track),
+            "observed_identity_records": vessel["observed_identity_records"],
+            "track_summary": {"observation_count": len(track),
                 "first_observed_at": track[0].get("timestamp") if track else None,
                 "last_observed_at": latest.get("timestamp") if latest else None,
                 "observations": track},
