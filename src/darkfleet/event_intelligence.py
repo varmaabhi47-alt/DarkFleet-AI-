@@ -254,6 +254,17 @@ def build_explainable_alerts(
             "evidence": dict(detection),
             "human_review_required": True,
         })
+    signal_types = sorted({alert["alert_type"] for alert in alerts})
+    if len(signal_types) >= 2:
+        alerts.append({
+            "alert_type": "multi_signal_correlation",
+            "severity": "review",
+            "explanation": "Multiple independent screening indicators are present. Their coexistence raises review priority but does not establish a causal link or wrongdoing.",
+            "signals_present": signal_types,
+            "evidence": [{"alert_type": alert["alert_type"], "evidence": alert.get("evidence", alert.get("raw_event"))}
+                         for alert in alerts],
+            "human_review_required": True,
+        })
     alerts.sort(key=lambda a: (str(a.get("event_start") or ""), a["alert_type"]))
     return alerts
 
@@ -392,7 +403,7 @@ def build_vessel_dossiers(
                 "human_review_required": bool(matches),
             },
             "identity_history": history,
-            "owner_operator_company_graph": graph,
+            "owner_operator_company_graph": graph,\n            "associated_party_sanctions_screening": associated_party_matches,
             "maritime_events": vessel["events"],
             "satellite_evidence": vessel["satellite_evidence"],
             "explainable_alerts": alerts,
