@@ -55,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .darkfleet_state/observed_vessels.jsonl .darkfleet_state/sanctions_snapshot.jsonl
+          git add -A -- .darkfleet_state
           if ! git diff --cached --quiet; then
             git commit -m "Update observed vessel registry and sanctions snapshot"
             git push origin HEAD:main
