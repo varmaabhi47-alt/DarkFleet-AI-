@@ -36,7 +36,7 @@ jobs:
           AIS_DURATION: ${{ inputs.duration_seconds }}
         run: |
           python -m darkfleet.ais_open_waters \
-            --bbox "$AIS_BBOX" \
+            --bbox="$AIS_BBOX" \
             --duration-seconds "$AIS_DURATION" \
             --max-events 5000 \
             --output data/processed/open_waters_ais_sample.jsonl \
