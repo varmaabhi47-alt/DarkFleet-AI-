@@ -9,7 +9,7 @@ The deterministic engine is in `src/darkfleet/event_intelligence.py`; the runner
   position against the four official sanctions snapshots retrieved during that run.
   It writes one screening result per position and builds dossiers for vessels with
   a valid IMO or nine-digit MMSI.
-- **Observed-vessel registry:** every accepted AIS observation updates a persistent, identifier-only registry (IMO/MMSI, reported name/call sign, first/last observed timestamps and source provenance). Raw positions remain in short-lived workflow artifacts rather than being committed to the public repository.\n- **Designation changed:** a lightweight sanctions-only workflow polls the four official lists every six hours and re-screens the persistent vessel registry when it detects additions, amendments or removals. It publishes sanctions-refresh dossiers separately so it does not overwrite the fuller daily event dossiers. The daily pipeline also compares fresh official
+- **Observed-vessel registry:** every accepted AIS observation updates a persistent, identifier-only registry (IMO/MMSI, reported name/call sign, first/last observed timestamps and source provenance). Raw positions remain only on the ephemeral runner; they are neither committed nor uploaded as workflow artifacts. Only a non-position collection summary is retained.\n- **Designation changed:** a lightweight sanctions-only workflow polls the four official lists every six hours and re-screens the persistent vessel registry when it detects additions, amendments or removals. It publishes sanctions-refresh dossiers separately so it does not overwrite the fuller daily event dossiers. The daily pipeline also compares fresh official
   sanctions snapshots with the previous source snapshot. Added, amended and removed
   records are recorded. Only sources retrieved within 36 hours are compared; missing
   or stale sources are carried forward and are never treated as mass removals.
@@ -58,7 +58,7 @@ preserved as an unassigned alert rather than attached to the nearest vessel.
 - `site/data/sanctions_changes.json`
 - `.darkfleet_state/sanctions_snapshot.jsonl` (comparison state; not published to Pages)
 
-The bounded AIS workflow uploads its private-run outputs as a one-day artifact.
+The bounded AIS workflow uploads only a non-position collection summary as a one-day artifact. Raw events, positions, dossiers and tracks are not uploaded; the repository is public, so workflow artifacts must be treated as public.
 The scheduled workflow publishes the current dossiers and alert summaries through
 the existing Pages deployment.
 
