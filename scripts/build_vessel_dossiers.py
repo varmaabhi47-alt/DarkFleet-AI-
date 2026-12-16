@@ -52,6 +52,7 @@ def _compact_diff(diff: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "checked_at": diff.get("checked_at"), "trigger": diff.get("trigger"),
         "comparison_status": diff.get("comparison_status"),
+        "baseline_sources": diff.get("baseline_sources", []),
         "comparison_scope": diff.get("comparison_scope"),
         "stale_or_missing_sources": diff.get("stale_or_missing_sources", {}),
         "added_count": diff.get("added_count", 0),
@@ -141,6 +142,11 @@ def _compact_dossier(row: Mapping[str, Any]) -> dict[str, Any]:
             {k: x.get(k) for k in ("alert_type", "severity", "mmsi", "conflicting_imos", "explanation", "human_review_required", "notice") if x.get(k) is not None}
             for x in row.get("identity_conflicts", []) if isinstance(x, Mapping)
         ],
+        "latest_reported_position": {
+            k: (row.get("latest_reported_position") or {}).get(k)
+            for k in ("latitude", "longitude", "position_timestamp", "received_at", "source_id", "source_url")
+            if (row.get("latest_reported_position") or {}).get(k) is not None
+        },
         "track_summary": {k: (row.get("track_summary") or {}).get(k) for k in ("observation_count", "first_observed_at", "last_observed_at")},
         "maritime_events": [
             {k: x.get(k) for k in ("record_type", "id", "event_type", "type", "start", "end", "date", "query_region", "source_id", "source_url") if x.get(k) is not None}
@@ -264,18 +270,33 @@ def main() -> int:
         else:
             stale_sources[source_id] = round(age_hours, 1)
     fresh_source_ids = set(fresh_by_source)
-    comparable_previous = [row for row in previous
-        if str(row.get("source_id") or "unknown") in fresh_source_ids]
     fresh_records = [row for rows in fresh_by_source.values() for row in rows]
-    if fresh_records:
-        diff = compare_designation_snapshots(comparable_previous, fresh_records)
-        diff["comparison_status"] = "complete_for_fresh_sources" if not stale_sources else "partial_fresh_sources_only"
+    previous_source_ids = {str(row.get("source_id") or "unknown") for row in previous}
+    comparable_source_ids = fresh_source_ids.intersection(previous_source_ids)
+    baseline_sources = sorted(fresh_source_ids - previous_source_ids)
+    comparable_previous = [row for row in previous
+        if str(row.get("source_id") or "unknown") in comparable_source_ids]
+    comparable_current = [row for row in fresh_records
+        if str(row.get("source_id") or "unknown") in comparable_source_ids]
+    if comparable_current:
+        diff = compare_designation_snapshots(comparable_previous, comparable_current)
+        diff["comparison_status"] = (
+            "partial_comparison_with_new_source_baselines"
+            if stale_sources or baseline_sources else "complete_for_fresh_sources"
+        )
+    elif fresh_records:
+        diff = {"checked_at": now.isoformat(), "trigger": "sanctions_designation_snapshot_baseline",
+            "added_count": 0, "changed_count": 0, "removed_count": 0,
+            "added": [], "changed": [], "removed": [], "human_review_required": False,
+            "comparison_status": "baseline_initialized_no_prior_snapshot" if not previous else "baseline_initialized_for_new_sources",
+            "notice": "Fresh source data initializes the comparison baseline. It is not treated as thousands of new designations because no prior snapshot exists for these sources."}
     else:
         diff = {"checked_at": now.isoformat(), "trigger": "sanctions_designation_snapshot_changed",
             "added_count": 0, "changed_count": 0, "removed_count": 0,
             "added": [], "changed": [], "removed": [], "human_review_required": False,
             "comparison_status": "unavailable_no_fresh_sanctions_sources",
             "notice": "No fresh sanctions source was available; no clearance or no-change conclusion is made."}
+    diff["baseline_sources"] = baseline_sources
     diff["stale_or_missing_sources"] = stale_sources
     diff["comparison_scope"] = "Only sources successfully retrieved within 36 hours are compared; stale or missing sources are carried forward and never interpreted as removals."
     carried = [row for row in previous
@@ -367,9 +388,11 @@ def main() -> int:
     # against the current official-source snapshot, not just a sampled subset.
     matcher = SanctionsMatcher(sanctions_for_screening)
     designation_changed = bool(diff.get("added_count") or diff.get("changed_count") or diff.get("removed_count"))
-    if designation_changed:
+    baseline_initialized = bool(baseline_sources)
+    if designation_changed or baseline_initialized:
+        screening_trigger = "designation_snapshot_changed" if designation_changed else "designation_snapshot_baseline_initialized"
         observation_screenings = [screen_observed_vessel(row, sanctions_for_screening, matcher=matcher,
-            trigger="designation_snapshot_changed") for row in observed_registry]
+            trigger=screening_trigger) for row in observed_registry]
     else:
         observation_screenings = [screen_observed_vessel(row, sanctions_for_screening, matcher=matcher)
             for row in ais]
@@ -398,6 +421,7 @@ def main() -> int:
         "generated_at": dossiers["generated_at"],
         "observation_screening_count": len(observation_screenings),
         "designation_change_triggered_rescreen": designation_changed,
+        "baseline_initialized": baseline_initialized,
         "observed_vessel_registry_count": len(observed_registry),
         "observation_screenings": [_compact_screening(x) for x in observation_screenings],
         "sanctions_snapshot_status": {"fresh_sources": sorted(fresh_source_ids), "stale_or_missing_sources": stale_sources, "records_used_for_screening": len(sanctions_for_screening), "comparison_status": diff.get("comparison_status")},
