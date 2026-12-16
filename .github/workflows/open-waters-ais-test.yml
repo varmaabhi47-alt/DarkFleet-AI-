@@ -82,21 +82,13 @@ jobs:
             git commit -m "Update compressed sanctions snapshot and vessel registry"
             git push origin HEAD:main
           fi
-      - name: Upload private-run evidence artifact
+      - name: Upload non-position collection summary
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: darkfleet-open-waters-ais-test-${{ github.run_id }}
-          path: |
-            data/processed/open_waters_ais_sample.jsonl
-            data/processed/open_waters_ais_positions.jsonl
-            data/processed/open_waters_ais_status.json
-            data/processed/uk_sanctions_list.jsonl
-            data/processed/ofac_sdn.jsonl
-            data/processed/un_sc_consolidated.jsonl
-            data/processed/eu_financial_sanctions.jsonl
-            data/processed/dossiers/**
-            data/processed/intelligence_alerts.json
-            data/processed/sanctions_changes.json
+          name: darkfleet-open-waters-ais-summary-${{ github.run_id }}
+          # This repository is public: artifacts are downloadable by readers.
+          # Keep vessel positions, raw provider events, dossiers and tracks out.
+          path: data/processed/open_waters_ais_status.json
           if-no-files-found: warn
           retention-days: 1
