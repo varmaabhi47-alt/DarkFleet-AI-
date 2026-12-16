@@ -242,15 +242,17 @@ def compare_designation_snapshots(
             key = json.dumps(stable, sort_keys=True, ensure_ascii=False, default=str)
             result[key] = dict(row)
         return result
+    # Retrieval/ingestion timestamps describe when DarkFleet fetched a row,
+    # not a change made by the sanctions authority.
+    non_material_fields = {
+        "retrieved_at", "retrievedat", "retrieval_timestamp", "retrieval_time",
+        "retrieval_date", "fetched_at", "downloaded_at", "ingested_at",
+        "ingestion_timestamp", "last_retrieved_at", "source_retrieved_at",
+    }
+
     def material_payload(value: Any) -> Any:
-        # Retrieval/ingestion timestamps describe when DarkFleet fetched a row,
-        # not a change made by the sanctions authority. Ignore them recursively
-        # so a routine refresh does not look like a mass designation amendment.
-        non_material_fields = {
-            "retrieved_at", "retrievedat", "retrieval_timestamp", "retrieval_time",
-            "retrieval_date", "fetched_at", "downloaded_at", "ingested_at",
-            "ingestion_timestamp", "last_retrieved_at", "source_retrieved_at",
-        }
+        # Ignore fetch metadata recursively so routine refreshes do not look like
+        # mass designation amendments.
         if isinstance(value, Mapping):
             return {
                 key: material_payload(item)
