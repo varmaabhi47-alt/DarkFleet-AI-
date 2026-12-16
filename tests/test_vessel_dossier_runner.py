@@ -112,6 +112,31 @@ class VesselDossierRunnerTests(unittest.TestCase):
             self.assertEqual(second_alerts["observation_screenings"][0]["trigger"],
                              "designation_snapshot_changed")
 
+    def test_compact_dossier_keeps_alert_evidence_sources(self):
+        dossier = {
+            "vessel_key": "IMO:9074729",
+            "identity": {"imo": "9074729", "name": "TEST SHIP"},
+            "sanctions_screening": {
+                "exact_identifier_candidates": [{"source_id": "ofac_sdn", "source_url": "https://example.org/ofac", "subject": {"name": "TEST SHIP"}}],
+                "review_candidates": [],
+            },
+            "associated_party_sanctions_screening": [{
+                "relationship_type": "operator", "reported_party_name": "TEST OPERATOR",
+                "sanctions_source_url": "https://example.org/associated-party",
+            }],
+            "explainable_alerts": [
+                {"alert_type": "direct_vessel_sanctions_candidate", "severity": "high_review", "evidence_count": 1, "human_review_required": True},
+                {"alert_type": "associated_party_sanctions_candidate", "severity": "review", "evidence_count": 1, "human_review_required": True},
+            ],
+        }
+        compacted = RUNNER._compact_dossier(dossier)
+        alerts = {x["alert_type"]: x for x in compacted["explainable_alerts"]}
+        direct = alerts["direct_vessel_sanctions_candidate"]
+        associated = alerts["associated_party_sanctions_candidate"]
+        self.assertEqual(direct["evidence_count"], 1)
+        self.assertEqual(direct["evidence_sources"], ["https://example.org/ofac"])
+        self.assertEqual(associated["evidence_count"], 1)
+        self.assertEqual(associated["evidence_sources"], ["https://example.org/associated-party"])
     def test_missing_sanctions_does_not_overwrite_previous_snapshot(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
