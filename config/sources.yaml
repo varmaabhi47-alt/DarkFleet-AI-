@@ -155,3 +155,14 @@ sources:
     includes_vessel_designations: source_dependent
     status: parser_validation_required
     legal_note: "Register may include designated ships and other persons/entities. Confirm workbook schema and explicit vessel classification before ingesting."
+
+  - id: open_waters_ais_anonymous
+    authority: Open Waters AIS community network
+    jurisdiction: multi_region_network
+    list_name: Anonymous real-time AIS WebSocket (non-commercial free tier)
+    format: websocket_json
+    url: wss://ais.openwaters.io/v1/stream
+    landing_page: https://openwaters.io/ais/
+    includes_vessel_designations: false
+    status: evaluation_required_not_connected
+    legal_note: "Official API documentation checked 2026-12-16: anonymous access is free for non-commercial use without a token; limits include 2 concurrent streams per address, 20 messages/second per stream, 100 square degrees subscribed area, 10 MMSIs, and 20 area/list queries per minute. The network combines public government feeds, partner feeds and volunteer receivers; coverage and freshness vary by area and source. Preserve event source/station, message time, receive/position freshness and synthesized flag; ignore synthesized events for direct reception evidence. Each upstream source has its own license and attribution. This tier is not a worldwide unbounded feed and must not be described as global coverage. Do not use for commercial activity unless separately licensed or contributor eligibility is confirmed."
