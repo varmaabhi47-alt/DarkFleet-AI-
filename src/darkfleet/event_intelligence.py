@@ -242,14 +242,37 @@ def compare_designation_snapshots(
             key = json.dumps(stable, sort_keys=True, ensure_ascii=False, default=str)
             result[key] = dict(row)
         return result
+    def material_payload(value: Any) -> Any:
+        # Retrieval/ingestion timestamps describe when DarkFleet fetched a row,
+        # not a change made by the sanctions authority. Ignore them recursively
+        # so a routine refresh does not look like a mass designation amendment.
+        non_material_fields = {
+            "retrieved_at", "retrievedat", "retrieval_timestamp", "retrieval_time",
+            "retrieval_date", "fetched_at", "downloaded_at", "ingested_at",
+            "ingestion_timestamp", "last_retrieved_at", "source_retrieved_at",
+        }
+        if isinstance(value, Mapping):
+            return {
+                key: material_payload(item)
+                for key, item in value.items()
+                if str(key).casefold().replace("-", "_").replace(" ", "_") not in non_material_fields
+            }
+        if isinstance(value, list):
+            return [material_payload(item) for item in value]
+        return value
+
+    def fingerprint(row: Mapping[str, Any]) -> str:
+        payload = material_payload(row)
+        return hashlib.sha256(
+            json.dumps(payload, sort_keys=True, ensure_ascii=False, default=str).encode()
+        ).hexdigest()
+
     old, new = index(previous), index(current)
     added = [new[k] for k in sorted(new.keys() - old.keys())]
     removed = [old[k] for k in sorted(old.keys() - new.keys())]
     changed = []
     for key in sorted(old.keys() & new.keys()):
-        old_hash = hashlib.sha256(json.dumps(old[key], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
-        new_hash = hashlib.sha256(json.dumps(new[key], sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
-        if old_hash != new_hash:
+        if fingerprint(old[key]) != fingerprint(new[key]):
             changed.append({"previous": old[key], "current": new[key]})
     return {
         "checked_at": datetime.now(timezone.utc).isoformat(),
