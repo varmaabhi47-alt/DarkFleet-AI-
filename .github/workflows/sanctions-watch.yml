@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- .darkfleet_state site/data/sanctions_watch_dossiers site/data/sanctions_watch_alerts.json site/data/sanctions_changes.json
+          git add -A -- .darkfleet_state site/data
           if ! git diff --cached --quiet; then
             git commit -m "Refresh sanctions and re-screen observed vessels"
             git push origin HEAD:main
