@@ -1,60 +1,60 @@
 {
-  "started_at": "2026-12-16T17:27:04.174080+00:00",
+  "started_at": "2026-12-17T13:34:45.929261+00:00",
   "sources": {
     "uk": {
       "status": "success",
-      "completed_at": "2026-12-16T17:27:47.874542+00:00",
+      "completed_at": "2026-12-17T13:35:00.853551+00:00",
       "output": "data/processed/uk_sanctions_list.jsonl",
-      "detail": "Ingested 59080 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
-      "latency_seconds": 10.27
+      "detail": "Ingested 59081 ingest-uk-csv records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/uk_sanctions_list.jsonl\n",
+      "latency_seconds": 14.92
     },
     "ofac": {
       "status": "success",
-      "completed_at": "2026-12-16T17:27:47.874584+00:00",
+      "completed_at": "2026-12-17T13:35:00.853603+00:00",
       "output": "data/processed/ofac_sdn.jsonl",
       "detail": "Ingested 19618 ingest-ofac-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/ofac_sdn.jsonl\n",
-      "latency_seconds": 2.46
+      "latency_seconds": 3.65
     },
     "un": {
       "status": "success",
-      "completed_at": "2026-12-16T17:27:47.874595+00:00",
+      "completed_at": "2026-12-17T13:35:00.853626+00:00",
       "output": "data/processed/un_sc_consolidated.jsonl",
       "detail": "Ingested 1008 ingest-un-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/un_sc_consolidated.jsonl\n",
-      "latency_seconds": 1.79
+      "latency_seconds": 1.2
     },
     "eu": {
-      "status": "success",
-      "completed_at": "2026-12-16T17:27:47.874602+00:00",
+      "status": "error",
+      "completed_at": "2026-12-17T13:35:00.853647+00:00",
       "output": "data/processed/eu_financial_sanctions.jsonl",
-      "detail": "Ingested 8009 ingest-eu-xml records into /home/runner/work/DarkFleet-AI-/DarkFleet-AI-/data/processed/eu_financial_sanctions.jsonl\n",
-      "latency_seconds": 43.7
+      "detail": "ERROR: ParseError: not well-formed (invalid token): line 12, column 47\n",
+      "latency_seconds": 0.78
     },
     "gfw_ais_presence_vessels": {
       "status": "success",
-      "record_count": 11310,
-      "completed_at": "2026-12-16T17:29:11.717937+00:00",
-      "latency_seconds": 11.76
+      "record_count": 11256,
+      "completed_at": "2026-12-17T13:36:04.675959+00:00",
+      "latency_seconds": 5.53
     },
     "gfw": {
       "status": "success",
-      "record_count": 292535,
-      "completed_at": "2026-12-16T17:29:11.794747+00:00",
-      "latency_seconds": 96.37,
+      "record_count": 298001,
+      "completed_at": "2026-12-17T13:36:04.783259+00:00",
+      "latency_seconds": 81.32,
       "rate_limit": {
         "Strait of Hormuz": {
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48798,
-            "x-ratelimit-monthly-remaining-requests": 1496657,
+            "x-ratelimit-daily-remaining-requests": 50000,
+            "x-ratelimit-monthly-remaining-requests": 1496568,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48798,
-            "x-ratelimit-monthly-remaining-requests": 1496657,
+            "x-ratelimit-daily-remaining-requests": 50000,
+            "x-ratelimit-monthly-remaining-requests": 1496568,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -63,16 +63,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48798,
-            "x-ratelimit-monthly-remaining-requests": 1496657,
+            "x-ratelimit-daily-remaining-requests": 50000,
+            "x-ratelimit-monthly-remaining-requests": 1496568,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48798,
-            "x-ratelimit-monthly-remaining-requests": 1496657,
+            "x-ratelimit-daily-remaining-requests": 50000,
+            "x-ratelimit-monthly-remaining-requests": 1496568,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -81,16 +81,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48798,
-            "x-ratelimit-monthly-remaining-requests": 1496657,
+            "x-ratelimit-daily-remaining-requests": 50000,
+            "x-ratelimit-monthly-remaining-requests": 1496568,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48798,
-            "x-ratelimit-monthly-remaining-requests": 1496657,
+            "x-ratelimit-daily-remaining-requests": 50000,
+            "x-ratelimit-monthly-remaining-requests": 1496568,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -99,16 +99,16 @@
           "sar": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48798,
-            "x-ratelimit-monthly-remaining-requests": 1496657,
+            "x-ratelimit-daily-remaining-requests": 50000,
+            "x-ratelimit-monthly-remaining-requests": 1496568,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           },
           "events": {
             "x-ratelimit-daily-limit-requests": 50000,
             "x-ratelimit-monthly-limit-requests": 1500000,
-            "x-ratelimit-daily-remaining-requests": 48798,
-            "x-ratelimit-monthly-remaining-requests": 1496657,
+            "x-ratelimit-daily-remaining-requests": 50000,
+            "x-ratelimit-monthly-remaining-requests": 1496568,
             "x-ratelimit-daily-reset-hours": 0,
             "x-ratelimit-monthly-reset-days": 0
           }
@@ -118,11 +118,11 @@
     "gfw_vessel_intelligence": {
       "status": "partial",
       "candidate_search_count": 20,
-      "unique_gfw_vessel_ids": 47,
-      "registry_records": 37,
+      "unique_gfw_vessel_ids": 38,
+      "registry_records": 26,
       "insight_records": 1,
-      "completed_at": "2026-12-16T17:29:35.238904+00:00",
-      "latency_seconds": 11.0,
+      "completed_at": "2026-12-17T13:36:27.179100+00:00",
+      "latency_seconds": 5.01,
       "errors": [
         {
           "source": "insights",
@@ -138,7 +138,7 @@
     "gee": {
       "status": "skipped_disabled",
       "chip_count": 0,
-      "completed_at": "2026-12-16T17:29:35.239084+00:00",
+      "completed_at": "2026-12-17T13:36:27.179163+00:00",
       "error": "GEE execution is disabled by default in the scheduled pipeline; set DARKFLEET_ENABLE_GEE=true only after validating bounded Earth Engine execution.",
       "latency_seconds": 0.0
     },
@@ -147,11 +147,15 @@
       "brief_count": 10,
       "provider": "configured LLM or deterministic evidence template",
       "errors": [],
-      "completed_at": "2026-12-16T17:30:08.610077+00:00",
+      "completed_at": "2026-12-17T13:37:09.606061+00:00",
       "latency_seconds": 0.0
     }
   },
   "errors": [
+    {
+      "source": "eu",
+      "reason": "ERROR: ParseError: not well-formed (invalid token): line 12, column 47\n"
+    },
     {
       "source": "gfw_vessel_intelligence",
       "detail": [
@@ -167,6 +171,6 @@
       ]
     }
   ],
-  "completed_at": "2026-12-16T17:30:08.610133+00:00",
+  "completed_at": "2026-12-17T13:37:09.606096+00:00",
   "overall": "partial"
 }
