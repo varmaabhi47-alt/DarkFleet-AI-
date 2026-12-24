@@ -6,12 +6,13 @@ function normalize(f,vs){if(!f||f.type!=="event")return;const m=integer(f.mmsi);
 async function collect(env){
  const started=NOW(),began=Date.now();
  await env.DB.prepare("INSERT INTO collection_status (id,generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits) VALUES (1,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET generated_at=excluded.generated_at,started_at=excluded.started_at,status=excluded.status,error=NULL").bind(started,started,"connecting",0,0,null,0,"Open Waters + Hormuz Ship Monitor",null).run();
- let openCount=0,hormuzCount=0,errors=[];
+ let openCount=0,openReported=0,hormuzCount=0,hormuzReported=0,errors=[];
  try{
-  const r=await fetch("https://ais.openwaters.io/v1/vessels?bbox=25.60,55.70,27.10,57.20&max_age=30m&kind=vessel",{headers:{"User-Agent":"TankTrack/0.5 (Hormuz AIS display)","Accept":"application/geo+json, application/json"}});
+  const r=await fetch("https://ais.openwaters.io/v1/vessels?bbox=25.60,55.70,27.10,57.20&max_age=7d&max_age_moving=30m&kind=vessel",{headers:{"User-Agent":"TankTrack/0.5 (Hormuz AIS display)","Accept":"application/geo+json, application/json"}});
   if(!r.ok)throw Error("Open Waters HTTP "+r.status);
   const data=await r.json();
   if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw Error("Open Waters returned unexpected GeoJSON");
+  openReported=data.features.length;
   for(const f of data.features){const p=f.properties||{},c=f.geometry?.coordinates;if(p.mmsi==null||!c||c.length<2)continue;const lon=Number(c[0]),lat=Number(c[1]);if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<25.60||lat>27.10||lon<55.70||lon>57.20)continue;const v={key:String(p.mmsi),name:p.name||null,type:p.type==null?null:Number(p.type),imo:p.imo==null?null:Number(p.imo),callsign:p.callsign||null,destination:p.destination||null,lat,lon,sog:p.sog==null?null:Number(p.sog),cog:p.cog==null?null:Number(p.cog),seen:p.seen||NOW(),source:"openwaters"};if(await saveVessel(env,v))openCount++;}
  }catch(e){errors.push("Open Waters: "+String(e.message||e).slice(0,180));}
  try{
@@ -22,6 +23,7 @@ async function collect(env){
    if(!r.ok)throw Error("Hormuz Monitor HTTP "+r.status);
    const payload=await r.json(),ships=Array.isArray(payload)?payload:(Array.isArray(payload.ships)?payload.ships:(Array.isArray(payload.results)?payload.results:null));
    if(!ships)throw Error("Hormuz Monitor response did not contain a ship array");
+   hormuzReported=ships.length;
    const summaryResp=await fetch("https://hormuz.data-tracking.net/api/summary?hours=24",{headers:{"User-Agent":"TankTrack/0.5 (AIS aggregation)","Accept":"application/json"}});
    const summary=summaryResp.ok?await summaryResp.json():{},poll=summary.last_poll||summary.last_updated||null;
    for(const v of ships){
@@ -34,13 +36,12 @@ async function collect(env){
     const st=Number.isFinite(Number(v.ship_type))?Number(v.ship_type):(/tanker|vlcc|lng|lpg|chemical/.test(rawType)?80:/cargo|container|bulk/.test(rawType)?70:/passenger|ferry/.test(rawType)?60:/fishing/.test(rawType)?30:null);
     const ais=v.ais_mmsi||v.mmsi_ais||null,site=v.id||v.mmsi||null,key=ais?String(ais):(site?"hmz:"+String(site):null);
     if(!key)continue;
-    await saveVessel(env,{key,name:v.name||v.ship_name||null,type:st,imo:v.imo||null,callsign:v.callsign||null,destination:v.destination||null,lat,lon,sog:v.speed??v.sog??null,cog:v.course??v.heading??null,seen,source:"hormuz_monitor"});
-    hormuzCount++;
+    if(await saveVessel(env,{key,name:v.name||v.ship_name||null,type:st,imo:v.imo||null,callsign:v.callsign||null,destination:v.destination||null,lat,lon,sog:v.speed??v.sog??null,cog:v.course??v.heading??null,seen,source:"hormuz_monitor"}))hormuzCount++;
    }
-   await env.DB.prepare("INSERT INTO provider_sync (provider,fetched_at,vessel_count,error,attempted_at,reported_count,fresh_count) VALUES ('hormuz-monitor',?,?,NULL,?,?,?) ON CONFLICT(provider) DO UPDATE SET fetched_at=excluded.fetched_at,vessel_count=excluded.vessel_count,error=NULL,attempted_at=excluded.attempted_at,reported_count=excluded.reported_count,fresh_count=excluded.fresh_count").bind(NOW(),hormuzCount,NOW(),hormuzCount,hormuzCount).run();
+   await env.DB.prepare("INSERT INTO provider_sync (provider,fetched_at,vessel_count,error,attempted_at,reported_count,fresh_count) VALUES ('hormuz-monitor',?,?,NULL,?,?,?) ON CONFLICT(provider) DO UPDATE SET fetched_at=excluded.fetched_at,vessel_count=excluded.vessel_count,error=NULL,attempted_at=excluded.attempted_at,reported_count=excluded.reported_count,fresh_count=excluded.fresh_count").bind(NOW(),hormuzCount,NOW(),hormuzReported,hormuzCount).run();
   }else{const cached=await env.DB.prepare("SELECT COUNT(*) AS n FROM vessels WHERE source='hormuz_monitor'").first();hormuzCount=cached?.n||0;}
  }catch(e){const message=String(e.message||e).slice(0,220);errors.push("Hormuz Monitor: "+message);await env.DB.prepare("INSERT INTO provider_sync (provider,fetched_at,vessel_count,error) VALUES ('hormuz-monitor',?,?,?) ON CONFLICT(provider) DO UPDATE SET error=excluded.error,attempted_at=excluded.fetched_at").bind(NOW(),0,message).run();}
- await env.DB.prepare("INSERT INTO provider_sync (provider,fetched_at,vessel_count,error,attempted_at,reported_count,fresh_count) VALUES ('openwaters',?,?,?, ?,?,?) ON CONFLICT(provider) DO UPDATE SET fetched_at=CASE WHEN excluded.error IS NULL THEN excluded.fetched_at ELSE provider_sync.fetched_at END,vessel_count=CASE WHEN excluded.error IS NULL THEN excluded.vessel_count ELSE provider_sync.vessel_count END,error=excluded.error,attempted_at=excluded.attempted_at,reported_count=excluded.reported_count,fresh_count=excluded.fresh_count").bind(NOW(),openCount,errors.find(x=>x.startsWith("Open Waters:"))||null,NOW(),openCount,openCount).run();
+ await env.DB.prepare("INSERT INTO provider_sync (provider,fetched_at,vessel_count,error,attempted_at,reported_count,fresh_count) VALUES ('openwaters',?,?,?, ?,?,?) ON CONFLICT(provider) DO UPDATE SET fetched_at=CASE WHEN excluded.error IS NULL THEN excluded.fetched_at ELSE provider_sync.fetched_at END,vessel_count=CASE WHEN excluded.error IS NULL THEN excluded.vessel_count ELSE provider_sync.vessel_count END,error=excluded.error,attempted_at=excluded.attempted_at,reported_count=excluded.reported_count,fresh_count=excluded.fresh_count").bind(NOW(),openCount,errors.find(x=>x.startsWith("Open Waters:"))||null,NOW(),openReported,openCount).run();
  const total=await env.DB.prepare("SELECT COUNT(*) AS n FROM vessels WHERE (julianday('now')-julianday(last_seen))*24<=2").first();
  const fresh=total?.n||0,elapsed=Math.max(0,Math.round((Date.now()-began)/1000)),status=fresh?"live":(errors.length?"error":"connected_no_events"),error=errors.length?errors.join("; "):null;
  await env.DB.prepare("INSERT INTO collection_status (id,generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits) VALUES (1,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET generated_at=excluded.generated_at,started_at=excluded.started_at,status=excluded.status,frames_received=excluded.frames_received,vessel_count=excluded.vessel_count,error=excluded.error,duration_seconds=excluded.duration_seconds,provider_role=excluded.provider_role,provider_limits=excluded.provider_limits").bind(NOW(),started,status,openCount+hormuzCount,fresh,error,elapsed,"Open Waters + Hormuz Monitor",JSON.stringify({openwaters:openCount,hormuz_monitor:hormuzCount})).run();
