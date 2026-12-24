@@ -8,7 +8,7 @@ async function collect(env){
  await env.DB.prepare("INSERT INTO collection_status (id,generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits) VALUES (1,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET generated_at=excluded.generated_at,started_at=excluded.started_at,status=excluded.status,error=NULL").bind(started,started,"connecting",0,0,null,0,"Open Waters + Hormuz Ship Monitor",null).run();
  let openCount=0,openReported=0,hormuzCount=0,hormuzReported=0,errors=[];
  try{
-  const r=await fetch("https://ais.openwaters.io/v1/vessels?bbox=25.60,55.70,27.10,57.20&max_age=7d&max_age_moving=30m&kind=vessel",{headers:{"User-Agent":"TankTrack/0.5 (Hormuz AIS display)","Accept":"application/geo+json, application/json"}});
+  const r=await fetch("https://ais.openwaters.io/v1/vessels?bbox=25.60,55.70,27.10,57.20&max_age=30m&kind=vessel",{headers:{"User-Agent":"TankTrack/0.5 (Hormuz AIS display)","Accept":"application/geo+json, application/json"}});
   if(!r.ok)throw Error("Open Waters HTTP "+r.status);
   const data=await r.json();
   if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw Error("Open Waters returned unexpected GeoJSON");
