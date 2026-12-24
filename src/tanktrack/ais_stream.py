@@ -46,7 +46,12 @@ async def run_forever():
                 await ws.send(json.dumps({"APIKey":AISSTREAM_API_KEY,
                     "BoundingBoxes":[cfg["bbox"]],"FilterMessageTypes":["PositionReport","ShipStaticData"]}))
                 log.info("AIS stream connected for %s",cfg["label"])
-                async for raw in ws:
+                while True:
+                    try:
+                        raw=await asyncio.wait_for(ws.recv(),timeout=30)
+                    except asyncio.TimeoutError:
+                        mark_stale(REGION)
+                        continue
                     try:
                         events=handle_message(json.loads(raw),REGION)
                         if events: log.info("events=%s",events)
