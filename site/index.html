@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081321">
+  <title>TankTrack — Strait of Hormuz</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,sans-serif;background:#081321;color:#e8f0fa}
+    *{box-sizing:border-box}body{margin:0;padding:22px;max-width:1440px;margin-inline:auto}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    h1{font-size:27px;margin:0}.sub,.muted{color:#91a4bd}.sub{margin-top:5px;font-size:13px}
+    .status{border:1px solid #35506d;border-radius:999px;padding:8px 13px;font-size:12px;letter-spacing:.05em}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+    .stat,section{background:#102137;border:1px solid #223b56;border-radius:13px;padding:16px}
+    .stat span{display:block;color:#91a4bd;font-size:12px}.stat strong{display:block;font-size:29px;margin-top:7px}
+    #map{height:min(62vh,620px);min-height:360px;border:1px solid #29435f;border-radius:13px;overflow:hidden}
+    section{margin-top:16px;overflow:auto}h2{font-size:16px;margin:0 0 12px}
+    table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}
+    th,td{text-align:left;padding:10px;border-bottom:1px solid #263c55}th{color:#91a4bd}
+    .foot{font-size:12px;line-height:1.5;margin:14px 2px}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#102137;color:#e8f0fa}
+    @media(max-width:600px){body{padding:14px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:23px}#map{min-height:330px}}
+  </style>
+</head>
+<body>
+<header>
+  <div><h1>TankTrack</h1><div class="sub">Live AIS snapshot · Strait of Hormuz</div></div>
+  <div class="status" id="status">WAITING FOR FIRST UPDATE</div>
+</header>
+<div class="stats">
+  <div class="stat"><span>Ships observed</span><strong id="ships">—</strong></div>
+  <div class="stat"><span>Tankers identified</span><strong id="tankers">—</strong></div>
+  <div class="stat"><span>Last collection (UTC)</span><strong id="updated" style="font-size:16px">—</strong></div>
+</div>
+<div id="map" aria-label="Map of vessel positions in the Strait of Hormuz"></div>
+<section>
+  <h2>Ships in the latest AIS snapshot</h2>
+  <table><thead><tr><th>Vessel</th><th>MMSI</th><th>Type</th><th>Speed</th><th>Course</th><th>Last report (UTC)</th></tr></thead>
+  <tbody id="vessels"><tr><td colspan="6">Waiting for the first collection.</td></tr></tbody></table>
+</section>
+<p class="muted foot" id="notice">AIS positions are provider-reported observations, not guaranteed real-time positions. Missing vessels do not mean the strait is empty. Open Waters anonymous access is limited and non-commercial. Map tiles © OpenStreetMap contributors.</p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const map=L.map('map').setView([26.45,56.45],7);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(map);
+const layer=L.layerGroup().addTo(map);
+const typeName=v=>v==null?'Unknown':(v>=80&&v<=89?'Tanker':v>=70&&v<=79?'Cargo':v>=60&&v<=69?'Passenger':v>=30&&v<=39?'Fishing':'Other');
+const fmt=v=>v==null?'—':Number(v).toFixed(1);
+function safe(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function refresh(){
+  try{
+    const r=await fetch('data/latest.json?ts='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const d=await r.json(),ships=d.vessels||[];
+    layer.clearLayers();
+    for(const v of ships){
+      if(!Number.isFinite(v.lat)||!Number.isFinite(v.lon))continue;
+      const marker=L.circleMarker([v.lat,v.lon],{radius:7,weight:2,color:'#7dd3fc',fillColor:'#0ea5e9',fillOpacity:.9}).addTo(layer);
+      marker.bindPopup('<b>'+safe(v.name||('MMSI '+v.mmsi))+'</b><br>'+safe(typeName(v.ship_type))+'<br>Speed: '+safe(fmt(v.sog_kt))+' kt<br>Last report: '+safe(v.last_seen||'—'));
+    }
+    document.getElementById('ships').textContent=ships.length;
+    document.getElementById('tankers').textContent=ships.filter(v=>v.ship_type>=80&&v.ship_type<=89).length;
+    document.getElementById('updated').textContent=(d.generated_at||'—').replace('T',' ').replace('Z','');
+    document.getElementById('status').textContent=d.status==='live'?'AIS DATA RECEIVED':d.status==='connected_no_events'?'CONNECTED · NO EVENTS':d.status==='error'?'FEED ERROR':'NO CONNECTION';
+    const body=document.getElementById('vessels');body.replaceChildren();
+    if(!ships.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.textContent='No vessel positions in this collection. Check the next scheduled update.';tr.append(td);body.append(tr)}
+    for(const v of ships){
+      const tr=document.createElement('tr');
+      for(const value of [v.name||'Unknown vessel',v.mmsi,typeName(v.ship_type),v.sog_kt==null?'—':fmt(v.sog_kt)+' kt',v.cog==null?'—':fmt(v.cog)+'°',(v.last_seen||'—').replace('T',' ').replace('Z','')]){
+        const td=document.createElement('td');td.textContent=value;tr.append(td)
+      }body.append(tr)
+    }
+    document.getElementById('notice').textContent=(d.error?'Feed issue: '+d.error+' · ':'')+'Collected '+(d.duration_seconds||0)+' seconds per Actions run. Refreshes every 60 seconds. AIS is incomplete and may be delayed; it is not proof that unlisted ships are absent. '+(d.limitations||'');
+  }catch(e){document.getElementById('status').textContent='DATA UNAVAILABLE';document.getElementById('notice').textContent='Could not load the latest AIS snapshot: '+e.message}
+}
+refresh();setInterval(refresh,60000);
+</script>
+</body>
+</html>
