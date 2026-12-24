@@ -17,6 +17,8 @@ Open-source vessel geofence monitoring with an initial focus on oil-tanker traff
 
 TankTrack connects to `wss://ais.openwaters.io/v1/stream`. No key is required for anonymous use. The published anonymous limits are 2 concurrent streams per network address, 20 messages/second per stream, 100 square degrees per subscription, and up to 10 MMSIs per subscription. A free personal token raises the limits to 50 messages/second and 400 square degrees. Personal access is for non-commercial use. See the [Open Waters AIS API documentation](https://openwaters.io/api/ais/) and [pricing/limits](https://openwaters.io/ais/pricing/).
 
+The native v1 stream sends an initial `welcome` frame followed by `event` frames. Each event carries the AIS message type in `msg_type`, the packet fields in `message`, and normalized position/time fields such as `lat`, `lon`, and `time`. TankTrack consumes this native format rather than requiring the compatibility endpoint's API key.
+
 Open Waters requires a descriptive User-Agent; TankTrack sends one automatically. If you add a personal token, keep it in your local `.env` file and never commit it.
 
 ## Current scope and limitations
