@@ -3,6 +3,7 @@ from tanktrack import ais_stream
 def test_openwaters_subscription_uses_flat_bbox():
     sub = ais_stream.subscription_for_region("hormuz")
     assert sub["type"] == "subscribe"
+    assert sub["snapshot"] is True
     assert sub["bbox"] == [[25.6, 55.7, 27.1, 57.2]]
 
 def test_openwaters_event_normalizes_real_flat_position_packet(monkeypatch):

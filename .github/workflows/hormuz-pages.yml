@@ -1,0 +1,47 @@
+name: TankTrack Hormuz live snapshot
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: tanktrack-hormuz-pages
+  cancel-in-progress: true
+
+jobs:
+  collect-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out TankTrack
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install TankTrack
+        run: python -m pip install --upgrade pip && pip install .
+      - name: Collect Hormuz AIS for a bounded window
+        env:
+          TANKTRACK_REGION: hormuz
+          TANKTRACK_COLLECTION_SECONDS: "210"
+          OPENWATERS_API_KEY: ${{ secrets.OPENWATERS_API_KEY }}
+        run: python -m tanktrack.github_collector
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload static dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
