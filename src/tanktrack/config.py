@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DB_PATH = Path(os.getenv("TANKTRACK_DB_PATH", ROOT / "tanktrack.db"))
-AISSTREAM_API_KEY = os.getenv("AISSTREAM_API_KEY", "")
+OPENWATERS_API_KEY = os.getenv("OPENWATERS_API_KEY", "")
 REGION = os.getenv("TANKTRACK_REGION", "hormuz").lower()
 ANCHOR_SOG_KT = float(os.getenv("ANCHOR_SOG_KT", "0.5"))
 ANCHOR_MIN_MINUTES = int(os.getenv("ANCHOR_MIN_MINUTES", "15"))

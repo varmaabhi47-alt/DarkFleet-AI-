@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tanktrack"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-source oil-tanker and vessel geofence monitor"
 requires-python = ">=3.11"
 dependencies = ["websockets>=12.0"]
