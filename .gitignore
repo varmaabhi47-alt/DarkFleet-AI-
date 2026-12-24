@@ -2,10 +2,7 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
-venv/
 .env
-data/raw/
-data/processed/
-*.sqlite3
-.DS_Store
-data/private/
+tanktrack.db
+tanktrack.db-shm
+tanktrack.db-wal
