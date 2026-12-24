@@ -4,37 +4,49 @@ function num(v){const n=Number(v);return v==null||v===""||!Number.isFinite(n)?nu
 function integer(v){const n=num(v);return n===null?null:Math.trunc(n)}
 function normalize(f,vs){if(!f||f.type!=="event")return;const m=integer(f.mmsi);if(!m)return;const k=String(m),v=vs.get(k)||{mmsi:m},b=f.message&&typeof f.message==="object"?f.message:{},mt=String(f.msg_type||"");let s=b.ShipStaticData||b.StaticDataReport;if(!s&&(mt==="ShipStaticData"||mt==="StaticDataReport"))s=b;if(s&&typeof s==="object"){const a=s.ReportA||{},r=s.ReportB||{},n=s.Name||a.Name||f.name,t=integer(s.Type||s.TypeOfShipAndCargo||r.ShipType||f.ship_type);if(n&&String(n).trim())v.name=String(n).trim();if(t!==null)v.ship_type=t;const imo=integer(s.ImoNumber||f.imo);if(imo!==null)v.imo=imo;v.callsign=s.CallSign||r.CallSign||f.callsign||v.callsign;v.destination=s.Destination||f.destination||v.destination;}const p=b.PositionReport||b.StandardClassBPositionReport||b.ExtendedClassBPositionReport||b.LongRangeAisBroadcastMessage||b,lat=num(f.lat!==undefined?f.lat:p.Latitude),lon=num(f.lon!==undefined?f.lon:p.Longitude);if(lat!==null&&lon!==null&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180){v.lat=lat;v.lon=lon;v.sog_kt=num(f.sog!==undefined?f.sog:p.Sog);v.cog=num(f.cog!==undefined?f.cog:p.Cog);v.last_seen=f.time||f.seen||NOW()}if(f.name&&!v.name)v.name=f.name;if(f.ship_type!==undefined&&v.ship_type===undefined)v.ship_type=integer(f.ship_type);if(v.lat!==undefined&&v.lon!==undefined)vs.set(k,v);}
 async function collect(env){
- const started=NOW();
- await env.DB.prepare("INSERT INTO collection_status (id,generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits) VALUES (1,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET generated_at=excluded.generated_at,started_at=excluded.started_at,status=excluded.status,frames_received=0,vessel_count=0,error=NULL,duration_seconds=0,provider_role='Open Waters HTTP snapshot',provider_limits=NULL").bind(started,started,"connecting",0,0,null,0,null,null).run();
- const began=Date.now();
+ const started=NOW(),began=Date.now();
+ await env.DB.prepare("INSERT INTO collection_status (id,generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits) VALUES (1,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET generated_at=excluded.generated_at,started_at=excluded.started_at,status=excluded.status,error=NULL").bind(started,started,"connecting",0,0,null,0,"Open Waters + Hormuz Ship Monitor",null).run();
+ let openCount=0,hormuzCount=0,errors=[];
  try{
-  const url="https://ais.openwaters.io/v1/vessels?bbox=25.60,55.70,27.10,57.20&max_age=30m&kind=vessel";
-  const response=await fetch(url,{headers:{"User-Agent":"TankTrack/0.4 (https://github.com/varmaabhi47-alt/DarkFleet-AI-)","Accept":"application/geo+json, application/json"}});
-  if(!response.ok)throw new Error("Open Waters HTTP "+response.status+": "+(await response.text()).slice(0,250));
-  const payload=await response.json();
-  if(payload.type!=="FeatureCollection"||!Array.isArray(payload.features))throw new Error("Unexpected Open Waters response: expected GeoJSON FeatureCollection");
-  const rows=[];
-  for(const feature of payload.features){
-   const p=feature.properties||{},c=feature.geometry?.coordinates;
-   if(!c||c.length<2||p.mmsi==null)continue;
-   const lon=Number(c[0]),lat=Number(c[1]);
-   if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<25.60||lat>27.10||lon<55.70||lon>57.20)continue;
-   rows.push({mmsi:String(p.mmsi),name:p.name||null,ship_type:p.type==null?null:Number(p.type),imo:p.imo==null?null:Number(p.imo),callsign:p.callsign||null,destination:p.destination||null,lat,lon,sog_kt:p.sog==null?null:Number(p.sog),cog:p.cog==null?null:Number(p.cog),last_seen:p.seen||NOW()});
-  }
-  const stmts=[env.DB.prepare("DELETE FROM vessels")];
-  for(const v of rows)stmts.push(env.DB.prepare("INSERT INTO vessels (mmsi,name,ship_type,imo,callsign,destination,lat,lon,sog_kt,cog,last_seen,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)").bind(v.mmsi,v.name,v.ship_type,v.imo,v.callsign,v.destination,v.lat,v.lon,v.sog_kt,v.cog,v.last_seen,NOW()));
-  await env.DB.batch(stmts);
-  const elapsed=Math.max(0,Math.round((Date.now()-began)/1000));
-  const status=rows.length?"live":"connected_no_events";
-  await env.DB.prepare("INSERT INTO collection_status (id,generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits) VALUES (1,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET generated_at=excluded.generated_at,started_at=excluded.started_at,status=excluded.status,frames_received=excluded.frames_received,vessel_count=excluded.vessel_count,error=NULL,duration_seconds=excluded.duration_seconds,provider_role=excluded.provider_role,provider_limits=NULL").bind(NOW(),started,status,rows.length,rows.length,null,elapsed,"Open Waters HTTP snapshot",null).run();
-  console.log("TankTrack AIS snapshot",JSON.stringify({status,vessels:rows.length,duration:elapsed,attribution:payload.attribution||null}));
-  return {status,vessels:rows.length,duration:elapsed,attribution:payload.attribution||null};
- }catch(e){
-  const elapsed=Math.max(0,Math.round((Date.now()-began)/1000));
-  const message=String(e&&e.message||e).slice(0,400);
-  await env.DB.prepare("UPDATE collection_status SET generated_at=?,status='error',error=?,duration_seconds=?,provider_role='Open Waters HTTP snapshot' WHERE id=1").bind(NOW(),message,elapsed).run();
-  console.log("TankTrack AIS snapshot error",message);
-  return {status:"error",error:message};
- }
+  const r=await fetch("https://ais.openwaters.io/v1/vessels?bbox=25.60,55.70,27.10,57.20&max_age=30m&kind=vessel",{headers:{"User-Agent":"TankTrack/0.5 (Hormuz AIS display)","Accept":"application/geo+json, application/json"}});
+  if(!r.ok)throw Error("Open Waters HTTP "+r.status);
+  const data=await r.json();
+  if(data.type!=="FeatureCollection"||!Array.isArray(data.features))throw Error("Open Waters returned unexpected GeoJSON");
+  for(const f of data.features){const p=f.properties||{},c=f.geometry?.coordinates;if(p.mmsi==null||!c||c.length<2)continue;const lon=Number(c[0]),lat=Number(c[1]);if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<25.60||lat>27.10||lon<55.70||lon>57.20)continue;const v={key:String(p.mmsi),name:p.name||null,type:p.type==null?null:Number(p.type),imo:p.imo==null?null:Number(p.imo),callsign:p.callsign||null,destination:p.destination||null,lat,lon,sog:p.sog==null?null:Number(p.sog),cog:p.cog==null?null:Number(p.cog),seen:p.seen||NOW(),source:"openwaters"};await saveVessel(env,v);openCount++;}
+ }catch(e){errors.push("Open Waters: "+String(e.message||e).slice(0,180));}
+ try{
+  const sync=await env.DB.prepare("SELECT fetched_at FROM provider_sync WHERE provider='hormuz-monitor'").first();
+  const due=!sync||!sync.fetched_at||(Date.now()-Date.parse(sync.fetched_at)>=25*60*1000);
+  if(due){
+   const r=await fetch("https://hormuz.data-tracking.net/api/ships?zone=strait",{headers:{"User-Agent":"TankTrack/0.5 (AIS aggregation; attribution: hormuz.data-tracking.net)","Accept":"application/json"}});
+   if(!r.ok)throw Error("Hormuz Monitor HTTP "+r.status);
+   const payload=await r.json(),ships=Array.isArray(payload)?payload:(Array.isArray(payload.ships)?payload.ships:(Array.isArray(payload.results)?payload.results:null));
+   if(!ships)throw Error("Hormuz Monitor response did not contain a ship array");
+   const summaryResp=await fetch("https://hormuz.data-tracking.net/api/summary?hours=24",{headers:{"User-Agent":"TankTrack/0.5 (AIS aggregation)","Accept":"application/json"}});
+   const summary=summaryResp.ok?await summaryResp.json():{},poll=summary.last_poll||summary.last_updated||null;
+   for(const v of ships){
+    const lat=Number(v.lat??v.latitude),lon=Number(v.lon??v.lng??v.longitude);
+    if(!Number.isFinite(lat)||!Number.isFinite(lon)||lat<25||lat>27.5||lon<55||lon>58.5)continue;
+    if(v.zone&&String(v.zone).toLowerCase()!=="strait")continue;
+    const seen=v.last_updated||v.last_seen||v.timestamp||v.position_time||v.updated_at||poll||NOW(),age=Date.now()-Date.parse(seen);
+    if(Number.isFinite(age)&&(age< -300000||age>7200000))continue;
+    const rawType=String(v.type||v.ship_category||v.category||"").toLowerCase();
+    const st=Number.isFinite(Number(v.ship_type))?Number(v.ship_type):(/tanker|vlcc|lng|lpg|chemical/.test(rawType)?80:/cargo|container|bulk/.test(rawType)?70:/passenger|ferry/.test(rawType)?60:/fishing/.test(rawType)?30:null);
+    const ais=v.ais_mmsi||v.mmsi_ais||null,site=v.id||v.mmsi||null,key=ais?String(ais):(site?"hmz:"+String(site):null);
+    if(!key)continue;
+    await saveVessel(env,{key,name:v.name||v.ship_name||null,type:st,imo:v.imo||null,callsign:v.callsign||null,destination:v.destination||null,lat,lon,sog:v.speed??v.sog??null,cog:v.course??v.heading??null,seen,source:"hormuz_monitor"});
+    hormuzCount++;
+   }
+   await env.DB.prepare("INSERT INTO provider_sync (provider,fetched_at,vessel_count,error) VALUES ('hormuz-monitor',?,?,NULL) ON CONFLICT(provider) DO UPDATE SET fetched_at=excluded.fetched_at,vessel_count=excluded.vessel_count,error=NULL").bind(poll||NOW(),hormuzCount).run();
+  }else{const cached=await env.DB.prepare("SELECT COUNT(*) AS n FROM vessels WHERE source='hormuz_monitor'").first();hormuzCount=cached?.n||0;}
+ }catch(e){const message=String(e.message||e).slice(0,220);errors.push("Hormuz Monitor: "+message);await env.DB.prepare("INSERT INTO provider_sync (provider,fetched_at,vessel_count,error) VALUES ('hormuz-monitor',?,?,?) ON CONFLICT(provider) DO UPDATE SET error=excluded.error").bind(NOW(),0,message).run();}
+ const total=await env.DB.prepare("SELECT COUNT(*) AS n FROM vessels WHERE (julianday('now')-julianday(last_seen))*24<=2").first();
+ const fresh=total?.n||0,elapsed=Math.max(0,Math.round((Date.now()-began)/1000)),status=fresh?"live":(errors.length?"error":"connected_no_events"),error=errors.length?errors.join("; "):null;
+ await env.DB.prepare("INSERT INTO collection_status (id,generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits) VALUES (1,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET generated_at=excluded.generated_at,started_at=excluded.started_at,status=excluded.status,frames_received=excluded.frames_received,vessel_count=excluded.vessel_count,error=excluded.error,duration_seconds=excluded.duration_seconds,provider_role=excluded.provider_role,provider_limits=excluded.provider_limits").bind(NOW(),started,status,openCount+hormuzCount,fresh,error,elapsed,"Open Waters + Hormuz Monitor",JSON.stringify({openwaters:openCount,hormuz_monitor:hormuzCount})).run();
+ console.log("TankTrack multi-source collection",JSON.stringify({status,openwaters:openCount,hormuz_monitor:hormuzCount,total:fresh,errors}));
+ return {status,openwaters:openCount,hormuz_monitor:hormuzCount,total:fresh,errors};
 }
-export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname==="/api/health")return Response.json({ok:true,service:"TankTrack",region:"hormuz"});if(u.pathname==="/api/vessels"){const [v,s]=await Promise.all([env.DB.prepare("SELECT mmsi,name,ship_type,imo,callsign,destination,lat,lon,sog_kt,cog,last_seen FROM vessels ORDER BY last_seen DESC LIMIT 500").all(),env.DB.prepare("SELECT generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits FROM collection_status WHERE id=1").first()]);return Response.json({region:"hormuz",region_label:"Strait of Hormuz",source:"Open Waters AIS",source_url:"https://openwaters.io/ais/",status:s||{status:"not_started"},vessels:v.results||[],limitations:"AIS coverage is incomplete; anonymous Open Waters access is limited and non-commercial."},{headers:{"Cache-Control":"no-store"}})}if(u.pathname==="/"||u.pathname==="/index.html")return new Response(HTML,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}});return new Response("Not found",{status:404})},async scheduled(event,env,ctx){ctx.waitUntil(collect(env))}};
+async function saveVessel(env,v){
+ await env.DB.prepare("INSERT INTO vessels (mmsi,name,ship_type,imo,callsign,destination,lat,lon,sog_kt,cog,last_seen,updated_at,source) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(mmsi) DO UPDATE SET name=COALESCE(excluded.name,vessels.name),ship_type=COALESCE(excluded.ship_type,vessels.ship_type),imo=COALESCE(excluded.imo,vessels.imo),callsign=COALESCE(excluded.callsign,vessels.callsign),destination=COALESCE(excluded.destination,vessels.destination),lat=excluded.lat,lon=excluded.lon,sog_kt=excluded.sog_kt,cog=excluded.cog,last_seen=excluded.last_seen,updated_at=excluded.updated_at,source=excluded.source").bind(v.key,v.name,v.type,v.imo,v.callsign,v.destination,v.lat,v.lon,v.sog,v.cog,v.seen,NOW(),v.source).run();
+}
+export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname==="/api/health")return Response.json({ok:true,service:"TankTrack",region:"hormuz"});if(u.pathname==="/api/vessels"){const [v,s]=await Promise.all([env.DB.prepare("SELECT mmsi,name,ship_type,imo,callsign,destination,lat,lon,sog_kt,cog,last_seen,source FROM vessels WHERE (julianday('now')-julianday(last_seen))*24<=2 ORDER BY last_seen DESC LIMIT 1000").all(),env.DB.prepare("SELECT generated_at,started_at,status,frames_received,vessel_count,error,duration_seconds,provider_role,provider_limits FROM collection_status WHERE id=1").first()]);return Response.json({region:"hormuz",region_label:"Strait of Hormuz",sources:["Open Waters AIS","Hormuz Ship Monitor"],attribution:"hormuz.data-tracking.net (CC BY 4.0)",source_url:"https://openwaters.io/ais/",status:s||{status:"not_started"},vessels:v.results||[],limitations:"AIS coverage is incomplete; anonymous Open Waters access is limited and non-commercial."},{headers:{"Cache-Control":"no-store"}})}if(u.pathname==="/"||u.pathname==="/index.html")return new Response(HTML,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}});return new Response("Not found",{status:404})},async scheduled(event,env,ctx){ctx.waitUntil(collect(env))}};
