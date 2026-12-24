@@ -1,0 +1,71 @@
+name: Open Waters live connectivity smoke test
+
+on:
+  push:
+    branches:
+      - fix/openwaters-initial-snapshot
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install WebSocket client
+        run: python -m pip install "websockets>=12,<16"
+      - name: Connect, subscribe and observe AIS stream
+        run: |
+          python - <<'PY'
+          import asyncio, json, os, sys
+          import websockets
+
+          async def main():
+              headers = {"User-Agent": "TankTrack/0.2 (GitHub Actions live connectivity smoke test)"}
+              token = os.getenv("OPENWATERS_API_KEY")
+              if token:
+                  headers["Authorization"] = f"Bearer {token}"
+              uri = "wss://ais.openwaters.io/v1/stream"
+              async with websockets.connect(uri, additional_headers=headers, open_timeout=20, ping_interval=20, ping_timeout=20) as ws:
+                  print("CONNECTED: Open Waters WebSocket handshake succeeded")
+                  await ws.send(json.dumps({
+                      "type": "subscribe",
+                      "bbox": [[25.6, 55.7, 27.1, 57.2]],
+                      "snapshot": True
+                  }))
+                  print("SUBSCRIBED: Hormuz bounding box with initial snapshot requested")
+                  deadline = asyncio.get_running_loop().time() + 45
+                  welcome = False
+                  events = 0
+                  while asyncio.get_running_loop().time() < deadline:
+                      try:
+                          raw = await asyncio.wait_for(ws.recv(), timeout=5)
+                      except asyncio.TimeoutError:
+                          print("WAITING: no frame in the last 5 seconds")
+                          continue
+                      frame = json.loads(raw)
+                      if frame.get("type") == "welcome":
+                          welcome = True
+                          print("WELCOME:", json.dumps({k: frame.get(k) for k in ("role", "limits")}))
+                      elif frame.get("type") == "error":
+                          raise RuntimeError("Provider error: " + json.dumps(frame.get("error")))
+                      elif frame.get("type") == "event":
+                          events += 1
+                          print("AIS_EVENT:", json.dumps({k: frame.get(k) for k in ("mmsi", "msg_type", "lat", "lon", "time")}))
+                          if events >= 3:
+                              break
+                      else:
+                          print("FRAME:", json.dumps(frame)[:1000])
+                  if not welcome:
+                      raise RuntimeError("Connected but no welcome frame was received")
+                  print(f"RESULT: handshake=PASS welcome=PASS events={events}")
+                  if events == 0:
+                      print("NOTE: No AIS events arrived in the observation window; connectivity works, regional feed delivery remains unverified.")
+          asyncio.run(main())
+          PY
