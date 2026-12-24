@@ -9,7 +9,7 @@ def iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
 
 def category(code):
-    if code is None: return "unknown"
+    if code is None: return None
     if 80 <= code <= 89: return "tanker"
     if 70 <= code <= 79: return "cargo"
     if 60 <= code <= 69: return "passenger"
