@@ -8,6 +8,26 @@ def iso(dt: datetime) -> str:
     if dt.tzinfo is None: dt=dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
 
+def category(code):
+    if code is None: return "unknown"
+    if 80 <= code <= 89: return "tanker"
+    if 70 <= code <= 79: return "cargo"
+    if 60 <= code <= 69: return "passenger"
+    if 30 <= code <= 39: return "fishing"
+    return "other"
+
+def upsert_vessel_meta(mmsi: int, name=None, ship_type=None, imo=None, callsign=None, destination=None):
+    stamp=iso(datetime.now(timezone.utc))
+    with connect() as c:
+        c.execute("""INSERT INTO vessels(mmsi,name,imo,vessel_type,vessel_type_str,callsign,destination,updated_at)
+          VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(mmsi) DO UPDATE SET
+          name=COALESCE(excluded.name,vessels.name),imo=COALESCE(excluded.imo,vessels.imo),
+          vessel_type=COALESCE(excluded.vessel_type,vessels.vessel_type),
+          vessel_type_str=COALESCE(excluded.vessel_type_str,vessels.vessel_type_str),
+          callsign=COALESCE(excluded.callsign,vessels.callsign),
+          destination=COALESCE(excluded.destination,vessels.destination),updated_at=excluded.updated_at""",
+          (mmsi,name,imo,ship_type,category(ship_type),callsign,destination,stamp))
+
 def process_position(mmsi: int, lat: float, lon: float, sog: float|None=None,
                      cog: float|None=None, timestamp: datetime|None=None,
                      name: str|None=None, ship_type: int|None=None,
@@ -19,12 +39,13 @@ def process_position(mmsi: int, lat: float, lon: float, sog: float|None=None,
     events=[]
     with connect() as c:
         c.execute("BEGIN")
-        c.execute("""INSERT INTO vessels(mmsi,name,imo,vessel_type,destination,updated_at)
-          VALUES(?,?,?,?,?,?) ON CONFLICT(mmsi) DO UPDATE SET
+        c.execute("""INSERT INTO vessels(mmsi,name,imo,vessel_type,vessel_type_str,destination,updated_at)
+          VALUES(?,?,?,?,?,?,?) ON CONFLICT(mmsi) DO UPDATE SET
           name=COALESCE(excluded.name,vessels.name), imo=COALESCE(excluded.imo,vessels.imo),
           vessel_type=COALESCE(excluded.vessel_type,vessels.vessel_type),
+          vessel_type_str=COALESCE(excluded.vessel_type_str,vessels.vessel_type_str),
           destination=COALESCE(excluded.destination,vessels.destination),updated_at=excluded.updated_at""",
-          (mmsi,name,imo,ship_type,destination,stamp))
+          (mmsi,name,imo,ship_type,category(ship_type),destination,stamp))
         old=c.execute("SELECT * FROM vessel_state WHERE mmsi=? AND region=?",(mmsi,region)).fetchone()
         prev_inside=bool(old["inside"]) if old else False
         prev_anchor=bool(old["anchored"]) if old else False
