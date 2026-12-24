@@ -11,7 +11,7 @@ USER_AGENT = "TankTrack/0.2 (https://github.com/varmaabhi47-alt/DarkFleet-AI-)"
 
 def subscription_for_region(region=REGION):
     box = REGIONS[region]["bbox"]
-    return {"type": "subscribe", "bbox": [[float(box[0][0]), float(box[0][1]), float(box[1][0]), float(box[1][1])]]}
+    return {"type": "subscribe", "bbox": [[float(box[0][0]), float(box[0][1]), float(box[1][0]), float(box[1][1])]], "snapshot": True}
 
 def _number(value):
     try: return float(value) if value is not None else None
